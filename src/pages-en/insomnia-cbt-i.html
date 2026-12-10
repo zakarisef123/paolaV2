@@ -9,8 +9,8 @@
       <p>As a certified CBT-I therapist in Pully/Lausanne and Fribourg, I support adults with chronic insomnia: difficulty falling asleep, waking in the night or waking too early.</p>
       <p>With CBT-I, the recommended first-line treatment, you learn in 6 to 8 sessions to get more continuous sleep back and to trust your nights again.</p>
       <p><strong>At the practice or by video call.</strong></p>
-      <div class="ibtns">{{appel}}<a class="btn btn-outline-blue btn-lg" href="{{root}}prendre-rdv/">Book my first session directly</a></div>
-      <p class="cta-note">Discovery call: 15 minutes · free · no commitment</p>
+      <div class="ibtns">{{appel-tcci}}<a class="btn btn-outline-blue btn-lg" href="{{root}}prendre-rdv/">Book my first session directly</a></div>
+      <p class="cta-note">Discovery call: 15 minutes · free · no commitment, to see whether CBT-I suits your problem</p>
     </div>
     <div class="ihero-photo reveal d1">
       <img src="{{root}}assets/img/insomnie-reveil.webp" alt="Woman stretching as she wakes up in a white bed – sleeping again with CBT-I" width="1400" height="934" fetchpriority="high">
@@ -36,7 +36,7 @@
       <h2 class="balance">When night becomes an ordeal</h2>
       <p class="lead">You go to bed exhausted, and sleep doesn’t come. Or it comes, then you wake at 1, 2, 3 a.m. and watch the hours go by. In the morning you count how much you slept, and the day already feels lost. Little by little, bed becomes a place of struggle rather than rest.</p>
       <div class="iknow"><strong>Here is what you need to know:</strong> in the vast majority of cases, your ability to sleep is intact. What keeps insomnia going are habits and thoughts that set in to make up for bad nights. And that can be worked on.</div>
-      <div class="ibtns mt-2">{{appel}}<a class="btn btn-outline-blue btn-lg" href="{{root}}prendre-rdv/">Book my first session directly</a></div>
+      <div class="ibtns mt-2">{{appel-tcci}}<a class="btn btn-outline-blue btn-lg" href="{{root}}prendre-rdv/">Book my first session directly</a></div>
     </div>
   </div>
 </section>
@@ -139,7 +139,7 @@
         <li class="is-last">Review and relapse prevention</li>
       </ol>
     </div>
-    <div class="ibtns center mt-3">{{appel}}<a class="btn btn-outline-blue btn-lg" href="{{root}}prendre-rdv/">Book my first session directly</a></div>
+    <div class="ibtns center mt-3">{{appel-tcci}}<a class="btn btn-outline-blue btn-lg" href="{{root}}prendre-rdv/">Book my first session directly</a></div>
   </div>
 </section>
 
@@ -169,7 +169,7 @@
         <p class="iband iband-soft">We talk about this during the discovery call, and CBT-I can often come afterwards.</p>
       </div>
     </div>
-    <div class="ibtns center mt-3">{{appel}}<a class="btn btn-outline-blue btn-lg" href="{{root}}prendre-rdv/">Book my first session directly</a></div>
+    <div class="ibtns center mt-3">{{appel-tcci}}<a class="btn btn-outline-blue btn-lg" href="{{root}}prendre-rdv/">Book my first session directly</a></div>
   </div>
 </section>
 
@@ -203,6 +203,126 @@
           <li><strong>Practical worksheets</strong> for each stage</li>
           <li><strong>A free follow-up session</strong> after 3 months (30 min)</li>
         </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Discovery call + pre-screening questionnaire -->
+<section class="section itri" id="appel-decouverte">
+  <div class="container itri-grid">
+    <div class="itri-intro reveal">
+      <span class="ikicker">Discovery call · 15 min · free</span>
+      <h2 class="balance">Let’s see together whether CBTwhether CBT-I is right for you</h2>#8209;I is right for you</h2>
+      <p>Before we start, I offer a <strong>free, no-obligation 15-minute call</strong>. It lets us review your sleep and check that CBT-I is the right fit for your difficulty.</p>
+      <ol class="itri-steps">
+        <li><span>1</span><div><strong>You answer a few questions</strong><p>2 minutes, so I can already understand your situation.</p></div></li>
+        <li><span>2</span><div><strong>I get back to you</strong><p>By phone or email, to set a time for the call.</p></div></li>
+        <li><span>3</span><div><strong>We talk for 15 minutes</strong><p>If CBT-I suits you, we schedule the first appointment. If not, I refer you to the right person.</p></div></li>
+      </ol>
+      <p class="itri-alt">Prefer to call directly? <a href="{{phone-link}}">{{icon:phone}}{{phone}}</a></p>
+    </div>
+
+    <div class="itri-card reveal d1">
+      <form class="itri-form" name="tcci-pretri" method="POST" action="/en/insomnia-cbt-i/?sent=1#appel-decouverte" data-netlify="true" netlify-honeypot="bot-field" data-tri-form>
+        <input type="hidden" name="form-name" value="tcci-pretri">
+        <input type="hidden" name="langue" value="EN">
+        <p class="itri-hp" hidden><label>Do not fill in: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+        <fieldset>
+          <legend>Your details</legend>
+          <div class="itri-row">
+            <label class="itri-field">First and last name <span class="req" aria-hidden="true">*</span><input type="text" name="nom" autocomplete="name" required></label>
+            <label class="itri-field">Phone <span class="req" aria-hidden="true">*</span><input type="tel" name="telephone" autocomplete="tel" required></label>
+          </div>
+          <div class="itri-row">
+            <label class="itri-field">Email <span class="req" aria-hidden="true">*</span><input type="email" name="email" autocomplete="email" required></label>
+            <label class="itri-field">When can I reach you for the call?<input type="text" name="disponibilites" placeholder="E.g. Tuesday after 6 pm"></label>
+          </div>
+          <div class="itri-q">
+            <span class="itri-label">Where would you like to be seen?</span>
+            <div class="itri-chips">
+              <label><input type="radio" name="lieu" value="Pully/Lausanne"><span>Pully/Lausanne</span></label>
+              <label><input type="radio" name="lieu" value="Fribourg"><span>Fribourg</span></label>
+              <label><input type="radio" name="lieu" value="Video call"><span>By video call</span></label>
+              <label><input type="radio" name="lieu" value="Not sure yet"><span>Not sure yet</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your sleep</legend>
+          <div class="itri-q">
+            <span class="itri-label">What is your main difficulty? <small>(several answers possible)</small></span>
+            <div class="itri-chips">
+              <label><input type="checkbox" name="difficulte[]" value="Falling asleep"><span>Falling asleep</span></label>
+              <label><input type="checkbox" name="difficulte[]" value="Night waking"><span>I wake up during the night</span></label>
+              <label><input type="checkbox" name="difficulte[]" value="Waking too early"><span>I wake up too early</span></label>
+              <label><input type="checkbox" name="difficulte[]" value="Unrefreshing sleep"><span>My sleep isn’t refreshing</span></label>
+            </div>
+          </div>
+          <div class="itri-q">
+            <span class="itri-label">For how long? <span class="req" aria-hidden="true">*</span></span>
+            <div class="itri-chips">
+              <label><input type="radio" name="duree" value="Less than a month" required><span>Less than a month</span></label>
+              <label><input type="radio" name="duree" value="1 to 3 months"><span>1 to 3 months</span></label>
+              <label><input type="radio" name="duree" value="3 to 12 months"><span>3 to 12 months</span></label>
+              <label><input type="radio" name="duree" value="More than a year"><span>More than a year</span></label>
+            </div>
+          </div>
+          <div class="itri-q">
+            <span class="itri-label">How many nights a week? <span class="req" aria-hidden="true">*</span></span>
+            <div class="itri-chips">
+              <label><input type="radio" name="frequence" value="1 to 2 nights" required><span>1 to 2 nights</span></label>
+              <label><input type="radio" name="frequence" value="3 nights or more"><span>3 nights or more</span></label>
+            </div>
+          </div>
+          <div class="itri-q">
+            <span class="itri-label">The next day, you feel… <small>(several answers possible)</small></span>
+            <div class="itri-chips">
+              <label><input type="checkbox" name="journee[]" value="Fatigue"><span>Tired</span></label>
+              <label><input type="checkbox" name="journee[]" value="Poor concentration"><span>Unable to concentrate</span></label>
+              <label><input type="checkbox" name="journee[]" value="Irritability / mood"><span>Irritable</span></label>
+              <label><input type="checkbox" name="journee[]" value="Worry about the next night"><span>Worried about the next night</span></label>
+            </div>
+          </div>
+          <div class="itri-q">
+            <span class="itri-label">Do you take anything to help you sleep?</span>
+            <div class="itri-chips">
+              <label><input type="radio" name="somniferes" value="No"><span>No</span></label>
+              <label><input type="radio" name="somniferes" value="Occasionally"><span>Occasionally</span></label>
+              <label><input type="radio" name="somniferes" value="Regularly"><span>Regularly</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>A few things to check</legend>
+          <div class="itri-q">
+            <span class="itri-label">Do any of these apply to you? <small>(several answers possible)</small></span>
+            <div class="itri-checks">
+              <label><input type="checkbox" name="points[]" value="Loud snoring or breathing pauses"><span>I’ve been told I snore loudly or stop breathing</span></label>
+              <label><input type="checkbox" name="points[]" value="Daytime / driving sleepiness"><span>I fall asleep without meaning to during the day or at the wheel</span></label>
+              <label><input type="checkbox" name="points[]" value="Restless legs"><span>I have an irresistible urge to move my legs in the evening</span></label>
+              <label><input type="checkbox" name="points[]" value="Night / shift work"><span>I work nights or rotating shifts</span></label>
+              <label><input type="checkbox" name="points[]" value="Diagnosed bipolar disorder, epilepsy or sleep apnoea"><span>I have been diagnosed with bipolar disorder, epilepsy or sleep apnoea</span></label>
+              <label><input type="checkbox" name="points[]" value="Pregnancy"><span>I am pregnant</span></label>
+            </div>
+            <p class="itri-help">These don’t necessarily rule out CBT-I: they help me guide you in the best way.</p>
+          </div>
+          <label class="itri-field">What you have already tried <small>(optional)</small><textarea name="deja-essaye" rows="2"></textarea></label>
+          <label class="itri-field">A word about your situation <small>(optional)</small><textarea name="message" rows="3"></textarea></label>
+        </fieldset>
+
+        <label class="itri-consent"><input type="checkbox" name="consentement" value="Oui" required><span>I am 18 or older and agree that this information is used only to prepare our discovery call (<a href="{{root}}mentions-legales/">privacy</a>). <span class="req" aria-hidden="true">*</span></span></label>
+        <button class="btn btn-primary btn-lg" type="submit">{{icon:phone}}Send and request my call</button>
+        <p class="itri-note">This questionnaire does not replace a medical consultation. In an emergency, call 144.</p>
+        <p class="itri-error" role="alert" hidden>Sending failed. Please try again or call me on <a href="{{phone-link}}">{{phone}}</a>.</p>
+      </form>
+      <div class="itri-thanks" role="status" tabindex="-1" hidden>
+        <span class="itri-thanks-icon">{{icon:check}}</span>
+        <h3>Thank you, your request has been sent</h3>
+        <p>I’ll get back to you shortly to set up our 15-minute discovery call.</p>
       </div>
     </div>
   </div>
@@ -264,7 +384,7 @@
     {{emblem-badge}}
     <h2>Let’s talk about your nights</h2>
     <p>A free, no-commitment 15-minute call to review your sleep and see whether CBT-I is right for you. Already know it’s for you? Book your first appointment directly.</p>
-    <div class="btn-row center">{{appel-light}}<a class="btn btn-outline-light btn-lg" href="{{root}}prendre-rdv/">Book my first appointment directly</a></div>
+    <div class="btn-row center">{{appel-tcci-light}}<a class="btn btn-outline-light btn-lg" href="{{root}}prendre-rdv/">Book my first appointment directly</a></div>
     <p class="meetband-contact"><a href="{{phone-link}}">{{phone}}</a> · <a href="mailto:{{email}}">{{email}}</a></p>
   </div>
 </section>

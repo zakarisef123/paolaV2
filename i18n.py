@@ -382,6 +382,7 @@ EN = {
     "Bientôt": "Coming soon",
     "Programme disponible prochainement.": "Programme available soon.",
     "Réserver mon appel découverte gratuit": "Book my free discovery call",
+    "Demander mon appel découverte gratuit": "Request my free discovery call",
     "Appel découverte": "Discovery call",
     "Au cabinet à Pully – Lausanne": "At the practice in Pully – Lausanne",
     "Au cabinet à Fribourg": "At the practice in Fribourg",

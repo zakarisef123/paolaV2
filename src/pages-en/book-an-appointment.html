@@ -1,0 +1,42 @@
+<!--meta {"title": "Book an appointment – Homeopath in Pully/Lausanne & Fribourg | HOMEOMED", "description": "Book online 24/7 via OneDoc with Paola Orlando, homeopath in Pully/Lausanne and Fribourg, or by phone on +41 (0)21 566 18 15. Consultations in English.", "path": "en/book-an-appointment/", "nav": "rdv"} -->
+
+<section class="phero phero-s rdv-hero">
+  {{slides:rdv}}
+  <div class="container phero-in">
+    <div class="phero-txt rdv-txt">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="{{root}}">Home</a></li><li aria-current="page">Book an appointment</li></ol></nav>
+    <h1 class="balance">Book an appointment with Paola Orlando</h1>
+    <p class="lead">Book online 24/7 in the OneDoc calendar below (it may be displayed in French) and choose the location that suits you.</p>
+    <ul class="rdv-facts">
+      <li>{{icon:clock}}First homeopathy consultation: 75–90 min · CHF 230</li>
+      <li>{{icon:shield}}Covered by most supplementary insurers</li>
+      <li>{{icon:info}}Free cancellation up to 24 h before</li>
+    </ul>
+    <details class="rdv-more" open>
+      <summary>See the consultation locations</summary>
+    <div class="rdv-places">
+      <div class="rdv-place"><strong>Pully – Lausanne</strong><span>Monday, Tuesday, Wednesday, Friday<br>Place Neuve 1, 1st floor (Visilab building)</span><a href="{{root}}cabinet-pully/">Info &amp; directions</a></div>
+      <div class="rdv-place"><strong>Fribourg</strong><span>Every Thursday<br>Centre ITS, 3rd floor – Rue de la Banque 4</span><a href="{{root}}cabinet-fribourg/">Info &amp; directions</a></div>
+      <div class="rdv-place"><strong>By video call</strong><span>Depending on circumstances<br>Online sessions are paid in advance</span><a href="{{root}}faq/">Frequently asked questions</a></div>
+    </div>
+    </details>
+  </div></div>
+</section>
+
+<section class="section tight" style="padding-top:0">
+  <div class="container">
+    <div id="calendrier" class="embed booking-embed" data-embed data-autoload data-src="{{onedoc}}" data-title="OneDoc booking calendar">
+      <div class="embed-cta">
+        <div class="icon-badge" style="margin-inline:auto">{{icon:calendar}}</div>
+        <h2 class="embed-title">Booking calendar</h2>
+        <p>The OneDoc calendar loads here (it may be displayed in French). If it doesn’t appear, open it in a new tab.</p>
+        <div class="btn-row center">
+          <button class="btn btn-primary" type="button">Show the calendar</button>
+          <a class="btn btn-ghost" href="{{onedoc}}" target="_blank" rel="noopener">Open OneDoc</a>
+        </div>
+      </div>
+    </div>
+    <p class="center muted mt-1 small">Prefer to call? Phone my reception on <a href="{{phone-link}}">{{phone}}</a> or write to <a href="mailto:{{email}}">{{email}}</a>.</p>
+    <div class="mt-3">{{disclaimer}}</div>
+  </div>
+</section>

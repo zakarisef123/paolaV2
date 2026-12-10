@@ -303,38 +303,33 @@ def review_card(name, tag, cat, when, text):
 
 
 def reviews_block():
+    # Avis Google : défilement continu à l'infini (la liste est doublée pour boucler sans saut)
     cards = "\n".join(review_card(*r) for r in REVIEWS)
-    filters = "".join(
-        f'<button type="button" class="pf-btn" data-rev-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{t}</button>'
-        for k, t in REVIEW_FILTERS)
-    return f"""<section class="section bg-sand" aria-labelledby="avis-title">
+    return f"""<section class="section bg-sand reviews-loop" aria-labelledby="avis-title">
   <div class="container">
-    <div class="carousel" data-carousel>
-      <div class="reviews-head">
-        <div>
-          <span class="eyebrow">Témoignages</span>
-          <h2 id="avis-title" class="mb-0">Ce que disent mes patients</h2>
-        </div>
-        <a class="rating-box" href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener" style="text-decoration:none">
-          {icon("google", "g-logo")}
-          <span class="score">4.9</span>
-          <span class="meta"><span class="stars">★★★★★</span><br>Basé sur 17 avis Google</span>
-        </a>
+    <div class="reviews-head">
+      <div>
+        <span class="eyebrow">Témoignages</span>
+        <h2 id="avis-title" class="mb-0">Ce que disent mes patients</h2>
       </div>
-      <div class="pf-btns rev-filters" role="group" aria-label="Filtrer les avis">{filters}</div>
-      <p class="rev-note small muted">Avis publiés en français sur Google.</p>
-      <div class="carousel-track" tabindex="0" aria-label="Avis de patients">
+      <a class="rating-box" href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener" style="text-decoration:none">
+        {icon("google", "g-logo")}
+        <span class="score">4.9</span>
+        <span class="meta"><span class="stars">★★★★★</span><br>Basé sur 17 avis Google</span>
+      </a>
+    </div>
+    <p class="rev-note small muted">Avis publiés en français sur Google.</p>
+  </div>
+  <div class="rev-marquee" aria-label="Avis de patients">
+    <div class="rev-track">
+{cards}
+      <div class="rev-dup" aria-hidden="true">
 {cards}
       </div>
-      <div class="carousel-foot">
-        <div class="carousel-dots" aria-hidden="true"></div>
-        <div class="carousel-nav">
-          <button type="button" data-prev aria-label="Avis précédents">{icon("arrow-left")}</button>
-          <button type="button" data-next aria-label="Avis suivants">{icon("arrow")}</button>
-        </div>
-      </div>
-      <p class="center mt-1"><a class="btn btn-ghost btn-sm" href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">{icon("google")}Voir les 17 avis Google</a> <a class="small muted" style="margin-left:12px" href="{GOOGLE_WRITE_REVIEW}" target="_blank" rel="noopener">Donner votre avis</a></p>
     </div>
+  </div>
+  <div class="container">
+    <p class="center mt-1"><a class="btn btn-ghost btn-sm" href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">{icon("google")}Voir les 17 avis Google</a> <a class="small muted" style="margin-left:12px" href="{GOOGLE_WRITE_REVIEW}" target="_blank" rel="noopener">Donner votre avis</a></p>
   </div>
 </section>"""
 

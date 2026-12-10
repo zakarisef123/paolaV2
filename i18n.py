@@ -39,6 +39,7 @@ PATHS = {
 PATHS_EN2FR = {v: k for k, v in PATHS.items()}
 
 EN = {
+    "Des outils concrets pour apaiser le quotidien avec votre enfant : TDAH et opposition, selon la méthode Barkley®.": "Practical tools to ease everyday life with your child: ADHD and defiance, using the Barkley® method.",
     "Appeler le cabinet : +41 (0)21 566 18 15": "Call the practice: +41 (0)21 566 18 15",
     # Navigation & en-tête
     "Aller au contenu": "Skip to content",
@@ -352,8 +353,8 @@ EN = {
     "Découvrir la TCC-i": "Discover CBT-I",
     "Homéopathie : vue d’ensemble": "Homeopathy: overview",
     "Coaching parental : vue d’ensemble": "Parent coaching: overview",
-    "TDAH – Barkley®": "ADHD – Barkley®",
-    "TDAH – Méthode Barkley®": "ADHD – Barkley® method",
+    "TDAH/TOP – Barkley®": "ADHD/ODD – Barkley®",
+    "TDAH/TOP – Méthode Barkley®": "ADHD/ODD – Barkley® method",
     "Programme pour les parents · 10 séances": "Parent programme · 10 sessions",
     "Un programme structuré pour retrouver du calme à la maison et une relation plus sereine avec votre enfant.":
         "A structured programme to bring calm back home and a more peaceful relationship with your child.",

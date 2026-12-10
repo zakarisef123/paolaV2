@@ -59,7 +59,7 @@
     <div class="grid grid-2">
       <article class="card price-card featured reveal">
         <span class="label">Pour les parents</span>
-        <h3>Programme Barkley® – TDAH</h3>
+        <h3>Programme Barkley® – TDAH/TOP</h3>
         <div class="price">130.– <small>CHF / séance</small></div>
         <div class="price-meta">{{icon:clock}} 1<sup>re</sup> séance (1&nbsp;h&nbsp;15)&nbsp;: CHF 160 · puis 1&nbsp;h, toutes les 3 à 4 semaines</div>
         <p>Inclus&nbsp;: l’appel découverte (15 min, gratuit), les 10 séances, des fiches pratiques pour chaque étape, une séance de suivi offerte à six mois.</p>
@@ -68,8 +68,8 @@
       </article>
       <article class="card price-card reveal d1">
         <span class="label">Sur demande</span>
-        <h3>Sommeil 0–3 ans · Allaitement · TCC-i</h3>
-        <p>Les tarifs de ces accompagnements vous sont communiqués sur demande au {{phone}} ou par e-mail.</p>
+        <h3><!--IF:petite-enfance-->Sommeil 0–3 ans · Allaitement · <!--ENDIF:petite-enfance-->TCC-i</h3>
+        <p>Les tarifs <!--IF:petite-enfance-->de ces accompagnements<!--ENDIF:petite-enfance--><!--IFNOT:petite-enfance-->de la TCC-i<!--ENDIFNOT:petite-enfance--> vous sont communiqués sur demande au {{phone}} ou par e-mail.</p>
         <p class="mb-0"><a class="link-arrow" href="{{root}}accompagnement-parental/">Coaching parental</a></p>
       </article>
     </div>

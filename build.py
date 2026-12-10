@@ -49,6 +49,9 @@ LINKEDIN = "https://www.linkedin.com/in/paola-orlando-560369a1/"
 BARKLEY_LIVE = True
 # Design « Éclat » (sobre, serif, en-tête épuré) : pas de barre du haut ni de décors dessinés
 ECLAT = True
+# Sommeil de l’enfant 0–3 ans et Allaitement : retirés du site pour le moment (pages en noindex,
+# hors menus, pied de page, cartes et sitemap). Mettre True pour les remettre, puis python3 build.py.
+PETITE_ENFANCE_LIVE = False
 # Destination du bouton « Réserver mon appel découverte gratuit » (à remplacer par le lien OneDoc dédié).
 APPEL_URL = "prendre-rdv/"
 # Émission RTS « 36,9° – Thérapie de l’insomnie : émission spéciale, un an après » (remplacer par le lien exact)
@@ -430,7 +433,7 @@ UNIVERSES = {
                   cta="Découvrir l’homéopathie"),
     "parent": dict(label="Coaching parental", path="accompagnement-parental/", icon="users", img="parental-hero.webp", pos="50% 40%",
                    tagline="Pour les parents",
-                   desc="Des outils concrets pour apaiser le quotidien avec votre enfant&nbsp;: TDAH et opposition, sommeil du tout-petit, allaitement.",
+                   desc=("Des outils concrets pour apaiser le quotidien avec votre enfant&nbsp;: TDAH et opposition, sommeil du tout-petit, allaitement." if PETITE_ENFANCE_LIVE else "Des outils concrets pour apaiser le quotidien avec votre enfant&nbsp;: TDAH et opposition, selon la méthode Barkley®."),
                    card="Des outils concrets pour apaiser le quotidien avec votre enfant.",
                    cta="Découvrir le coaching parental"),
     "insomnie": dict(label="Insomnie – TCC-i", path="insomnie-tcc-i/", icon="moon", img="insomnie.webp", pos="40% 35%",
@@ -486,7 +489,7 @@ _ALL_SERVICES = [
                ("Troubles neurologiques", "", "Migraines, vertiges, tremblements"),
                ("Urgences homéopathiques", "", "Fièvre, otites, cystites, gastro, toux")],
          related=[("Toutes mes spécialités", "homeopathie/"), ("Tarifs : urgence homéo", "tarifs-remboursements/")]),
-    dict(uni="parent", draft="barkley", path="accompagnement-parental/tdah-methode-barkley/", short="TDAH – Barkley®", title="TDAH – Méthode Barkley®", icon="users", new=True,
+    dict(uni="parent", draft="barkley", path="accompagnement-parental/tdah-methode-barkley/", short="TDAH/TOP – Barkley®", title="TDAH/TOP – Méthode Barkley®", icon="users", new=True,
          img="tdah-hero.webp", pos="50% 30%", tagline="Programme pour les parents · 10 séances",
          desc="Un programme structuré pour retrouver du calme à la maison et une relation plus sereine avec votre enfant.",
          subs=[("Le programme Barkley®", "#programme", "Un entraînement parental reconnu"),
@@ -494,14 +497,14 @@ _ALL_SERVICES = [
                ("Infos pratiques & tarif", "#infos", "Pully, Fribourg ou visio · CHF 130 la séance"),
                ("Questions fréquentes", "#faq", "")],
          related=[("Sommeil de l’enfant 0–3 ans", "accompagnement-parental/sommeil-enfant-0-3-ans/")]),
-    dict(uni="parent", path="accompagnement-parental/sommeil-enfant-0-3-ans/", short="Sommeil 0–3 ans", title="Sommeil de l’enfant 0–3 ans", icon="moon", new=True,
+    dict(uni="parent", hidden="petite-enfance", path="accompagnement-parental/sommeil-enfant-0-3-ans/", short="Sommeil 0–3 ans", title="Sommeil de l’enfant 0–3 ans", icon="moon", new=True,
          img="sommeil-enfant.webp", pos="50% 45%", tagline="Des nuits plus douces pour toute la famille",
          desc="Réveils nocturnes, endormissement difficile, rituels du coucher&nbsp;: des repères adaptés à l’âge de votre tout-petit.",
          subs=[("Vous vous reconnaissez ?", "#situations", "Réveils, endormissement, siestes"),
                ("Comment je vous accompagne", "#accompagnement", "Bilan, plan sur mesure, suivi"),
                ("Questions fréquentes", "#faq", "")],
          related=[("Allaitement", "accompagnement-parental/allaitement/")]),
-    dict(uni="parent", path="accompagnement-parental/allaitement/", short="Allaitement", title="Allaitement", icon="heart", new=True,
+    dict(uni="parent", hidden="petite-enfance", path="accompagnement-parental/allaitement/", short="Allaitement", title="Allaitement", icon="heart", new=True,
          img="allaitement.webp", pos="50% 35%", tagline="Soutien aux mamans",
          desc="Douleurs, tétées difficiles, inquiétudes sur la production de lait, reprise du travail, sevrage&nbsp;: un soutien concret et sans jugement.",
          subs=[("Vous vous reconnaissez ?", "#situations", "Douleurs, tétées, production de lait"),
@@ -518,7 +521,7 @@ _ALL_SERVICES = [
          sub_desc={"#faq": "Nombre de séances, somnifères, causes médicales"},
          related=[]),
 ]
-SERVICES = [s for s in _ALL_SERVICES if not s.get("draft") or BARKLEY_LIVE]
+SERVICES = [s for s in _ALL_SERVICES if (not s.get("draft") or BARKLEY_LIVE) and (not s.get("hidden") or PETITE_ENFANCE_LIVE)]
 if not BARKLEY_LIVE:
     # Tant que le programme Barkley® n'est pas publié, l'ancienne page TDAH reste accessible depuis l'enfant.
     SERVICES[0]["related"].insert(0, ("Accompagnement TDAH", "accompagnement-tdah/"))
@@ -581,7 +584,7 @@ def universe_cards(root):
 def parent_cards(root):
     """Page pivot « Coaching parental » : une carte par sous-page."""
     out = []
-    for i, s in enumerate(s for s in _ALL_SERVICES if s["uni"] == "parent"):
+    for i, s in enumerate(s for s in _ALL_SERVICES if s["uni"] == "parent" and (not s.get("hidden") or PETITE_ENFANCE_LIVE)):
         live = not s.get("draft") or BARKLEY_LIVE
         inner = f"""<span class="pc-img"><img src="{root}assets/img/{s['img']}" alt="" loading="lazy" style="object-position:{s.get('pos', '50% 50%')}">{'' if live else '<span class="badge-new">Bientôt</span>'}</span>
   <span class="pc-body"><span class="eyebrow">{s['tagline']}</span><strong>{s['title']}</strong><span>{s['desc']}</span>
@@ -1221,6 +1224,8 @@ def page(meta, body):
 
     if meta.get("draft") == "barkley" and not BARKLEY_LIVE:
         meta["noindex"] = True  # page prête mais pas encore publiée
+    if meta.get("draft") == "petite-enfance" and not PETITE_ENFANCE_LIVE:
+        meta["noindex"] = True  # page retirée du site pour le moment
     robots = '\n<meta name="robots" content="noindex">' if meta.get("noindex") else ""
     alternates = ""
     if en_path is not None and path != "404.html" and not meta.get("noindex"):
@@ -1344,7 +1349,7 @@ def translate_en(doc, page_path):
 
 def conditionals(body):
     """Blocs conditionnels : <!--IF:barkley-->…<!--ENDIF:barkley--> et <!--IFNOT:barkley-->…<!--ENDIFNOT:barkley-->."""
-    flags = {"barkley": BARKLEY_LIVE}
+    flags = {"barkley": BARKLEY_LIVE, "petite-enfance": PETITE_ENFANCE_LIVE}
     for name, on in flags.items():
         body = re.sub(rf"<!--IF:{name}-->(.*?)<!--ENDIF:{name}-->", lambda m: m.group(1) if on else "", body, flags=re.S)
         body = re.sub(rf"<!--IFNOT:{name}-->(.*?)<!--ENDIFNOT:{name}-->", lambda m: "" if on else m.group(1), body, flags=re.S)

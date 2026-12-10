@@ -59,7 +59,7 @@
     <div class="grid grid-2">
       <article class="card price-card featured reveal">
         <span class="label">For parents</span>
-        <h3>Barkley® programme – ADHD</h3>
+        <h3>Barkley® programme – ADHD/ODD</h3>
         <div class="price">130.– <small>CHF / session</small></div>
         <div class="price-meta">{{icon:clock}} First session (1 h 15): CHF 160 · then 1 h, every 3 to 4 weeks</div>
         <p>Included: the discovery call (15 min, free), the 10 sessions, practical worksheets for each step, and a free follow-up session after six months.</p>
@@ -68,8 +68,8 @@
       </article>
       <article class="card price-card reveal d1">
         <span class="label">On request</span>
-        <h3>Sleep 0–3 years · Breastfeeding · CBT-I</h3>
-        <p>Fees for these services are available on request at {{phone}} or by e-mail.</p>
+        <h3><!--IF:petite-enfance-->Sleep 0–3 years · Breastfeeding · <!--ENDIF:petite-enfance-->CBT-I</h3>
+        <p>Fees for <!--IF:petite-enfance-->these services<!--ENDIF:petite-enfance--><!--IFNOT:petite-enfance-->CBT-I<!--ENDIFNOT:petite-enfance--> are available on request at {{phone}} or by e-mail.</p>
         <p class="mb-0"><a class="link-arrow" href="{{root}}accompagnement-parental/">Parent coaching</a></p>
       </article>
     </div>

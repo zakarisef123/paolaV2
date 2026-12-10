@@ -415,3 +415,10 @@ body[class*="u-"] .main-nav > ul > li.is-current > .nav-toggle-sub::before { bac
 .elogos .logo-strip img[src*="academy"] { height: 72px; }
 .elogos .logo-strip img[src*="ortra"] { height: 66px; }
 @media (max-width: 600px) { .elogos .logo-strip img { height: 42px; } }
+
+/* Page Coaching parental : une seule carte → centrée, photo à gauche */
+.parent-cards:has(> .parent-card:only-child) { display: flex; justify-content: center; }
+.parent-cards > .parent-card:only-child { display: grid; grid-template-columns: 1fr 1fr; max-width: 900px; width: 100%; }
+.parent-cards > .parent-card:only-child .pc-img, .parent-cards > .parent-card:only-child .pc-img img { height: 100%; min-height: 280px; object-fit: cover; }
+.parent-cards > .parent-card:only-child .pc-body { justify-content: center; padding: clamp(26px, 4vw, 44px); }
+@media (max-width: 760px) { .parent-cards > .parent-card:only-child { grid-template-columns: 1fr; } .parent-cards > .parent-card:only-child .pc-img img { min-height: 220px; } }

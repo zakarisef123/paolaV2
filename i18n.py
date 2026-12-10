@@ -39,6 +39,7 @@ PATHS = {
 PATHS_EN2FR = {v: k for k, v in PATHS.items()}
 
 EN = {
+    "Appeler le cabinet : +41 (0)21 566 18 15": "Call the practice: +41 (0)21 566 18 15",
     # Navigation & en-tête
     "Aller au contenu": "Skip to content",
     "Navigation principale": "Main navigation",

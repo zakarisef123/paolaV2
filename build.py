@@ -1028,7 +1028,7 @@ def header(root, nav, path=""):
     <div class="btn-row header-actions">
       <!--LANGSWITCH-->
       <div class="header-rdv">
-        <a class="hdr-tel" href="{PHONE_LINK}"><span class="hdr-tel-ic">{icon("phone")}</span><span class="hdr-tel-num">{PHONE}</span></a>
+        <a class="hdr-tel" href="{PHONE_LINK}" aria-label="Appeler le cabinet : {PHONE}"><span class="hdr-tel-ic">{icon("phone")}</span></a>
         <a class="btn btn-primary header-cta" href="{root}prendre-rdv/">{icon("calendar")}Prendre rendez-vous</a>
       </div>
       <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><span></span></button>

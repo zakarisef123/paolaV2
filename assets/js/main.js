@@ -254,3 +254,35 @@
     });
   });
 })();
+
+(function () {
+  "use strict";
+  /* Questionnaire de pré-tri TCC-I : envoi sans quitter la page (Netlify Forms) */
+  document.querySelectorAll("form[data-tri-form]").forEach(function (form) {
+    var card = form.parentNode;
+    var thanks = card.querySelector(".itri-thanks");
+    var err = form.querySelector(".itri-error");
+    function done() {
+      form.hidden = true;
+      if (thanks) { thanks.hidden = false; thanks.focus(); }
+    }
+    if (/[?&](envoye|sent)=1/.test(location.search)) done();
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (err) err.hidden = true;
+      var btn = form.querySelector("[type=submit]");
+      if (btn) btn.disabled = true;
+      fetch(form.getAttribute("action").split("?")[0], {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(form)).toString()
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        done();
+      }).catch(function () {
+        if (err) err.hidden = false;
+        if (btn) btn.disabled = false;
+      });
+    });
+  });
+})();

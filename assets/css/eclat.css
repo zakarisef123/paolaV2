@@ -432,3 +432,52 @@ body[class*="u-"] .main-nav > ul > li.is-current > .nav-toggle-sub::before { bac
 .ebook .btn-primary:hover { background: var(--e-teal); border-color: var(--e-teal); color: var(--e-deep); }
 .ebook .btn-ghost { color: #fff; border-color: rgba(255, 255, 255, .55); }
 .ebook .btn-ghost:hover { background: #fff; color: var(--e-deep); border-color: #fff; }
+
+/* ---------- Insomnie : appel découverte + questionnaire de pré-tri ---------- */
+.itri { background: linear-gradient(180deg, #fff 0%, #F3F1FB 100%); scroll-margin-top: 90px; }
+.itri-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(28px, 4vw, 56px); align-items: start; }
+.itri-intro { position: sticky; top: 110px; }
+.itri-intro h2 { margin-bottom: .5em; }
+.itri-steps { list-style: none; margin: 1.6rem 0; padding: 0; display: grid; gap: 16px; }
+.itri-steps li { display: flex; gap: 14px; align-items: flex-start; }
+.itri-steps li > span { flex: 0 0 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--acc, #6D5EAF); color: #fff; font-weight: 600; }
+.itri-steps p { margin: .15em 0 0; font-size: .95rem; color: #555; }
+.itri-alt { font-size: .95rem; }
+.itri-alt a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--acc-ink, #5E4FA2); white-space: nowrap; }
+.itri-alt svg { width: 18px; height: 18px; }
+.itri-card { position: relative; padding: clamp(22px, 3vw, 36px); border-radius: 24px; background: #fff; border: 1px solid #E6E1F5; box-shadow: 0 18px 44px rgba(76, 61, 140, .10); overflow: hidden; }
+.itri-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--acc, #6D5EAF), var(--acc-2, #A699DD)); }
+.itri-form fieldset { border: 0; margin: 0 0 1.4rem; padding: 0 0 1.2rem; border-bottom: 1px solid #EEEAF8; }
+.itri-form legend { padding: 0; margin-bottom: .9rem; font-family: "Fraunces", Georgia, serif; font-size: 1.25rem; color: var(--acc-ink, #5E4FA2); }
+.itri-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.itri-field { display: block; margin-bottom: 14px; font-size: .92rem; font-weight: 600; color: #333; }
+.itri-field small, .itri-label small { font-weight: 400; color: #777; }
+.itri-field input, .itri-field textarea { font: inherit; font-weight: 400; padding: .7em .9em; border: 1px solid #D9D4EA; border-radius: 12px; background: #FCFBFF; color: #222; width: 100%; display: block; margin-top: 6px; }
+.itri-field input:focus, .itri-field textarea:focus { outline: 2px solid var(--acc, #6D5EAF); outline-offset: 1px; border-color: transparent; }
+.itri-q { margin-bottom: 16px; }
+.itri-label { display: block; margin-bottom: 8px; font-size: .92rem; font-weight: 600; color: #333; }
+.req { color: #B0413E; }
+.itri-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.itri-chips label { position: relative; cursor: pointer; }
+.itri-chips input { position: absolute; opacity: 0; inset: 0; }
+.itri-chips span { display: inline-block; padding: .5em 1em; border-radius: 999px; border: 1px solid #D9D4EA; background: #fff; font-size: .9rem; transition: background .15s, border-color .15s, color .15s; }
+.itri-chips label:hover span { border-color: var(--acc, #6D5EAF); }
+.itri-chips input:checked + span { background: var(--acc, #6D5EAF); border-color: var(--acc, #6D5EAF); color: #fff; }
+.itri-chips input:focus-visible + span { outline: 2px solid var(--acc-ink, #5E4FA2); outline-offset: 2px; }
+.itri-checks { display: grid; gap: 8px; }
+.itri-checks label, .itri-consent { display: flex; gap: 10px; align-items: flex-start; font-size: .92rem; cursor: pointer; }
+.itri-checks input, .itri-consent input { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--acc, #6D5EAF); }
+.itri-help { margin: 8px 0 0; font-size: .85rem; color: #666; }
+.itri-consent { margin-bottom: 1.2rem; }
+.itri-form .btn { width: 100%; justify-content: center; }
+.itri-note { margin: .9rem 0 0; font-size: .82rem; color: #777; text-align: center; }
+.itri-error { margin: .8rem 0 0; padding: .7em 1em; border-radius: 12px; background: #FBEDEC; color: #8A2E2B; font-size: .9rem; }
+.itri-thanks { text-align: center; padding: 30px 10px; }
+.itri-thanks-icon { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--acc, #6D5EAF); color: #fff; margin-bottom: 14px; }
+.itri-thanks-icon svg { width: 30px; height: 30px; }
+.itri-thanks h3 { color: var(--acc-ink, #5E4FA2); }
+@media (max-width: 900px) {
+  .itri-grid { grid-template-columns: 1fr; }
+  .itri-intro { position: static; }
+}
+@media (max-width: 560px) { .itri-row { grid-template-columns: 1fr; } }

@@ -1450,6 +1450,10 @@ def expand(body, root):
             return appel_btn(root)
         if key == "appel-light":
             return appel_btn(root, "btn btn-light btn-lg")
+        if key in ("appel-tcci", "appel-tcci-light"):
+            # Page Insomnie : l'appel découverte se demande via le court questionnaire de la page.
+            cls = "btn btn-light btn-lg" if key.endswith("light") else "btn btn-primary btn-lg"
+            return f'<a class="{cls}" href="#appel-decouverte">{icon("phone")}Demander mon appel découverte gratuit</a>'
         if key.startswith("deco:"):
             return deco(key[5:])
         if key == "emblem-badge":

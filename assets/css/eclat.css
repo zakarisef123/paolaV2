@@ -388,3 +388,21 @@ body[class*="u-"] .main-nav > ul > li.is-current > .nav-toggle-sub::before { bac
 .efeat-img { border-radius: 21px 0 0 24px; }
 .efeat:nth-child(even) .efeat-img { border-radius: 0 21px 24px 0; }
 @media (max-width: 760px) { .efeat-img, .efeat:nth-child(even) .efeat-img { border-radius: 21px 21px 0 0; } }
+
+/* ---------- Menus déroulants : même cadre que les cartes, couleur de chaque univers ---------- */
+.main-nav .submenu:not([class*="ec-"]) { --acc: #1C75BB; --acc-ink: #1C75BB; --acc-2: #69C3CB; }
+@media (min-width: 1241px) {
+  .main-nav .submenu, .main-nav .submenu.mega {
+    border: 0; border-top: 3px solid transparent; border-radius: 24px; overflow: hidden;
+    background: linear-gradient(var(--e-cream), var(--e-cream)) padding-box, linear-gradient(120deg, var(--acc) 0%, var(--acc-2) 100%) border-box;
+    box-shadow: 0 22px 50px rgba(16, 66, 109, .14);
+  }
+  .main-nav .submenu.mega .mega-intro { background: color-mix(in srgb, var(--acc) 9%, #fff); }
+  .main-nav .submenu .mega-links a:hover, .main-nav .submenu a:hover { background: color-mix(in srgb, var(--acc) 10%, transparent); border-radius: 12px; }
+}
+.main-nav .submenu .eyebrow { color: var(--acc-ink); }
+.main-nav .submenu .btn-primary { background: var(--acc-ink); border-color: var(--acc-ink); color: #fff; }
+.main-nav .submenu .btn-primary:hover { background: var(--e-deep); border-color: var(--e-deep); }
+.main-nav .submenu .mega-links strong, .main-nav .submenu .mega-links .mega-all strong, .main-nav .submenu > li > a { color: var(--acc-ink); }
+.main-nav .submenu .mega-links svg { color: var(--acc); }
+.main-nav .submenu .mega-links .mega-all { border-bottom-color: color-mix(in srgb, var(--acc) 25%, transparent); }

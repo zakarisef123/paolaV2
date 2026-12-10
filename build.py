@@ -554,7 +554,7 @@ def mega_panel(root, key):
         links = "".join(
             f'<li><a href="{root}{s["path"]}">{icon(s["icon"])}<span><strong>{s["title"]}</strong><small>{s["tagline"]}</small></span></a></li>'
             for s in items)
-    return f"""<div class="submenu mega" role="group" aria-label="{u['label']}">
+    return f"""<div class="submenu mega ec-{key}" role="group" aria-label="{u['label']}">
     <div class="mega-intro">
       <img src="{root}assets/img/{u['img']}" alt="" loading="lazy" style="object-position:{u['pos']}">
       <span class="eyebrow">{u['tagline']}</span>

@@ -422,3 +422,13 @@ body[class*="u-"] .main-nav > ul > li.is-current > .nav-toggle-sub::before { bac
 .parent-cards > .parent-card:only-child .pc-img, .parent-cards > .parent-card:only-child .pc-img img { height: 100%; min-height: 280px; object-fit: cover; }
 .parent-cards > .parent-card:only-child .pc-body { justify-content: center; padding: clamp(26px, 4vw, 44px); }
 @media (max-width: 760px) { .parent-cards > .parent-card:only-child { grid-template-columns: 1fr; } .parent-cards > .parent-card:only-child .pc-img img { min-height: 220px; } }
+
+/* ---------- Bandeau « Faisons connaissance » : juste après les avis, bleu profond ---------- */
+.ebook { background: var(--e-deep); border-top: 0; color: rgba(255, 255, 255, .82); }
+.ebook .eyebrow { color: var(--e-teal); }
+.ebook h2 { color: #fff; }
+.ebook p { color: rgba(255, 255, 255, .82); }
+.ebook .btn-primary { background: #fff; border-color: #fff; color: var(--e-deep); }
+.ebook .btn-primary:hover { background: var(--e-teal); border-color: var(--e-teal); color: var(--e-deep); }
+.ebook .btn-ghost { color: #fff; border-color: rgba(255, 255, 255, .55); }
+.ebook .btn-ghost:hover { background: #fff; color: var(--e-deep); border-color: #fff; }

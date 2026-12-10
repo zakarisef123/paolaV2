@@ -406,3 +406,12 @@ body[class*="u-"] .main-nav > ul > li.is-current > .nav-toggle-sub::before { bac
 .main-nav .submenu .mega-links strong, .main-nav .submenu .mega-links .mega-all strong, .main-nav .submenu > li > a { color: var(--acc-ink); }
 .main-nav .submenu .mega-links svg { color: var(--acc); }
 .main-nav .submenu .mega-links .mega-all { border-bottom-color: color-mix(in srgb, var(--acc) 25%, transparent); }
+
+/* ---------- Logos (assurances & formations) : remontés sous les accompagnements, bien visibles ---------- */
+.elogos { background: #fff; border-block: 1px solid var(--e-line); margin-bottom: clamp(64px, 8vw, 96px); }
+.elogos.esection.tight { padding: 40px 0 44px; }
+.elogos .logo-strip { gap: 26px 48px; }
+.elogos .logo-strip img { height: 56px; width: auto; filter: grayscale(1); opacity: .75; mix-blend-mode: multiply; }
+.elogos .logo-strip img[src*="academy"] { height: 72px; }
+.elogos .logo-strip img[src*="ortra"] { height: 66px; }
+@media (max-width: 600px) { .elogos .logo-strip img { height: 42px; } }

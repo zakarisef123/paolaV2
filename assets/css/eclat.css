@@ -171,12 +171,20 @@ a:hover .elink::after, .elink:hover::after { transform: translateX(4px); }
 .ehead h2 { margin: 0 0 14px; }
 .ehead p { color: var(--e-soft); margin: 0; }
 
-.ecards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.ecard { display: flex; flex-direction: column; gap: 14px; padding: 32px 28px; background: #fff; border: 1px solid var(--e-line); color: var(--e-ink); text-decoration: none; transition: transform .35s ease, box-shadow .35s ease; }
-.ecard h3 { font-size: 1.3rem; margin: 0; }
+.ecards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-top: 40px; }
+/* Cadres comme « Mon approche » : liseré dégradé en haut, coins arrondis, pastille ronde à anneau dégradé */
+.ecard { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 60px 28px 32px;
+  border: 0; border-top: 3px solid transparent; border-radius: 24px;
+  background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, #1C75BB 0%, #69C3CB 100%) border-box;
+  box-shadow: 0 16px 40px rgba(16, 66, 109, .07); color: var(--e-ink); text-decoration: none; transition: transform .35s ease, box-shadow .35s ease; }
+.ecard-icon { position: absolute; top: -36px; left: 50%; transform: translateX(-50%); width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center;
+  border: 3px solid transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, #1C75BB 0%, #69C3CB 100%) border-box;
+  color: #1C75BB; box-shadow: 0 0 0 8px var(--e-cream); }
+.ecard-icon svg { width: 30px; height: 30px; }
+.ecard h3 { font-size: 1.35rem; margin: 0; }
 .ecard p { color: var(--e-soft); font-size: .95rem; margin: 0; flex: 1; }
-.ecard:hover { transform: translateY(-4px); box-shadow: var(--e-shadow); color: var(--e-ink); }
-@media (max-width: 900px) { .ecards { grid-template-columns: 1fr; } }
+.ecard:hover { transform: translateY(-4px); box-shadow: 0 22px 50px rgba(16, 66, 109, .12); color: var(--e-ink); }
+@media (max-width: 900px) { .ecards { grid-template-columns: 1fr; gap: 60px; } }
 
 /* Cartes en escalier (photo + texte, côtés alternés) */
 .estack { display: flex; flex-direction: column; gap: 26px; }
@@ -318,3 +326,45 @@ main :is(.ihero-card, .ihero-photo, .ihero-photo img, .ipanel, .istat, .itiles l
 .ipanel-teal { background: var(--e-deep) !important; }
 .iorg-badge, .istat-icon { border-radius: 50% !important; }
 .signature .sig-name { font-family: var(--e-sans); }
+
+/* ==========================================================================
+   COULEURS DES TROIS UNIVERS
+   Homéopathie : vert d'eau #38A79F · Coaching parental : bleu #2C6CB5 · Insomnie – TCC-i : violet #6D5EAF
+   --acc = couleur de la section · --acc-ink = version lisible pour le texte · --acc-l = version claire (sur fond sombre)
+   ========================================================================== */
+.ec-homeo, body.u-homeo { --acc: #38A79F; --acc-ink: #1F7F77; --acc-l: #9EDDD7; --acc-2: #7FD0C8; }
+.ec-parent, body.u-parent { --acc: #2C6CB5; --acc-ink: #2C6CB5; --acc-l: #A9C9EE; --acc-2: #6FA3DE; }
+.ec-insomnie, body.u-insomnie { --acc: #6D5EAF; --acc-ink: #5E4FA2; --acc-l: #CABFF0; --acc-2: #A699DD; }
+
+/* Cartes de l'accueil */
+.ecard[class*="ec-"] { background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, var(--acc) 0%, var(--acc-2) 100%) border-box; }
+.ecard[class*="ec-"] .ecard-icon { background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, var(--acc) 0%, var(--acc-2) 100%) border-box; color: var(--acc-ink); }
+.ecard[class*="ec-"] h3 { color: var(--acc-ink); }
+.ecard[class*="ec-"] .elink { color: var(--acc-ink); }
+
+/* Pages de chaque univers : la couleur de la section remplace le bleu d'accent */
+body.u-homeo, body.u-parent, body.u-insomnie,
+body.u-homeo main, body.u-parent main, body.u-insomnie main {
+  --e-blue: var(--acc-ink); --blue: var(--acc-ink); --e-teal-ink: var(--acc-ink); --teal-600: var(--acc-ink);
+  --e-teal: var(--acc-l); --teal: var(--acc); --teal-50: color-mix(in srgb, var(--acc) 8%, #fff); --teal-100: color-mix(in srgb, var(--acc) 20%, #fff);
+  --i-blue: var(--acc-ink); --i-blue-d: var(--acc-ink); --i-teal: var(--acc); --i-teal-d: var(--acc-ink); --i-soft: color-mix(in srgb, var(--acc) 8%, #fff);
+}
+body[class*="u-"] .site-header .header-cta { background: var(--acc-ink); border-color: var(--acc-ink); }
+body[class*="u-"] .site-header .header-cta:hover { background: var(--e-deep); border-color: var(--e-deep); }
+body[class*="u-"] main .btn-primary, body[class*="u-"] main .hc-btn { background: var(--acc-ink); border-color: var(--acc-ink); }
+body[class*="u-"] main .btn-primary:hover { background: var(--e-deep); border-color: var(--e-deep); }
+body[class*="u-"] main .btn-ghost, body[class*="u-"] main .btn-outline-blue { color: var(--acc-ink); border-color: var(--acc-ink); }
+body[class*="u-"] main .btn-ghost:hover, body[class*="u-"] main .btn-outline-blue:hover { background: var(--acc-ink); color: #fff; }
+body[class*="u-"] main .phero .btn-ghost, body[class*="u-"] main .phero .btn-outline-blue { color: #fff; border-color: rgba(255, 255, 255, .55); }
+body[class*="u-"] main .eyebrow, body[class*="u-"] main .ikicker, body[class*="u-"] main .tag, body[class*="u-"] main .link-arrow,
+body[class*="u-"] main h1 em, body[class*="u-"] main h2 em, body[class*="u-"] main h3 em { color: var(--acc-ink); }
+body[class*="u-"] main .phero .eyebrow, body[class*="u-"] main .phero h1 em, body[class*="u-"] main .phero h1 span,
+body[class*="u-"] main .bg-ink .eyebrow, body[class*="u-"] main .iresearch .ikicker, body[class*="u-"] main .ipanel-teal .ikicker { color: var(--acc-l); }
+body[class*="u-"] main .icon-badge, body[class*="u-"] main .ap-icon, body[class*="u-"] main .ii-icon, body[class*="u-"] main .ij-icon { color: var(--acc-ink); border-color: color-mix(in srgb, var(--acc) 45%, transparent); }
+body[class*="u-"] main .checklist li::before, body[class*="u-"] main .dotlist li::before { color: var(--acc); }
+body[class*="u-"] main .card, body[class*="u-"] main .spec-card, body[class*="u-"] main .help-box, body[class*="u-"] main .testimonial,
+body[class*="u-"] main .symptom-card, body[class*="u-"] main .parent-card, body[class*="u-"] main .price-card, body[class*="u-"] main .access-item { border-top: 3px solid var(--acc) !important; }
+body[class*="u-"] main .faq details[open] { border-left: 3px solid var(--acc); }
+body[class*="u-"] main .faq summary { color: var(--e-deep); }
+body[class*="u-"] .emarquee, body[class*="u-"] main .isoft { background: color-mix(in srgb, var(--acc) 8%, #fff); }
+body[class*="u-"] .main-nav > ul > li.is-current > .nav-toggle-sub::before { background: var(--acc); }

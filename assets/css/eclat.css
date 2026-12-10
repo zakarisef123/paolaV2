@@ -379,3 +379,12 @@ body[class*="u-"] .main-nav > ul > li.is-current > .nav-toggle-sub::before { bac
 @keyframes revloop { to { transform: translateX(calc(-50% - 11px)); } }
 @media (max-width: 600px) { .rev-track .review { flex-basis: 280px; width: 280px; } .rev-track { animation-duration: 70s; } }
 @media (prefers-reduced-motion: reduce) { .rev-marquee { overflow-x: auto; } .rev-track { animation: none; } .rev-dup { display: none; } }
+
+/* ---------- Cartes en escalier : même cadre que les cartes des services ---------- */
+.efeat { border: 0; border-top: 3px solid transparent; border-radius: 24px;
+  background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, #1C75BB 0%, #69C3CB 100%) border-box;
+  box-shadow: 0 16px 40px rgba(16, 66, 109, .07); }
+.efeat:hover { box-shadow: 0 22px 50px rgba(16, 66, 109, .12); transform: translateY(-3px); }
+.efeat-img { border-radius: 21px 0 0 24px; }
+.efeat:nth-child(even) .efeat-img { border-radius: 0 21px 24px 0; }
+@media (max-width: 760px) { .efeat-img, .efeat:nth-child(even) .efeat-img { border-radius: 21px 21px 0 0; } }

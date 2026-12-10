@@ -1008,7 +1008,7 @@ def header(root, nav, path=""):
           <button class="nav-toggle-sub" type="button" aria-expanded="false">Insomnie – TCC-i {icon("chevron")}</button>
           {mega_panel(root, "insomnie")}
         </li>
-        <li><a href="{root}tarifs-remboursements/"{cur("tarifs")}>Tarifs &amp; remboursements</a></li>
+        <li><a href="{root}tarifs-remboursements/"{cur("tarifs")}>Tarifs</a></li>
         <li class="has-sub{sub_cur("cabinet")}">
           <button class="nav-toggle-sub" type="button" aria-expanded="false">Le cabinet {icon("chevron")}</button>
           <ul class="submenu">
@@ -1086,7 +1086,7 @@ def footer(root, nav=""):
         <h2 class="footer-h">Le cabinet</h2>
         <ul>
           <li><a href="{root}qui-suis-je/">Qui suis-je&nbsp;?</a></li>
-          <li><a href="{root}tarifs-remboursements/">Tarifs &amp; remboursements</a></li>
+          <li><a href="{root}tarifs-remboursements/">Tarifs</a></li>
           <li><a href="{root}cabinet-pully/">Cabinet de Pully – Lausanne</a></li>
           <li><a href="{root}cabinet-fribourg/">Cabinet de Fribourg</a></li>
           <li><a href="{root}faq/">Questions fréquentes</a></li>

@@ -330,6 +330,12 @@ EN = {
 
     # --- Refonte 2026 : trois univers, menu unique ---
     "Accueil": "Home",
+    "À propos": "About",
+    "Appel découverte gratuit": "Free discovery call",
+    "Mon parcours et ma façon de travailler": "My background and how I work",
+    "Remboursement, déroulé, durée…": "Insurance, sessions, duration…",
+    "Conseils et articles": "Tips and articles",
+    "Version française": "Version française",
     "Remonter en haut de la page": "Back to top",
     "Homéopathie": "Homeopathy",
     "Le cabinet": "The practice",

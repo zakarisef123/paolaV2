@@ -998,7 +998,7 @@ def header(root, nav, path=""):
     </a>
     <nav class="main-nav" id="menu" aria-label="Navigation principale">
       <ul>
-        <li><a href="{root}qui-suis-je/"{cur("about")}>Qui suis-je&nbsp;?</a></li>
+        <li><a href="{root}"{cur("home")}>Accueil</a></li>
         <li class="has-sub has-mega{sub_cur("homeo")}">
           <button class="nav-toggle-sub" type="button" aria-expanded="false">Homéopathie {icon("chevron")}</button>
           {mega_panel(root, "homeo")}
@@ -1012,15 +1012,16 @@ def header(root, nav, path=""):
           {mega_panel(root, "insomnie")}
         </li>
         <li><a href="{root}tarifs-remboursements/"{cur("tarifs")}>Tarifs</a></li>
-        <li class="has-sub{sub_cur("cabinet")}">
-          <button class="nav-toggle-sub" type="button" aria-expanded="false">Le cabinet {icon("chevron")}</button>
+        <li class="has-sub{" is-current" if nav in ("about", "cabinet", "faq", "blog") else ""}">
+          <button class="nav-toggle-sub" type="button" aria-expanded="false">À propos {icon("chevron")}</button>
           <ul class="submenu">
-            <li><a href="{root}cabinet-pully/">Pully – Lausanne<span>Place Neuve 1 · lun, mar, mer, ven</span></a></li>
-            <li><a href="{root}cabinet-fribourg/">Fribourg<span>Centre ITS · tous les jeudis</span></a></li>
+            <li><a href="{root}qui-suis-je/">Qui suis-je&nbsp;?<span>Mon parcours et ma façon de travailler</span></a></li>
+            <li><a href="{root}cabinet-pully/">Cabinet de Pully – Lausanne<span>Place Neuve 1 · lun, mar, mer, ven</span></a></li>
+            <li><a href="{root}cabinet-fribourg/">Cabinet de Fribourg<span>Centre ITS · tous les jeudis</span></a></li>
+            <li><a href="{root}faq/">Questions fréquentes<span>Remboursement, déroulé, durée…</span></a></li>
+            <li><a href="{root}blog/">Blog<span>Conseils et articles</span></a></li>
           </ul>
         </li>
-        <li><a href="{root}faq/"{cur("faq")}>FAQ</a></li>
-        <li><a href="{root}blog/"{cur("blog")}>Blog</a></li>
       </ul>
       <div class="mobile-nav-cta">
         <!--LANGSWITCH-->
@@ -1029,11 +1030,9 @@ def header(root, nav, path=""):
       </div>
     </nav>
     <div class="btn-row header-actions">
-      <!--LANGSWITCH-->
-      <div class="header-rdv">
-        <a class="hdr-tel" href="{PHONE_LINK}" aria-label="Appeler le cabinet : {PHONE}"><span class="hdr-tel-ic">{icon("phone")}</span></a>
-        <a class="btn btn-primary header-cta" href="{root}prendre-rdv/">{icon("calendar")}Prendre rendez-vous</a>
-      </div>
+      <!--LANGPILL-->
+      <a class="btn btn-ghost header-call" href="{root}{APPEL_URL}">Appel découverte gratuit</a>
+      <a class="btn btn-primary header-cta" href="{root}prendre-rdv/">Prendre rendez-vous</a>
       <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><span></span></button>
     </div>
   </div>
@@ -1286,8 +1285,12 @@ def page(meta, body):
               f'<a href="{fr_href or "./"}" hreflang="fr" lang="fr"{" aria-current=\"true\"" if lang == "fr" else ""}>FR</a>'
               f'<a href="{en_href}" hreflang="en" lang="en"{" aria-current=\"true\"" if lang == "en" else ""}>EN</a></div>')
         out = out.replace("<!--LANGSWITCH-->", sw)
+        other, other_href = ("fr", fr_href or "./") if lang == "en" else ("en", en_href)
+        out = out.replace("<!--LANGPILL-->",
+                          f'<a class="lang-pill" href="{other_href}" hreflang="{other}" lang="{other}" '
+                          f'aria-label="{"Version française" if other == "fr" else "English version"}">{other.upper()}</a>')
     else:
-        out = out.replace("<!--LANGSWITCH-->", "")
+        out = out.replace("<!--LANGSWITCH-->", "").replace("<!--LANGPILL-->", "")
     return out
 
 

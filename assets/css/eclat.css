@@ -124,11 +124,30 @@ a:hover .elink::after, .elink:hover::after { transform: translateX(4px); }
   .main-nav { background: var(--e-cream); }
   .brand img.brand-emblem { height: 56px; }
 }
-@media (min-width: 1241px) and (max-width: 1440px) {
-  .main-nav a, .nav-toggle-sub { font-size: .7rem; letter-spacing: .05em; padding: .5em .45em; }
-  .header-cta { padding: 12px 18px; font-size: .72rem; letter-spacing: .1em; }
-  .header-actions .lang-switch { display: none; }
+/* En-tête façon Éclat : menu court, pastille de langue, bouton à contour + bouton plein */
+@media (min-width: 1241px) {
+  .main-nav > ul { gap: 18px; }
+  .main-nav > ul > li > a, .main-nav > ul > li > .nav-toggle-sub { font-size: .82rem; letter-spacing: .06em; padding: .5em .3em; }
+  .main-nav > ul > li > a::after, .main-nav > ul > li > .nav-toggle-sub::before { left: .3em; }
+  .main-nav > ul > li > a:hover::after, .main-nav > ul > li > .nav-toggle-sub:hover::before,
+  .main-nav > ul > li > a[aria-current="page"]::after, .has-sub.is-current > .nav-toggle-sub::before { width: calc(100% - .6em); }
 }
+.header-actions { gap: 16px; }
+.header-actions .lang-switch { display: none; }
+.lang-pill { font-family: var(--e-sans); font-size: .76rem; font-weight: 600; letter-spacing: .06em; color: var(--e-soft); padding: 7px 12px; border: 1px solid var(--e-line); border-radius: 999px; line-height: 1; transition: color .2s ease, border-color .2s ease; }
+.lang-pill:hover { color: var(--e-blue); border-color: var(--e-blue); }
+.header-actions .btn { padding: 12px 26px; font-size: .8rem; letter-spacing: .14em; margin: 0; }
+.header-actions .header-call { padding: 11px 20px; font-size: .72rem; }
+body[class*="u-"] .site-header .header-call { color: var(--acc-ink); border-color: var(--acc-ink); }
+body[class*="u-"] .site-header .header-call:hover { background: var(--acc-ink); color: #fff; }
+@media (max-width: 1420px) { .header-actions .header-call { display: none; } }
+@media (max-width: 1240px) { .header-actions .lang-pill { display: none; } }
+@media (max-width: 1440px) and (min-width: 1241px) {
+  .main-nav > ul { gap: 10px; }
+  .main-nav > ul > li > a, .main-nav > ul > li > .nav-toggle-sub { font-size: .76rem; }
+}
+.main-nav > ul > li > .nav-toggle-sub svg { flex: 0 0 10px; width: 10px; height: 10px; margin-left: 2px; color: var(--e-teal-ink); }
+.lang-pill, .lang-pill:hover { text-decoration: none; }
 
 /* ---------- Héro de l'accueil (photo plein cadre + voile) ---------- */
 .ehero { position: relative; min-height: clamp(560px, 82vh, 760px); display: flex; align-items: center; padding: 110px 0 120px; overflow: hidden; background: var(--e-deep); isolation: isolate; }
@@ -481,3 +500,4 @@ body[class*="u-"] .main-nav > ul > li.is-current > .nav-toggle-sub::before { bac
   .itri-intro { position: static; }
 }
 @media (max-width: 560px) { .itri-row { grid-template-columns: 1fr; } }
+html, body { overflow-x: clip; }

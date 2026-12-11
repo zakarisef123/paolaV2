@@ -1031,7 +1031,7 @@ def header(root, nav, path=""):
     </nav>
     <div class="btn-row header-actions">
       <!--LANGPILL-->
-      <a class="btn btn-ghost header-call" href="{root}{APPEL_URL}">Appel découverte gratuit</a>
+      {f'<a class="btn btn-ghost header-call" href="{root}insomnie-tcc-i/#appel-decouverte">Appel découverte gratuit</a>' if nav == "insomnie" else ""}
       <a class="btn btn-primary header-cta" href="{root}prendre-rdv/">Prendre rendez-vous</a>
       <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><span></span></button>
     </div>

@@ -660,26 +660,16 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: 700; }
 .hh-tag-part { margin: 0 0 6px !important; text-shadow: none !important; color: rgba(255, 255, 255, .82) !important; font-size: .7rem !important; }
 @media (max-width: 700px) { .hh-tag { padding: 12px 16px 14px; border-radius: 14px; } .hh-tag-name { font-size: 1.25rem; } }
 
-/* Assurances & formations : deux groupes titrés, logos sur tuiles, couleur au survol */
-.elogos { background: #fff; }
-.elogos.esection.tight { padding: clamp(56px, 7vw, 88px) 0; }
-.elogos-head { text-align: center; margin-bottom: clamp(28px, 4vw, 44px); }
-.elogos-head .eyebrow { margin-bottom: 8px; color: var(--e-teal-ink); }
-.elogos-head h2 { margin: 0; font-size: clamp(1.6rem, 2.8vw, 2.2rem); }
-.elogos-groups { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
-.lg-group { padding: 26px 26px 28px; border-radius: 24px; background: var(--e-cream, #FAF7F2); border: 1px solid var(--e-line); }
-.lg-group.lg-ins { background: color-mix(in srgb, var(--e-teal) 12%, #fff); border-color: color-mix(in srgb, var(--e-teal) 30%, #fff); }
-.lg-group h3 { margin: 0 0 4px; font-size: 1.12rem; color: var(--e-deep); }
-.lg-group p { margin: 0 0 18px; font-size: .9rem; color: var(--e-soft); }
-.lg-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-
-.lg-tile { display: grid; place-items: center; height: 92px; padding: 14px 16px; background: #fff; border-radius: 16px; box-shadow: 0 6px 18px rgba(16, 66, 109, .06);
-  translate: 0 0; transition: translate .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease; }
-.elogos .lg-tile img { max-width: 100%; max-height: 54px; width: auto; height: auto; filter: grayscale(1); opacity: .72; mix-blend-mode: multiply; transition: filter .35s ease, opacity .35s ease; }
-.elogos .lg-tile img[src*="academy"] { max-height: 64px; }
-@media (hover: hover) {
-  .lg-tile:hover { translate: 0 -5px; box-shadow: 0 16px 32px rgba(16, 66, 109, .12); }
-  .elogos .lg-tile:hover img { filter: none; opacity: 1; }
-}
-@media (max-width: 900px) { .elogos-groups { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { .lg-grid { grid-template-columns: 1fr 1fr; } .lg-ins .lg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .lg-tile { height: 80px; padding: 10px; } }
+/* Assurances & formations : ruban de logos qui défile, fondu sur les bords, couleur au survol */
+.elogos2 { background: #fff; padding: clamp(40px, 5vw, 60px) 0; border-bottom: 1px solid var(--e-line); }
+.elogos2-title { margin: 0 auto 26px; padding: 0 20px; text-align: center; font-size: .74rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--e-teal-ink); }
+.elogos2-belt { overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.elogos2-track { display: flex; align-items: center; width: max-content; animation: elogos2 50s linear infinite; }
+.elogos2-track:hover { animation-play-state: paused; }
+.elogos2-track img, .elogos2-dup img { height: 62px; width: auto; margin: 0 clamp(28px, 3.5vw, 52px); mix-blend-mode: multiply; transition: filter .35s ease, opacity .35s ease, transform .35s ease; }
+.elogos2-track img[src*="academy"], .elogos2-dup img[src*="academy"] { height: 78px; }
+.elogos2-track img:hover { transform: scale(1.08); }
+.elogos2-dup { display: flex; align-items: center; }
+@keyframes elogos2 { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .elogos2-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; } .elogos2-dup { display: none; } }
+@media (max-width: 600px) { .elogos2-track img, .elogos2-dup img { height: 46px; margin: 0 22px; } }

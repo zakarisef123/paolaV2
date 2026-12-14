@@ -1030,16 +1030,15 @@ body.t-insomnie main .faq details { margin-bottom: 8px !important; }
 body.t-insomnie main .faq summary { padding-block: 14px; }
 body.t-insomnie main .ibtns.mt-3, body.t-insomnie main .ibtns.center.mt-3 { margin-top: clamp(22px, 3vw, 32px) !important; }
 
-/* ---------- Accueil : bandeau défilant sobre et professionnel ---------- */
-.emarquee { background: #fff !important; border-block: 1px solid var(--e-line); padding: 0 !important;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+/* ---------- Accueil : bandeau défilant sobre (petites capitales, points vert d'eau) ---------- */
+.emarquee { background: #F8FAFB !important; border-block: 1px solid var(--e-line); padding: 0 !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .emarquee-track { gap: 0 !important; animation-duration: 90s !important; }
-.emarquee .mq-item { gap: 10px; margin: 0; padding: 18px 30px !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important;
-  position: relative; font: 500 .9rem var(--e-sans) !important; letter-spacing: .01em; color: var(--e-deep) !important; white-space: nowrap; transition: color .3s ease; }
-.emarquee .mq-item::after { content: ""; position: absolute; right: 0; top: 50%; width: 1px; height: 18px; translate: 0 -50%; background: var(--e-line); }
-.emarquee .mq-item b { width: auto !important; height: auto !important; background: none !important; color: var(--e-teal-ink) !important; border-radius: 0; }
-.emarquee .mq-item b svg { width: 17px; height: 17px; stroke-width: 1.6; }
-.emarquee .mq-item:hover { color: var(--e-teal-ink) !important; }
+.emarquee .mq-item { position: relative; gap: 0; margin: 0; padding: 20px 26px !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important;
+  font: 600 .74rem var(--e-sans) !important; letter-spacing: .14em; text-transform: uppercase; color: #5B6B7A !important; white-space: nowrap; transition: color .3s ease; }
+.emarquee .mq-item b { display: none !important; }
+.emarquee .mq-item::after { content: ""; position: absolute; right: -2.5px; top: 50%; width: 5px; height: 5px; translate: 0 -50%; border-radius: 50%; background: var(--e-teal, #69C3CB); }
+.emarquee .mq-item:hover { color: var(--e-deep) !important; }
 
 /* ---------- TCC-I : parcours, version sobre (cercles fins, ligne derrière les icônes) ---------- */
 body.t-insomnie main .ijourney::before { top: 32px; border-top: 1px solid #DCD5F5; border-image: none; z-index: 0; }

@@ -159,6 +159,7 @@ PAGE_THEMES = {
     "accompagnement-parental/sommeil-enfant-0-3-ans/": "sommeil",
     "accompagnement-parental/allaitement/": "allaitement",
     "insomnie-tcc-i/": "insomnie",
+    "accompagnement-parental/tdah-methode-barkley/": "barkley",
 }
 # Tuiles et cartes (accueil, page pivot) : même univers que la page de destination
 CARD_THEMES = {**PAGE_THEMES, "homeopathie/#complementaires": "autres"}
@@ -1518,11 +1519,22 @@ TCCI_PILLS = [  # textes exacts de la maquette de Paola
 ]
 
 
-def tcci_tape(en=False):
-    """Page TCC-I : pastilles qui défilent lentement en bas du héro de nuit."""
+BARKLEY_PILLS = [  # repris des textes de la maquette coaching parental
+    ("users", "Méthode Barkley®", "Barkley® method"),
+    ("child", "Enfants de 6 à 12 ans", "Children aged 6 to 12"),
+    ("steps", "10 séances pas à pas", "10 step-by-step sessions"),
+    ("pin", "Pully/Lausanne · Fribourg", "Pully/Lausanne · Fribourg"),
+    ("video", "Visio partout en Suisse", "Video calls anywhere in Switzerland"),
+    ("message", "Français · Italiano · English", "Français · Italiano · English"),
+]
+
+
+def tcci_tape(en=False, pills=None):
+    """Pages TCC-I et Barkley : mots-clés qui défilent lentement en bas du héro."""
+    pills = pills or TCCI_PILLS
     pill = lambda ic, t, role: f'<span class="tp-pill"{role}><b>{icon(ic)}</b>{t}</span>'
-    one = "".join(pill(ic, e if en else fr, ' role="listitem"') for ic, fr, e in TCCI_PILLS)
-    dup = "".join(pill(ic, e if en else fr, "") for ic, fr, e in TCCI_PILLS)
+    one = "".join(pill(ic, e if en else fr, ' role="listitem"') for ic, fr, e in pills)
+    dup = "".join(pill(ic, e if en else fr, "") for ic, fr, e in pills)
     return (f'<div class="itape"><div class="itape-row"><div class="itape-track">'
             f'<div class="itape-set" role="list" aria-label="{"At a glance" if en else "En bref"}">{one}<span class="itape-rep" aria-hidden="true">{dup * 2}</span></div>'
             f'<div class="itape-set" aria-hidden="true">{dup * 3}</div></div></div></div>')
@@ -1570,6 +1582,8 @@ def expand(body, root):
             return urgences(root, en=key.endswith("-en"))
         if key in ("tcci-tape", "tcci-tape-en"):
             return tcci_tape(key.endswith("-en"))
+        if key in ("barkley-tape", "barkley-tape-en"):
+            return tcci_tape(key.endswith("-en"), BARKLEY_PILLS)
         if key in ("marquee", "marquee-en"):
             return marquee(en=key.endswith("-en"))
         if key in ("gcabinets", "gcabinets-en"):

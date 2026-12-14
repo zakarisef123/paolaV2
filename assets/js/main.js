@@ -309,7 +309,7 @@
 
 /* Page TCC-I : interactions sobres (compteurs, parcours animé, étapes) */
 (function () {
-  if (!document.body.classList.contains("t-insomnie")) return;
+  if (!document.body.classList.contains("t-insomnie") && !document.body.classList.contains("t-barkley")) return;
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var main = document.querySelector("main") || document;
   // Compteurs (241 études, 30 000 adultes)
@@ -397,7 +397,7 @@
     go(1, false);
   }
   // Les 7 étapes s'allument l'une après l'autre
-  var st = main.querySelector(".isteps");
+  var st = main.querySelector(".isteps, .bsessions");
   if (st && !calm && "IntersectionObserver" in window) {
     document.documentElement.classList.add("js-steps");
     var ioS = new IntersectionObserver(function (es) {

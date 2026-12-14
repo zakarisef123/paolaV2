@@ -1248,3 +1248,35 @@ body.u-insomnie.t-insomnie main #faq .mt-2 { max-width: 780px; margin-left: auto
 .itri-back { align-items: center; gap: 6px; padding: 10px 4px; border: 0; background: none; font: 600 .9rem var(--e-sans); color: var(--v, #5E4FA2); white-space: nowrap; cursor: pointer; }
 .itri-back:hover { color: var(--n-1, #2A2163); }
 .itri-form.is-stepped .itri-step > fieldset:first-child > legend { display: none; }
+
+/* =====================================================================
+   Accueil · finitions (déc. 2026) : logos, blog, FAQ, avis, haut de page
+   ===================================================================== */
+/* 8 · Haut de page : surtitre sur une ligne, texte d'intro plus lisible (sans filtre sur la photo) */
+@media (min-width: 901px) { .hhead .eyebrow { white-space: nowrap; letter-spacing: .14em; } }
+.hhead-lede { font-size: clamp(1.1rem, 1.35vw, 1.24rem); line-height: 1.6; font-weight: 500; text-shadow: 0 1px 2px rgba(0, 0, 0, .85), 0 0 26px rgba(0, 0, 0, .55); }
+
+/* 4 · Logos : même hauteur, en gris, couleur au survol */
+.elogos2-track img, .elogos2-dup img { height: 46px; max-width: 150px; object-fit: contain; filter: grayscale(1); opacity: .6; transition: filter .35s ease, opacity .35s ease; }
+.elogos2-track img[src*="academy"], .elogos2-dup img[src*="academy"] { height: 54px; }
+.elogos2-track img:hover, .elogos2-dup img:hover { filter: none; opacity: 1; transform: none; }
+@media (max-width: 600px) { .elogos2-track img, .elogos2-dup img { height: 36px; max-width: 120px; } }
+
+/* 5 · Blog : deux cartes côte à côte, même taille */
+.eblog-home .estack { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 2.5vw, 30px); }
+.eblog-home .efeat, .eblog-home .efeat:nth-child(n) { grid-template-columns: 1fr; grid-template-rows: auto 1fr; width: auto; margin: 0; }
+.eblog-home .efeat:nth-child(even) .efeat-img { order: 0; }
+.eblog-home .efeat-img, .eblog-home .efeat:nth-child(even) .efeat-img { min-height: 0; aspect-ratio: 3 / 2; border-radius: 21px 21px 0 0; }
+.eblog-home .efeat-body { justify-content: flex-start; padding: clamp(22px, 2.6vw, 32px); }
+.eblog-home .efeat-body h3 { font-size: 1.3rem; }
+@media (max-width: 760px) { .eblog-home .estack { grid-template-columns: 1fr; } }
+
+/* 6 · FAQ de l'accueil : coins arrondis, deux colonnes */
+#questions .container.narrow { max-width: 1000px; }
+#questions .faq { grid-template-columns: 1fr 1fr; gap: 12px 18px; align-items: start; }
+#questions .faq details { border-radius: 14px; border: 1px solid var(--e-line); }
+@media (max-width: 760px) { #questions .faq { grid-template-columns: 1fr; } }
+
+/* 7 · Avis : cartes de même hauteur, guillemet discret */
+.reviews-loop .rev-track .review { align-self: stretch; position: relative; border-radius: 18px; }
+.reviews-loop .review > p:first-of-type::before { content: "“"; position: absolute; top: 10px; right: 22px; font: 400 4rem/1 Georgia, serif; color: var(--e-teal, #69C3CB); opacity: .35; pointer-events: none; }

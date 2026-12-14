@@ -1062,3 +1062,21 @@ body.t-insomnie main .ijourney li.is-on::before { outline-color: transparent; bo
 .hh-tag-part { font: 600 .64rem/1.2 var(--e-sans) !important; letter-spacing: .14em !important; color: var(--acc-l, #fff) !important; text-shadow: none !important;
   margin: 0 !important; padding-right: 12px; border-right: 1px solid rgba(255, 255, 255, .25); white-space: nowrap; }
 @media (max-width: 700px) { .hh-tag { padding: 8px 14px 8px 12px !important; gap: 10px; } .hh-tag-name { font-size: .85rem !important; } }
+
+/* ===== TCC-I : carte d'appel découverte avec Paola (fin de « Des résultats qui durent ») ===== */
+.icall-card { display: flex; align-items: center; gap: 18px; max-width: 720px; margin: 40px auto 0; padding: 12px 12px 12px 14px; border-radius: 999px;
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  text-decoration: none; transition: translate .25s ease, background .25s ease, border-color .25s ease; }
+.icall-card:hover { translate: 0 -3px; background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .26); }
+.icall-card img { flex: none; width: 58px; height: 58px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px rgba(255, 255, 255, .3); }
+.icall-card .icc-t { flex: 1; min-width: 0; }
+.icall-card b { display: block; font: 700 1.08rem/1.25 var(--e-serif); color: #fff; }
+.icall-card small { display: block; margin-top: 3px; font: 500 .86rem/1.3 var(--e-sans); color: #CABFF0; }
+.icall-card .icc-go { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; background: #fff; color: var(--n-1, #2A2163); font: 600 .86rem var(--e-sans); transition: gap .25s ease; }
+.icall-card:hover .icc-go { gap: 12px; }
+.icall-card:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 700px) {
+  .icall-card { flex-wrap: wrap; border-radius: 22px; padding: 16px; gap: 14px; }
+  .icall-card img { width: 50px; height: 50px; }
+  .icall-card .icc-go { width: 100%; justify-content: center; }
+}

@@ -1532,12 +1532,10 @@ TCCI_PILLS = [
 
 
 def tcci_tape(en=False):
-    """Page TCC-I : deux rubans croisés qui défilent en sens inverse."""
-    big = "".join(f'<span class="tp-word">{e if en else fr}</span><span class="tp-star" aria-hidden="true">☾</span>' for fr, e in TCCI_TAPE)
+    """Page TCC-I : bandeau sobre de pastilles qui défile lentement."""
     pills = "".join(f'<span class="tp-pill"><b>{icon(ic)}</b>{e if en else fr}</span>' for ic, fr, e in TCCI_PILLS)
-    row = lambda cls, inner: (f'<div class="itape-row {cls}"><div class="itape-track"><div class="itape-set">{inner}</div>'
-                              f'<div class="itape-set" aria-hidden="true">{inner}</div></div></div>')
-    return f'<section class="itape" aria-label="{"In short" if en else "En bref"}">{row("tp-dark", big)}{row("tp-light", pills)}</section>'
+    return (f'<section class="itape" aria-label="{"In short" if en else "En bref"}"><div class="itape-row"><div class="itape-track">'
+            f'<div class="itape-set">{pills}</div><div class="itape-set" aria-hidden="true">{pills}</div></div></div></section>')
 
 
 def marquee(en=False):

@@ -17,7 +17,7 @@
       <img src="{{root}}assets/img/tdah-hero.webp" alt="Parents qui jouent et rient avec leurs deux filles sur le tapis du salon" width="1800" height="1200" fetchpriority="high">
     </div>
   </div>
-  <div class="btrust">{{barkley-tape}}</div>
+  <div class="btrust" aria-hidden="true"></div>
 </section>
 
 <nav class="itoc" aria-label="Sommaire de la page"><div class="container"><ul><li><a href="#quotidien">Au quotidien</a></li><li><a href="#methode">La méthode</a></li><li><a href="#programme">Le programme</a></li><li><a href="#parcours">Parcours</a></li><li><a href="#pour-vous">Pour qui</a></li><li><a href="#infos">Infos & tarifs</a></li><li><a href="#paola">Paola</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
@@ -89,13 +89,6 @@
   <div class="container">
     <h2>Un parcours en 10 séances, pas à pas</h2>
     <p class="bband-lead">Chaque séance est consacrée à un <strong>thème précis</strong>. On avance <strong>étape par étape</strong>, et chaque nouvel outil s’appuie sur le précédent. Entre deux séances, <strong>vous le mettez en pratique à la maison</strong>&nbsp;: c’est ainsi que les changements s’installent durablement.</p>
-    <div class="bfigs">
-      <div class="bfig reveal"><span class="bfig-icon">{{icon:book}}</span><b>+30</b><span>ans</span><p>de recherche, par de nombreuses études scientifiques</p></div>
-      <div class="bfig reveal d1"><span class="bfig-icon">{{icon:steps}}</span><b>10</b><span>séances</span><p>pas à pas, chacune consacrée à un thème précis</p></div>
-      <div class="bfig reveal d2"><span class="bfig-icon">{{icon:phone}}</span><b>15</b><span>minutes</span><p>d’appel découverte, gratuit et sans engagement</p></div>
-      <div class="bfig reveal d3"><span class="bfig-icon">{{icon:gift}}</span><b>6</b><span>mois</span><p>plus tard, une séance de suivi offerte</p></div>
-    </div>
-    <a class="icall-card reveal" href="{{root}}prendre-rdv/"><img src="{{root}}assets/img/paola-tete.webp" alt="" width="58" height="58" loading="lazy"><span class="icc-t"><b>Un appel découverte de 15 minutes</b><small>Gratuit et sans engagement</small></span><span class="icc-go">Appel découverte<span aria-hidden="true">→</span></span></a>
   </div>
 </section>
 
@@ -108,22 +101,22 @@
         <ol class="bjourney">
           <li class="reveal"><span class="bj-icon">{{icon:phone}}</span><h3>Un appel découverte de 15 minutes</h3><p><strong>Gratuit et sans engagement.</strong> Vous me décrivez votre situation, et nous voyons ensemble si le programme peut aider votre famille.</p></li>
           <li class="reveal d1"><span class="bj-icon">{{icon:calendar}}</span><h3>10 séances, pas à pas</h3><p><strong>Réservées aux parents</strong>, au cabinet à Pully/Lausanne ou Fribourg, ou <strong>en visio</strong>.</p></li>
-          <li class="reveal d2"><span class="bj-icon">{{icon:pen}}</span><h3>De la théorie à la pratique</h3><p><strong>Des fiches pratiques</strong> à chaque étape. Entre deux séances, <strong>vous mettez en pratique à la maison</strong>. Et six mois plus tard, <strong>une séance de suivi offerte</strong>.</p></li>
+          <li class="reveal d2"><span class="bj-icon">{{icon:doc}}</span><h3>De la théorie à la pratique</h3><p><strong>Des fiches pratiques</strong> à chaque étape. Entre deux séances, <strong>vous mettez en pratique à la maison</strong>. Et six mois plus tard, <strong>une séance de suivi offerte</strong>.</p></li>
           <li class="is-bonus reveal d3"><span class="bj-icon">{{icon:gift}}</span><h3>Séance bonus offerte</h3><span class="bbonus-tag">6 mois après · 1&nbsp;h</span><p>Faire le point sur le chemin parcouru, ajuster les outils à l’évolution de votre enfant et repartir avec un nouvel élan.</p></li>
         </ol>
       </div>
       <div class="bsessions reveal" id="seances">
         <h3>Les 10 séances du coaching au cabinet à Pully/Lausanne, Fribourg ou en visio</h3>
         <ol>
-          <li><span class="bs-ic">{{icon:search}}</span><span class="bs-t">Comprendre avant d’agir</span></li>
-          <li><span class="bs-ic">{{icon:shield}}</span><span class="bs-t">Poser le cadre</span></li>
-          <li><span class="bs-ic">{{icon:heart}}</span><span class="bs-t">Restaurer la relation parent-enfant</span></li>
-          <li><span class="bs-ic">{{icon:spark}}</span><span class="bs-t">Miser sur le feed-back positif</span></li>
-          <li><span class="bs-ic">{{icon:message}}</span><span class="bs-t">Donner des consignes claires et efficaces</span></li>
-          <li><span class="bs-ic">{{icon:checkbox}}</span><span class="bs-t">Mettre en place un tableau de motivation</span></li>
+          <li><span class="bs-ic">{{icon:bulb}}</span><span class="bs-t">Comprendre avant d’agir</span></li>
+          <li><span class="bs-ic">{{icon:rules}}</span><span class="bs-t">Poser le cadre</span></li>
+          <li><span class="bs-ic">{{icon:family}}</span><span class="bs-t">Restaurer la relation parent-enfant</span></li>
+          <li><span class="bs-ic">{{icon:thumb}}</span><span class="bs-t">Miser sur le feed-back positif</span></li>
+          <li><span class="bs-ic">{{icon:chat}}</span><span class="bs-t">Donner des consignes claires et efficaces</span></li>
+          <li><span class="bs-ic">{{icon:starboard}}</span><span class="bs-t">Mettre en place un tableau de motivation</span></li>
           <li><span class="bs-ic">{{icon:wind}}</span><span class="bs-t">Aider l’enfant à retrouver son calme</span></li>
-          <li><span class="bs-ic">{{icon:cloud}}</span><span class="bs-t">Traverser les crises</span></li>
-          <li><span class="bs-ic">{{icon:monitor}}</span><span class="bs-t">Gérer les situations sensibles&nbsp;: école, écrans, prises de risques</span></li>
+          <li><span class="bs-ic">{{icon:storm}}</span><span class="bs-t">Traverser les crises</span></li>
+          <li><span class="bs-ic">{{icon:compass}}</span><span class="bs-t">Gérer les situations sensibles&nbsp;: école, écrans, prises de risques</span></li>
           <li><span class="bs-ic">{{icon:trend}}</span><span class="bs-t">Consolider et maintenir les progrès</span></li>
         </ol>
         <p class="bsessions-note">Chaque étape s’appuie sur la précédente. À chaque séance, on fait le point ensemble&nbsp;: on revoit ce qui a été mis en place, on ajuste si nécessaire, puis on avance, pas à pas et sans pression.</p>
@@ -141,8 +134,8 @@
         <h3>Ce coaching est fait pour vous si…</h3>
         <ul class="bfor">
           <li>{{icon:bolt}}<span>Vous vous sentez <strong>épuisé</strong> par des conflits qui se répètent</span></li>
-          <li>{{icon:steps}}<span>Vous voulez des <strong>outils concrets</strong>, pas seulement de la théorie</span></li>
-          <li>{{icon:heart}}<span>Vous êtes prêt à <strong>pratiquer à la maison</strong> entre les séances</span></li>
+          <li>{{icon:toolbox}}<span>Vous voulez des <strong>outils concrets</strong>, pas seulement de la théorie</span></li>
+          <li>{{icon:home}}<span>Vous êtes prêt à <strong>pratiquer à la maison</strong> entre les séances</span></li>
           <li>{{icon:book}}<span>Vous cherchez un accompagnement <strong>court, structuré et fondé sur la recherche</strong></span></li>
         </ul>
       </div>
@@ -160,12 +153,12 @@
   <div class="container">
     <div class="section-head"><h2>Infos pratiques</h2></div>
     <div class="binfos">
-      <div class="binfo reveal"><span class="bi-icon">{{icon:users}}</span><div><span class="bkick">Pour qui</span><p>Parents d’enfants de <strong>6 à 12 ans</strong> avec un <strong>TDAH et/ou un TOP</strong>, ou des difficultés de comportement. <strong>Pas besoin de diagnostic.</strong></p></div></div>
-      <div class="binfo reveal d1"><span class="bi-icon">{{icon:heart}}</span><div><span class="bkick">Qui participe</span><p><strong>Les parents, sans l’enfant.</strong> Idéalement les deux, mais un seul parent, c’est aussi possible.</p></div></div>
+      <div class="binfo reveal"><span class="bi-icon">{{icon:family}}</span><div><span class="bkick">Pour qui</span><p>Parents d’enfants de <strong>6 à 12 ans</strong> avec un <strong>TDAH et/ou un TOP</strong>, ou des difficultés de comportement. <strong>Pas besoin de diagnostic.</strong></p></div></div>
+      <div class="binfo reveal d1"><span class="bi-icon">{{icon:users}}</span><div><span class="bkick">Qui participe</span><p><strong>Les parents, sans l’enfant.</strong> Idéalement les deux, mais un seul parent, c’est aussi possible.</p></div></div>
       <div class="binfo reveal d2"><span class="bi-icon">{{icon:pin}}</span><div><span class="bkick">Où</span><p>Au cabinet à <a href="{{root}}cabinet-pully/"><strong>Pully/Lausanne</strong></a> ou à <a href="{{root}}cabinet-fribourg/"><strong>Fribourg</strong></a>, ou <strong>en visio</strong> partout en Suisse.</p></div></div>
       <div class="binfo reveal"><span class="bi-icon">{{icon:clock}}</span><div><span class="bkick">Durée</span><p>1<sup>re</sup> séance&nbsp;: <strong>1&nbsp;h&nbsp;15</strong>. Séances suivantes et séance bonus&nbsp;: <strong>1&nbsp;h</strong>. Une séance <strong>toutes les 3 à 4 semaines</strong>, à votre rythme.</p></div></div>
-      <div class="binfo reveal d1"><span class="bi-icon">{{icon:message}}</span><div><span class="bkick">Langues</span><p>Français, italien, anglais.</p></div></div>
-      <div class="binfo reveal d2"><span class="bi-icon">{{icon:shield}}</span><div><span class="bkick">Remboursement</span><p>Ce programme n’est pas pris en charge par l’assurance de base ni par les assurances complémentaires.</p></div></div>
+      <div class="binfo reveal d1"><span class="bi-icon">{{icon:globe}}</span><div><span class="bkick">Langues</span><p>Français, italien, anglais.</p></div></div>
+      <div class="binfo reveal d2"><span class="bi-icon">{{icon:card}}</span><div><span class="bkick">Remboursement</span><p>Ce programme n’est pas pris en charge par l’assurance de base ni par les assurances complémentaires.</p></div></div>
     </div>
     <div class="bprice reveal">
       <div class="bprice-col">
@@ -210,11 +203,10 @@
 <!-- FAQ -->
 <section class="section bsoft" id="faq">
   <div class="container">
-    <div class="section-head"><span class="bkick">FAQ</span><h2>Questions fréquentes</h2></div>
+    <div class="section-head"><h2>Questions fréquentes</h2></div>
     <div class="faq faq-groups">
       <div class="faq-col">
-        <div class="faq-group"><h3 class="faq-gt">Le TDAH et le TOP</h3>
-          <details><summary>Qu’est-ce que le TDAH&nbsp;?</summary><div class="answer"><p>C’est un trouble du neurodéveloppement&nbsp;: l’attention, le niveau d’activité et le contrôle des impulsions fonctionnent différemment, au point de compliquer l’école, les relations et la vie de famille. Il se manifeste dès l’enfance et persiste souvent chez les ados comme chez les adultes.</p></div></details>
+        <div class="faq-group"><details><summary>Qu’est-ce que le TDAH&nbsp;?</summary><div class="answer"><p>C’est un trouble du neurodéveloppement&nbsp;: l’attention, le niveau d’activité et le contrôle des impulsions fonctionnent différemment, au point de compliquer l’école, les relations et la vie de famille. Il se manifeste dès l’enfance et persiste souvent chez les ados comme chez les adultes.</p></div></details>
           <details><summary>Quels sont les signes du TDAH chez l’enfant&nbsp;?</summary><div class="answer"><p>Chaque enfant a son propre profil. On retrouve souvent&nbsp;: du mal à rester concentré ou à terminer ce qu’il commence, des oublis et des affaires égarées, de l’agitation, de l’impatience, des réactions impulsives. Ce n’est pas le nombre de signes qui compte, mais leur intensité, leur durée et leur impact au quotidien.</p></div></details>
           <details><summary>Un enfant TDAH est-il toujours hyperactif&nbsp;?</summary><div class="answer"><p>Non. Certains enfants ont surtout des difficultés d’attention, d’autres surtout de l’agitation et de l’impulsivité, d’autres les deux. Chez les filles, le TDAH passe plus souvent inaperçu&nbsp;: l’inattention se voit moins, l’agitation est parfois plus intérieure. Le diagnostic arrive donc souvent plus tard.</p></div></details>
           <details><summary>Qu’est-ce que le trouble oppositionnel avec provocation (TOP)&nbsp;?</summary><div class="answer"><p>C’est une tendance fréquente et durable (plus de six mois) à la colère, à la contestation des règles et à la confrontation avec les adultes, au point de peser sur le quotidien de toute la famille. Tous les enfants s’opposent par moments&nbsp;; dans le TOP, c’est persistant. Le TOP peut accompagner un TDAH, mais pas forcément.</p></div></details>
@@ -222,13 +214,11 @@
         </div>
       </div>
       <div class="faq-col">
-        <div class="faq-group"><h3 class="faq-gt">Le programme</h3>
-          <details><summary>Faut-il un diagnostic pour suivre le programme&nbsp;?</summary><div class="answer"><p>Non. Le programme s’adresse aussi aux parents d’un enfant agité, impulsif, inattentif ou très opposant, même sans diagnostic.</p></div></details>
+        <div class="faq-group"><details><summary>Faut-il un diagnostic pour suivre le programme&nbsp;?</summary><div class="answer"><p>Non. Le programme s’adresse aussi aux parents d’un enfant agité, impulsif, inattentif ou très opposant, même sans diagnostic.</p></div></details>
           <details><summary>Le programme remplace-t-il un suivi médical ou psychologique&nbsp;?</summary><div class="answer"><p>Non. C’est un accompagnement éducatif destiné aux parents. Il ne pose aucun diagnostic et ne relève pas de la psychothérapie. Le suivi par votre pédiatre, un pédopsychiatre ou un psychologue reste essentiel&nbsp;; le programme vient en complément.</p></div></details>
           <details><summary>Mon enfant est adolescent, le programme lui convient-il&nbsp;?</summary><div class="answer"><p>Ce programme est conçu pour les enfants. Pour un adolescent, contactez-moi&nbsp;: je vous dirai ce qui est adapté.</p></div></details>
         </div>
-        <div class="faq-group"><h3 class="faq-gt">Tarifs et remboursement</h3>
-          <details><summary>Combien coûte le coaching parental&nbsp;?</summary><div class="answer"><p>La 1<sup>re</sup> séance (1&nbsp;h&nbsp;15) coûte CHF 160.– et les séances suivantes (1&nbsp;h) CHF 130.–. L’appel découverte de 15 minutes et la séance de suivi à six mois sont offerts.</p></div></details>
+        <div class="faq-group"><details><summary>Combien coûte le coaching parental&nbsp;?</summary><div class="answer"><p>La 1<sup>re</sup> séance (1&nbsp;h&nbsp;15) coûte CHF 160.– et les séances suivantes (1&nbsp;h) CHF 130.–. L’appel découverte de 15 minutes et la séance de suivi à six mois sont offerts.</p></div></details>
           <details><summary>Les séances sont-elles remboursées par l’assurance de base ou complémentaire&nbsp;?</summary><div class="answer"><p>Ce programme n’est pris en charge ni par l’assurance obligatoire (LAMal), ni par les assurances médecines complémentaires.</p></div></details>
         </div>
       </div>

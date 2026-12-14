@@ -994,7 +994,7 @@ def header(root, nav, path=""):
 <header class="site-header">
   <div class="container wide header-inner">
     <a class="brand" href="{root}" aria-label="HOMEOMED – Paola Orlando – accueil">
-      <img class="brand-emblem" src="{root}assets/img/emblem.webp" alt="HOMEOMED – Paola Orlando" width="164" height="240">
+      <img class="brand-logo" src="{root}assets/img/logo-homeomed.webp" alt="HOMEOMED – Paola Orlando" width="643" height="128">
     </a>
     <nav class="main-nav" id="menu" aria-label="Navigation principale">
       <ul>

@@ -1280,3 +1280,10 @@ body.u-insomnie.t-insomnie main #faq .mt-2 { max-width: 780px; margin-left: auto
 /* 7 · Avis : cartes de même hauteur, guillemet discret */
 .reviews-loop .rev-track .review { align-self: stretch; position: relative; border-radius: 18px; }
 .reviews-loop .review > p:first-of-type::before { content: "“"; position: absolute; top: 10px; right: 22px; font: 400 4rem/1 Georgia, serif; color: var(--e-teal, #69C3CB); opacity: .35; pointer-events: none; }
+
+/* ===== TCC-I : bandeau du haut en petites capitales (comme l'accueil), sans pastilles ===== */
+.itape .tp-pill { position: relative; gap: 0; margin: 0; padding: 0 26px; border: 0; border-radius: 0; background: none; font: 600 .74rem var(--e-sans); letter-spacing: .16em; text-transform: uppercase; color: #CABFF0; white-space: nowrap; }
+.itape .tp-pill b { display: none; }
+.itape .tp-pill::after { content: ""; position: absolute; right: -3px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #7B6CC4; }
+@media (hover: hover) { .itape .tp-pill:hover { translate: none; background: none; } }
+@media (max-width: 600px) { .itape .tp-pill { font-size: .7rem; padding: 0 20px; } }

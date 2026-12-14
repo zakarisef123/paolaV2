@@ -1511,22 +1511,10 @@ MARQUEE = [
 ]
 
 
-TCCI_TAPE = [
-    ("Retrouver le sommeil", "Sleep well again"),
-    ("Sans médicament", "Without medication"),
-    ("6 à 8 séances", "6 to 8 sessions"),
-    ("Recommandée en première intention", "Recommended first-line treatment"),
-    ("Au cabinet ou en visio", "At the practice or by video"),
-    ("Des acquis qui durent", "Results that last"),
-]
-TCCI_PILLS = [
+TCCI_PILLS = [  # textes exacts de la maquette de Paola
     ("moon", "Thérapeute certifiée TCC-I", "Certified CBT-I therapist"),
-    ("phone", "Appel découverte gratuit · 15 min", "Free 15-min discovery call"),
     ("pin", "Pully/Lausanne · Fribourg", "Pully/Lausanne · Fribourg"),
-    ("video", "Visio partout en Suisse", "Video calls across Switzerland"),
-    ("book", "241 études · plus de 30 000 adultes", "241 studies · over 30,000 adults"),
-    ("doc", "Agenda du sommeil & fiches pratiques", "Sleep diary & practical guides"),
-    ("calendar", "Séance de suivi offerte à 3 mois", "Free follow-up session at 3 months"),
+    ("video", "Visio partout en Suisse", "Video calls anywhere in Switzerland"),
     ("message", "Français · Italiano · English", "Français · Italiano · English"),
 ]
 
@@ -1537,8 +1525,8 @@ def tcci_tape(en=False):
     one = "".join(pill(ic, e if en else fr, ' role="listitem"') for ic, fr, e in TCCI_PILLS)
     dup = "".join(pill(ic, e if en else fr, "") for ic, fr, e in TCCI_PILLS)
     return (f'<div class="itape"><div class="itape-row"><div class="itape-track">'
-            f'<div class="itape-set" role="list" aria-label="{"At a glance" if en else "En bref"}">{one}</div>'
-            f'<div class="itape-set" aria-hidden="true">{dup}</div></div></div></div>')
+            f'<div class="itape-set" role="list" aria-label="{"At a glance" if en else "En bref"}">{one}<span class="itape-rep" aria-hidden="true">{dup * 2}</span></div>'
+            f'<div class="itape-set" aria-hidden="true">{dup * 3}</div></div></div></div>')
 
 
 def marquee(en=False):
@@ -1625,7 +1613,7 @@ def expand(body, root):
         if key in ("appel-tcci", "appel-tcci-light"):
             # Page Insomnie : l'appel découverte se demande via le court questionnaire de la page.
             cls = "btn btn-light btn-lg" if key.endswith("light") else "btn btn-primary btn-lg"
-            return f'<a class="{cls}" href="#appel-decouverte">{icon("phone")}Demander mon appel découverte gratuit</a>'
+            return f'<a class="{cls}" href="#appel-decouverte">{icon("phone")}Réserver mon appel découverte gratuit</a>'
         if key.startswith("deco:"):
             return deco(key[5:])
         if key == "emblem-badge":

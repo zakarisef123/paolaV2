@@ -986,3 +986,5 @@ body.t-insomnie main :is(.iphoto img, .icircle img, .itri-steps li, .lieu-card, 
 body.t-insomnie main .ihero { padding-bottom: calc(clamp(40px, 5vw, 70px) + 120px); }
 body.t-insomnie main .itrust { position: relative; z-index: 1; height: 120px; margin-top: -120px; padding: 6px 0 0; background: transparent; }
 @media (max-width: 600px) { body.t-insomnie main .ihero { padding-bottom: 150px; } }
+.itape-rep { display: contents; }
+@media (prefers-reduced-motion: reduce) { .itape-rep { display: none; } }

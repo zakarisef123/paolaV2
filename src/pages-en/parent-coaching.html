@@ -238,21 +238,34 @@
 </section>
 
 <!-- How to reach me -->
-<section class="section bsoft" id="contact">
+{{lieux:parent}}
+
+<section class="section bg-white" id="contact" aria-labelledby="contact-title">
   <div class="container">
-    <div class="section-head"><h2>How to reach me</h2></div>
-    <div class="bcontact">
-      <div class="bc-col reveal">
-        <div class="bc-item"><span class="bi-icon">{{icon:phone}}</span><div><span class="bkick">Call me</span><p><a href="{{phone-link}}">{{phone}}</a></p></div></div>
-        <div class="bc-item"><span class="bi-icon">{{icon:mail}}</span><div><span class="bkick">Email</span><p><a href="mailto:{{email}}">{{email}}</a></p></div></div>
+    <div class="section-head">
+      <span class="eyebrow center">Contact</span>
+      <h2 id="contact-title">How to reach me</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-item reveal">
+        <div class="icon-badge">{{icon:phone}}</div>
+        <h3>Call me</h3>
+        <p><a href="{{phone-link}}">{{phone}}</a></p>
       </div>
-      <div class="bc-col reveal d1">
-        <div class="bc-item"><span class="bi-icon">{{icon:clock}}</span><div><span class="bkick">Opening hours</span><p>Monday to Thursday: 8 am – 6 pm<br>Friday: 8 am – 1 pm<br>Saturday and Sunday: closed</p></div></div>
+      <div class="contact-item reveal d1">
+        <div class="icon-badge">{{icon:mail}}</div>
+        <h3>Email</h3>
+        <p><a href="mailto:{{email}}">{{email}}</a></p>
       </div>
-      <div class="bc-col reveal d2">
-        <div class="bc-item"><span class="bi-icon">{{icon:pin}}</span><div><span class="bkick">Parent coaching · Pully – Lausanne</span><p><a href="{{root}}cabinet-pully/">Place Neuve 1, 1009 Pully</a></p></div></div>
-        <div class="bc-item"><span class="bi-icon">{{icon:pin}}</span><div><span class="bkick">Parent coaching · Fribourg</span><p><a href="{{root}}cabinet-fribourg/">Centre ITS – Rue de la Banque 4, 1700 Fribourg</a></p></div></div>
-        <p class="small muted mb-0">Also by video call anywhere in Switzerland.</p>
+      <div class="contact-item reveal d2">
+        <div class="icon-badge">{{icon:pin}}</div>
+        <h3>Parent coaching</h3>
+        <p><a href="{{root}}cabinet-pully/">Place Neuve 1, 1009 Pully</a><br><a href="{{root}}cabinet-fribourg/">Centre ITS – Rue de la Banque 4, 1700 Fribourg</a><br><span class="muted">Also by video call anywhere in Switzerland.</span></p>
+      </div>
+      <div class="contact-item reveal d3">
+        <div class="icon-badge">{{icon:clock}}</div>
+        <h3>Opening hours</h3>
+        <p>Monday to Thursday: 8 am – 6 pm<br>Friday: 8 am – 1 pm<br>Saturday and Sunday: closed</p>
       </div>
     </div>
   </div>

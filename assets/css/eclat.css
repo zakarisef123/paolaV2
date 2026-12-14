@@ -560,7 +560,7 @@ html, body { overflow-x: clip; }
 
 /* Bandeau du bas « Faisons connaissance » façon Homeomed : bleu, bouton blanc plein */
 .meetband { background: var(--e-blue) !important; }
-.meetband h2 { font-weight: 500; }
+.meetband h2 { font-weight: 700; }
 .meetband p { color: rgba(255, 255, 255, .88); }
 .meetband .btn-light { background: #fff !important; color: var(--e-blue) !important; border-color: #fff !important; }
 .meetband .btn-light:hover { background: var(--e-deep) !important; color: #fff !important; border-color: var(--e-deep) !important; }

@@ -372,7 +372,6 @@ def cta_band(root, title="Et si on commençait&nbsp;?",
     <div class="btn-row center">
       {rdv_btn(root, "Prendre rendez-vous", "btn btn-light btn-lg")}
     </div>
-    <p class="meetband-contact"><a href="{PHONE_LINK}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
   </div>
 </section>"""
 

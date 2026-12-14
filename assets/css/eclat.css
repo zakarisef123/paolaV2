@@ -1849,3 +1849,38 @@ body.t-tarifs main .tk-cta { margin-top: clamp(30px, 4vw, 44px); }
   body.t-tarifs main .tknow { grid-template-columns: 1fr; }
   body.t-tarifs main .tc-rows > div { gap: 12px; }
 }
+
+/* Tarifs : expérience animée (même esprit que la TCC-I et le coaching parental) */
+body.t-tarifs main .itoc { border-bottom-color: var(--e-line); }
+body.t-tarifs main .itoc a { color: #5C6B80; }
+body.t-tarifs main .itoc a:hover, body.t-tarifs main .itoc a.is-on { color: var(--e-deep); }
+body.t-tarifs main .itoc a.is-on { border-color: var(--e-blue); }
+body.t-tarifs main .itoc li:nth-child(1) a.is-on { border-color: #38A79F; }
+body.t-tarifs main .itoc li:nth-child(2) a.is-on { border-color: #D9572B; }
+body.t-tarifs main .itoc li:nth-child(3) a.is-on { border-color: #2C6CB5; }
+body.t-tarifs main .itoc li:nth-child(4) a.is-on { border-color: #5E4FA2; }
+body.t-tarifs main .itoc li:last-child a { background: #E8F1F9; color: var(--e-blue); }
+body.t-tarifs main .itoc li:last-child a.is-on { background: var(--e-blue); color: #fff; }
+body.t-tarifs main .itoc::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, #38A79F, #D9572B, #2C6CB5, #5E4FA2); }
+body.t-tarifs main :is(#bon-a-savoir, #rdv) { scroll-margin-top: 120px; }
+/* pastille d'icône dans l'en-tête de carte */
+body.t-tarifs main .tc-ic { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 255, 255, .18); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+body.t-tarifs main .tc-head h2 .tc-ic svg { width: 24px; height: 24px; }
+body.t-tarifs main .tcard:hover .tc-ic { transform: rotate(-8deg) scale(1.08); }
+/* les mentions en bas de carte s'alignent */
+body.t-tarifs main .tc-rows + .tc-note { margin-top: auto; }
+/* ligne survolée */
+body.t-tarifs main .tc-rows > div { position: relative; transition: background .3s ease; }
+body.t-tarifs main .tc-rows > div::before { content: ""; position: absolute; inset: 4px -14px; z-index: -1; border-radius: 12px; background: var(--c-l); opacity: 0; transition: opacity .3s ease; }
+body.t-tarifs main .tc-rows > div:hover::before { opacity: .7; }
+body.t-tarifs main .tc-rows { position: relative; z-index: 0; }
+body.t-tarifs main .tc-n { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) {
+  body.t-tarifs main .tc-head::after { animation: tDrift 14s ease-in-out infinite alternate; }
+  html.js-stg body.t-tarifs main .stg > * { opacity: 0; }
+  html.js-stg body.t-tarifs main .stg.is-seen > * { animation: tUp .65s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 90ms); }
+  html.js-stg body.t-tarifs main .tc-dots.stg.is-seen > li::before { animation: tPop .5s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(var(--i, 0) * 90ms + 200ms); }
+}
+@keyframes tUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes tPop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes tDrift { from { transform: translate(0, 0); } to { transform: translate(-70px, 40px); } }

@@ -309,7 +309,7 @@
 
 /* Page TCC-I : interactions sobres (compteurs, parcours animé, étapes) */
 (function () {
-  if (!document.body.classList.contains("t-insomnie") && !document.body.classList.contains("t-barkley")) return;
+  if (!document.body.classList.contains("t-insomnie") && !document.body.classList.contains("t-barkley") && !document.body.classList.contains("t-tarifs")) return;
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var main = document.querySelector("main") || document;
   // Compteurs (241 études, 30 000 adultes)
@@ -324,7 +324,7 @@
     }
     requestAnimationFrame(step);
   }
-  var nums = main.querySelectorAll(".istat strong, .istat em, .bfig b");
+  var nums = main.querySelectorAll(".istat strong, .istat em, .bfig b, .tc-rows .tc-n");
   if (nums.length && !calm && "IntersectionObserver" in window) {
     var ioN = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); ioN.unobserve(e.target); } });
@@ -350,15 +350,19 @@
     var curA = null, ticking = false;
     function mark() {
       ticking = false;
-      var line = window.innerHeight * .35, pick = null;
-      secs.forEach(function (sa) { if (sa[0].getBoundingClientRect().top <= line) pick = sa; });
-      if (pick && pick[0].getBoundingClientRect().bottom < 0) pick = null;
-      var a = pick ? pick[1] : null;
-      if (a === curA) return;
-      if (curA) { curA.classList.remove("is-on"); curA.removeAttribute("aria-current"); }
-      curA = a;
+      // Position sans les animations d'apparition (transform) : offsetTop cumulé
+      function y(el) { var v = 0; while (el) { v += el.offsetTop; el = el.offsetParent; } return v - window.scrollY; }
+      var line = window.innerHeight * .35, pick = null, top = -Infinity, row = [];
+      secs.forEach(function (sa) { var t = y(sa[0]); if (t <= line && t >= top - 2) { pick = sa; top = t; } });
+      if (pick && top + pick[0].offsetHeight < 0) pick = null;
+      // Sections côte à côte (même hauteur) : on les souligne ensemble
+      if (pick) secs.forEach(function (sa) { if (Math.abs(y(sa[0]) - top) < 3) row.push(sa[1]); });
+      var a = row.length ? row[0] : null, key = row.map(function (x) { return x.getAttribute("href"); }).join();
+      if (key === curA) return;
+      links.forEach(function (l) { l.classList.remove("is-on"); l.removeAttribute("aria-current"); });
+      curA = key;
+      row.forEach(function (l) { l.classList.add("is-on"); l.setAttribute("aria-current", "true"); });
       if (a) {
-        a.classList.add("is-on"); a.setAttribute("aria-current", "true");
         var ul = toc.querySelector("ul");
         if (ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: a.parentNode.offsetLeft - 24, behavior: calm ? "auto" : "smooth" });
       }
@@ -438,6 +442,27 @@
     window.addEventListener("scroll", function () { if (!bt) { bt = true; requestAnimationFrame(paint); } }, { passive: true });
     window.addEventListener("resize", paint);
     paint();
+  }
+  // Tarifs : lignes et cartes qui apparaissent une à une, progression de lecture dans le sommaire
+  if (document.body.classList.contains("t-tarifs")) {
+    if (!calm && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("js-stg");
+      var ioT = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-seen"); ioT.unobserve(e.target); } });
+      }, { rootMargin: "0px 0px -10% 0px", threshold: .15 });
+      main.querySelectorAll(".tc-rows, .tc-dots, .tknow").forEach(function (g) {
+        [].slice.call(g.children).forEach(function (c, k) { c.style.setProperty("--i", k); });
+        g.classList.add("stg"); ioT.observe(g);
+      });
+    }
+    var toc3 = document.querySelector(".itoc"), tt = false;
+    function prog() {
+      tt = false;
+      var d = document.documentElement, mx = d.scrollHeight - window.innerHeight;
+      if (toc3) toc3.style.setProperty("--p", mx > 0 ? (window.scrollY / mx).toFixed(4) : 0);
+    }
+    window.addEventListener("scroll", function () { if (!tt) { tt = true; requestAnimationFrame(prog); } }, { passive: true });
+    prog();
   }
   // Les 7 étapes s'allument l'une après l'autre
   var st = main.querySelector(".isteps");

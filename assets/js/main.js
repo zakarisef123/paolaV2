@@ -303,43 +303,11 @@
   lists.forEach(function (l) { io.observe(l); });
 })();
 
-/* Page TCC-I : interactions (étoiles, lueur, compteurs, parcours animé, étapes, barre de lecture) */
+/* Page TCC-I : interactions sobres (compteurs, parcours animé, étapes) */
 (function () {
   if (!document.body.classList.contains("t-insomnie")) return;
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var main = document.querySelector("main") || document;
-  // Étoiles du héro
-  var hero = main.querySelector(".ihero");
-  if (hero && !calm) {
-    var sky = document.createElement("div"); sky.className = "istars"; sky.setAttribute("aria-hidden", "true");
-    for (var i = 0; i < 38; i++) {
-      var s = document.createElement("i");
-      s.style.left = (Math.random() * 100).toFixed(1) + "%"; s.style.top = (Math.random() * 100).toFixed(1) + "%";
-      s.style.animationDelay = (Math.random() * 3.5).toFixed(2) + "s"; s.style.animationDuration = (2.5 + Math.random() * 3).toFixed(2) + "s";
-      if (Math.random() < .3) { s.style.width = s.style.height = "3px"; }
-      sky.appendChild(s);
-    }
-    hero.appendChild(sky);
-    // Légère inclinaison de la photo selon la souris
-    var ph = hero.querySelector(".ihero-photo img");
-    if (ph && window.matchMedia("(hover: hover)").matches) {
-      hero.addEventListener("mousemove", function (e) {
-        var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        ph.style.transform = "perspective(1000px) rotateY(" + (x * 6).toFixed(2) + "deg) rotateX(" + (-y * 6).toFixed(2) + "deg)";
-      });
-      hero.addEventListener("mouseleave", function () { ph.style.transform = ""; });
-    }
-  }
-  // Lueur qui suit la souris sur les cartes
-  if (window.matchMedia("(hover: hover)").matches) {
-    main.querySelectorAll(".itiles li, .istat, .ifor li, .iinfo, .iprice-card, .isteps li, .iorgs li, .irts, .ipanel").forEach(function (c) {
-      c.classList.add("glow-me");
-      c.addEventListener("mousemove", function (e) {
-        var r = c.getBoundingClientRect();
-        c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
-      });
-    });
-  }
   // Compteurs (241 études, 30 000 adultes)
   function countUp(el) {
     var m = el.textContent.match(/^(\D*)(\d+(?:[\s  ]\d{3})*)(.*)$/);
@@ -393,14 +361,4 @@
     }, { threshold: .3 });
     ioS.observe(st);
   }
-  // Barre de lecture
-  var bar = document.createElement("div"); bar.className = "iprogress"; bar.setAttribute("aria-hidden", "true");
-  document.body.appendChild(bar);
-  var ticking = false;
-  function upd() {
-    var h = document.documentElement.scrollHeight - innerHeight;
-    bar.style.setProperty("--p", h > 0 ? Math.min(1, scrollY / h).toFixed(4) : 0); ticking = false;
-  }
-  addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
-  upd();
 })();

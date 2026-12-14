@@ -1795,3 +1795,57 @@ body.t-barkley main .lieu-card { border-radius: 20px !important; border: 0 !impo
 @media (prefers-reduced-motion: reduce) {
   body.t-barkley main .lieu-card, body.t-barkley main .lieu-card:hover { translate: none; transition: none !important; }
 }
+
+/* ==========================================================================
+   Page Tarifs (maquette Drive) — une carte par accompagnement,
+   aux couleurs de chaque univers du site
+   ========================================================================== */
+body.t-tarifs main .tsec { background: #fff; padding-top: clamp(48px, 6vw, 80px); }
+body.t-tarifs main .tgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 34px); align-items: stretch; }
+body.t-tarifs main .tcard { --c: var(--e-blue); --c-ink: var(--e-deep); --c-l: var(--e-tint); --g: linear-gradient(135deg, var(--c-ink), var(--c));
+  display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #F6F9FB; box-shadow: 0 18px 44px -26px rgba(17, 71, 116, .35);
+  scroll-margin-top: 110px; transition: translate .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease; }
+body.t-tarifs main .tc-homeo { --c: #38A79F; --c-ink: #1F7F77; --c-l: #DDF2F0; }
+body.t-tarifs main .tc-urg { --c: #D9572B; --c-ink: #B8431C; --c-l: #FCEDE6; }
+body.t-tarifs main .tc-parent { --c: #2C6CB5; --c-ink: #123A6B; --c-l: #E1EAF5; }
+body.t-tarifs main .tc-insom { --c: #5E4FA2; --c-ink: #3D3188; --c-l: #E8E4F7; }
+body.t-tarifs main .tc-head { position: relative; padding: clamp(24px, 2.6vw, 32px) clamp(24px, 2.8vw, 34px); background: var(--g); color: #fff; overflow: hidden; }
+body.t-tarifs main .tc-head::after { content: ""; position: absolute; right: -60px; top: -70px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .18), rgba(255, 255, 255, 0)); pointer-events: none; }
+body.t-tarifs main .tc-head h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 6px; color: #fff; font-size: clamp(1.4rem, 2.1vw, 1.7rem); font-weight: 700; letter-spacing: -.01em; }
+body.t-tarifs main .tc-head h2 svg { flex: 0 0 auto; width: 30px; height: 30px; }
+body.t-tarifs main .tc-head p { position: relative; margin: 0; color: rgba(255, 255, 255, .9); font-size: .95rem; line-height: 1.5; }
+body.t-tarifs main .tc-body { flex: 1; display: flex; flex-direction: column; padding: clamp(16px, 2vw, 22px) clamp(24px, 2.8vw, 34px) clamp(24px, 2.8vw, 32px); }
+body.t-tarifs main .tc-rows { margin: 0; }
+body.t-tarifs main .tc-rows > div { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; padding: 18px 0; border-bottom: 1px dashed var(--e-line); }
+body.t-tarifs main .tc-rows dt { margin: 0; font-size: 1.04rem; font-weight: 500; color: var(--e-deep); line-height: 1.35; }
+body.t-tarifs main .tc-rows dt small { display: block; margin-top: 4px; font-size: .86rem; font-weight: 400; color: var(--e-soft); }
+body.t-tarifs main .tc-rows dd { margin: 0; flex: 0 0 auto; text-align: right; font: 700 clamp(1.35rem, 2vw, 1.6rem)/1.1 var(--e-serif); color: var(--c); white-space: nowrap; }
+body.t-tarifs main .tc-rows dd small { display: block; margin-top: 4px; font: 400 .84rem var(--e-sans); color: var(--e-soft); }
+body.t-tarifs main .tc-sub { margin: 18px 0 8px; font-weight: 700; color: var(--e-deep); }
+body.t-tarifs main .tc-dots { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+body.t-tarifs main .tc-sub + .tc-dots { margin-top: 0; }
+body.t-tarifs main .tc-dots li { position: relative; padding-left: 24px; color: var(--e-ink); line-height: 1.6; }
+body.t-tarifs main .tc-dots li::before { content: ""; position: absolute; left: 3px; top: .62em; width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px var(--c-l); }
+body.t-tarifs main .tc-dots strong { color: var(--e-deep); }
+body.t-tarifs main .tc-note { margin: auto 0 0; padding: 14px 18px; border-radius: 14px; background: var(--c-l); color: var(--e-ink); font-size: .92rem; line-height: 1.55; }
+body.t-tarifs main .tc-rows + .tc-note { margin-top: 22px; }
+body.t-tarifs main .tc-rows:has(+ .tc-note) { margin-bottom: 22px; }
+/* Bon à savoir */
+body.t-tarifs main .tsec-know { background: var(--e-cream); }
+body.t-tarifs main .tknow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 22px); }
+body.t-tarifs main .tk { padding: 26px 24px; border-radius: 20px; background: #fff; box-shadow: 0 14px 34px -24px rgba(17, 71, 116, .35); transition: translate .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease; }
+body.t-tarifs main .tk-ic { display: grid; place-items: center; width: 50px; height: 50px; margin-bottom: 16px; border-radius: 14px; background: var(--e-tint); color: var(--e-blue); }
+body.t-tarifs main .tk-ic svg { width: 24px; height: 24px; }
+body.t-tarifs main .tk h3 { margin: 0 0 8px; font-size: 1.12rem; font-weight: 700; color: var(--e-deep); }
+body.t-tarifs main .tk p { margin: 0; color: var(--e-soft); font-size: .95rem; line-height: 1.6; }
+body.t-tarifs main .tk-cta { margin-top: clamp(30px, 4vw, 44px); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body.t-tarifs main .tcard:hover { translate: 0 -6px; box-shadow: 0 28px 56px -26px rgba(17, 71, 116, .42); }
+  body.t-tarifs main .tk:hover { translate: 0 -4px; box-shadow: 0 20px 40px -22px rgba(17, 71, 116, .4); }
+}
+@media (max-width: 1000px) { body.t-tarifs main .tknow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 820px) { body.t-tarifs main .tgrid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) {
+  body.t-tarifs main .tknow { grid-template-columns: 1fr; }
+  body.t-tarifs main .tc-rows > div { gap: 12px; }
+}

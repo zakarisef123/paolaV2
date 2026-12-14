@@ -643,11 +643,11 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: 700; }
 @media (max-width: 620px) { .gcabs-cards { grid-template-columns: 1fr; } }
 
 /* Ruban défilant sous le héro : bleu profond, pastilles avec icône couleur du service */
-.emarquee { background: var(--e-deep) !important; border: 0; padding: 16px 0; }
+.emarquee { background: var(--e-tint) !important; border-block: 1px solid var(--e-line); padding: 14px 0; }
 .emarquee-track { gap: 14px; animation-duration: 60s; }
 .emarquee:hover .emarquee-track { animation-play-state: paused; }
-.emarquee .mq-item { display: inline-flex; align-items: center; gap: 10px; padding: 7px 18px 7px 7px; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14);
-  font-family: var(--e-sans); font-style: normal; font-weight: 600; font-size: .95rem; color: #fff; white-space: nowrap; }
-.mq-item b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--acc-2, #fff); color: var(--e-deep); }
+.emarquee .mq-item { display: inline-flex; align-items: center; gap: 10px; padding: 7px 18px 7px 7px; border-radius: 999px; background: #fff; border: 1px solid var(--e-line); box-shadow: 0 4px 12px rgba(16, 66, 109, .06);
+  font-family: var(--e-sans); font-style: normal; font-weight: 600; font-size: .95rem; color: var(--e-deep); white-space: nowrap; }
+.mq-item b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--acc-ink, var(--e-blue)); color: #fff; }
 .mq-item b svg { width: 16px; height: 16px; }
-.mq-item:not([class*="ec-"]) b { background: #fff; }
+.mq-item:not([class*="ec-"]) b { background: var(--e-tint); }

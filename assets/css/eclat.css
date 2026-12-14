@@ -5,10 +5,6 @@
    ========================================================================== */
 
 /* ---------- Polices auto-hébergées (licence SIL OFL) ---------- */
-@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces-latin-500-normal.woff2") format("woff2"); font-weight: 500 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces-latin-500-italic.woff2") format("woff2"); font-weight: 500 700; font-style: italic; font-display: swap; }
 @font-face { font-family: "Work Sans"; src: url("../fonts/work-sans-latin-400-normal.woff2") format("woff2"); font-weight: 300 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Work Sans"; src: url("../fonts/work-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Work Sans"; src: url("../fonts/work-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600 900; font-style: normal; font-display: swap; }
@@ -25,7 +21,7 @@
   --e-soft: #6b6f73;
   --e-line: rgba(17, 71, 116, .14);
   --e-shadow: 0 20px 50px -20px rgba(17, 71, 116, .25);
-  --e-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --e-serif: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --e-sans: "Work Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
   /* On réaligne les variables du thème d'origine sur la palette Éclat */
@@ -467,7 +463,7 @@ body[class*="u-"] .main-nav > ul > li.is-current > .nav-toggle-sub::before { bac
 .itri-card { position: relative; padding: clamp(22px, 3vw, 36px); border-radius: 24px; background: #fff; border: 1px solid #E6E1F5; box-shadow: 0 18px 44px rgba(76, 61, 140, .10); overflow: hidden; }
 .itri-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--acc, #6D5EAF), var(--acc-2, #A699DD)); }
 .itri-form fieldset { border: 0; margin: 0 0 1.4rem; padding: 0 0 1.2rem; border-bottom: 1px solid #EEEAF8; }
-.itri-form legend { padding: 0; margin-bottom: .9rem; font-family: "Fraunces", Georgia, serif; font-size: 1.25rem; color: var(--acc-ink, #5E4FA2); }
+.itri-form legend { padding: 0; margin-bottom: .9rem; font-family: var(--e-serif); font-weight: 700; font-size: 1.25rem; color: var(--acc-ink, #5E4FA2); }
 .itri-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .itri-field { display: block; margin-bottom: 14px; font-size: .92rem; font-weight: 600; color: #333; }
 .itri-field small, .itri-label small { font-weight: 400; color: #777; }
@@ -607,3 +603,9 @@ html body .bg-ink .checklist li::after, html body .card.ink .checklist li::after
   .hc:hover { translate: 0 -10px; box-shadow: 0 30px 60px color-mix(in srgb, var(--acc-ink) 22%, transparent), 0 8px 18px rgba(16, 66, 109, .08); }
 }
 @media (prefers-reduced-motion: reduce) { .hc { transition: box-shadow .3s ease; } .hc:hover { translate: none; } }
+
+/* Titres en Lato (police des titres Homeomed) : gras, sans italique dans les titres */
+h1, h2, h3, h4, .phero h1 { font-weight: 700; letter-spacing: -.01em; }
+h1 em, h2 em, h3 em { font-style: normal; font-weight: 700; }
+.hh-tag-name { font-weight: 700; letter-spacing: -.01em; }
+.ehero-badge-num { font-weight: 700; }

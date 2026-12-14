@@ -600,3 +600,10 @@ html body .bg-ink .checklist li::after, html body .card.ink .checklist li::after
   .js-ticks .checklist li:nth-child(5)::before { transition-delay: .48s; } .js-ticks .checklist li:nth-child(5)::after { transition-delay: .73s; }
   .js-ticks .checklist li:nth-child(n+6)::before { transition-delay: .6s; } .js-ticks .checklist li:nth-child(n+6)::after { transition-delay: .85s; }
 }
+
+/* Cartes de l'accueil : la carte se soulève au survol (ombre teintée de la couleur du service) */
+.hc { translate: 0 0; transition: translate .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease; }
+@media (hover: hover) {
+  .hc:hover { translate: 0 -10px; box-shadow: 0 30px 60px color-mix(in srgb, var(--acc-ink) 22%, transparent), 0 8px 18px rgba(16, 66, 109, .08); }
+}
+@media (prefers-reduced-motion: reduce) { .hc { transition: box-shadow .3s ease; } .hc:hover { translate: none; } }

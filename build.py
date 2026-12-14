@@ -1496,12 +1496,33 @@ def gcabinets(root, en=False):
 </section>"""
 
 
+# Accueil : ruban défilant sous le héro — pastilles avec icône couleur du service
+MARQUEE = [
+    ("shield", "homeo", "Homéopathe diplômée fédérale", "Swiss federally certified homeopath"),
+    ("users", "parent", "Coaching parental · méthode Barkley®", "Parent coaching · Barkley® method"),
+    ("moon", "insomnie", "Thérapeute TCC-i certifiée", "Certified CBT-I therapist"),
+    ("google", "", "4,9 ★ sur Google", "4.9 ★ on Google"),
+    ("child", "homeo", "Du nourrisson à l’adulte", "From newborns to adults"),
+    ("heart", "parent", "TDAH / TOP : des outils concrets", "ADHD / ODD: practical tools"),
+    ("leaf", "homeo", "Reconnue par les assurances complémentaires", "Recognised by supplementary insurers"),
+    ("pin", "", "Pully/Lausanne & Fribourg", "Pully/Lausanne & Fribourg"),
+    ("video", "insomnie", "Aussi en visio", "Also by video call"),
+]
+
+
+def marquee(en=False):
+    items = "".join(f'<span class="mq-item{(" ec-" + c) if c else ""}"><b>{icon(ic)}</b>{e if en else fr}</span>' for ic, c, fr, e in MARQUEE)
+    return (f'<div class="emarquee" aria-hidden="true">\n  <div class="emarquee-track">\n    {items}\n    {items}\n  </div>\n</div>')
+
+
 def expand(body, root):
     """Remplace les gabarits {{...}} présents dans les pages."""
     def repl(m):
         key = m.group(1).strip()
         if key == "root":
             return root
+        if key in ("marquee", "marquee-en"):
+            return marquee(en=key.endswith("-en"))
         if key in ("gcabinets", "gcabinets-en"):
             return gcabinets(root, en=key.endswith("-en"))
         if key in ("hhead-slides", "hhead-slides-en"):

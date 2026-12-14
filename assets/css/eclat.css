@@ -1776,3 +1776,11 @@ body.t-barkley main .bpanel-dark > .bpanel-band { color: #fff; }
 body.t-barkley main .bband .bfig-icon { color: #fff; }
 body.t-barkley main .bband .bfig-icon svg { stroke: currentColor; }
 body.t-barkley main .bfig .bfig-icon { display: grid; margin: 0 auto 14px; letter-spacing: 0; }
+/* Parcours : la ligne passe derrière les ronds et s'arrête au bord de la carte bonus */
+body.t-barkley main .bjourney::before, body.t-barkley main .bjourney::after { z-index: 0; }
+body.t-barkley main .bjourney li { z-index: 1; }
+body.t-barkley main .bjourney li.is-bonus { z-index: 2; }
+body.t-barkley main .bsessions ol::before, body.t-barkley main .bsessions ol::after { z-index: 0; }
+body.t-barkley main .bsessions li { z-index: 1; }
+/* Héro sans bandeau défilant : seulement la courbe de transition */
+body.t-barkley main .btrust { margin-top: clamp(44px, 5vw, 70px); padding: 0 0 30px; }

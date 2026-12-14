@@ -115,6 +115,8 @@ _P = {
     "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
     "legs": '<path d="M9 3v7l-2 11M15 3v7l2 11"/>',
     "tv": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/><path d="M8 3l4 3 4-3"/>',
+    "vial": '<path d="M9 2.5h6M10 2.5v3.2L7.2 9.6A3 3 0 0 0 6.6 11.4V19a2.5 2.5 0 0 0 2.5 2.5h5.8A2.5 2.5 0 0 0 17.4 19v-7.6a3 3 0 0 0-.6-1.8L14 5.7V2.5"/><circle cx="10.5" cy="15" r="1"/><circle cx="13.6" cy="17.4" r="1"/><circle cx="13.2" cy="13" r=".9"/>',
+    "repeat": '<path d="M4 11V9.5A3.5 3.5 0 0 1 7.5 6H19M16 3l3 3-3 3"/><path d="M20 13v1.5a3.5 3.5 0 0 1-3.5 3.5H5M8 21l-3-3 3-3"/>',
     "bulb": '<path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1v.1h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/>',
     "rules": '<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9.5 3h5v3h-5zM8.5 11h7M8.5 14.5h7M8.5 18h4"/>',
     "family": '<circle cx="8.5" cy="5.5" r="2.5"/><path d="M4 21v-5a4.5 4.5 0 0 1 9 0v5"/><circle cx="17" cy="10.5" r="2"/><path d="M14 21v-3a3 3 0 0 1 6 0v3"/>',
@@ -170,6 +172,7 @@ PAGE_THEMES = {
     "accompagnement-parental/allaitement/": "allaitement",
     "insomnie-tcc-i/": "insomnie",
     "accompagnement-parental/": "barkley",
+    "tarifs-remboursements/": "tarifs",
 }
 # Tuiles et cartes (accueil, page pivot) : même univers que la page de destination
 CARD_THEMES = {**PAGE_THEMES, "homeopathie/#complementaires": "autres"}
@@ -1166,7 +1169,7 @@ def location_schema(loc):
         "logo": SITE_URL + "assets/img/logo.png",
         "telephone": "+41215661815",
         "email": EMAIL,
-        "priceRange": "CHF 90 – 230",
+        "priceRange": "CHF 100 – 230",
         "medicalSpecialty": "Homeopathic",
         "currenciesAccepted": "CHF",
         "paymentAccepted": "Espèces, TWINT",

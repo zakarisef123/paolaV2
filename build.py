@@ -115,6 +115,16 @@ _P = {
     "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
     "legs": '<path d="M9 3v7l-2 11M15 3v7l2 11"/>',
     "tv": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/><path d="M8 3l4 3 4-3"/>',
+    "bulb": '<path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1v.1h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/>',
+    "rules": '<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9.5 3h5v3h-5zM8.5 11h7M8.5 14.5h7M8.5 18h4"/>',
+    "family": '<circle cx="8.5" cy="5.5" r="2.5"/><path d="M4 21v-5a4.5 4.5 0 0 1 9 0v5"/><circle cx="17" cy="10.5" r="2"/><path d="M14 21v-3a3 3 0 0 1 6 0v3"/>',
+    "thumb": '<path d="M7 11v9H3.5v-9z"/><path d="M7 11l3.6-6.6a1.8 1.8 0 0 1 3.3 1.3L13 10h5.6a2 2 0 0 1 2 2.4l-1.4 6.1a2 2 0 0 1-2 1.5H7"/>',
+    "chat": '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/>',
+    "starboard": '<rect x="3" y="3.5" width="18" height="17" rx="2.5"/><path d="M12 7.3l1.4 2.8 3.1.4-2.3 2.1.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.1 3.1-.4z"/>',
+    "storm": '<path d="M7 16.5a4 4 0 0 1-.6-8 5.5 5.5 0 0 1 10.7 1.5 3.3 3.3 0 0 1-.1 6.5"/><path d="M12.5 12.5l-2.5 4h3.5l-2.5 4.5"/>',
+    "compass": '<circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/>',
+    "home": '<path d="M3.5 11L12 4l8.5 7"/><path d="M5.8 9.3V20h12.4V9.3"/><path d="M10 20v-5h4v5"/>',
+    "toolbox": '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8.5 8V6a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 6v2M3 13h18M10 12v2.5h4V12"/>',
 }
 _SOLID = {
     "arrow-up": '<path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',

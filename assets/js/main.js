@@ -331,30 +331,70 @@
     }, { threshold: .6 });
     nums.forEach(function (n) { if (/\d/.test(n.textContent)) ioN.observe(n); });
   }
-  // Parcours : l'étape active avance toute seule, la ligne se remplit ; survol/clic pour choisir
+  // Parcours : survol / focus met une étape en avant (la première l'est par défaut)
   var jr = main.querySelector(".ijourney");
   if (jr) {
-    var items = [].slice.call(jr.children), cur = -1, timer = null, seen = false;
-    function setOn(i) {
-      cur = i;
-      items.forEach(function (li, k) { li.classList.toggle("is-on", k === i); });
-      jr.style.setProperty("--jp", (items.length > 1 ? i / (items.length - 1) * 100 : 100) + "%");
-    }
-    function play() { clearInterval(timer); if (!calm) timer = setInterval(function () { setOn((cur + 1) % items.length); }, 3200); }
+    var items = [].slice.call(jr.children);
+    function setOn(i) { items.forEach(function (li, k) { li.classList.toggle("is-on", k === i); }); }
     items.forEach(function (li, k) {
-      li.setAttribute("tabindex", "0");
-      li.addEventListener("mouseenter", function () { clearInterval(timer); setOn(k); });
-      li.addEventListener("focus", function () { clearInterval(timer); setOn(k); });
-      li.addEventListener("click", function () { clearInterval(timer); setOn(k); });
+      li.addEventListener("mouseenter", function () { setOn(k); });
     });
-    jr.addEventListener("mouseleave", play);
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting) { if (!seen) { seen = true; setOn(0); } play(); } else clearInterval(timer);
-        });
-      }, { threshold: .35 }).observe(jr);
-    } else setOn(0);
+    jr.addEventListener("mouseleave", function () { setOn(0); });
+    setOn(0);
+  }
+  // Sommaire collant : la section en cours est soulignée
+  var toc = document.querySelector(".itoc");
+  if (toc) {
+    var links = [].slice.call(toc.querySelectorAll("a")), secs = [];
+    links.forEach(function (a) { var t = document.getElementById(a.getAttribute("href").slice(1)); if (t) secs.push([t, a]); });
+    var curA = null, ticking = false;
+    function mark() {
+      ticking = false;
+      var line = window.innerHeight * .35, pick = null;
+      secs.forEach(function (sa) { if (sa[0].getBoundingClientRect().top <= line) pick = sa; });
+      if (pick && pick[0].getBoundingClientRect().bottom < 0) pick = null;
+      var a = pick ? pick[1] : null;
+      if (a === curA) return;
+      if (curA) { curA.classList.remove("is-on"); curA.removeAttribute("aria-current"); }
+      curA = a;
+      if (a) {
+        a.classList.add("is-on"); a.setAttribute("aria-current", "true");
+        var ul = toc.querySelector("ul");
+        if (ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: a.parentNode.offsetLeft - 24, behavior: calm ? "auto" : "smooth" });
+      }
+    }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(mark); } }, { passive: true });
+    window.addEventListener("resize", mark);
+    mark();
+  }
+  // Formulaire d'appel en 2 étapes
+  var tf = main.querySelector("form[data-tri-form]");
+  if (tf && tf.querySelector("[data-step]")) {
+    var en = (tf.querySelector("[name=langue]") || {}).value === "EN";
+    var steps = [].slice.call(tf.querySelectorAll("[data-step]"));
+    var lab = en ? [["Step 1 of 2", "Your details", "30 seconds"], ["Step 2 of 2", "Your sleep", "about 2 minutes"]]
+                 : [["Étape 1 sur 2", "Vos coordonnées", "30 secondes"], ["Étape 2 sur 2", "Votre sommeil", "environ 2 minutes"]];
+    function go(n, focus) {
+      steps.forEach(function (s) { s.hidden = +s.getAttribute("data-step") !== n; });
+      tf.setAttribute("data-on", n);
+      tf.querySelector("[data-step-n]").textContent = lab[n - 1][0];
+      tf.querySelector("[data-step-t]").textContent = lab[n - 1][1];
+      tf.querySelector("[data-step-d]").textContent = lab[n - 1][2];
+      if (focus) {
+        var card = tf.closest(".itri-card") || tf, r = card.getBoundingClientRect();
+        if (r.top < 0) window.scrollTo({ top: r.top + window.scrollY - 110, behavior: calm ? "auto" : "smooth" });
+        var f = steps[n - 1].querySelector("input:not([type=hidden]), textarea, button");
+        if (f) f.focus({ preventScroll: true });
+      }
+    }
+    tf.classList.add("is-stepped");
+    tf.querySelector("[data-next]").addEventListener("click", function () {
+      var bad = [].slice.call(steps[0].querySelectorAll("input, textarea, select")).filter(function (i) { return !i.checkValidity(); });
+      if (bad.length) { bad[0].reportValidity(); return; }
+      go(2, true);
+    });
+    tf.querySelector("[data-back]").addEventListener("click", function () { go(1, true); });
+    go(1, false);
   }
   // Les 7 étapes s'allument l'une après l'autre
   var st = main.querySelector(".isteps");

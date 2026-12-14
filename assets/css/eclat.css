@@ -1095,3 +1095,4 @@ body.t-insomnie main .hand-quote { font-family: "Fraunces", Georgia, serif; font
   body.t-insomnie main .handwritten { font-size: 1rem; }
   body.t-insomnie main .hand-quote { font-size: 1.35rem; }
 }
+body.t-insomnie main .sig-emblem { display: none; }

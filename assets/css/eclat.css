@@ -1787,3 +1787,13 @@ body.t-barkley main .btrust { margin-top: clamp(44px, 5vw, 70px); padding: 0 0 3
 
 /* Contact : même composant que les autres pages */
 body.t-barkley main .contact-item h3 { color: var(--muted); font-weight: 600; letter-spacing: .12em; }
+
+/* Cabinets : même encart que la TCC-I, en bleu parental */
+body.t-barkley main .lieux { background: var(--bk-s) !important; }
+body.t-barkley main .lieu-card { border-radius: 20px !important; border: 0 !important; box-shadow: var(--soft); translate: 0 0; transition: translate .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease !important; }
+@media (hover: hover) {
+  body.t-barkley main .lieu-card:hover { translate: 0 -6px; box-shadow: 0 26px 50px rgba(18, 58, 107, .16); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.t-barkley main .lieu-card, body.t-barkley main .lieu-card:hover { translate: none; transition: none !important; }
+}

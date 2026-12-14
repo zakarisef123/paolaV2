@@ -302,3 +302,105 @@
   }, { rootMargin: "0px 0px -10% 0px" });
   lists.forEach(function (l) { io.observe(l); });
 })();
+
+/* Page TCC-I : interactions (étoiles, lueur, compteurs, parcours animé, étapes, barre de lecture) */
+(function () {
+  if (!document.body.classList.contains("t-insomnie")) return;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var main = document.querySelector("main") || document;
+  // Étoiles du héro
+  var hero = main.querySelector(".ihero");
+  if (hero && !calm) {
+    var sky = document.createElement("div"); sky.className = "istars"; sky.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 38; i++) {
+      var s = document.createElement("i");
+      s.style.left = (Math.random() * 100).toFixed(1) + "%"; s.style.top = (Math.random() * 100).toFixed(1) + "%";
+      s.style.animationDelay = (Math.random() * 3.5).toFixed(2) + "s"; s.style.animationDuration = (2.5 + Math.random() * 3).toFixed(2) + "s";
+      if (Math.random() < .3) { s.style.width = s.style.height = "3px"; }
+      sky.appendChild(s);
+    }
+    hero.appendChild(sky);
+    // Légère inclinaison de la photo selon la souris
+    var ph = hero.querySelector(".ihero-photo img");
+    if (ph && window.matchMedia("(hover: hover)").matches) {
+      hero.addEventListener("mousemove", function (e) {
+        var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        ph.style.transform = "perspective(1000px) rotateY(" + (x * 6).toFixed(2) + "deg) rotateX(" + (-y * 6).toFixed(2) + "deg)";
+      });
+      hero.addEventListener("mouseleave", function () { ph.style.transform = ""; });
+    }
+  }
+  // Lueur qui suit la souris sur les cartes
+  if (window.matchMedia("(hover: hover)").matches) {
+    main.querySelectorAll(".itiles li, .istat, .ifor li, .iinfo, .iprice-card, .isteps li, .iorgs li, .irts, .ipanel").forEach(function (c) {
+      c.classList.add("glow-me");
+      c.addEventListener("mousemove", function (e) {
+        var r = c.getBoundingClientRect();
+        c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+    });
+  }
+  // Compteurs (241 études, 30 000 adultes)
+  function countUp(el) {
+    var m = el.textContent.match(/^(\D*)(\d+(?:[\s  ]\d{3})*)(.*)$/);
+    if (!m) return;
+    var n = parseInt(m[2].replace(/\D/g, ""), 10), t0 = null;
+    function fmt(v) { return v >= 1000 ? v.toLocaleString("fr-CH").replace(/[’']/g, " ") : String(v); }
+    function step(ts) {
+      t0 = t0 || ts; var p = Math.min(1, (ts - t0) / 1600), v = Math.round(n * (1 - Math.pow(1 - p, 3)));
+      el.textContent = m[1] + fmt(v) + m[3]; if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var nums = main.querySelectorAll(".istat strong, .istat em");
+  if (nums.length && !calm && "IntersectionObserver" in window) {
+    var ioN = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); ioN.unobserve(e.target); } });
+    }, { threshold: .6 });
+    nums.forEach(function (n) { if (/\d/.test(n.textContent)) ioN.observe(n); });
+  }
+  // Parcours : l'étape active avance toute seule, la ligne se remplit ; survol/clic pour choisir
+  var jr = main.querySelector(".ijourney");
+  if (jr) {
+    var items = [].slice.call(jr.children), cur = -1, timer = null, seen = false;
+    function setOn(i) {
+      cur = i;
+      items.forEach(function (li, k) { li.classList.toggle("is-on", k === i); });
+      jr.style.setProperty("--jp", (items.length > 1 ? i / (items.length - 1) * 100 : 100) + "%");
+    }
+    function play() { clearInterval(timer); if (!calm) timer = setInterval(function () { setOn((cur + 1) % items.length); }, 3200); }
+    items.forEach(function (li, k) {
+      li.setAttribute("tabindex", "0");
+      li.addEventListener("mouseenter", function () { clearInterval(timer); setOn(k); });
+      li.addEventListener("focus", function () { clearInterval(timer); setOn(k); });
+      li.addEventListener("click", function () { clearInterval(timer); setOn(k); });
+    });
+    jr.addEventListener("mouseleave", play);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { if (!seen) { seen = true; setOn(0); } play(); } else clearInterval(timer);
+        });
+      }, { threshold: .35 }).observe(jr);
+    } else setOn(0);
+  }
+  // Les 7 étapes s'allument l'une après l'autre
+  var st = main.querySelector(".isteps");
+  if (st && !calm && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js-steps");
+    var ioS = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { st.classList.add("is-lit"); ioS.disconnect(); } });
+    }, { threshold: .3 });
+    ioS.observe(st);
+  }
+  // Barre de lecture
+  var bar = document.createElement("div"); bar.className = "iprogress"; bar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bar);
+  var ticking = false;
+  function upd() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.setProperty("--p", h > 0 ? Math.min(1, scrollY / h).toFixed(4) : 0); ticking = false;
+  }
+  addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+})();

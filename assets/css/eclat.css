@@ -709,3 +709,252 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: 700; }
 .urg .urg-call svg { display: block; }
 .urg .urg-note strong { color: var(--u-ink); }
 .urg-cta .urg-link, .urg-cta .urg-phone { align-self: center; }
+
+/* ==========================================================================
+   INSOMNIE – TCC-I : « de la nuit au réveil » — tout en violet
+   Haut de page nuit étoilée → sections qui s'éclaircissent → cartes de verre.
+   ========================================================================== */
+body.t-insomnie main {
+  --n-0: #1C1647; --n-1: #2A2163; --n-2: #3D3188; --v: #5E4FA2; --v-2: #7B6CC4; --v-3: #A99DE0; --v-l: #DCD5F5; --v-s: #F5F3FC;
+  --glow: 0 30px 70px rgba(42, 33, 99, .18); --soft: 0 14px 34px rgba(61, 49, 136, .09);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+body.t-insomnie main :is(h1, h2, h3) { font-weight: 700; letter-spacing: -.01em; }
+body.t-insomnie main .section h2, body.t-insomnie main .section-head h2 { font-weight: 700; color: var(--n-1); }
+body.t-insomnie main .ikicker, body.t-insomnie main .eyebrow { color: var(--v-2) !important; }
+body.t-insomnie main .btn { border-radius: 999px; text-transform: none; letter-spacing: 0; font-weight: 700; font-size: 1rem; transition: transform .3s var(--ease), box-shadow .3s var(--ease), background .3s; }
+body.t-insomnie main .btn:hover { transform: translateY(-2px); }
+body.t-insomnie main .btn-primary { background: linear-gradient(135deg, var(--v) 0%, var(--v-2) 100%) !important; border: 0 !important; color: #fff !important; box-shadow: 0 12px 26px rgba(94, 79, 162, .35); }
+body.t-insomnie main .btn-primary:hover { box-shadow: 0 18px 36px rgba(94, 79, 162, .45); }
+body.t-insomnie main .btn svg { display: inline-block; width: 18px; height: 18px; }
+body.t-insomnie main :is(.ihero-card, .ihero-photo, .ihero-photo img, .ipanel, .istat, .itiles li, .inote, .iinfo, .iprice-card, .faq details) { border-radius: 24px !important; }
+body.t-insomnie main .reveal { transition-duration: .9s !important; transition-timing-function: var(--ease) !important; }
+
+/* ---------- Héro : nuit étoilée ---------- */
+body.t-insomnie main .ihero { position: relative; overflow: hidden; isolation: isolate; color: #fff; padding: clamp(40px, 6vw, 90px) 0 clamp(40px, 5vw, 70px);
+  background:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(255,255,255,.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 68%, rgba(255,255,255,.7) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 46% 14%, rgba(255,255,255,.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 58% 82%, rgba(255,255,255,.6) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 74% 30%, rgba(255,255,255,.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 60%, rgba(255,255,255,.7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 86%, rgba(255,255,255,.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 38% 40%, rgba(255,255,255,.5) 50%, transparent 51%),
+    radial-gradient(ellipse 60% 70% at 85% 20%, rgba(169, 157, 224, .35) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 10% 100%, rgba(123, 108, 196, .35) 0%, transparent 60%),
+    linear-gradient(165deg, var(--n-0) 0%, var(--n-1) 45%, var(--n-2) 100%); }
+body.t-insomnie main .ihero::after { content: ""; position: absolute; z-index: -1; right: 6%; top: 8%; width: 90px; height: 90px; border-radius: 50%; box-shadow: -22px 12px 0 0 rgba(255, 244, 214, .9); opacity: .55; animation: iMoon 8s ease-in-out infinite; }
+@keyframes iMoon { 50% { transform: translateY(-8px); } }
+body.t-insomnie main .ihero-card { background: transparent; border: 0; box-shadow: none; padding: 0; }
+body.t-insomnie main .ihero-card h1 { color: #fff; font-weight: 800; font-size: clamp(2.3rem, 4.4vw, 3.6rem); }
+body.t-insomnie main .ihero-card h1 em { font-style: normal; background: linear-gradient(90deg, #CFC6F7, #fff 70%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+body.t-insomnie main .ihero-card p { color: rgba(255, 255, 255, .82); }
+body.t-insomnie main .ihero-card p strong { color: #fff; }
+body.t-insomnie main .ihero-card .eyebrow { color: var(--v-3) !important; }
+body.t-insomnie main .ihero .breadcrumbs, body.t-insomnie main .ihero .breadcrumbs a { color: rgba(255, 255, 255, .6); }
+body.t-insomnie main .ihero .btn-primary { background: #fff !important; color: var(--n-1) !important; box-shadow: 0 14px 34px rgba(0, 0, 0, .25); }
+body.t-insomnie main .ihero .btn-outline-blue { background: rgba(255, 255, 255, .06); color: #fff !important; border-color: rgba(255, 255, 255, .45) !important; backdrop-filter: blur(6px); }
+body.t-insomnie main .ihero .btn-outline-blue:hover { background: #fff; color: var(--n-1) !important; }
+body.t-insomnie main .ihero .cta-note { color: rgba(255, 255, 255, .6); font-size: .86rem; }
+body.t-insomnie main .ihero-photo { position: relative; }
+body.t-insomnie main .ihero-photo::before { content: ""; position: absolute; inset: -18px; border-radius: 40px; background: radial-gradient(closest-side, rgba(169, 157, 224, .45), transparent); z-index: -1; filter: blur(20px); }
+body.t-insomnie main .ihero-photo img { border-radius: 32px !important; box-shadow: 0 40px 80px rgba(0, 0, 0, .35); outline: 1px solid rgba(255, 255, 255, .15); outline-offset: 8px; }
+/* Bandeau confiance : pastilles de verre sur la nuit, puis courbe douce vers le lavande */
+body.t-insomnie main .itrust { position: relative; background: var(--n-2); border: 0; padding-bottom: 46px; }
+body.t-insomnie main .itrust::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 46px; background: var(--v-s); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+body.t-insomnie main .itrust .container { gap: 10px; padding-top: 0; }
+body.t-insomnie main .itrust .container > span { padding: .55em 1.1em; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); color: rgba(255, 255, 255, .85); font-size: .9rem; backdrop-filter: blur(6px); }
+body.t-insomnie main .itrust strong { color: #fff; }
+
+/* ---------- Fonds : dégradés continus, sans bandes dures ---------- */
+body.t-insomnie main #pour-qui { background: linear-gradient(180deg, var(--v-s) 0%, #fff 100%); }
+body.t-insomnie main .isoft { background: linear-gradient(180deg, #fff 0%, var(--v-s) 18%, var(--v-s) 82%, #fff 100%) !important; }
+body.t-insomnie main .bg-white { background: #fff; }
+
+/* Quand la nuit devient une épreuve */
+body.t-insomnie main .iphoto img { border-radius: 28px; box-shadow: var(--glow); }
+body.t-insomnie main .iknow { background: #fff; border: 0; border-left: 4px solid var(--v); border-radius: 0 20px 20px 0; box-shadow: var(--soft); }
+body.t-insomnie main .iknow strong { color: var(--v); }
+
+/* Méthode reconnue + ce que la TCC-I change */
+body.t-insomnie main .ipanel { box-shadow: var(--soft); background: #fff; }
+body.t-insomnie main .ipanel h3 { color: var(--n-1); }
+body.t-insomnie main .iorgs li { background: var(--v-s); border: 0; box-shadow: none; transition: transform .3s var(--ease), background .3s; }
+body.t-insomnie main .iorgs li:hover { background: var(--v-l); transform: translateY(-2px); }
+body.t-insomnie main .iorgs strong { color: var(--n-1); }
+body.t-insomnie main .iorg-badge { background: linear-gradient(135deg, var(--v), var(--v-2)); box-shadow: 0 0 0 4px #fff, 0 8px 18px rgba(94, 79, 162, .3); }
+body.t-insomnie main .inote { background: var(--v-l); color: var(--n-1); }
+body.t-insomnie main .inote svg { color: var(--v); }
+body.t-insomnie main .ipanel-teal { background: radial-gradient(ellipse at 100% 0%, rgba(169, 157, 224, .45), transparent 55%), linear-gradient(150deg, var(--n-1) 0%, var(--v) 100%) !important; color: #fff; }
+body.t-insomnie main .ipanel-teal::before { display: block; background: rgba(255, 255, 255, .06); }
+body.t-insomnie main .ipanel-teal h3 { color: #fff; }
+body.t-insomnie main .ipanel-teal .ikicker { color: var(--v-3) !important; }
+body.t-insomnie main .itiles li { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); color: #fff; backdrop-filter: blur(6px); transition: transform .3s var(--ease), background .3s; }
+body.t-insomnie main .itiles li:hover { background: rgba(255, 255, 255, .16); transform: translateY(-3px); }
+body.t-insomnie main .itiles svg { background: rgba(255, 255, 255, .14); color: #fff; }
+body.t-insomnie main .itiles li.is-goal { background: #fff; color: var(--v); border-color: #fff; }
+body.t-insomnie main .itiles li.is-goal svg { background: var(--v-s); color: var(--v); }
+body.t-insomnie main .iband { background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .18); }
+body.t-insomnie main .iband-soft { background: var(--v-l); color: var(--n-1); border: 0; }
+
+/* Ce que nous allons travailler + À retenir */
+body.t-insomnie main :is(.checklist, .iinfo, .itri-steps, .iprice-card) strong { color: var(--v); }
+body.t-insomnie main .igoal { font: 700 1.25rem/1.45 var(--e-serif); color: var(--v); padding-left: 18px; border-left: 3px solid var(--v-3); }
+body.t-insomnie main .iretain { background: linear-gradient(160deg, var(--v-s), #fff); border-radius: 28px; box-shadow: var(--soft); }
+body.t-insomnie main .iretain-icon { background: linear-gradient(135deg, var(--v), var(--v-2)); border-radius: 14px; }
+body.t-insomnie main .iretain-head h3 { color: var(--n-1); }
+body.t-insomnie main .iretain li { box-shadow: 0 6px 16px rgba(61, 49, 136, .06); transition: transform .3s var(--ease); }
+body.t-insomnie main .iretain li:hover { transform: translateX(4px); }
+body.t-insomnie main .iretain li::before { background: var(--v-l); color: var(--v); }
+body.t-insomnie main .iretain strong { color: var(--v); }
+
+/* ---------- Recherche : nuit + cartes de verre ---------- */
+body.t-insomnie main .iresearch { background: radial-gradient(ellipse 50% 80% at 100% 0%, rgba(169, 157, 224, .35), transparent 60%), linear-gradient(160deg, var(--n-0) 0%, var(--n-1) 50%, var(--n-2) 100%); border-radius: 40px; margin: 0 clamp(8px, 2vw, 24px); }
+body.t-insomnie main .iresearch::before { display: block; background: rgba(255, 255, 255, .04); }
+body.t-insomnie main .iresearch .container { position: relative; z-index: 1; }
+body.t-insomnie main .iresearch .ikicker { color: var(--v-3) !important; }
+body.t-insomnie main .istat { background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .8); backdrop-filter: blur(8px); transition: transform .35s var(--ease), background .35s; }
+body.t-insomnie main .istat:hover { transform: translateY(-5px); background: rgba(255, 255, 255, .12); }
+body.t-insomnie main .istat-icon { background: linear-gradient(135deg, var(--v-2), var(--v-3)); }
+body.t-insomnie main .istat strong { font: 800 2.3rem/1.1 var(--e-serif); color: #fff; }
+body.t-insomnie main .istat em { color: var(--v-3); }
+body.t-insomnie main .istat p { color: rgba(255, 255, 255, .75); }
+
+/* RTS */
+body.t-insomnie main .irts { border-radius: 28px !important; background: radial-gradient(ellipse at 0% 50%, rgba(169, 157, 224, .4), transparent 55%), linear-gradient(135deg, var(--n-1) 0%, var(--v) 100%); box-shadow: var(--glow); transition: transform .35s var(--ease); }
+body.t-insomnie main .irts::after { background: rgba(255, 255, 255, .06); }
+body.t-insomnie main .irts .ikicker { color: var(--v-3) !important; }
+body.t-insomnie main .irts strong { font: 800 clamp(1.6rem, 3vw, 2.3rem)/1.1 var(--e-serif); color: #fff; }
+body.t-insomnie main .irts-play { border-color: rgba(255, 255, 255, .4); box-shadow: 0 0 0 10px rgba(255, 255, 255, .06), 0 0 0 20px rgba(255, 255, 255, .03); transition: transform .35s var(--ease); }
+body.t-insomnie main .irts:hover .irts-play { transform: scale(1.08); }
+body.t-insomnie main .irts-btn { color: var(--v); }
+
+/* ---------- Parcours : ligne lumineuse, icônes pleines ---------- */
+body.t-insomnie main .ijourney { counter-reset: j; }
+body.t-insomnie main .ijourney li { counter-increment: j; padding-bottom: 6px; }
+body.t-insomnie main .ijourney::before { border-top: 2px solid transparent; border-image: linear-gradient(90deg, var(--v-l), var(--v-2), var(--v-l)) 1; }
+body.t-insomnie main .ij-icon { overflow: visible; border: 0 !important; color: #fff !important; background: linear-gradient(135deg, var(--v), var(--v-2)); box-shadow: 0 0 0 8px var(--v-s), 0 14px 28px rgba(94, 79, 162, .3); transition: transform .35s var(--ease); }
+body.t-insomnie main .ijourney li:hover .ij-icon { transform: translateY(-4px) scale(1.04); }
+body.t-insomnie main .ij-icon::after { content: counter(j); position: absolute; top: -6px; right: -6px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--v); font: 800 .78rem var(--font-sans); box-shadow: 0 4px 10px rgba(61, 49, 136, .2); }
+body.t-insomnie main .ijourney li::before { content: ""; position: absolute; left: 0; right: 0; top: 90px; bottom: 0; border-radius: 22px; background: #fff; box-shadow: var(--soft); }
+body.t-insomnie main .ijourney li > * { position: relative; z-index: 1; }
+body.t-insomnie main .ijourney h3, body.t-insomnie main .ijourney p { background: transparent; box-shadow: none; }
+body.t-insomnie main .ijourney h3 { color: var(--n-1); }
+body.t-insomnie main .ijourney li .ij-tag { background: var(--v-l); color: var(--v); }
+body.t-insomnie main .ijourney li .ij-tag-blue { background: var(--v); color: #fff; }
+@media (max-width: 1000px) { body.t-insomnie main .ijourney h3 { min-height: 0; } }
+
+/* Les étapes : chemin lavande, dernière étape « réveil » */
+body.t-insomnie main .isteps { background: linear-gradient(150deg, var(--v-l) 0%, #EAE5FA 60%, #F7F5FD 100%); box-shadow: none; }
+body.t-insomnie main .isteps::before { background: rgba(255, 255, 255, .5); }
+body.t-insomnie main .isteps h3 { color: var(--n-1); }
+body.t-insomnie main .isteps li { color: var(--n-1); box-shadow: 0 8px 20px rgba(61, 49, 136, .08); transition: transform .3s var(--ease), box-shadow .3s; }
+body.t-insomnie main .isteps li:hover { transform: translateY(-3px); box-shadow: 0 16px 30px rgba(61, 49, 136, .14); }
+body.t-insomnie main .isteps li::before { background: var(--v-l); color: var(--v); }
+body.t-insomnie main .isteps li.is-last { background: linear-gradient(135deg, var(--v) 0%, var(--v-2) 100%); color: #fff; }
+body.t-insomnie main .isteps li.is-last::before { background: #fff; color: var(--v); }
+
+/* Pour qui / sécurité */
+body.t-insomnie main .bg-white .ipanels { align-items: start; }
+body.t-insomnie main .ifor li { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .85); box-shadow: none; }
+body.t-insomnie main .ifor strong { color: #fff; }
+body.t-insomnie main .ifor svg { background: #fff; color: var(--v); }
+body.t-insomnie main .ipanels > .ipanel:not(.ipanel-teal) { background: #fff; border: 1px solid var(--v-l); }
+body.t-insomnie main .isafety li { border-color: var(--v-l); border-radius: 16px; }
+body.t-insomnie main .isafety svg { background: var(--v-s); color: var(--v); }
+
+/* Infos pratiques */
+body.t-insomnie main .iinfo { border: 0 !important; background: #fff; box-shadow: var(--soft); transition: transform .3s var(--ease), box-shadow .3s; }
+body.t-insomnie main .iinfo:hover { transform: translateY(-4px); box-shadow: var(--glow); }
+body.t-insomnie main .ii-icon { border: 0 !important; color: #fff !important; background: linear-gradient(135deg, var(--v), var(--v-2)); }
+body.t-insomnie main .iinfo a { color: var(--v); }
+body.t-insomnie main .iprice-card { border: 0 !important; box-shadow: var(--soft); }
+body.t-insomnie main .iprice-card h3, body.t-insomnie main .iprice-card dd { color: var(--v); }
+body.t-insomnie main .iprice-card h3 svg { border: 0; background: var(--v-s); }
+body.t-insomnie main .iprice-card dl div { border-bottom-color: var(--v-l); }
+
+/* Qui vous accompagne */
+body.t-insomnie main .icircle img { border: 0; box-shadow: 0 0 0 10px #fff, 0 0 0 12px var(--v-l), 0 30px 60px rgba(61, 49, 136, .22); }
+body.t-insomnie main .hand-quote { color: var(--v); }
+
+/* FAQ */
+body.t-insomnie main .faq details { border: 0 !important; background: #fff; box-shadow: 0 6px 18px rgba(61, 49, 136, .06) !important; transition: box-shadow .3s var(--ease); }
+body.t-insomnie main .faq details[open] { box-shadow: var(--soft) !important; border-left: 0 !important; }
+body.t-insomnie main .faq summary { font-weight: 700; color: var(--n-1); }
+body.t-insomnie main .faq details[open] summary { color: var(--v); }
+
+/* Bandeau final : retour à la nuit étoilée */
+body.t-insomnie main .meetband { background:
+    radial-gradient(1.5px 1.5px at 15% 30%, rgba(255,255,255,.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 80% 20%, rgba(255,255,255,.7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 65% 75%, rgba(255,255,255,.6) 50%, transparent 51%),
+    radial-gradient(ellipse 60% 80% at 50% 0%, rgba(169, 157, 224, .35), transparent 60%),
+    linear-gradient(165deg, var(--n-0), var(--n-2)) !important; }
+body.t-insomnie main .meetband .btn-light { background: #fff !important; color: var(--n-1) !important; border-color: #fff; }
+
+@media (max-width: 560px) {
+  body.t-insomnie main .iorgs, body.t-insomnie main .isteps ol { grid-template-columns: 1fr; }
+  body.t-insomnie main .isteps li.is-last { grid-column: auto; }
+  body.t-insomnie main .isteps li { display: flex; align-items: center; gap: 14px; }
+  body.t-insomnie main .isteps li::before { flex: none; margin: 0; }
+  body.t-insomnie main .iresearch { border-radius: 28px; margin: 0 8px; }
+  body.t-insomnie main .ihero::after { width: 60px; height: 60px; top: 3%; }
+}
+@media (prefers-reduced-motion: reduce) { body.t-insomnie main .ihero::after { animation: none; } }
+body.t-insomnie main { background: #fff; }
+body.t-insomnie main .itri-intro strong { color: var(--v); }
+body.t-insomnie main .disclaimer { background: var(--v-s); border-color: var(--v-l); border-radius: 18px; }
+body.t-insomnie main .disclaimer strong, body.t-insomnie main .disclaimer svg { color: var(--v); }
+body.t-insomnie main .meetband .btn-outline-light { border-radius: 999px; }
+body.t-insomnie main .lieux { background: var(--v-s) !important; }
+body.t-insomnie main .lieu-card { border-radius: 20px !important; border: 0 !important; box-shadow: var(--soft); }
+@media (max-width: 560px) { body.t-insomnie main .itrust .container { gap: 8px; } body.t-insomnie main .itrust .container > span { font-size: .78rem; padding: .45em .85em; } }
+
+/* ---------- TCC-I : interactions (soulèvement, lueur, parcours animé) ---------- */
+body.t-insomnie main :is(.itiles li, .istat, .iinfo, .iprice-card, .iorgs li, .ifor li, .isafety li, .isteps li, .iretain li, .ipanel, .iretain, .irts, .faq details) {
+  translate: 0 0; transform: none !important; transition: translate .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease, background .35s ease, color .35s ease !important; }
+@media (hover: hover) {
+  body.t-insomnie main :is(.itiles li, .istat, .iinfo, .iprice-card, .iorgs li, .isteps li, .irts):hover { translate: 0 -10px; box-shadow: 0 30px 60px rgba(61, 49, 136, .22); }
+  body.t-insomnie main :is(.ifor li, .isafety li, .ipanel, .iretain):hover { translate: 0 -6px; box-shadow: 0 26px 50px rgba(61, 49, 136, .16); }
+  body.t-insomnie main .iretain li:hover { translate: 6px 0; }
+  body.t-insomnie main .faq details:hover { translate: 0 -3px; }
+}
+/* Lueur qui suit la souris */
+body.t-insomnie main .glow-me { position: relative; overflow: hidden; isolation: isolate; }
+body.t-insomnie main .glow-me::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .35s ease;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(169, 157, 224, .45), transparent 65%); }
+body.t-insomnie main .glow-me:hover::after { opacity: 1; }
+body.t-insomnie main :is(.itiles li, .ifor li, .istat).glow-me::after { background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .22), transparent 65%); }
+/* Étoiles qui scintillent */
+body.t-insomnie main .istars { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+body.t-insomnie main .istars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 1px rgba(255, 255, 255, .7); animation: iTw 3.5s ease-in-out infinite; }
+@keyframes iTw { 0%, 100% { opacity: .15; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.2); } }
+body.t-insomnie main .ihero-photo img { transition: transform .3s ease-out; }
+/* Parcours : l'étape active s'allume, la ligne se remplit */
+body.t-insomnie main .ijourney { --jp: 0%; }
+body.t-insomnie main .ijourney::after { content: ""; position: absolute; left: 10%; top: 37px; height: 3px; width: calc(80% * var(--jp) / 100%); max-width: 80%; border-radius: 3px; background: linear-gradient(90deg, var(--v), var(--v-2)); transition: width .8s cubic-bezier(.2, .8, .2, 1); box-shadow: 0 0 14px rgba(123, 108, 196, .6); }
+body.t-insomnie main .ijourney li { cursor: pointer; translate: 0 0; transition: translate .5s cubic-bezier(.2, .8, .2, 1); }
+body.t-insomnie main .ijourney li::before { transition: box-shadow .5s ease, outline-color .5s ease; outline: 2px solid transparent; outline-offset: -2px; }
+body.t-insomnie main .ijourney li.is-on { translate: 0 -10px; }
+body.t-insomnie main .ijourney li.is-on::before { outline-color: var(--v-3); box-shadow: 0 30px 60px rgba(61, 49, 136, .22); }
+body.t-insomnie main .ijourney li.is-on .ij-icon { animation: iPulse 1.8s ease-out infinite; }
+@keyframes iPulse { 0% { box-shadow: 0 0 0 8px var(--v-s), 0 0 0 8px rgba(123, 108, 196, .45), 0 14px 28px rgba(94, 79, 162, .3); } 100% { box-shadow: 0 0 0 8px var(--v-s), 0 0 0 26px rgba(123, 108, 196, 0), 0 14px 28px rgba(94, 79, 162, .3); } }
+@media (max-width: 1000px) { body.t-insomnie main .ijourney::after { display: none; } }
+/* Les 7 étapes s'allument l'une après l'autre */
+html.js-steps body.t-insomnie main .isteps li { opacity: .35; translate: 0 14px; }
+html.js-steps body.t-insomnie main .isteps.is-lit li { opacity: 1; translate: 0 0; transition: opacity .6s ease, translate .6s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease !important; }
+body.t-insomnie main .isteps.is-lit li:nth-child(2) { transition-delay: .15s !important; } body.t-insomnie main .isteps.is-lit li:nth-child(3) { transition-delay: .3s !important; }
+body.t-insomnie main .isteps.is-lit li:nth-child(4) { transition-delay: .45s !important; } body.t-insomnie main .isteps.is-lit li:nth-child(5) { transition-delay: .6s !important; }
+body.t-insomnie main .isteps.is-lit li:nth-child(6) { transition-delay: .75s !important; } body.t-insomnie main .isteps.is-lit li:nth-child(7) { transition-delay: .9s !important; }
+body.t-insomnie main .isteps li:hover { transition-delay: 0s !important; }
+/* Barre de lecture : la nuit avance jusqu'au réveil */
+.iprogress { position: fixed; left: 0; top: 0; z-index: 200; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, #2A2163, #7B6CC4, #F3C9A8); pointer-events: none; }
+/* FAQ : ouverture douce */
+body.t-insomnie main .faq { interpolate-size: allow-keywords; }
+body.t-insomnie main .faq details::details-content { height: 0; overflow: clip; transition: height .45s cubic-bezier(.2, .8, .2, 1), content-visibility .45s allow-discrete; }
+body.t-insomnie main .faq details[open]::details-content { height: auto; }
+@media (prefers-reduced-motion: reduce) {
+  body.t-insomnie main .istars i, body.t-insomnie main .ijourney li.is-on .ij-icon { animation: none; }
+  html.js-steps body.t-insomnie main .isteps li { opacity: 1; translate: none; }
+}

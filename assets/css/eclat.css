@@ -1784,3 +1784,6 @@ body.t-barkley main .bsessions ol::before, body.t-barkley main .bsessions ol::af
 body.t-barkley main .bsessions li { z-index: 1; }
 /* Héro sans bandeau défilant : seulement la courbe de transition */
 body.t-barkley main .btrust { margin-top: clamp(44px, 5vw, 70px); padding: 0 0 30px; }
+
+/* Contact : même composant que les autres pages */
+body.t-barkley main .contact-item h3 { color: var(--muted); font-weight: 600; letter-spacing: .12em; }

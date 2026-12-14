@@ -651,3 +651,11 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: 700; }
 .mq-item b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--acc-ink, var(--e-blue)); color: #fff; }
 .mq-item b svg { width: 16px; height: 16px; }
 .mq-item:not([class*="ec-"]) b { background: var(--e-tint); }
+
+/* Étiquette du héro : carte pleine de la couleur du service → lisible sur toutes les photos */
+.hh-tag { display: flex; flex-direction: column-reverse; align-items: flex-end; padding: 16px 22px 18px; border-radius: 18px;
+  background: var(--acc-ink, var(--e-deep)); box-shadow: 0 16px 40px rgba(0, 0, 0, .22); }
+.hh-tag::before { display: none; }
+.hh-tag-name { text-shadow: none !important; font-size: clamp(1.35rem, 2.2vw, 1.9rem); }
+.hh-tag-part { margin: 0 0 6px !important; text-shadow: none !important; color: rgba(255, 255, 255, .82) !important; font-size: .7rem !important; }
+@media (max-width: 700px) { .hh-tag { padding: 12px 16px 14px; border-radius: 14px; } .hh-tag-name { font-size: 1.25rem; } }

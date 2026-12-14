@@ -569,3 +569,34 @@ html, body { overflow-x: clip; }
 .meetband .btn-light { background: #fff !important; color: var(--e-blue) !important; border-color: #fff !important; }
 .meetband .btn-light:hover { background: var(--e-deep) !important; color: #fff !important; border-color: var(--e-deep) !important; }
 .meetband-contact { display: none; }
+
+/* ---------- Coches unifiées sur tout le site : rond plein couleur du service, coche blanche qui se dessine ---------- */
+.checklist li { position: relative; padding-left: 38px !important; }
+html body .checklist li::before {
+  content: "" !important; position: absolute; left: 0 !important; top: .12em !important; width: 26px !important; height: 26px !important;
+  border-radius: 50% !important; background: var(--acc-ink, var(--e-blue)) !important; background-image: none !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc, var(--e-blue)) 16%, transparent), 0 4px 10px color-mix(in srgb, var(--acc-ink, var(--e-blue)) 30%, transparent) !important;
+  -webkit-mask: none !important; mask: none !important; color: transparent !important;
+}
+html body .checklist li::after {
+  content: "" !important; position: absolute; left: 0 !important; top: .12em !important; width: 26px !important; height: 26px !important;
+  background: #fff !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 15px no-repeat !important;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 15px no-repeat !important;
+}
+/* fonds sombres : rond blanc, coche bleu profond */
+html body .bg-ink .checklist li::before, html body .card.ink .checklist li::before { background: #fff !important; box-shadow: 0 0 0 4px rgba(255, 255, 255, .18) !important; }
+html body .bg-ink .checklist li::after, html body .card.ink .checklist li::after { background: var(--acc-ink, var(--e-deep)) !important; }
+
+/* Animation : les ronds apparaissent puis la coche se dessine, ligne après ligne */
+@media (prefers-reduced-motion: no-preference) {
+  .js-ticks .checklist li::before { transform: scale(.3); opacity: 0; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1), opacity .3s ease; }
+  .js-ticks .checklist li::after { clip-path: inset(0 100% 0 0); transition: clip-path .45s ease .25s; }
+  .js-ticks .checklist.is-ticked li::before { transform: none; opacity: 1; }
+  .js-ticks .checklist.is-ticked li::after { clip-path: inset(0 0 0 0); }
+  .js-ticks .checklist li:nth-child(2)::before { transition-delay: .12s; } .js-ticks .checklist li:nth-child(2)::after { transition-delay: .37s; }
+  .js-ticks .checklist li:nth-child(3)::before { transition-delay: .24s; } .js-ticks .checklist li:nth-child(3)::after { transition-delay: .49s; }
+  .js-ticks .checklist li:nth-child(4)::before { transition-delay: .36s; } .js-ticks .checklist li:nth-child(4)::after { transition-delay: .61s; }
+  .js-ticks .checklist li:nth-child(5)::before { transition-delay: .48s; } .js-ticks .checklist li:nth-child(5)::after { transition-delay: .73s; }
+  .js-ticks .checklist li:nth-child(n+6)::before { transition-delay: .6s; } .js-ticks .checklist li:nth-child(n+6)::after { transition-delay: .85s; }
+}

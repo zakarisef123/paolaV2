@@ -1,25 +1,18 @@
 <!--meta {"title": "Homeopath in Pully/Lausanne & Fribourg – HOMEOMED, Paola Orlando", "description": "Paola Orlando in Pully/Lausanne and Fribourg: Swiss federally certified homeopath, parent coach (ADHD, Barkley® method) and certified CBT-I therapist for insomnia. In person or by video call.", "path": "en/", "nav": "home", "schema": true, "image": "paola-hero.webp"} -->
 <!-- Home page — “Éclat” layout, HOMEOMED content (English). -->
 
-<!-- 1. Héro plein cadre -->
-<section class="ehero">
-  {{slides:home}}
-  <div class="ehero-scrim" aria-hidden="true"></div>
-  <div class="container">
-    <div class="ehero-content">
-      <span class="eyebrow">Homeopathy · Parent coaching · CBT-I</span>
-      <h1>I support you and your family, <em>with care and method</em></h1>
-      <p class="ehero-lede">Swiss federally certified homeopath, parent coach and certified CBT-I therapist, I see you in Pully/Lausanne, in Fribourg or by video call.</p>
-      <div class="ehero-actions">
-        <a class="btn btn-primary" href="{{root}}prendre-rdv/">Book an appointment</a>
-        <a class="btn btn-light" href="#accompagnements">My services</a>
-      </div>
+<!-- 1. Hero: text + round portrait -->
+<section class="hhead">
+  <div class="container hhead-in">
+    <div class="hhead-txt reveal">
+      <span class="eyebrow">Homeopathy, parent coaching &amp; CBT-I · Pully/Lausanne and Fribourg</span>
+      <h1 class="balance">I support you and your family, <em>with care and method</em></h1>
+      <p class="hhead-lede">Swiss federally certified homeopath, parent coach and certified CBT-I therapist, I see you in Pully/Lausanne, in Fribourg or by video call.</p>
+    </div>
+    <div class="hhead-photo reveal d1">
+      <img src="{{root}}assets/img/paola-tete.webp" alt="Paola Orlando, homeopath, parent coach and CBT-I therapist" width="400" height="400" fetchpriority="high">
     </div>
   </div>
-  <a class="ehero-badge" href="{{root}}homeopathie/#remboursement">
-    <span class="ehero-badge-num">4,9</span>
-    <span class="ehero-badge-txt"><strong>★★★★★ · 17 Google reviews</strong>Homeopathy covered by supplementary insurance · ASCA · RME · Visana</span>
-  </a>
 </section>
 
 <!-- 2. Bandeau défilant -->
@@ -38,25 +31,52 @@
       <h2>Three services, one shared commitment</h2>
       <p>Taking the time to understand your situation and moving forward with you, step by step.</p>
     </div>
-    <div class="ecards">
-      <a class="ecard ec-homeo reveal" href="{{root}}homeopathie/">
-        <span class="ecard-icon">{{icon:leaf}}</span>
-        <h3>Classical homeopathy</h3>
-        <p>For problems that keep coming back: children &amp; teenagers from birth, women’s hormonal health, ENT, allergies, skin, supportive cancer care.</p>
-        <span class="elink">Discover</span>
-      </a>
-      <a class="ecard ec-parent reveal d1" href="{{root}}accompagnement-parental/">
-        <span class="ecard-icon">{{icon:users}}</span>
-        <h3>Parent coaching</h3>
-        <p>Children with ADHD and/or ODD: practical tools for parents of children aged 6 to 12, using the Barkley® method. Free 15-minute discovery call.</p>
-        <span class="elink">Discover</span>
-      </a>
-      <a class="ecard ec-insomnie reveal d2" href="{{root}}insomnie-tcc-i/">
-        <span class="ecard-icon">{{icon:moon}}</span>
-        <h3>Insomnia – CBT-I</h3>
-        <p>Restful sleep, for the long term: the first-line approach for chronic insomnia, in a few sessions, in person or by video call.</p>
-        <span class="elink">Discover</span>
-      </a>
+    <div class="help-cards">
+      <article class="hc ec-homeo reveal">
+        <div class="hc-img"><img src="{{root}}assets/img/hero-granules.webp" alt="Homeopathic pills and white flowers – classical homeopathy" loading="lazy"></div>
+        <div class="hc-body">
+          <span class="hc-kicker">Classical homeopathy</span>
+          <h3>For problems that keep coming back</h3>
+          <p>A personalised approach, from newborns to adults.</p>
+          <ul class="checklist">
+            <li><a href="{{root}}homeopathie/enfant-et-adolescent/"><strong>Children &amp; teens</strong></a>, from birth</li>
+            <li><a href="{{root}}homeopathie/equilibre-feminin-et-hormonal/"><strong>Women’s &amp; hormonal health</strong></a></li>
+            <li><a href="{{root}}homeopathie/orl-allergies-peau/"><strong>ENT, allergies &amp; skin</strong></a></li>
+            <li><a href="{{root}}homeopathie/soins-support-oncologie/"><strong>Supportive cancer care</strong></a></li>
+          </ul>
+          <a class="btn hc-btn" href="{{root}}homeopathie/">Discover homeopathy</a>
+        </div>
+      </article>
+      <article class="hc ec-parent reveal d1">
+        <div class="hc-img"><img src="{{root}}assets/img/famille-jeu.webp" alt="Parents playing and laughing with their daughter at home – parent coaching" loading="lazy"></div>
+        <div class="hc-body">
+          <span class="hc-kicker">Parent coaching</span>
+          <h3>Children with ADHD and/or ODD: practical tools for parents</h3>
+          <p>For parents of children aged 6 to 12, using the Barkley® method.</p>
+          <ul class="checklist">
+            <li><strong>Barkley® method</strong>: a 10-session programme, step by step</li>
+            <li><strong>Practical tools</strong> to use at home</li>
+            <li><strong>For parents only</strong>, at the practice or by video call</li>
+            <li><strong>Free 15-minute</strong> discovery call</li>
+          </ul>
+          <a class="btn hc-btn" href="{{root}}accompagnement-parental/">Discover parent coaching</a>
+        </div>
+      </article>
+      <article class="hc ec-insomnie reveal d2">
+        <div class="hc-img"><img src="{{root}}assets/img/insomnie-reveil.webp" alt="Woman stretching as she wakes up in a white bed – insomnia, CBT-I" loading="lazy"></div>
+        <div class="hc-body">
+          <span class="hc-kicker">Insomnia – CBT-I</span>
+          <h3>Restful sleep, for the long term</h3>
+          <p>For adults with chronic insomnia: a structured method to learn to sleep well again.</p>
+          <ul class="checklist">
+            <li><strong>The reference approach</strong>, recommended as first-line treatment for chronic insomnia</li>
+            <li><strong>A structured programme</strong>, in a few sessions</li>
+            <li><strong>Sleep diary</strong> and practical techniques to use at home</li>
+            <li><strong>At the practice or by video call</strong>, in Pully/Lausanne and Fribourg</li>
+          </ul>
+          <a class="btn hc-btn" href="{{root}}insomnie-tcc-i/">Discover CBT-I</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>

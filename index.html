@@ -113,28 +113,18 @@
 <main id="contenu">
 <!-- Accueil — mise en page « Éclat » (héro photo plein cadre, bandeau défilant, trois soins, cartes en escalier, citation, RDV), contenus HOMEOMED. -->
 
-<!-- 1. Héro plein cadre -->
-<section class="ehero">
-  <img class="phero-bg slide is-on" src="assets/img/paola-portrait.webp" alt="" width="1300" height="1731" fetchpriority="high" style="object-position:50% 24%">
-  <img class="phero-bg slide" src="assets/img/hero-granules.webp" alt="" width="2000" height="1333" loading="lazy" style="object-position:50% 50%">
-  <img class="phero-bg slide" src="assets/img/parental-hero.webp" alt="" width="1800" height="1200" loading="lazy" style="object-position:50% 40%">
-  <img class="phero-bg slide" src="assets/img/insomnie.webp" alt="" width="1800" height="1068" loading="lazy" style="object-position:40% 40%">
-  <div class="ehero-scrim" aria-hidden="true"></div>
-  <div class="container">
-    <div class="ehero-content">
-      <span class="eyebrow">Homéopathie · Coaching parental · TCC-i</span>
-      <h1>Je vous accompagne, vous et votre famille, <em>avec écoute et méthode</em></h1>
-      <p class="ehero-lede">Homéopathe diplômée fédérale, coach parentale et thérapeute certifiée TCC-i, je vous reçois à Pully/Lausanne, à Fribourg ou en visio.</p>
-      <div class="ehero-actions">
-        <a class="btn btn-primary" href="prendre-rdv/">Prendre rendez-vous</a>
-        <a class="btn btn-light" href="#accompagnements">Mes accompagnements</a>
-      </div>
+<!-- 1. Héro : texte + portrait rond -->
+<section class="hhead">
+  <div class="container hhead-in">
+    <div class="hhead-txt reveal">
+      <span class="eyebrow">Homéopathie, coaching parental &amp; TCC-i · Pully/Lausanne et Fribourg</span>
+      <h1 class="balance">Je vous accompagne, vous et votre famille, <em>avec écoute et méthode</em></h1>
+      <p class="hhead-lede">Homéopathe diplômée fédérale, coach parentale et thérapeute certifiée TCC-i, je vous reçois à Pully/Lausanne, à Fribourg ou en visio.</p>
+    </div>
+    <div class="hhead-photo reveal d1">
+      <img src="assets/img/paola-tete.webp" alt="Paola Orlando, homéopathe, coach parentale et thérapeute TCC-i" width="400" height="400" fetchpriority="high">
     </div>
   </div>
-  <a class="ehero-badge" href="homeopathie/#remboursement">
-    <span class="ehero-badge-num">4,9</span>
-    <span class="ehero-badge-txt"><strong>★★★★★ · 17 avis Google</strong>Homéopathie remboursée par les complémentaires · ASCA · RME · Visana</span>
-  </a>
 </section>
 
 <!-- 2. Bandeau défilant -->
@@ -153,25 +143,52 @@
       <h2>Trois accompagnements, une même exigence</h2>
       <p>Prendre le temps de comprendre votre situation et avancer avec vous, étape par étape.</p>
     </div>
-    <div class="ecards">
-      <a class="ecard ec-homeo reveal" href="homeopathie/">
-        <span class="ecard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19l8-8"/></svg></span>
-        <h3>Homéopathie classique</h3>
-        <p>Pour les troubles qui reviennent, encore et encore&nbsp;: enfant &amp; adolescent dès la naissance, équilibre féminin &amp; hormonal, ORL, allergies, peau, soins de support en oncologie.</p>
-        <span class="elink">Découvrir</span>
-      </a>
-      <a class="ecard ec-parent reveal d1" href="accompagnement-parental/">
-        <span class="ecard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg></span>
-        <h3>Coaching parental</h3>
-        <p>Enfant TDAH et/ou TOP&nbsp;: des outils concrets pour les parents d’enfants de 6 à 12 ans, selon la méthode Barkley®. Appel découverte gratuit de 15 minutes.</p>
-        <span class="elink">Découvrir</span>
-      </a>
-      <a class="ecard ec-insomnie reveal d2" href="insomnie-tcc-i/">
-        <span class="ecard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span>
-        <h3>Insomnie – TCC-i</h3>
-        <p>Retrouver un sommeil réparateur, durablement&nbsp;: l’approche de référence contre l’insomnie chronique, en quelques séances, au cabinet ou en visio.</p>
-        <span class="elink">Découvrir</span>
-      </a>
+    <div class="help-cards">
+      <article class="hc ec-homeo reveal">
+        <div class="hc-img"><img src="assets/img/hero-granules.webp" alt="Granules homéopathiques et fleurs blanches – homéopathie classique" loading="lazy"></div>
+        <div class="hc-body">
+          <span class="hc-kicker">Homéopathie classique</span>
+          <h3>Pour les troubles qui reviennent, encore et encore</h3>
+          <p>Une approche individualisée, du nourrisson à l’adulte.</p>
+          <ul class="checklist">
+            <li><a href="homeopathie/enfant-et-adolescent/"><strong>Enfant &amp; adolescent</strong></a>, dès la naissance</li>
+            <li><a href="homeopathie/equilibre-feminin-et-hormonal/"><strong>Équilibre féminin &amp; hormonal</strong></a></li>
+            <li><a href="homeopathie/orl-allergies-peau/"><strong>ORL, allergies, peau</strong></a></li>
+            <li><a href="homeopathie/soins-support-oncologie/"><strong>Soins de support en oncologie</strong></a></li>
+          </ul>
+          <a class="btn hc-btn" href="homeopathie/">Découvrir l’homéopathie</a>
+        </div>
+      </article>
+      <article class="hc ec-parent reveal d1">
+        <div class="hc-img"><img src="assets/img/famille-jeu.webp" alt="Parents qui jouent et rient avec leur fille à la maison – coaching parental" loading="lazy"></div>
+        <div class="hc-body">
+          <span class="hc-kicker">Coaching parental</span>
+          <h3>Enfant TDAH et/ou TOP&nbsp;: des outils concrets pour les parents</h3>
+          <p>Pour les parents d’enfants de 6 à 12 ans, selon la méthode Barkley®.</p>
+          <ul class="checklist">
+            <li><strong>Méthode Barkley®</strong>&nbsp;: un parcours en 10 séances, pas à pas</li>
+            <li><strong>Des outils concrets</strong> à appliquer à la maison</li>
+            <li><strong>Réservé aux parents</strong>, au cabinet ou en visio</li>
+            <li><strong>Appel découverte gratuit</strong> de 15 minutes</li>
+          </ul>
+          <a class="btn hc-btn" href="accompagnement-parental/">Découvrir le coaching parental</a>
+        </div>
+      </article>
+      <article class="hc ec-insomnie reveal d2">
+        <div class="hc-img"><img src="assets/img/insomnie-reveil.webp" alt="Femme qui s’étire au réveil dans un lit blanc – insomnie, TCC-i" loading="lazy"></div>
+        <div class="hc-body">
+          <span class="hc-kicker">Insomnie – TCC-i</span>
+          <h3>Retrouver un sommeil réparateur, durablement</h3>
+          <p>Pour les adultes qui souffrent d’insomnie chronique, une méthode structurée pour réapprendre à bien dormir.</p>
+          <ul class="checklist">
+            <li><strong>L’approche de référence</strong>, recommandée en première intention contre l’insomnie chronique</li>
+            <li><strong>Un programme structuré</strong>, en quelques séances</li>
+            <li><strong>Agenda du sommeil</strong> et techniques concrètes à appliquer chez soi</li>
+            <li><strong>Au cabinet ou en visio</strong>, à Pully/Lausanne et Fribourg</li>
+          </ul>
+          <a class="btn hc-btn" href="insomnie-tcc-i/">Découvrir la TCC-i</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>

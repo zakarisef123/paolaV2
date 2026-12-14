@@ -1800,87 +1800,183 @@ body.t-barkley main .lieu-card { border-radius: 20px !important; border: 0 !impo
    Page Tarifs (maquette Drive) — une carte par accompagnement,
    aux couleurs de chaque univers du site
    ========================================================================== */
-body.t-tarifs main .tsec { background: #fff; padding-top: clamp(48px, 6vw, 80px); }
-body.t-tarifs main .tgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 34px); align-items: stretch; }
-body.t-tarifs main .tcard { --c: var(--e-blue); --c-ink: var(--e-deep); --c-l: var(--e-tint); --g: linear-gradient(135deg, var(--c-ink), var(--c));
+:is(body.t-tarifs, body.t-apropos) main .tsec { background: #fff; padding-top: clamp(48px, 6vw, 80px); }
+:is(body.t-tarifs, body.t-apropos) main .tgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 34px); align-items: stretch; }
+:is(body.t-tarifs, body.t-apropos) main .tcard { --c: var(--e-blue); --c-ink: var(--e-deep); --c-l: var(--e-tint); --g: linear-gradient(135deg, var(--c-ink), var(--c));
   display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #F6F9FB; box-shadow: 0 18px 44px -26px rgba(17, 71, 116, .35);
   scroll-margin-top: 110px; transition: translate .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease; }
-body.t-tarifs main .tc-homeo { --c: #38A79F; --c-ink: #1F7F77; --c-l: #DDF2F0; }
-body.t-tarifs main .tc-urg { --c: #D9572B; --c-ink: #B8431C; --c-l: #FCEDE6; }
-body.t-tarifs main .tc-parent { --c: #2C6CB5; --c-ink: #123A6B; --c-l: #E1EAF5; }
-body.t-tarifs main .tc-insom { --c: #5E4FA2; --c-ink: #3D3188; --c-l: #E8E4F7; }
-body.t-tarifs main .tc-head { position: relative; padding: clamp(24px, 2.6vw, 32px) clamp(24px, 2.8vw, 34px); background: var(--g); color: #fff; overflow: hidden; }
-body.t-tarifs main .tc-head::after { content: ""; position: absolute; right: -60px; top: -70px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .18), rgba(255, 255, 255, 0)); pointer-events: none; }
-body.t-tarifs main .tc-head h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 6px; color: #fff; font-size: clamp(1.4rem, 2.1vw, 1.7rem); font-weight: 700; letter-spacing: -.01em; }
-body.t-tarifs main .tc-head h2 svg { flex: 0 0 auto; width: 30px; height: 30px; }
-body.t-tarifs main .tc-head p { position: relative; margin: 0; color: rgba(255, 255, 255, .9); font-size: .95rem; line-height: 1.5; }
-body.t-tarifs main .tc-body { flex: 1; display: flex; flex-direction: column; padding: clamp(16px, 2vw, 22px) clamp(24px, 2.8vw, 34px) clamp(24px, 2.8vw, 32px); }
-body.t-tarifs main .tc-rows { margin: 0; }
-body.t-tarifs main .tc-rows > div { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; padding: 18px 0; border-bottom: 1px dashed var(--e-line); }
-body.t-tarifs main .tc-rows dt { margin: 0; font-size: 1.04rem; font-weight: 500; color: var(--e-deep); line-height: 1.35; }
-body.t-tarifs main .tc-rows dt small { display: block; margin-top: 4px; font-size: .86rem; font-weight: 400; color: var(--e-soft); }
-body.t-tarifs main .tc-rows dd { margin: 0; flex: 0 0 auto; text-align: right; font: 700 clamp(1.35rem, 2vw, 1.6rem)/1.1 var(--e-serif); color: var(--c); white-space: nowrap; }
-body.t-tarifs main .tc-rows dd small { display: block; margin-top: 4px; font: 400 .84rem var(--e-sans); color: var(--e-soft); }
-body.t-tarifs main .tc-sub { margin: 18px 0 8px; font-weight: 700; color: var(--e-deep); }
-body.t-tarifs main .tc-dots { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
-body.t-tarifs main .tc-sub + .tc-dots { margin-top: 0; }
-body.t-tarifs main .tc-dots li { position: relative; padding-left: 24px; color: var(--e-ink); line-height: 1.6; }
-body.t-tarifs main .tc-dots li::before { content: ""; position: absolute; left: 3px; top: .62em; width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px var(--c-l); }
-body.t-tarifs main .tc-dots strong { color: var(--e-deep); }
-body.t-tarifs main .tc-note { margin: auto 0 0; padding: 14px 18px; border-radius: 14px; background: var(--c-l); color: var(--e-ink); font-size: .92rem; line-height: 1.55; }
-body.t-tarifs main .tc-rows + .tc-note { margin-top: 22px; }
-body.t-tarifs main .tc-rows:has(+ .tc-note) { margin-bottom: 22px; }
+:is(body.t-tarifs, body.t-apropos) main .tc-homeo { --c: #38A79F; --c-ink: #1F7F77; --c-l: #DDF2F0; }
+:is(body.t-tarifs, body.t-apropos) main .tc-urg { --c: #D9572B; --c-ink: #B8431C; --c-l: #FCEDE6; }
+:is(body.t-tarifs, body.t-apropos) main .tc-parent { --c: #2C6CB5; --c-ink: #123A6B; --c-l: #E1EAF5; }
+:is(body.t-tarifs, body.t-apropos) main .tc-insom { --c: #5E4FA2; --c-ink: #3D3188; --c-l: #E8E4F7; }
+:is(body.t-tarifs, body.t-apropos) main .tc-head { position: relative; padding: clamp(24px, 2.6vw, 32px) clamp(24px, 2.8vw, 34px); background: var(--g); color: #fff; overflow: hidden; }
+:is(body.t-tarifs, body.t-apropos) main .tc-head::after { content: ""; position: absolute; right: -60px; top: -70px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .18), rgba(255, 255, 255, 0)); pointer-events: none; }
+:is(body.t-tarifs, body.t-apropos) main .tc-head :is(h2, h3) { display: flex; align-items: center; gap: 12px; margin: 0 0 6px; color: #fff; font-size: clamp(1.4rem, 2.1vw, 1.7rem); font-weight: 700; letter-spacing: -.01em; }
+:is(body.t-tarifs, body.t-apropos) main .tc-head :is(h2, h3) svg { flex: 0 0 auto; width: 30px; height: 30px; }
+:is(body.t-tarifs, body.t-apropos) main .tc-head p { position: relative; margin: 0; color: rgba(255, 255, 255, .9); font-size: .95rem; line-height: 1.5; }
+:is(body.t-tarifs, body.t-apropos) main .tc-body { flex: 1; display: flex; flex-direction: column; padding: clamp(16px, 2vw, 22px) clamp(24px, 2.8vw, 34px) clamp(24px, 2.8vw, 32px); }
+:is(body.t-tarifs, body.t-apropos) main .tc-rows { margin: 0; }
+:is(body.t-tarifs, body.t-apropos) main .tc-rows > div { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; padding: 18px 0; border-bottom: 1px dashed var(--e-line); }
+:is(body.t-tarifs, body.t-apropos) main .tc-rows dt { margin: 0; font-size: 1.04rem; font-weight: 500; color: var(--e-deep); line-height: 1.35; }
+:is(body.t-tarifs, body.t-apropos) main .tc-rows dt small { display: block; margin-top: 4px; font-size: .86rem; font-weight: 400; color: var(--e-soft); }
+:is(body.t-tarifs, body.t-apropos) main .tc-rows dd { margin: 0; flex: 0 0 auto; text-align: right; font: 700 clamp(1.35rem, 2vw, 1.6rem)/1.1 var(--e-serif); color: var(--c); white-space: nowrap; }
+:is(body.t-tarifs, body.t-apropos) main .tc-rows dd small { display: block; margin-top: 4px; font: 400 .84rem var(--e-sans); color: var(--e-soft); }
+:is(body.t-tarifs, body.t-apropos) main .tc-sub { margin: 18px 0 8px; font-weight: 700; color: var(--e-deep); }
+:is(body.t-tarifs, body.t-apropos) main .tc-dots { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+:is(body.t-tarifs, body.t-apropos) main .tc-sub + .tc-dots { margin-top: 0; }
+:is(body.t-tarifs, body.t-apropos) main .tc-dots li { position: relative; padding-left: 24px; color: var(--e-ink); line-height: 1.6; }
+:is(body.t-tarifs, body.t-apropos) main .tc-dots li::before { content: ""; position: absolute; left: 3px; top: .62em; width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px var(--c-l); }
+:is(body.t-tarifs, body.t-apropos) main .tc-dots strong { color: var(--e-deep); }
+:is(body.t-tarifs, body.t-apropos) main .tc-note { margin: auto 0 0; padding: 14px 18px; border-radius: 14px; background: var(--c-l); color: var(--e-ink); font-size: .92rem; line-height: 1.55; }
+:is(body.t-tarifs, body.t-apropos) main .tc-rows + .tc-note { margin-top: 22px; }
+:is(body.t-tarifs, body.t-apropos) main .tc-rows:has(+ .tc-note) { margin-bottom: 22px; }
 /* Bon à savoir */
-body.t-tarifs main .tsec-know { background: var(--e-cream); }
-body.t-tarifs main .tknow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 22px); }
-body.t-tarifs main .tk { padding: 26px 24px; border-radius: 20px; background: #fff; box-shadow: 0 14px 34px -24px rgba(17, 71, 116, .35); transition: translate .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease; }
-body.t-tarifs main .tk-ic { display: grid; place-items: center; width: 50px; height: 50px; margin-bottom: 16px; border-radius: 14px; background: var(--e-tint); color: var(--e-blue); }
-body.t-tarifs main .tk-ic svg { width: 24px; height: 24px; }
-body.t-tarifs main .tk h3 { margin: 0 0 8px; font-size: 1.12rem; font-weight: 700; color: var(--e-deep); }
-body.t-tarifs main .tk p { margin: 0; color: var(--e-soft); font-size: .95rem; line-height: 1.6; }
-body.t-tarifs main .tk-cta { margin-top: clamp(30px, 4vw, 44px); }
+:is(body.t-tarifs, body.t-apropos) main .tsec-know { background: var(--e-cream); }
+:is(body.t-tarifs, body.t-apropos) main .tknow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 22px); }
+:is(body.t-tarifs, body.t-apropos) main .tk { padding: 26px 24px; border-radius: 20px; background: #fff; box-shadow: 0 14px 34px -24px rgba(17, 71, 116, .35); transition: translate .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease; }
+:is(body.t-tarifs, body.t-apropos) main .tk-ic { display: grid; place-items: center; width: 50px; height: 50px; margin-bottom: 16px; border-radius: 14px; background: var(--e-tint); color: var(--e-blue); }
+:is(body.t-tarifs, body.t-apropos) main .tk-ic svg { width: 24px; height: 24px; }
+:is(body.t-tarifs, body.t-apropos) main .tk h3 { margin: 0 0 8px; font-size: 1.12rem; font-weight: 700; color: var(--e-deep); }
+:is(body.t-tarifs, body.t-apropos) main .tk p { margin: 0; color: var(--e-soft); font-size: .95rem; line-height: 1.6; }
+:is(body.t-tarifs, body.t-apropos) main .tk-cta { margin-top: clamp(30px, 4vw, 44px); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  body.t-tarifs main .tcard:hover { translate: 0 -6px; box-shadow: 0 28px 56px -26px rgba(17, 71, 116, .42); }
-  body.t-tarifs main .tk:hover { translate: 0 -4px; box-shadow: 0 20px 40px -22px rgba(17, 71, 116, .4); }
+  :is(body.t-tarifs, body.t-apropos) main .tcard:hover { translate: 0 -6px; box-shadow: 0 28px 56px -26px rgba(17, 71, 116, .42); }
+  :is(body.t-tarifs, body.t-apropos) main .tk:hover { translate: 0 -4px; box-shadow: 0 20px 40px -22px rgba(17, 71, 116, .4); }
 }
-@media (max-width: 1000px) { body.t-tarifs main .tknow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 820px) { body.t-tarifs main .tgrid { grid-template-columns: 1fr; } }
+@media (max-width: 1000px) { :is(body.t-tarifs, body.t-apropos) main .tknow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 820px) { :is(body.t-tarifs, body.t-apropos) main .tgrid { grid-template-columns: 1fr; } }
 @media (max-width: 520px) {
-  body.t-tarifs main .tknow { grid-template-columns: 1fr; }
-  body.t-tarifs main .tc-rows > div { gap: 12px; }
+  :is(body.t-tarifs, body.t-apropos) main .tknow { grid-template-columns: 1fr; }
+  :is(body.t-tarifs, body.t-apropos) main .tc-rows > div { gap: 12px; }
 }
 
 /* Tarifs : expérience animée (même esprit que la TCC-I et le coaching parental) */
-body.t-tarifs main .itoc { border-bottom-color: var(--e-line); }
-body.t-tarifs main .itoc a { color: #5C6B80; }
-body.t-tarifs main .itoc a:hover, body.t-tarifs main .itoc a.is-on { color: var(--e-deep); }
-body.t-tarifs main .itoc a.is-on { border-color: var(--e-blue); }
+:is(body.t-tarifs, body.t-apropos) main .itoc { border-bottom-color: var(--e-line); }
+:is(body.t-tarifs, body.t-apropos) main .itoc a { color: #5C6B80; }
+:is(body.t-tarifs, body.t-apropos) main .itoc a:hover, :is(body.t-tarifs, body.t-apropos) main .itoc a.is-on { color: var(--e-deep); }
+:is(body.t-tarifs, body.t-apropos) main .itoc a.is-on { border-color: var(--e-blue); }
 body.t-tarifs main .itoc li:nth-child(1) a.is-on { border-color: #38A79F; }
 body.t-tarifs main .itoc li:nth-child(2) a.is-on { border-color: #D9572B; }
 body.t-tarifs main .itoc li:nth-child(3) a.is-on { border-color: #2C6CB5; }
 body.t-tarifs main .itoc li:nth-child(4) a.is-on { border-color: #5E4FA2; }
-body.t-tarifs main .itoc li:last-child a { background: #E8F1F9; color: var(--e-blue); }
-body.t-tarifs main .itoc li:last-child a.is-on { background: var(--e-blue); color: #fff; }
-body.t-tarifs main .itoc::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, #38A79F, #D9572B, #2C6CB5, #5E4FA2); }
-body.t-tarifs main :is(#bon-a-savoir, #rdv) { scroll-margin-top: 120px; }
+:is(body.t-tarifs, body.t-apropos) main .itoc li:last-child a { background: #E8F1F9; color: var(--e-blue); }
+:is(body.t-tarifs, body.t-apropos) main .itoc li:last-child a.is-on { background: var(--e-blue); color: #fff; }
+:is(body.t-tarifs, body.t-apropos) main .itoc::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, #38A79F, #D9572B, #2C6CB5, #5E4FA2); }
+:is(body.t-tarifs, body.t-apropos) main :is(#bon-a-savoir, #rdv) { scroll-margin-top: 120px; }
 /* pastille d'icône dans l'en-tête de carte */
-body.t-tarifs main .tc-ic { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 255, 255, .18); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
-body.t-tarifs main .tc-head h2 .tc-ic svg { width: 24px; height: 24px; }
-body.t-tarifs main .tcard:hover .tc-ic { transform: rotate(-8deg) scale(1.08); }
+:is(body.t-tarifs, body.t-apropos) main .tc-ic { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 255, 255, .18); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+:is(body.t-tarifs, body.t-apropos) main .tc-head :is(h2, h3) .tc-ic svg { width: 24px; height: 24px; }
+:is(body.t-tarifs, body.t-apropos) main .tcard:hover .tc-ic { transform: rotate(-8deg) scale(1.08); }
 /* les mentions en bas de carte s'alignent */
-body.t-tarifs main .tc-rows + .tc-note { margin-top: auto; }
+:is(body.t-tarifs, body.t-apropos) main .tc-rows + .tc-note { margin-top: auto; }
 /* ligne survolée */
-body.t-tarifs main .tc-rows > div { position: relative; transition: background .3s ease; }
-body.t-tarifs main .tc-rows > div::before { content: ""; position: absolute; inset: 4px -14px; z-index: -1; border-radius: 12px; background: var(--c-l); opacity: 0; transition: opacity .3s ease; }
-body.t-tarifs main .tc-rows > div:hover::before { opacity: .7; }
-body.t-tarifs main .tc-rows { position: relative; z-index: 0; }
-body.t-tarifs main .tc-n { font-variant-numeric: tabular-nums; }
+:is(body.t-tarifs, body.t-apropos) main .tc-rows > div { position: relative; transition: background .3s ease; }
+:is(body.t-tarifs, body.t-apropos) main .tc-rows > div::before { content: ""; position: absolute; inset: 4px -14px; z-index: -1; border-radius: 12px; background: var(--c-l); opacity: 0; transition: opacity .3s ease; }
+:is(body.t-tarifs, body.t-apropos) main .tc-rows > div:hover::before { opacity: .7; }
+:is(body.t-tarifs, body.t-apropos) main .tc-rows { position: relative; z-index: 0; }
+:is(body.t-tarifs, body.t-apropos) main .tc-n { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: no-preference) {
-  body.t-tarifs main .tc-head::after { animation: tDrift 14s ease-in-out infinite alternate; }
-  html.js-stg body.t-tarifs main .stg > * { opacity: 0; }
-  html.js-stg body.t-tarifs main .stg.is-seen > * { animation: tUp .65s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 90ms); }
-  html.js-stg body.t-tarifs main .tc-dots.stg.is-seen > li::before { animation: tPop .5s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(var(--i, 0) * 90ms + 200ms); }
+  :is(body.t-tarifs, body.t-apropos) main .tc-head::after { animation: tDrift 14s ease-in-out infinite alternate; }
+  html.js-stg :is(body.t-tarifs, body.t-apropos) main .stg > * { opacity: 0; }
+  html.js-stg :is(body.t-tarifs, body.t-apropos) main .stg.is-seen > * { animation: tUp .65s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 90ms); }
+  html.js-stg :is(body.t-tarifs, body.t-apropos) main .tc-dots.stg.is-seen > li::before { animation: tPop .5s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(var(--i, 0) * 90ms + 200ms); }
 }
 @keyframes tUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes tPop { from { transform: scale(0); } to { transform: scale(1); } }
 @keyframes tDrift { from { transform: translate(0, 0); } to { transform: translate(-70px, 40px); } }
+
+
+/* ==========================================================================
+   Page À propos (maquette Drive) — même grammaire que Tarifs, TCC-I et coaching parental
+   ========================================================================== */
+body.t-apropos main .tc-care { --c: #2F8F86; --c-ink: #1D5F5A; --c-l: #DDEFEC; }
+body.t-apropos main .akick { display: block; margin-bottom: 10px; font: 700 .72rem var(--e-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--e-teal-ink); }
+body.t-apropos main .akick.center { text-align: center; }
+body.t-apropos main .asoft { background: linear-gradient(180deg, #F3F8F9, #F8FAFB); }
+/* Héro */
+body.t-apropos main .ahero { position: relative; overflow: hidden; padding: clamp(40px, 6vw, 84px) 0 clamp(44px, 6vw, 84px); background: linear-gradient(120deg, #E9F4F5 0%, #F5F9FA 55%, #FBF6F1 100%); }
+body.t-apropos main .ahero::before { content: ""; position: absolute; left: -140px; top: -160px; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(closest-side, rgba(105, 195, 203, .22), rgba(105, 195, 203, 0)); pointer-events: none; }
+body.t-apropos main .ahero-grid { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(30px, 5vw, 64px); }
+body.t-apropos main .ahero-photo { position: relative; width: clamp(200px, 24vw, 290px); aspect-ratio: 1; border-radius: 50%; padding: 8px; background: #fff; box-shadow: 0 24px 60px -28px rgba(17, 71, 116, .45); }
+body.t-apropos main .ahero-photo::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px dashed rgba(37, 120, 128, .35); pointer-events: none; }
+body.t-apropos main .ahero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 50%; }
+body.t-apropos main .ahero .breadcrumbs { margin-bottom: 18px; }
+body.t-apropos main .ahero h1 { margin: 0 0 18px; font-size: clamp(2.4rem, 4.6vw, 3.6rem); font-weight: 700; letter-spacing: -.02em; color: var(--e-deep); }
+body.t-apropos main .aroles { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; }
+body.t-apropos main .aroles li { position: relative; padding-left: 24px; font-weight: 600; font-size: 1.06rem; color: var(--e-deep); }
+body.t-apropos main .aroles li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 11px; height: 11px; border-radius: 50%; background: var(--d); box-shadow: 0 0 0 4px color-mix(in srgb, var(--d) 18%, transparent); }
+body.t-apropos main .aroles .r-homeo { --d: #38A79F; }
+body.t-apropos main .aroles .r-parent { --d: #2C6CB5; }
+body.t-apropos main .aroles .r-insom { --d: #5E4FA2; }
+body.t-apropos main .ahero-where { margin: 0; color: var(--e-soft); font-size: .95rem; }
+/* Sommaire */
+body.t-apropos main .itoc { border-bottom-color: var(--e-line); }
+body.t-apropos main .itoc a { color: #5C6B80; }
+body.t-apropos main .itoc a:hover, body.t-apropos main .itoc a.is-on { color: var(--e-deep); }
+body.t-apropos main .itoc a.is-on { border-color: var(--e-teal-ink); }
+body.t-apropos main .itoc li:last-child a { background: #E8F1F9; color: var(--e-blue); }
+body.t-apropos main .itoc li:last-child a:hover { background: var(--e-blue); color: #fff; }
+body.t-apropos main .itoc::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, #38A79F, #2C6CB5, #5E4FA2); }
+body.t-apropos main section[id] { scroll-margin-top: 110px; }
+/* Parcours */
+body.t-apropos main .astory { max-width: 760px; margin: 0 auto; text-align: center; }
+body.t-apropos main .astory p { font-size: 1.08rem; line-height: 1.8; color: var(--e-ink); }
+body.t-apropos main .astory p + p { margin-top: 16px; }
+/* Philosophie */
+body.t-apropos main .aphilo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 22px); }
+body.t-apropos main .aphilo li { position: relative; padding: 28px 24px 26px; border-radius: 20px; background: #fff; box-shadow: 0 14px 34px -24px rgba(17, 71, 116, .35); overflow: hidden; transition: translate .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease; }
+body.t-apropos main .aphilo li::after { content: ""; position: absolute; left: 24px; right: 24px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: linear-gradient(90deg, var(--e-teal), var(--e-blue)); transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s ease; }
+body.t-apropos main .ap-n { display: block; margin-bottom: 14px; font: 700 2rem/1 var(--e-serif); color: var(--e-teal); }
+body.t-apropos main .aphilo h3 { margin: 0 0 8px; font-size: 1.12rem; font-weight: 700; color: var(--e-deep); }
+body.t-apropos main .aphilo p { margin: 0; color: var(--e-soft); font-size: .95rem; line-height: 1.6; }
+body.t-apropos main .aquote { max-width: 760px; margin: clamp(36px, 5vw, 56px) auto 0; text-align: center; }
+body.t-apropos main .aquote blockquote { margin: 0; font: italic 400 clamp(1.25rem, 2.2vw, 1.6rem)/1.5 var(--e-serif); color: var(--e-blue); }
+body.t-apropos main .aquote figcaption { margin-top: 10px; font-size: .9rem; color: var(--e-soft); }
+/* Formations : cartes Tarifs, lignes sans prix */
+body.t-apropos main .tc-rows dt { font-weight: 600; }
+body.t-apropos main .tc-rows > div:last-child { border-bottom: 0; }
+body.t-apropos main .tc-note { margin-top: auto; }
+body.t-apropos main .tc-note a { font-weight: 700; color: var(--c-ink); }
+/* Affiliations */
+body.t-apropos main .alogos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+body.t-apropos main .alogos li { display: grid; place-items: center; height: 120px; padding: 18px 22px; border-radius: 18px; background: #fff; box-shadow: 0 12px 30px -24px rgba(17, 71, 116, .4); transition: translate .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease; }
+body.t-apropos main .alogos img { max-width: 100%; max-height: 66px; width: auto; height: auto; object-fit: contain; }
+body.t-apropos main .alogos img[src*="academy"] { max-height: 80px; }
+/* Langues */
+body.t-apropos main .alang-sec { padding: clamp(36px, 5vw, 56px) 0; }
+body.t-apropos main .alang { display: flex; align-items: center; justify-content: center; gap: 12px; max-width: 980px; margin: 0 auto; padding: 18px 24px; border-radius: 16px; background: var(--e-cream); box-shadow: inset 0 0 0 1px var(--sand-2); color: var(--e-ink); text-align: center; }
+body.t-apropos main .alang svg { flex: 0 0 auto; width: 22px; height: 22px; color: var(--e-teal-ink); }
+body.t-apropos main .alang strong { color: var(--e-deep); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body.t-apropos main .aphilo li:hover { translate: 0 -6px; box-shadow: 0 24px 46px -24px rgba(17, 71, 116, .42); }
+  body.t-apropos main .aphilo li:hover::after { transform: scaleX(1); }
+  body.t-apropos main .alogos li:hover { translate: 0 -4px; box-shadow: 0 20px 40px -22px rgba(17, 71, 116, .4); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body.t-apropos main .ahero-photo { animation: aFloat 7s ease-in-out infinite; }
+  body.t-apropos main .ahero-photo::after { animation: aSpin 40s linear infinite; }
+  body.t-apropos main .ahero-txt > * { animation: tUp .8s cubic-bezier(.2, .8, .2, 1) both; }
+  body.t-apropos main .ahero-txt > :nth-child(2) { animation-delay: .08s; }
+  body.t-apropos main .ahero-txt > :nth-child(3) { animation-delay: .16s; }
+  body.t-apropos main .ahero-txt > :nth-child(4) { animation-delay: .24s; }
+  body.t-apropos main .ahero-txt > :nth-child(5) { animation-delay: .32s; }
+  html.js-stg body.t-apropos main .aroles li::before { animation: tPop .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+  body.t-apropos main .aroles li:nth-child(1)::before { animation-delay: .45s; }
+  body.t-apropos main .aroles li:nth-child(2)::before { animation-delay: .6s; }
+  body.t-apropos main .aroles li:nth-child(3)::before { animation-delay: .75s; }
+}
+@keyframes aFloat { 50% { transform: translateY(-8px); } }
+@keyframes aSpin { to { transform: rotate(360deg); } }
+@media (max-width: 1000px) { body.t-apropos main :is(.aphilo, .alogos) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  body.t-apropos main .ahero-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  body.t-apropos main .ahero .breadcrumbs ol { justify-content: center; }
+  body.t-apropos main .aroles { justify-items: center; }
+}
+@media (max-width: 520px) {
+  body.t-apropos main .aphilo { grid-template-columns: 1fr; }
+  body.t-apropos main .alogos li { height: 100px; }
+  body.t-apropos main .alang { flex-direction: column; gap: 6px; }
+}
+body.t-apropos main .section-head { max-width: 860px; }
+body.t-apropos main .section-head h2 { font-weight: 700; letter-spacing: -.01em; }

@@ -173,6 +173,7 @@ PAGE_THEMES = {
     "insomnie-tcc-i/": "insomnie",
     "accompagnement-parental/": "barkley",
     "tarifs-remboursements/": "tarifs",
+    "qui-suis-je/": "apropos",
 }
 # Tuiles et cartes (accueil, page pivot) : même univers que la page de destination
 CARD_THEMES = {**PAGE_THEMES, "homeopathie/#complementaires": "autres"}

@@ -309,7 +309,7 @@
 
 /* Page TCC-I : interactions sobres (compteurs, parcours animé, étapes) */
 (function () {
-  if (!document.body.classList.contains("t-insomnie") && !document.body.classList.contains("t-barkley") && !document.body.classList.contains("t-tarifs")) return;
+  if (!document.body.classList.contains("t-insomnie") && !document.body.classList.contains("t-barkley") && !document.body.classList.contains("t-tarifs") && !document.body.classList.contains("t-apropos")) return;
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var main = document.querySelector("main") || document;
   // Compteurs (241 études, 30 000 adultes)
@@ -444,13 +444,13 @@
     paint();
   }
   // Tarifs : lignes et cartes qui apparaissent une à une, progression de lecture dans le sommaire
-  if (document.body.classList.contains("t-tarifs")) {
+  if (document.body.classList.contains("t-tarifs") || document.body.classList.contains("t-apropos")) {
     if (!calm && "IntersectionObserver" in window) {
       document.documentElement.classList.add("js-stg");
       var ioT = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-seen"); ioT.unobserve(e.target); } });
       }, { rootMargin: "0px 0px -10% 0px", threshold: .15 });
-      main.querySelectorAll(".tc-rows, .tc-dots, .tknow").forEach(function (g) {
+      main.querySelectorAll(".tc-rows, .tc-dots, .tknow, .aphilo, .alogos").forEach(function (g) {
         [].slice.call(g.children).forEach(function (c, k) { c.style.setProperty("--i", k); });
         g.classList.add("stg"); ioT.observe(g);
       });

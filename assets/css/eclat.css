@@ -609,3 +609,35 @@ h1, h2, h3, h4, .phero h1 { font-weight: 700; letter-spacing: -.01em; }
 h1 em, h2 em, h3 em { font-style: normal; font-weight: 700; }
 .hh-tag-name { font-weight: 700; letter-spacing: -.01em; }
 .ehero-badge-num { font-weight: 700; }
+
+/* Accueil : « Retrouvez-moi sur Google » — note + citation à gauche, deux fiches cabinet à droite */
+.gcabs { background: var(--e-tint); padding: clamp(64px, 8vw, 104px) 0; }
+.gcabs-in { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.6fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.gcabs-intro h2 { margin: .3em 0 .7em; font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.gcabs-score { display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px; background: #fff; border-radius: 999px; box-shadow: 0 10px 26px rgba(16, 66, 109, .08); text-decoration: none; color: var(--e-ink); }
+.gcabs-score .g-logo { width: 26px; height: 26px; }
+.gcabs-score .n { font-family: var(--e-serif); font-weight: 900; font-size: 1.9rem; line-height: 1; color: var(--e-deep); }
+.gcabs-score .m { font-size: .8rem; line-height: 1.35; color: var(--e-soft); }
+.gcabs-score .stars { color: #F5B400; letter-spacing: .08em; font-size: .9rem; }
+.gcabs-intro blockquote { margin: 28px 0 10px; padding-left: 18px; border-left: 3px solid var(--e-teal); font-style: italic; font-size: 1.08rem; line-height: 1.6; color: var(--e-deep); }
+.gcabs-who { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--e-soft); margin: 0 0 26px 21px; }
+.gcabs-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.gcab { display: flex; flex-direction: column; background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 44px rgba(16, 66, 109, .08); translate: 0 0; transition: translate .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease; }
+@media (hover: hover) { .gcab:hover { translate: 0 -8px; box-shadow: 0 28px 56px rgba(16, 66, 109, .16); } }
+.gcab-img { display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+.gcab-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+.gcab:hover .gcab-img img { transform: scale(1.04); }
+.gcab-body { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 26px; flex: 1; }
+.gcab-g { display: inline-flex; align-items: center; gap: 7px; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--e-soft); }
+.gcab-g svg { width: 15px; height: 15px; }
+.gcab h3 { margin: 0 0 4px; font-size: 1.3rem; }
+.gcab-line { display: flex; gap: 10px; margin: 0; font-size: .93rem; color: var(--e-ink); line-height: 1.45; }
+.gcab-line svg { flex: 0 0 18px; width: 18px; height: 18px; margin-top: 2px; color: var(--e-teal-ink); }
+.gcab-line small { color: var(--e-soft); font-size: .85rem; }
+.gcab-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: auto; padding-top: 10px; }
+.gcab-actions .btn { text-transform: none; letter-spacing: .01em; }
+.gcab-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: .92rem; color: var(--e-blue); text-decoration: none; }
+.gcab-link svg { width: 16px; height: 16px; transition: transform .3s ease; }
+.gcab-link:hover svg { transform: translateX(3px); }
+@media (max-width: 980px) { .gcabs-in { grid-template-columns: 1fr; } }
+@media (max-width: 620px) { .gcabs-cards { grid-template-columns: 1fr; } }

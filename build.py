@@ -1511,6 +1511,35 @@ MARQUEE = [
 ]
 
 
+TCCI_TAPE = [
+    ("Retrouver le sommeil", "Sleep well again"),
+    ("Sans médicament", "Without medication"),
+    ("6 à 8 séances", "6 to 8 sessions"),
+    ("Recommandée en première intention", "Recommended first-line treatment"),
+    ("Au cabinet ou en visio", "At the practice or by video"),
+    ("Des acquis qui durent", "Results that last"),
+]
+TCCI_PILLS = [
+    ("moon", "Thérapeute certifiée TCC-I", "Certified CBT-I therapist"),
+    ("phone", "Appel découverte gratuit · 15 min", "Free 15-min discovery call"),
+    ("pin", "Pully/Lausanne · Fribourg", "Pully/Lausanne · Fribourg"),
+    ("video", "Visio partout en Suisse", "Video calls across Switzerland"),
+    ("book", "241 études · plus de 30 000 adultes", "241 studies · over 30,000 adults"),
+    ("doc", "Agenda du sommeil & fiches pratiques", "Sleep diary & practical guides"),
+    ("calendar", "Séance de suivi offerte à 3 mois", "Free follow-up session at 3 months"),
+    ("message", "Français · Italiano · English", "Français · Italiano · English"),
+]
+
+
+def tcci_tape(en=False):
+    """Page TCC-I : deux rubans croisés qui défilent en sens inverse."""
+    big = "".join(f'<span class="tp-word">{e if en else fr}</span><span class="tp-star" aria-hidden="true">☾</span>' for fr, e in TCCI_TAPE)
+    pills = "".join(f'<span class="tp-pill"><b>{icon(ic)}</b>{e if en else fr}</span>' for ic, fr, e in TCCI_PILLS)
+    row = lambda cls, inner: (f'<div class="itape-row {cls}"><div class="itape-track"><div class="itape-set">{inner}</div>'
+                              f'<div class="itape-set" aria-hidden="true">{inner}</div></div></div>')
+    return f'<section class="itape" aria-label="{"In short" if en else "En bref"}">{row("tp-dark", big)}{row("tp-light", pills)}</section>'
+
+
 def marquee(en=False):
     items = "".join(f'<span class="mq-item{(" ec-" + c) if c else ""}"><b>{icon(ic)}</b>{e if en else fr}</span>' for ic, c, fr, e in MARQUEE)
     return (f'<div class="emarquee" aria-hidden="true">\n  <div class="emarquee-track">\n    {items}\n    {items}\n  </div>\n</div>')
@@ -1551,6 +1580,8 @@ def expand(body, root):
             return root
         if key in ("urgences", "urgences-en"):
             return urgences(root, en=key.endswith("-en"))
+        if key in ("tcci-tape", "tcci-tape-en"):
+            return tcci_tape(key.endswith("-en"))
         if key in ("marquee", "marquee-en"):
             return marquee(en=key.endswith("-en"))
         if key in ("gcabinets", "gcabinets-en"):

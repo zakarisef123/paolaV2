@@ -673,3 +673,39 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: 700; }
 @keyframes elogos2 { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .elogos2-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; } .elogos2-dup { display: none; } }
 @media (max-width: 600px) { .elogos2-track img, .elogos2-dup img { height: 46px; margin: 0 22px; } }
+
+/* Accueil : encart « Urgences homéopathiques » — orange chaleureux, icône qui pulse, symptômes en pastilles */
+.urg-wrap { padding: 0 0 clamp(48px, 6vw, 80px); }
+.urg { --u: #D9572B; --u-ink: #B8431C; --u-l: #FCEDE6;
+  position: relative; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(20px, 3vw, 40px); align-items: center;
+  padding: clamp(26px, 3.5vw, 40px) clamp(24px, 3.5vw, 44px); border-radius: 28px;
+  background: linear-gradient(120deg, #FFF6F1 0%, var(--u-l) 100%); border: 1px solid #F6D3C3; box-shadow: 0 20px 50px rgba(184, 67, 28, .10); }
+.urg::after { content: ""; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(closest-side, rgba(217, 87, 43, .14), rgba(217, 87, 43, 0)); pointer-events: none; }
+.urg-ico { position: relative; display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%; background: var(--u); color: #fff; box-shadow: 0 10px 24px rgba(217, 87, 43, .35); }
+.urg-ico svg { width: 34px; height: 34px; }
+.urg-ico::before, .urg-ico::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--u); opacity: 0; animation: urgPulse 2.6s ease-out infinite; }
+.urg-ico::after { animation-delay: 1.3s; }
+@keyframes urgPulse { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.7); opacity: 0; } }
+.urg-kicker { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--u-ink); }
+.urg h2 { margin: 4px 0 6px; font-size: clamp(1.5rem, 2.4vw, 1.95rem); color: var(--u-ink); }
+.urg-txt > p { margin: 0; color: var(--e-ink); }
+.urg-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 12px; padding: 0; }
+.urg-chips li { padding: 5px 12px; border-radius: 999px; background: #fff; border: 1px solid #F3CDBB; font-size: .85rem; font-weight: 600; color: var(--u-ink); }
+.urg .urg-note { font-size: .8rem; color: var(--e-soft); }
+.urg-cta { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.urg .urg-call { display: inline-flex; align-items: center; gap: 10px; background: var(--u); border-color: var(--u); color: #fff; text-transform: none; letter-spacing: .01em; font-size: 1rem; padding: 15px 26px; box-shadow: 0 12px 26px rgba(217, 87, 43, .32); }
+.urg .urg-call svg { width: 18px; height: 18px; }
+.urg .urg-call:hover { background: var(--u-ink); border-color: var(--u-ink); color: #fff; transform: translateY(-2px); }
+.urg-phone { font-weight: 700; color: var(--u-ink); font-size: .95rem; letter-spacing: .02em; }
+.urg-link { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; color: var(--e-soft); text-decoration: underline; text-underline-offset: 3px; }
+.urg-link svg { width: 14px; height: 14px; }
+@media (prefers-reduced-motion: reduce) { .urg-ico::before, .urg-ico::after { animation: none; } }
+@media (max-width: 860px) {
+  .urg { grid-template-columns: auto minmax(0, 1fr); }
+  .urg-cta { grid-column: 1 / -1; align-items: stretch; }
+  .urg .urg-call { justify-content: center; }
+}
+@media (max-width: 520px) { .urg { grid-template-columns: 1fr; } .urg-ico { width: 60px; height: 60px; } .urg-ico svg { width: 28px; height: 28px; } }
+.urg .urg-call svg { display: block; }
+.urg .urg-note strong { color: var(--u-ink); }
+.urg-cta .urg-link, .urg-cta .urg-phone { align-self: center; }

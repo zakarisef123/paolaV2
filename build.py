@@ -69,6 +69,7 @@ _P = {
     "pin": '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
     "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    "medkit": '<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M12 10.5v6M9 13.5h6"/>',
     "chevron": '<path d="M6 9l6 6 6-6"/>',
     "child": '<circle cx="12" cy="5.5" r="2.5"/><path d="M8 21v-5l-2-1 1.5-5h9L18 15l-2 1v5M10 21v-4h4v4"/>',
     "flower": '<circle cx="12" cy="12" r="2.5"/><path d="M12 9.5C10 6 10.5 3 12 3s2 3 0 6.5zM12 14.5c2 3.5 1.5 6.5 0 6.5s-2-3 0-6.5zM9.5 12C6 14 3 13.5 3 12s3-2 6.5 0zM14.5 12c3.5-2 6.5-1.5 6.5 0s-3 2-6.5 0z"/>',
@@ -1515,12 +1516,41 @@ def marquee(en=False):
     return (f'<div class="emarquee" aria-hidden="true">\n  <div class="emarquee-track">\n    {items}\n    {items}\n  </div>\n</div>')
 
 
+def urgences(root, en=False):
+    """Accueil : encart « Urgences homéopathiques » (appel direct)."""
+    T = (lambda fr, e: e if en else fr)
+    sy = T(["Fièvre", "Otite", "Grippe", "Refroidissement", "Maux de gorge", "Sinusite", "Toux", "Poussée dentaire", "Cystite", "Gastro"],
+           ["Fever", "Ear infection", "Flu", "Cold", "Sore throat", "Sinusitis", "Cough", "Teething", "Cystitis", "Stomach bug"])
+    chips = "".join(f"<li>{x}</li>" for x in sy)
+    return f"""<section class="urg-wrap">
+  <div class="container">
+    <div class="urg reveal">
+      <div class="urg-ico" aria-hidden="true">{icon("medkit")}</div>
+      <div class="urg-txt">
+        <span class="urg-kicker">{T('Consultation rapide', 'Quick appointment')}</span>
+        <h2>{T('Urgences homéopathiques', 'Homeopathic emergencies')}</h2>
+        <p>{T('Besoin d’une consultation homéopathique rapide pour vous ou votre enfant&nbsp;?', 'Need a quick homeopathic consultation for yourself or your child?')}</p>
+        <ul class="urg-chips">{chips}</ul>
+        <p class="urg-note">{T('Ces consultations ne remplacent pas votre médecin de famille ou votre pédiatre. En cas d’urgence vitale, appelez le <strong>144</strong>.', 'These consultations do not replace your GP or paediatrician. In a life-threatening emergency, call <strong>144</strong>.')}</p>
+      </div>
+      <div class="urg-cta">
+        <a class="btn urg-call" href="{PHONE_LINK}">{icon("phone")}{T('Appeler le cabinet', 'Call the practice')}</a>
+        <span class="urg-phone">{PHONE}</span>
+        <a class="urg-link" href="{root}prendre-rdv/">{T('ou prendre rendez-vous en ligne', 'or book online')} {icon("arrow")}</a>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+
 def expand(body, root):
     """Remplace les gabarits {{...}} présents dans les pages."""
     def repl(m):
         key = m.group(1).strip()
         if key == "root":
             return root
+        if key in ("urgences", "urgences-en"):
+            return urgences(root, en=key.endswith("-en"))
         if key in ("marquee", "marquee-en"):
             return marquee(en=key.endswith("-en"))
         if key in ("gcabinets", "gcabinets-en"):

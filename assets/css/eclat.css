@@ -8,6 +8,7 @@
 @font-face { font-family: "Work Sans"; src: url("../fonts/work-sans-latin-400-normal.woff2") format("woff2"); font-weight: 300 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Work Sans"; src: url("../fonts/work-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Work Sans"; src: url("../fonts/work-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 
 /* ---------- Tokens ---------- */
 :root {
@@ -1085,3 +1086,13 @@ body.t-insomnie main .ijourney li.is-on::before { outline-color: transparent; bo
 .itri-first { margin: 0 0 .6rem; padding: 14px 18px; border-radius: 16px; background: #fff; border: 1px solid #E6E1F5; font-size: .95rem; }
 .itri-first a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--acc-ink, #5E4FA2); transition: gap .2s ease; }
 .itri-first a:hover { gap: 10px; }
+
+/* ===== TCC-I : « Qui vous accompagne » en texte lisible, citation en serif italique ===== */
+body.t-insomnie main .handwritten { font-family: var(--e-sans); font-size: 1.06rem; line-height: 1.75; color: #3F3A5C; letter-spacing: 0; }
+body.t-insomnie main .handwritten p { margin: 0 0 1em; }
+body.t-insomnie main .hand-quote { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.6rem; line-height: 1.35; color: var(--n-1, #2A2163); margin: 1.3em 0 1.2em; }
+@media (max-width: 700px) {
+  body.t-insomnie main .handwritten { font-size: 1rem; }
+  body.t-insomnie main .hand-quote { font-size: 1.35rem; }
+}
+body.t-insomnie main .sig-emblem { display: none; }

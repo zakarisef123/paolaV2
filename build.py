@@ -1453,12 +1453,57 @@ def hhead_slides(root, en=False):
     return ('<div class="hhead-slides slide-stack" aria-hidden="true">\n  ' + "\n  ".join(imgs + tags) + "\n</div>")
 
 
+def gcabinets(root, en=False):
+    """Accueil : note Google + citation, et les deux fiches Google Business (Pully, Fribourg)."""
+    T = (lambda fr, e: e if en else fr)
+    days = {"pully": T("Lundi, mardi, mercredi, vendredi", "Monday, Tuesday, Wednesday, Friday"),
+            "fribourg": T("Tous les jeudis", "Every Thursday")}
+    detail = {"pully": T("1er étage, bâtiment Visilab", "1st floor, Visilab building"),
+              "fribourg": T("Centre ITS, 3e étage", "ITS Centre, 3rd floor")}
+    cards = []
+    for k in ("pully", "fribourg"):
+        L = LOCATIONS[k]
+        cards.append(f"""    <article class="gcab">
+      <a class="gcab-img" href="{root}{L['page']}"><img src="{root}assets/img/{L['img']}" alt="{T('Cabinet de', 'Practice in')} {L['short']}" loading="lazy" width="{_img_size(L['img'])[0]}" height="{_img_size(L['img'])[1]}"></a>
+      <div class="gcab-body">
+        <span class="gcab-g">{icon("google")}{T('Fiche Google', 'Google listing')}</span>
+        <h3>{T('Cabinet de', 'Practice in')} {L['short']}</h3>
+        <p class="gcab-line">{icon("pin")}<span>{L['street']}, {L['zip']} {L['city']}<br><small>{detail[k]}</small></span></p>
+        <p class="gcab-line">{icon("calendar")}<span>{days[k]}</span></p>
+        <div class="gcab-actions">
+          <a class="btn btn-primary btn-sm" href="{L['maps']}" target="_blank" rel="noopener">{T('Voir sur Google', 'View on Google')}</a>
+          <a class="gcab-link" href="{root}{L['page']}">{T('Le cabinet', 'The practice')} {icon("arrow")}</a>
+        </div>
+      </div>
+    </article>""")
+    quote = T("«&nbsp;Paola est une femme bienveillante, à l’écoute, passionnée et investie. Très à l’aise avec les enfants, elle permet un complément parfait au suivi pédiatrique.&nbsp;»",
+              "“Paola is a kind, attentive, passionate and committed woman. Very much at ease with children, she is the perfect complement to paediatric care.”")
+    who = T("Julian S., avis Google", "Julian S., Google review (translated from French)")
+    return f"""<section class="gcabs" aria-labelledby="gcabs-title">
+  <div class="container gcabs-in">
+    <div class="gcabs-intro">
+      <span class="eyebrow">{T('Mes deux cabinets', 'My two practices')}</span>
+      <h2 id="gcabs-title">{T('Retrouvez-moi sur Google', 'Find me on Google')}</h2>
+      <a class="gcabs-score" href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">{icon("google", "g-logo")}<span class="n">{T('4,9', '4.9')}</span><span class="m"><span class="stars">★★★★★</span><br>{T('17 avis Google', '17 Google reviews')}</span></a>
+      <blockquote>{quote}</blockquote>
+      <p class="gcabs-who">{who}</p>
+      <a class="btn btn-ghost" href="{GOOGLE_WRITE_REVIEW}" target="_blank" rel="noopener">{T('Laisser un avis', 'Leave a review')}</a>
+    </div>
+    <div class="gcabs-cards">
+{chr(10).join(cards)}
+    </div>
+  </div>
+</section>"""
+
+
 def expand(body, root):
     """Remplace les gabarits {{...}} présents dans les pages."""
     def repl(m):
         key = m.group(1).strip()
         if key == "root":
             return root
+        if key in ("gcabinets", "gcabinets-en"):
+            return gcabinets(root, en=key.endswith("-en"))
         if key in ("hhead-slides", "hhead-slides-en"):
             return hhead_slides(root, en=key.endswith("-en"))
         if key.startswith("slides:"):

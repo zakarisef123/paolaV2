@@ -959,27 +959,30 @@ body.t-insomnie main .faq details[open]::details-content { height: auto; }
   html.js-steps body.t-insomnie main .isteps li { opacity: 1; translate: none; }
 }
 
-/* ---------- TCC-I : bandeau sobre qui défile ---------- */
-body.t-insomnie main .itape { padding: 18px 0; background: var(--v-s); border-block: 1px solid #ECE8F7; }
-.itape-row { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.itape-track { display: flex; width: max-content; padding: 8px 0; animation: iTape 70s linear infinite; }
+/* ---------- TCC-I : pastilles du héro qui défilent lentement (intégrées à la nuit) ---------- */
+body.t-insomnie main .itrust { padding-top: 4px; }
+.itape-row { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.itape-track { display: flex; width: max-content; padding: 8px 0; animation: iTape 80s linear infinite; }
 .itape-set { display: flex; align-items: center; flex: none; }
 .itape-row:hover .itape-track { animation-play-state: paused; }
 @keyframes iTape { to { transform: translateX(-50%); } }
-.tp-pill { display: inline-flex; align-items: center; gap: 10px; margin: 0 6px; padding: 6px 18px 6px 6px; border-radius: 999px; background: #fff; border: 1px solid #E6E1F5;
-  font: 500 .92rem var(--e-sans); color: #2A2163; white-space: nowrap; cursor: default; translate: 0 0; transition: translate .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s ease; }
-.tp-pill b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #EDE9FA; color: #5E4FA2; }
-.tp-pill b svg { width: 16px; height: 16px; }
-@media (hover: hover) { .tp-pill:hover { translate: 0 -4px; box-shadow: 0 12px 24px rgba(61, 49, 136, .12); } }
-@media (max-width: 600px) { .tp-pill { font-size: .85rem; } }
-@media (prefers-reduced-motion: reduce) { .itape-track { animation: none; } }
+.tp-pill { display: inline-flex; align-items: center; gap: 10px; margin: 0 6px; padding: 6px 18px 6px 6px; border-radius: 999px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14);
+  font: 500 .9rem var(--e-sans); color: rgba(255, 255, 255, .86); white-space: nowrap; cursor: default; translate: 0 0; transition: translate .4s cubic-bezier(.2, .8, .2, 1), background .3s ease; }
+.tp-pill b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #DCD5F5; }
+.tp-pill b svg { width: 15px; height: 15px; }
+@media (hover: hover) { .tp-pill:hover { translate: 0 -3px; background: rgba(255, 255, 255, .14); } }
+@media (max-width: 600px) { .tp-pill { font-size: .82rem; } }
+@media (prefers-reduced-motion: reduce) { .itape-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; } .itape-set[aria-hidden] { display: none; } .itape-set { flex-wrap: wrap; justify-content: center; } }
 
 /* ---------- TCC-I : encore plus d'éléments qui se soulèvent ---------- */
-body.t-insomnie main :is(.iphoto img, .icircle img, .itrust .container > span, .itri-steps li, .lieu-card, .itri-card, .iknow, .checklist li, .ij-tag) { translate: 0 0; transition: translate .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease, background .3s ease !important; }
+body.t-insomnie main :is(.iphoto img, .icircle img, .itri-steps li, .lieu-card, .itri-card, .iknow, .checklist li, .ij-tag) { translate: 0 0; transition: translate .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease, background .3s ease !important; }
 @media (hover: hover) {
   body.t-insomnie main :is(.iphoto img, .icircle img):hover { translate: 0 -10px; box-shadow: 0 40px 70px rgba(42, 33, 99, .28); }
-  body.t-insomnie main .itrust .container > span:hover { translate: 0 -4px; background: rgba(255, 255, 255, .18); }
   body.t-insomnie main :is(.itri-steps li, .checklist li):hover { translate: 6px 0; }
   body.t-insomnie main :is(.lieu-card, .iknow):hover { translate: 0 -6px; box-shadow: 0 26px 50px rgba(61, 49, 136, .16); }
   body.t-insomnie main .itri-card:hover { translate: 0 -4px; box-shadow: 0 30px 60px rgba(76, 61, 140, .16); }
 }
+/* Pastilles posées sur la nuit du héro (même fond, sans démarcation) */
+body.t-insomnie main .ihero { padding-bottom: calc(clamp(40px, 5vw, 70px) + 120px); }
+body.t-insomnie main .itrust { position: relative; z-index: 1; height: 120px; margin-top: -120px; padding: 6px 0 0; background: transparent; }
+@media (max-width: 600px) { body.t-insomnie main .ihero { padding-bottom: 150px; } }

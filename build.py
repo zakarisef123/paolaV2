@@ -1413,12 +1413,54 @@ def slides(root, key, framed=False, alt=""):
     return "\n  ".join(out)
 
 
+# Héro de l'accueil : une photo par prestation, mélangées, avec l'étiquette de la spécialité
+HHEAD = [
+    ("otite", "50% 40%", "Otites à répétition", "Recurrent ear infections", "homeo"),
+    ("insomnie-femme", "60% 50%", "Insomnie chronique", "Chronic insomnia", "insomnie"),
+    ("famille-sereine", "50% 40%", "TDAH / TOP", "ADHD / ODD", "parent"),
+    ("spm", "50% 30%", "Syndrome prémenstruel", "Premenstrual syndrome", "homeo"),
+    ("bebe", "40% 50%", "Bébé & nourrisson", "Babies & infants", "homeo"),
+    ("reveil-repose", "50% 40%", "Retrouver le sommeil", "Sleeping well again", "insomnie"),
+    ("pere-fille", "55% 40%", "Renforcement positif", "Positive reinforcement", "parent"),
+    ("rhume-foins", "50% 45%", "Rhume des foins", "Hay fever", "homeo"),
+    ("couple-sommeil", "60% 50%", "Nuits apaisées", "Peaceful nights", "insomnie"),
+    ("grossesse", "50% 30%", "Grossesse", "Pregnancy", "homeo"),
+    ("parents-epuises", "50% 45%", "Parents épuisés", "Exhausted parents", "parent"),
+    ("menopause", "55% 35%", "Ménopause", "Menopause", "homeo"),
+    ("reveil-nocturne", "40% 40%", "Réveils nocturnes", "Waking up at night", "insomnie"),
+    ("concentration", "60% 30%", "Attention & concentration", "Attention & focus", "parent"),
+    ("adolescence", "50% 40%", "Adolescence", "Teenagers", "homeo"),
+    ("dentition", "50% 40%", "Poussées dentaires", "Teething", "homeo"),
+    ("oncologie", "50% 50%", "Soins de support en oncologie", "Supportive care in oncology", "homeo"),
+    ("eczema", "50% 40%", "Eczéma & peau", "Eczema & skin", "homeo"),
+]
+HHEAD_PART = {
+    "homeo": ("Homéopathie", "Homeopathy"),
+    "parent": ("Coaching parental", "Parent coaching"),
+    "insomnie": ("Insomnie – TCC-i", "Insomnia – CBT-I"),
+}
+
+
+def hhead_slides(root, en=False):
+    imgs, tags = [], []
+    for i, (f, pos, fr, eng, part) in enumerate(HHEAD):
+        on = " is-on" if i == 0 else ""
+        w, h = _img_size(f"hh-{f}.webp")
+        load = ' fetchpriority="high"' if i == 0 else ' loading="lazy"'
+        imgs.append(f'<img class="slide{on}" src="{root}assets/img/hh-{f}.webp" alt="" width="{w}" height="{h}"{load} style="object-position:{pos}">')
+        part_txt = HHEAD_PART[part][1 if en else 0]
+        tags.append(f'<p class="slide-tag hh-tag ec-{part}{on}"><span class="hh-tag-name">{eng if en else fr}</span><span class="hh-tag-part">{part_txt}</span></p>')
+    return ('<div class="hhead-slides slide-stack" aria-hidden="true">\n  ' + "\n  ".join(imgs + tags) + "\n</div>")
+
+
 def expand(body, root):
     """Remplace les gabarits {{...}} présents dans les pages."""
     def repl(m):
         key = m.group(1).strip()
         if key == "root":
             return root
+        if key in ("hhead-slides", "hhead-slides-en"):
+            return hhead_slides(root, en=key.endswith("-en"))
         if key.startswith("slides:"):
             return slides(root, key[7:])
         if key.startswith("slides-in:"):

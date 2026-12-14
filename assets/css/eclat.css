@@ -140,7 +140,7 @@ a:hover .elink::after, .elink:hover::after { transform: translateX(4px); }
 .header-actions .header-call { padding: 11px 20px; font-size: .72rem; }
 body[class*="u-"] .site-header .header-call { color: var(--acc-ink); border-color: var(--acc-ink); }
 body[class*="u-"] .site-header .header-call:hover { background: var(--acc-ink); color: #fff; }
-@media (max-width: 1420px) { .header-actions .header-call { display: none; } }
+@media (max-width: 1680px) { .header-actions .header-call { display: none; } }
 @media (max-width: 1240px) { .header-actions .lang-pill { display: none; } }
 @media (max-width: 1440px) and (min-width: 1241px) {
   .main-nav > ul { gap: 10px; }
@@ -427,7 +427,7 @@ body[class*="u-"] .main-nav > ul > li.is-current > .nav-toggle-sub::before { bac
 .main-nav .submenu .mega-links .mega-all { border-bottom-color: color-mix(in srgb, var(--acc) 25%, transparent); }
 
 /* ---------- Logos (assurances & formations) : remontés sous les accompagnements, bien visibles ---------- */
-.elogos { background: #fff; border-block: 1px solid var(--e-line); margin-bottom: clamp(64px, 8vw, 96px); }
+.elogos { background: #fff; border-block: 1px solid var(--e-line); }
 .elogos.esection.tight { padding: 40px 0 44px; }
 .elogos .logo-strip { gap: 26px 48px; }
 .elogos .logo-strip img { height: 56px; width: auto; filter: grayscale(1); opacity: .75; mix-blend-mode: multiply; }
@@ -501,3 +501,9 @@ body[class*="u-"] .main-nav > ul > li.is-current > .nav-toggle-sub::before { bac
 }
 @media (max-width: 560px) { .itri-row { grid-template-columns: 1fr; } }
 html, body { overflow-x: clip; }
+
+/* Logo HOMEOMED (lettres + emblème) dans l'en-tête */
+.brand img.brand-logo { display: block; height: 40px; width: auto; max-width: none; }
+@media (min-width: 1241px) and (max-width: 1440px) { .brand img.brand-logo { height: 34px; } }
+@media (max-width: 1240px) { .brand img.brand-logo { height: 36px; } }
+@media (max-width: 420px) { .brand img.brand-logo { height: 30px; } }

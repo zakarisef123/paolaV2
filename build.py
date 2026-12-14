@@ -994,7 +994,7 @@ def header(root, nav, path=""):
 <header class="site-header">
   <div class="container wide header-inner">
     <a class="brand" href="{root}" aria-label="HOMEOMED – Paola Orlando – accueil">
-      <img class="brand-emblem" src="{root}assets/img/emblem.webp" alt="HOMEOMED – Paola Orlando" width="164" height="240">
+      <img class="brand-logo" src="{root}assets/img/logo-homeomed.webp" alt="HOMEOMED – Paola Orlando" width="643" height="128">
     </a>
     <nav class="main-nav" id="menu" aria-label="Navigation principale">
       <ul>
@@ -1031,7 +1031,7 @@ def header(root, nav, path=""):
     </nav>
     <div class="btn-row header-actions">
       <!--LANGPILL-->
-      <a class="btn btn-ghost header-call" href="{root}{APPEL_URL}">Appel découverte gratuit</a>
+      {f'<a class="btn btn-ghost header-call" href="{root}insomnie-tcc-i/#appel-decouverte">Appel découverte gratuit</a>' if nav == "insomnie" else ""}
       <a class="btn btn-primary header-cta" href="{root}prendre-rdv/">Prendre rendez-vous</a>
       <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><span></span></button>
     </div>

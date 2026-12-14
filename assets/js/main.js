@@ -324,7 +324,7 @@
     }
     requestAnimationFrame(step);
   }
-  var nums = main.querySelectorAll(".istat strong, .istat em");
+  var nums = main.querySelectorAll(".istat strong, .istat em, .bfig b");
   if (nums.length && !calm && "IntersectionObserver" in window) {
     var ioN = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); ioN.unobserve(e.target); } });
@@ -396,8 +396,51 @@
     tf.querySelector("[data-back]").addEventListener("click", function () { go(1, true); });
     go(1, false);
   }
+  // Coaching parental : listes qui apparaissent élément par élément, parcours qui se remplit au défilement
+  if (document.body.classList.contains("t-barkley")) {
+    if (!calm && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("js-stg");
+      var ioG = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-seen"); ioG.unobserve(e.target); } });
+      }, { rootMargin: "0px 0px -12% 0px", threshold: .15 });
+      main.querySelectorAll(".bchecks, .bfor, .binfos, .bcontact, .faq-col").forEach(function (g) {
+        [].slice.call(g.children).forEach(function (c, k) { c.style.setProperty("--i", k); });
+        g.classList.add("stg"); ioG.observe(g);
+      });
+    }
+    var bj = main.querySelector(".bjourney"), toc2 = document.querySelector(".itoc"), bt = false;
+    var bjItems = bj ? [].slice.call(bj.children) : [];
+    var bs = main.querySelector(".bsessions ol"), bsItems = bs ? [].slice.call(bs.children) : [], bsBox = main.querySelector(".bparcours");
+    function paint() {
+      bt = false;
+      if (bj) {
+        var r = bj.getBoundingClientRect(), line = window.innerHeight * .62;
+        var f = Math.max(0, Math.min(1, (line - r.top) / r.height));
+        bj.style.setProperty("--fill", f.toFixed(4));
+        bjItems.forEach(function (li) { li.classList.toggle("is-active", li.getBoundingClientRect().top + 28 <= line); });
+      }
+      if (bs) {
+        // Les 10 séances s'allument au fil du défilement (panneau collant sur ordinateur : on suit tout le bloc)
+        var panel = bs.parentNode, sticky = getComputedStyle(panel).position === "sticky";
+        var box = (sticky ? bsBox : bs).getBoundingClientRect(), vh = window.innerHeight;
+        var start = vh * (sticky ? .7 : .8), span = box.height;
+        var q = Math.max(0, Math.min(1, (start - box.top) / span));
+        var n = Math.round(q * bsItems.length);
+        bs.style.setProperty("--fill", n ? Math.min(1, (n - .5) / (bsItems.length - 1)) : 0);
+        bsItems.forEach(function (li, k) { li.classList.toggle("is-on", k < n); li.classList.toggle("is-now", k === n - 1); });
+        panel.setAttribute("data-n", n);
+      }
+      if (toc2) {
+        var d = document.documentElement, mx = d.scrollHeight - window.innerHeight;
+        toc2.style.setProperty("--p", mx > 0 ? (window.scrollY / mx).toFixed(4) : 0);
+      }
+    }
+    window.addEventListener("scroll", function () { if (!bt) { bt = true; requestAnimationFrame(paint); } }, { passive: true });
+    window.addEventListener("resize", paint);
+    paint();
+  }
   // Les 7 étapes s'allument l'une après l'autre
-  var st = main.querySelector(".isteps, .bsessions");
+  var st = main.querySelector(".isteps");
   if (st && !calm && "IntersectionObserver" in window) {
     document.documentElement.classList.add("js-steps");
     var ioS = new IntersectionObserver(function (es) {

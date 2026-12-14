@@ -22,6 +22,8 @@
 
 <div class="itrust">{{tcci-tape}}</div>
 
+<nav class="itoc" aria-label="Sommaire de la page"><div class="container"><ul><li><a href="#methode">La méthode</a></li><li><a href="#travail">Ce que nous travaillons</a></li><li><a href="#resultats">Résultats</a></li><li><a href="#parcours">Parcours</a></li><li><a href="#infos">Infos & tarifs</a></li><li><a href="#paola">Paola</a></li><li><a href="#faq">FAQ</a></li><li><a href="#appel-decouverte">Appel découverte</a></li></ul></div></nav>
+
 <!-- Quand la nuit devient une épreuve -->
 <section class="section bg-white" id="pour-qui">
   <div class="container split">
@@ -32,7 +34,6 @@
       <h2 class="balance">Quand la nuit devient une épreuve</h2>
       <p class="lead">Vous vous couchez épuisé·e, et le sommeil ne vient pas. Ou il vient, puis vous vous réveillez à 1&nbsp;h, 2&nbsp;h, 3&nbsp;h, et regardez les heures défiler. Le matin, vous faites le compte de ce que vous avez dormi, et la journée semble déjà jouée. Peu à peu, le lit devient un lieu de lutte plutôt que de repos.</p>
       <div class="iknow"><strong>Voici ce qu’il faut savoir&nbsp;:</strong> dans la grande majorité des cas, votre capacité à dormir est intacte. Ce qui entretient l’insomnie, ce sont des habitudes et des pensées qui se sont installées pour compenser les mauvaises nuits. Cela se travaille.</div>
-      <div class="ibtns mt-2">{{appel-tcci}}<a class="btn btn-outline-blue btn-lg" href="{{root}}prendre-rdv/">Réserver ma première séance</a></div>
     </div>
   </div>
 </section>
@@ -75,7 +76,7 @@
 </section>
 
 <!-- Ce que nous allons travailler ensemble + À retenir -->
-<section class="section bg-white">
+<section class="section bg-white" id="travail">
   <div class="container split top">
     <div class="reveal">
       <h2 class="balance">Ce que nous allons travailler ensemble</h2>
@@ -100,7 +101,7 @@
 </section>
 
 <!-- Ce que dit la recherche -->
-<section class="iresearch">
+<section class="iresearch" id="resultats">
   <div class="container">
     <span class="ikicker">Ce que dit la recherche</span>
     <h2>Des résultats qui durent</h2>
@@ -134,6 +135,7 @@
       <span class="ikicker">Votre parcours</span>
       <h2>Comment se déroule l’accompagnement</h2>
     </div>
+    <div class="iparcours">
     <ol class="ijourney">
       <li class="reveal"><span class="ij-icon">{{icon:phone}}</span><h3>Un appel découverte</h3><span class="ij-tag">15 min · gratuit</span><p>Vous me décrivez vos nuits, je réponds à vos questions, et nous voyons si la TCC-I vous convient.</p></li>
       <li class="reveal d1"><span class="ij-icon">{{icon:doc}}</span><h3>Un premier rendez-vous dédié à votre sommeil</h3><p>Entretien approfondi, questionnaires et agenda du sommeil. Je vérifie que la TCC-I est adaptée à votre situation.</p></li>
@@ -155,12 +157,13 @@
         <li class="is-last">Bilan et prévention des rechutes</li>
       </ol>
     </div>
+    </div>
     <div class="ibtns center mt-3">{{appel-tcci}}<a class="btn btn-outline-blue btn-lg" href="{{root}}prendre-rdv/">Réserver ma première séance</a></div>
   </div>
 </section>
 
 <!-- Pour qui ? / Sécurité -->
-<section class="section bg-white">
+<section class="section bg-white" id="indications">
   <div class="container">
     <div class="ipanels">
       <div class="ipanel ipanel-teal reveal">
@@ -186,7 +189,7 @@
         <p class="iband iband-soft">Nous en parlons dès l’appel découverte, et la TCC-I peut souvent venir ensuite.</p>
       </div>
     </div>
-    <div class="ibtns center mt-3">{{appel-tcci}}<a class="btn btn-outline-blue btn-lg" href="{{root}}prendre-rdv/">Réserver ma première séance</a></div>
+    
   </div>
 </section>
 
@@ -227,7 +230,7 @@
 </section>
 
 <!-- Qui vous accompagne -->
-<section class="section bg-white">
+<section class="section bg-white" id="paola">
   <div class="container split wide-right">
     <div class="icircle"><img src="{{root}}assets/img/paola-bleu.webp" alt="Paola Orlando, thérapeute certifiée TCC-I" width="492" height="507" loading="lazy"></div>
     <div class="reveal d1">
@@ -245,22 +248,34 @@
 </section>
 
 <!-- FAQ -->
-<section class="section isoft">
-  <div class="container narrow">
-    <div class="section-head"><span class="eyebrow center" id="faq">FAQ</span><h2>Questions fréquentes</h2></div>
-    <div class="faq">
-      <details><summary>Qu’est-ce que la TCC-I&nbsp;?</summary><div class="answer"><p>La thérapie cognitivo-comportementale de l’insomnie est un accompagnement court et structuré. Elle agit sur les habitudes, les horaires et les pensées qui entretiennent l’insomnie. Elle associe des informations sur le sommeil, des ajustements concrets de vos horaires et un travail sur les pensées.</p></div></details>
-      <details><summary>Qu’est-ce que l’insomnie chronique&nbsp;?</summary><div class="answer"><p>On parle d’insomnie chronique lorsque les difficultés à s’endormir, à rester endormi ou un réveil trop précoce surviennent au moins trois nuits par semaine, depuis au moins trois mois, et retentissent sur la journée&nbsp;: fatigue, concentration, humeur.</p></div></details>
-      <details><summary>La TCC-I est-elle efficace pour toutes les formes d’insomnie&nbsp;?</summary><div class="answer"><p>Elle est conçue pour l’insomnie chronique, et c’est là qu’elle donne ses meilleurs résultats. Quand l’insomnie est liée à un autre trouble du sommeil non traité, par exemple une apnée du sommeil, celui-ci doit d’abord être pris en charge. La TCC-I peut venir ensuite.</p></div></details>
-      <details><summary>Combien de séances faut-il&nbsp;?</summary><div class="answer"><p>En général 6 à 8 séances, après un premier rendez-vous de bilan. Le nombre s’adapte à votre situation et à votre progression.</p></div></details>
-      <details><summary>Puis-je commencer la TCC-I si je prends des somnifères&nbsp;?</summary><div class="answer"><p>Oui. Toute modification de votre traitement se fait avec le médecin qui vous le prescrit.</p></div></details>
-      <details><summary>Les premières semaines sont-elles difficiles&nbsp;?</summary><div class="answer"><p>Elles demandent un effort. Une fatigue passagère est fréquente au début&nbsp;: elle montre que la pression de sommeil se reconstruit. Pendant cette période, soyez prudent·e au volant ou avec les machines si vous vous sentez somnolent·e.</p></div></details>
-      <details><summary>Faut-il dormir 8 heures par nuit&nbsp;?</summary><div class="answer"><p>Non. La plupart des adultes ont besoin de 7 à 9 heures, mais certains dorment bien avec moins, d’autres ont besoin de plus, et ce besoin évolue avec l’âge. Une partie du travail consiste à trouver le vôtre. À ne pas confondre avec le chronotype, qui désigne votre moment naturel de sommeil&nbsp;: plutôt du matin ou plutôt du soir.</p></div></details>
-      <details><summary>Ma montre connectée suffit-elle à évaluer mon sommeil&nbsp;?</summary><div class="answer"><p>Elle donne une idée correcte de la durée du sommeil, mais pas de sa qualité ni de ses phases. Pendant la TCC-I, nous travaillons avec un agenda du sommeil&nbsp;: votre ressenti compte davantage que les courbes.</p></div></details>
-      <details><summary>Puis-je suivre la TCC-I en visioconférence&nbsp;?</summary><div class="answer"><p>Oui. Les séances en visio ont le même contenu qu’au cabinet.</p></div></details>
-      <details><summary>La TCC-I remplace-t-elle un suivi médical&nbsp;?</summary><div class="answer"><p>Non. Elle ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. Elle le complète.</p></div></details>
-      <details><summary>Combien coûtent les séances&nbsp;?</summary><div class="answer"><p>Chaque séance dure une heure et coûte CHF 130. L’appel découverte et la séance de suivi à 3 mois (30&nbsp;min) sont offerts.</p></div></details>
-      <details><summary>Les séances sont-elles remboursées&nbsp;?</summary><div class="answer"><p>Non, elles ne sont pas prises en charge par l’assurance de base ni par les assurances complémentaires.</p></div></details>
+<section class="section isoft" id="faq">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow center">FAQ</span><h2>Questions fréquentes</h2></div>
+    <div class="faq faq-groups">
+      <div class="faq-col">
+        <div class="faq-group"><h3 class="faq-gt">La TCC-I</h3>
+          <details><summary>Qu’est-ce que la TCC-I&nbsp;?</summary><div class="answer"><p>La thérapie cognitivo-comportementale de l’insomnie est un accompagnement court et structuré. Elle agit sur les habitudes, les horaires et les pensées qui entretiennent l’insomnie. Elle associe des informations sur le sommeil, des ajustements concrets de vos horaires et un travail sur les pensées.</p></div></details>
+          <details><summary>Qu’est-ce que l’insomnie chronique&nbsp;?</summary><div class="answer"><p>On parle d’insomnie chronique lorsque les difficultés à s’endormir, à rester endormi ou un réveil trop précoce surviennent au moins trois nuits par semaine, depuis au moins trois mois, et retentissent sur la journée&nbsp;: fatigue, concentration, humeur.</p></div></details>
+          <details><summary>La TCC-I est-elle efficace pour toutes les formes d’insomnie&nbsp;?</summary><div class="answer"><p>Elle est conçue pour l’insomnie chronique, et c’est là qu’elle donne ses meilleurs résultats. Quand l’insomnie est liée à un autre trouble du sommeil non traité, par exemple une apnée du sommeil, celui-ci doit d’abord être pris en charge. La TCC-I peut venir ensuite.</p></div></details>
+          <details><summary>La TCC-I remplace-t-elle un suivi médical&nbsp;?</summary><div class="answer"><p>Non. Elle ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. Elle le complète.</p></div></details>
+        </div>
+        <div class="faq-group"><h3 class="faq-gt">Le sommeil au quotidien</h3>
+          <details><summary>Faut-il dormir 8 heures par nuit&nbsp;?</summary><div class="answer"><p>Non. La plupart des adultes ont besoin de 7 à 9 heures, mais certains dorment bien avec moins, d’autres ont besoin de plus, et ce besoin évolue avec l’âge. Une partie du travail consiste à trouver le vôtre. À ne pas confondre avec le chronotype, qui désigne votre moment naturel de sommeil&nbsp;: plutôt du matin ou plutôt du soir.</p></div></details>
+          <details><summary>Ma montre connectée suffit-elle à évaluer mon sommeil&nbsp;?</summary><div class="answer"><p>Elle donne une idée correcte de la durée du sommeil, mais pas de sa qualité ni de ses phases. Pendant la TCC-I, nous travaillons avec un agenda du sommeil&nbsp;: votre ressenti compte davantage que les courbes.</p></div></details>
+        </div>
+      </div>
+      <div class="faq-col">
+        <div class="faq-group"><h3 class="faq-gt">Le déroulement</h3>
+          <details><summary>Combien de séances faut-il&nbsp;?</summary><div class="answer"><p>En général 6 à 8 séances, après un premier rendez-vous de bilan. Le nombre s’adapte à votre situation et à votre progression.</p></div></details>
+          <details><summary>Puis-je commencer la TCC-I si je prends des somnifères&nbsp;?</summary><div class="answer"><p>Oui. Toute modification de votre traitement se fait avec le médecin qui vous le prescrit.</p></div></details>
+          <details><summary>Les premières semaines sont-elles difficiles&nbsp;?</summary><div class="answer"><p>Elles demandent un effort. Une fatigue passagère est fréquente au début&nbsp;: elle montre que la pression de sommeil se reconstruit. Pendant cette période, soyez prudent·e au volant ou avec les machines si vous vous sentez somnolent·e.</p></div></details>
+          <details><summary>Puis-je suivre la TCC-I en visioconférence&nbsp;?</summary><div class="answer"><p>Oui. Les séances en visio ont le même contenu qu’au cabinet.</p></div></details>
+        </div>
+        <div class="faq-group"><h3 class="faq-gt">Tarifs et remboursement</h3>
+          <details><summary>Combien coûtent les séances&nbsp;?</summary><div class="answer"><p>Chaque séance dure une heure et coûte CHF 130. L’appel découverte et la séance de suivi à 3 mois (30&nbsp;min) sont offerts.</p></div></details>
+          <details><summary>Les séances sont-elles remboursées&nbsp;?</summary><div class="answer"><p>Non, elles ne sont pas prises en charge par l’assurance de base ni par les assurances complémentaires.</p></div></details>
+        </div>
+      </div>
     </div>
     <div class="mt-2">{{disclaimer:insomnie}}</div>
   </div>
@@ -288,6 +303,8 @@
         <input type="hidden" name="langue" value="FR">
         <p class="itri-hp" hidden><label>Ne pas remplir&nbsp;: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
+        <div class="itri-prog" aria-live="polite"><div class="itri-prog-top"><span><b data-step-n>Étape 1 sur 2</b> · <span data-step-t>Vos coordonnées</span></span><span data-step-d>30 secondes</span></div><div class="itri-prog-bar"><i></i></div></div>
+        <div class="itri-step" data-step="1">
         <fieldset>
           <legend>Vos coordonnées</legend>
           <div class="itri-row">
@@ -308,6 +325,10 @@
             </div>
           </div>
         </fieldset>
+          <div class="itri-next"><button class="btn btn-primary btn-lg" type="button" data-next>Continuer<span aria-hidden="true">→</span></button><p class="itri-reassure"><span>{{icon:shield}}Données confidentielles</span><span>{{icon:check}}Sans engagement</span></p></div>
+        </div>
+        <div class="itri-step" data-step="2">
+
 
         <fieldset>
           <legend>Votre sommeil</legend>
@@ -374,7 +395,8 @@
         </fieldset>
 
         <label class="itri-consent"><input type="checkbox" name="consentement" value="Oui" required><span>J’ai 18 ans ou plus et j’accepte que ces informations soient utilisées uniquement pour préparer notre appel découverte (<a href="{{root}}mentions-legales/">confidentialité</a>). <span class="req" aria-hidden="true">*</span></span></label>
-        <button class="btn btn-primary btn-lg" type="submit">{{icon:phone}}Envoyer et demander mon appel</button>
+        <div class="itri-send"><button class="itri-back" type="button" data-back><span aria-hidden="true">←</span>Retour</button><button class="btn btn-primary btn-lg" type="submit">{{icon:phone}}Envoyer et demander mon appel</button></div>
+        </div>
         <p class="itri-note">Ce questionnaire ne remplace pas une consultation médicale. En cas d’urgence, appelez le 144.</p>
         <p class="itri-error" role="alert" hidden>L’envoi n’a pas fonctionné. Merci de réessayer ou de m’appeler au <a href="{{phone-link}}">{{phone}}</a>.</p>
       </form>

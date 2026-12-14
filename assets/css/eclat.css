@@ -1096,3 +1096,155 @@ body.t-insomnie main .hand-quote { font-family: "Fraunces", Georgia, serif; font
   body.t-insomnie main .hand-quote { font-size: 1.35rem; }
 }
 body.t-insomnie main .sig-emblem { display: none; }
+
+/* =====================================================================
+   TCC-I · version épurée (déc. 2026) : moins de cartes, sommaire collant,
+   parcours unique, FAQ par thèmes, formulaire en 2 étapes
+   ===================================================================== */
+/* Sommaire collant */
+.itoc { position: sticky; top: var(--header-h); z-index: 40; background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid #ECE8F7; }
+.itoc ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: clamp(18px, 2.4vw, 32px); overflow-x: auto; scrollbar-width: none; }
+.itoc ul::-webkit-scrollbar { display: none; }
+.itoc li { flex: none; }
+.itoc a { display: flex; align-items: center; height: 54px; border-bottom: 2px solid transparent; font: 500 .86rem var(--e-sans); color: #6B6690; text-decoration: none; white-space: nowrap; transition: color .2s, border-color .2s; }
+.itoc a:hover { color: var(--n-1, #2A2163); }
+.itoc a.is-on { color: var(--n-1, #2A2163); border-color: var(--v, #5E4FA2); font-weight: 600; }
+.itoc li:last-child { margin-left: auto; }
+.itoc li:last-child a { height: auto; padding: 8px 16px; border: 0; border-radius: 999px; background: #F1EEFB; color: var(--v, #5E4FA2); font-weight: 600; }
+.itoc li:last-child a.is-on { background: var(--v, #5E4FA2); color: #fff; }
+@media (max-width: 900px) {
+  .itoc ul { gap: 22px; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .itoc a { height: 48px; font-size: .82rem; }
+  .itoc li:last-child { margin-left: 0; padding-right: 40px; }
+}
+body.t-insomnie main section[id] { scroll-margin-top: calc(var(--header-h) + 64px); }
+
+/* Pas de soulèvement au survol sur les éléments devenus « à plat » */
+body.u-insomnie.t-insomnie main :is(.iorgs li, .itiles li, .istat, .ifor li, .isafety li, .iinfo, .iretain li, .isteps li, .ipanel, .iretain, .iprice-card, .ijourney li):hover { translate: none !important; box-shadow: none !important; transform: none !important; }
+
+/* « Quand la nuit » : encadré plus discret */
+body.u-insomnie.t-insomnie main .iknow { background: var(--v-s); box-shadow: none; }
+
+/* Méthode : organisations en liste typographique */
+body.u-insomnie.t-insomnie main #methode .ipanel:not(.ipanel-teal) { background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 8px 0 0 !important; overflow: visible; }
+body.u-insomnie.t-insomnie main .iorgs { display: block; margin: 0 0 18px; }
+body.u-insomnie.t-insomnie main .iorgs li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; padding: 15px 0; background: none !important; border-radius: 0 !important; border-top: 1px solid #E2DCF5; }
+body.u-insomnie.t-insomnie main .iorgs li:last-child { border-bottom: 1px solid #E2DCF5; }
+body.u-insomnie.t-insomnie main .iorgs strong { font: 700 1.02rem/1.35 var(--e-serif); color: var(--n-1); }
+body.u-insomnie.t-insomnie main .iorgs small { margin-top: 2px; font-size: .82rem; color: #7B7699; }
+body.u-insomnie.t-insomnie main .iorg-badge { order: 2; width: auto; height: auto; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: var(--v); font: 600 .72rem var(--e-sans); letter-spacing: .14em; }
+body.u-insomnie.t-insomnie main #methode .inote { background: none; padding: 4px 0 0; font-weight: 500; color: #5B5775; }
+body.u-insomnie.t-insomnie main #methode .inote svg { background: var(--v-s); }
+/* Méthode : le panneau violet sans tuiles */
+body.u-insomnie.t-insomnie main .itiles { grid-template-columns: 1fr 1fr; gap: 0 28px; margin-bottom: 8px; }
+body.u-insomnie.t-insomnie main .itiles li { flex-direction: row; align-items: center; gap: 14px; padding: 14px 0; border-radius: 0 !important; background: none !important; border: 0 !important; border-top: 1px solid rgba(255, 255, 255, .14) !important; -webkit-backdrop-filter: none; backdrop-filter: none; font-weight: 600; font-size: .95rem; }
+body.u-insomnie.t-insomnie main .itiles svg { flex: none; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, .1); }
+body.u-insomnie.t-insomnie main .itiles li.is-goal { color: #fff; }
+body.u-insomnie.t-insomnie main .itiles li.is-goal svg { background: #fff; color: var(--v); }
+body.u-insomnie.t-insomnie main #methode .iband { background: none; border: 0; border-top: 1px solid rgba(255, 255, 255, .14); border-radius: 0; padding: 16px 0 0; }
+
+/* « À retenir » : un seul encadré, sans cartes intérieures */
+body.u-insomnie.t-insomnie main .iretain { background: var(--v-s); box-shadow: none; }
+body.u-insomnie.t-insomnie main .iretain ol { gap: 0; }
+body.u-insomnie.t-insomnie main .iretain li { background: none; box-shadow: none !important; border-radius: 0; border-top: 1px solid #E2DCF5; padding: 16px 0 16px 50px; }
+body.u-insomnie.t-insomnie main .iretain li::before { left: 0; top: 16px; transform: none; background: #fff; border: 1px solid #CABFF0; }
+
+/* Résultats : chiffres séparés par de fins traits, sans cartes */
+body.u-insomnie.t-insomnie main .istats { gap: 0; }
+body.u-insomnie.t-insomnie main .istat { background: none !important; border: 0 !important; border-radius: 0 !important; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 6px clamp(20px, 3vw, 40px); }
+body.u-insomnie.t-insomnie main .istat:first-child { padding-left: 0; }
+body.u-insomnie.t-insomnie main .istat + .istat { border-left: 1px solid rgba(255, 255, 255, .16) !important; }
+@media (max-width: 800px) {
+  body.u-insomnie.t-insomnie main .istats { grid-template-columns: 1fr; }
+  body.u-insomnie.t-insomnie main .istat { padding: 22px 0; }
+  body.u-insomnie.t-insomnie main .istat + .istat { border-left: 0 !important; border-top: 1px solid rgba(255, 255, 255, .16) !important; }
+}
+
+/* Parcours : une seule frise verticale + les 7 étapes à droite */
+.iparcours { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+body.u-insomnie.t-insomnie main .ijourney { display: block; }
+body.u-insomnie.t-insomnie main .ijourney::before { left: 31.5px; right: auto; top: 32px; bottom: 40px; width: 1px; border: 0; background: #DCD5F5; }
+body.u-insomnie.t-insomnie main .ijourney::after { display: none; }
+body.u-insomnie.t-insomnie main .ijourney li { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 24px; align-content: start; text-align: left; padding: 0 0 30px; cursor: default; translate: none; }
+body.u-insomnie.t-insomnie main .ijourney li:last-child { padding-bottom: 0; }
+body.u-insomnie.t-insomnie main .ijourney li::before { display: none; }
+body.u-insomnie.t-insomnie main .ijourney .ij-icon { grid-column: 1; grid-row: 1 / span 3; margin: 0; }
+body.u-insomnie.t-insomnie main .ijourney h3 { grid-column: 2; min-height: 0; display: block; margin: 8px 0 6px; padding: 0; background: none; font: 700 1.18rem/1.3 var(--e-serif); }
+body.u-insomnie.t-insomnie main .ijourney li .ij-tag { grid-column: 2; justify-self: start; margin: 0 0 8px; top: 0; }
+body.u-insomnie.t-insomnie main .ijourney p { grid-column: 2; padding: 0; background: none; box-shadow: none; text-align: left; font-size: .96rem; line-height: 1.65; color: #5B5775; max-width: 56ch; }
+body.u-insomnie.t-insomnie main .isteps { position: sticky; top: calc(var(--header-h) + 80px); margin-top: 0; padding: clamp(26px, 3vw, 36px); border-radius: 24px; background: var(--n-1); box-shadow: none; }
+body.u-insomnie.t-insomnie main .isteps::before { display: none; }
+body.u-insomnie.t-insomnie main .isteps .ikicker { color: var(--v-3); opacity: 1; }
+body.u-insomnie.t-insomnie main .isteps h3 { color: #fff; font-size: 1.45rem; margin-bottom: 14px; }
+body.u-insomnie.t-insomnie main .isteps ol { display: block; }
+body.u-insomnie.t-insomnie main .isteps li, body.u-insomnie.t-insomnie main .isteps li.is-last { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; padding: 12px 0; border-radius: 0; background: none; box-shadow: none; border-top: 1px solid rgba(255, 255, 255, .12); color: #E7E3F8; font-weight: 400; font-size: .95rem; line-height: 1.45; }
+body.u-insomnie.t-insomnie main .isteps li::before, body.u-insomnie.t-insomnie main .isteps li.is-last::before { content: counter(s, decimal-leading-zero); display: block; width: auto; height: auto; margin: 0; padding-top: 2px; border-radius: 0; background: none; color: var(--v-3); font: 600 .78rem var(--e-sans); }
+@media (max-width: 900px) {
+  .iparcours { grid-template-columns: 1fr; }
+  body.u-insomnie.t-insomnie main .isteps { position: static; }
+}
+@media (max-width: 560px) {
+  body.u-insomnie.t-insomnie main .ijourney li { grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; }
+  body.u-insomnie.t-insomnie main .ijourney .ij-icon { width: 52px; height: 52px; }
+  body.u-insomnie.t-insomnie main .ijourney::before { left: 25.5px; top: 26px; }
+}
+
+/* Pour qui / sécurité : deux colonnes séparées par un trait, sans panneaux */
+body.u-insomnie.t-insomnie main #indications .ipanels { gap: 0; }
+body.u-insomnie.t-insomnie main #indications .ipanel { background: none !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 clamp(24px, 4vw, 56px) 0 0 !important; overflow: visible; }
+body.u-insomnie.t-insomnie main #indications .ipanel + .ipanel { padding: 0 0 0 clamp(24px, 4vw, 56px) !important; border-left: 1px solid #E2DCF5 !important; }
+body.u-insomnie.t-insomnie main #indications .ipanel::before { display: none; }
+body.u-insomnie.t-insomnie main #indications .ipanel h3 { color: var(--n-1); }
+body.u-insomnie.t-insomnie main #indications .ipanel .ikicker { color: var(--v) !important; }
+body.u-insomnie.t-insomnie main #indications :is(.ifor, .isafety) { display: block; }
+body.u-insomnie.t-insomnie main #indications :is(.ifor, .isafety) li { padding: 14px 0; border: 0; border-top: 1px solid #E2DCF5; border-radius: 0; background: none; color: #3F3A5C; font-size: .95rem; }
+body.u-insomnie.t-insomnie main #indications :is(.ifor, .isafety) li:last-child { border-bottom: 1px solid #E2DCF5; }
+body.u-insomnie.t-insomnie main #indications .ifor strong { color: var(--n-1); }
+body.u-insomnie.t-insomnie main #indications :is(.ifor, .isafety) svg { width: 38px; height: 38px; padding: 9px; border-radius: 50%; background: var(--v-s); color: var(--v); }
+@media (max-width: 800px) {
+  body.u-insomnie.t-insomnie main #indications .ipanels { grid-template-columns: 1fr; gap: 40px; }
+  body.u-insomnie.t-insomnie main #indications .ipanel, body.u-insomnie.t-insomnie main #indications .ipanel + .ipanel { padding: 0 !important; border-left: 0 !important; }
+}
+
+/* Infos pratiques : grille à traits fins + un seul encadré tarif */
+body.u-insomnie.t-insomnie main .iinfos { gap: 0 clamp(20px, 3vw, 40px); }
+body.u-insomnie.t-insomnie main .iinfo { padding: 22px 0; background: none; box-shadow: none; border-radius: 0 !important; border-top: 1px solid #E2DCF5 !important; }
+body.u-insomnie.t-insomnie main .iprice { gap: 0; margin-top: 28px; border-radius: 24px; background: #fff; box-shadow: var(--soft); overflow: hidden; }
+body.u-insomnie.t-insomnie main .iprice-card { background: none; box-shadow: none; border-radius: 0 !important; padding: clamp(24px, 3vw, 34px); }
+body.u-insomnie.t-insomnie main .iprice-card + .iprice-card { border-left: 1px solid #ECE8F7 !important; }
+@media (max-width: 800px) {
+  body.u-insomnie.t-insomnie main .iinfos { grid-template-columns: 1fr; }
+  body.u-insomnie.t-insomnie main .iprice { grid-template-columns: 1fr; }
+  body.u-insomnie.t-insomnie main .iprice-card + .iprice-card { border-left: 0 !important; border-top: 1px solid #ECE8F7 !important; }
+}
+
+/* FAQ par thèmes, sur deux colonnes */
+.faq-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(20px, 3vw, 36px); align-items: start; }
+.faq-col { display: grid; gap: 30px; }
+.faq-gt { margin: 0 0 12px; font: 600 .72rem var(--e-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--v, #5E4FA2); }
+body.u-insomnie.t-insomnie main .faq-groups details { margin-bottom: 8px; border-radius: 14px !important; box-shadow: none; border: 1px solid #ECE8F7; }
+body.u-insomnie.t-insomnie main #faq .mt-2 { max-width: 780px; margin-left: auto; margin-right: auto; margin-top: 36px; }
+@media (max-width: 800px) { .faq-groups { grid-template-columns: 1fr; } .faq-col + .faq-col { margin-top: 30px; } }
+
+/* Formulaire en 2 étapes */
+.itri-prog { display: none; margin: 0 0 24px; }
+.itri-form.is-stepped .itri-prog { display: block; }
+.itri-prog-top { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; font: 600 .72rem var(--e-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--v, #5E4FA2); }
+.itri-prog-top b { font-weight: 700; }
+.itri-prog-top > span:last-child { color: #9A95B5; white-space: nowrap; }
+.itri-prog-bar { height: 4px; border-radius: 4px; background: #EEEAFA; overflow: hidden; }
+.itri-prog-bar i { display: block; width: 50%; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #7B6CC4, #5E4FA2); transition: width .45s ease; }
+.itri-form[data-on="2"] .itri-prog-bar i { width: 100%; }
+.itri-next, .itri-back { display: none; }
+.itri-form.is-stepped .itri-next { display: block; margin-top: 8px; }
+.itri-form.is-stepped .itri-back { display: inline-flex; }
+.itri-step[hidden] { display: none !important; }
+.itri-next .btn { width: 100%; justify-content: center; gap: 10px; }
+.itri-reassure { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin: 14px 0 0; font: 500 .82rem var(--e-sans); color: #7B7699; }
+.itri-reassure span { display: inline-flex; align-items: center; gap: 6px; }
+.itri-reassure svg { width: 15px; height: 15px; color: var(--v, #5E4FA2); }
+.itri-send { display: flex; align-items: center; gap: 14px; }
+.itri-send .btn { flex: 1; justify-content: center; }
+.itri-back { align-items: center; gap: 6px; padding: 10px 4px; border: 0; background: none; font: 600 .9rem var(--e-sans); color: var(--v, #5E4FA2); white-space: nowrap; cursor: pointer; }
+.itri-back:hover { color: var(--n-1, #2A2163); }
+.itri-form.is-stepped .itri-step > fieldset:first-child > legend { display: none; }

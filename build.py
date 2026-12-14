@@ -159,7 +159,7 @@ PAGE_THEMES = {
     "accompagnement-parental/sommeil-enfant-0-3-ans/": "sommeil",
     "accompagnement-parental/allaitement/": "allaitement",
     "insomnie-tcc-i/": "insomnie",
-    "accompagnement-parental/tdah-methode-barkley/": "barkley",
+    "accompagnement-parental/": "barkley",
 }
 # Tuiles et cartes (accueil, page pivot) : même univers que la page de destination
 CARD_THEMES = {**PAGE_THEMES, "homeopathie/#complementaires": "autres"}
@@ -490,13 +490,14 @@ _ALL_SERVICES = [
                ("Troubles neurologiques", "", "Migraines, vertiges, tremblements"),
                ("Urgences homéopathiques", "", "Fièvre, otites, cystites, gastro, toux")],
          related=[("Toutes mes spécialités", "homeopathie/"), ("Tarifs : urgence homéo", "tarifs-remboursements/")]),
-    dict(uni="parent", draft="barkley", path="accompagnement-parental/tdah-methode-barkley/", short="TDAH/TOP – Barkley®", title="TDAH/TOP – Méthode Barkley®", icon="users", new=True,
+    dict(uni="parent", draft="barkley", path="accompagnement-parental/", short="TDAH/TOP – Barkley®", title="TDAH/TOP – Méthode Barkley®", icon="users", new=True,
          img="tdah-hero.webp", pos="50% 30%", tagline="Programme pour les parents · 10 séances",
          desc="Un programme structuré pour retrouver du calme à la maison et une relation plus sereine avec votre enfant.",
-         subs=[("Le programme Barkley®", "#programme", "Un entraînement parental reconnu"),
-               ("Déroulement & dix séances", "#deroulement", "Appel découverte, 10 séances, suivi à 6 mois"),
-               ("Infos pratiques & tarif", "#infos", "Pully, Fribourg ou visio · CHF 130 la séance"),
+         subs=[("La méthode Barkley®", "#methode", "Un coaching parental reconnu, pas à pas"),
+               ("Parcours & 10 séances", "#parcours", "Appel découverte, 10 séances, séance bonus à 6 mois"),
+               ("Infos pratiques & tarif", "#infos", "Pully, Fribourg ou visio · 1re séance CHF 160.–"),
                ("Questions fréquentes", "#faq", "")],
+         sub_icons=["users", "steps", "info", "message"],
          related=[("Sommeil de l’enfant 0–3 ans", "accompagnement-parental/sommeil-enfant-0-3-ans/")]),
     dict(uni="parent", hidden="petite-enfance", path="accompagnement-parental/sommeil-enfant-0-3-ans/", short="Sommeil 0–3 ans", title="Sommeil de l’enfant 0–3 ans", icon="moon", new=True,
          img="sommeil-enfant.webp", pos="50% 45%", tagline="Des nuits plus douces pour toute la famille",
@@ -606,7 +607,7 @@ SVC_PROFILES = {
     "homeopathie/orl-allergies-peau/": "bebe enfant adulte",
     "homeopathie/soins-support-oncologie/": "cancer",
     "homeopathie/#complementaires": "adulte",
-    "accompagnement-parental/tdah-methode-barkley/": "enfant famille",
+    "accompagnement-parental/": "enfant famille",
     "accompagnement-parental/sommeil-enfant-0-3-ans/": "bebe famille",
     "accompagnement-parental/allaitement/": "bebe femme famille",
     "insomnie-tcc-i/": "femme adulte cancer",
@@ -1056,7 +1057,7 @@ FOOTER_INTRO = {
 def footer(root, nav=""):
     uni = NAV_UNIVERSE.get(nav)
     homeo = "".join(f'<li><a href="{root}{p}">{t}</a></li>' for p, t, _, _ in SPECIALTIES)
-    other = "".join(f'<li><a href="{root}{p}">{t}</a></li>' for p, t, _, _ in NEW_SERVICES)
+    other = "".join(f'<li><a href="{root}{p}">{t}</a></li>' for p, t, _, _ in NEW_SERVICES if p != "accompagnement-parental/")
     homeo_col = "" if uni in ("parent", "insomnie") else f"""<div>
         <h2 class="footer-h">Homéopathie</h2>
         <ul>{homeo}<li><a href="{root}homeopathie/">Toutes les spécialités</a></li></ul>
@@ -1706,8 +1707,10 @@ REDIRECTS = {
 }
 if BARKLEY_LIVE:
     REDIRECTS.update({
-        "accompagnement-tdah/": "accompagnement-parental/tdah-methode-barkley/",
-        "en/adhd-support/": "en/parent-coaching/adhd-barkley-method/",
+        "accompagnement-tdah/": "accompagnement-parental/",
+        "en/adhd-support/": "en/parent-coaching/",
+        "accompagnement-parental/tdah-methode-barkley/": "accompagnement-parental/",
+        "en/parent-coaching/adhd-barkley-method/": "en/parent-coaching/",
     })
 
 

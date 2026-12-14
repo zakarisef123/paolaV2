@@ -1,57 +1,257 @@
-<!--meta {"title": "Coaching parental à Lausanne, Pully & Fribourg | HOMEOMED", "description": "Coaching parental à Pully/Lausanne, Fribourg ou en visio : TDAH et opposition, sommeil de l’enfant 0–3 ans, allaitement. Des outils concrets, sans jugement.", "path": "accompagnement-parental/", "nav": "parent", "image": "parental-hero.webp"} -->
-<!-- Page pivot (SEO « coaching parental Lausanne / Fribourg ») : présentation courte, trois cartes vers les sous-pages, photo, bouton. -->
+<!--meta {"title": "Coaching parental TDAH et TOP à Lausanne, Pully & Fribourg | HOMEOMED", "description": "Coaching parental à Pully/Lausanne, Fribourg ou en visio pour les parents d’enfants avec un TDAH et/ou un TOP : la méthode Barkley® en 10 séances. Appel découverte gratuit.", "path": "accompagnement-parental/", "nav": "parent", "image": "tdah-hero.webp", "faq_schema": true} -->
+<!-- Page d'après la maquette de la cliente (déc. 2026) : textes de la maquette, mise en page dans l'esprit de la page TCC-I, couleurs du coaching parental. -->
 
-<section class="page-hero">
-  <div class="container split wide-left">
-    <div>
+<!-- Héro -->
+<section class="bhero">
+  <div class="container bhero-grid">
+    <div class="bhero-txt reveal">
       <nav class="breadcrumbs" aria-label="Fil d’Ariane"><ol><li><a href="{{root}}">Accueil</a></li><li aria-current="page">Coaching parental</li></ol></nav>
-      <span class="eyebrow">Pour les parents</span>
-      <h1 class="balance">Coaching parental à Lausanne, Pully et <em>Fribourg</em></h1>
-      <p class="lead">Quand le quotidien avec votre enfant devient difficile – un enfant très agité ou opposant<!--IF:petite-enfance-->, des nuits hachées, un allaitement douloureux<!--ENDIF:petite-enfance--> –, je vous propose des outils concrets et des repères clairs pour retrouver du calme et de la confiance. Au cabinet à Pully ou à Fribourg, ou en visioconférence partout en Suisse.</p>
-      <div class="btn-row">{{rdv:Prendre rendez-vous}}<a class="link-arrow" href="#accompagnements">Voir les accompagnements</a></div>
+      <span class="bkick">Coaching parental · Pully/Lausanne · Fribourg · Visio</span>
+      <h1 class="balance">Coaching parental TDAH et TOP <em>Méthode Barkley®</em></h1>
+      <p>Coach parentale à Pully/Lausanne et Fribourg, j’accompagne les parents d’enfants de 6 à 12 ans présentant un TDAH (trouble du déficit de l’attention avec ou sans hyperactivité) et/ou un TOP (trouble oppositionnel avec provocation).</p>
+      <p>Grâce à la méthode Barkley®, un programme structuré en 10 séances, vous apprenez des outils concrets pour apaiser le quotidien et retrouver une relation sereine avec votre enfant.</p>
+      <p><strong>Au cabinet ou en visioconférence.</strong></p>
+      <div class="bbtns">{{appel-light}}<a class="btn btn-outline-light btn-lg" href="{{root}}prendre-rdv/">Réserver directement ma première séance</a></div>
     </div>
-    <div class="page-hero-img arch reveal">
-      <!-- Emplacement photo : assets/img/parental-hero.webp (image chaleureuse et calme, parents et enfants) -->
-      <img src="{{root}}assets/img/parental-hero.webp" alt="Parents et enfants assis ensemble dans le calme – coaching parental" width="800" height="533" fetchpriority="high">
+    <div class="bhero-photo reveal d1">
+      <img src="{{root}}assets/img/tdah-hero.webp" alt="Parents qui jouent et rient avec leurs deux filles sur le tapis du salon" width="1800" height="1200" fetchpriority="high">
     </div>
   </div>
+  <div class="btrust">{{barkley-tape}}</div>
 </section>
 
-<section class="section bg-white" id="accompagnements">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow center"><!--IF:petite-enfance-->Trois accompagnements<!--ENDIF:petite-enfance--><!--IFNOT:petite-enfance-->Mon accompagnement<!--ENDIFNOT:petite-enfance--></span>
-      <h2>Comment puis-je vous aider&nbsp;?</h2>
-      <p>Chaque accompagnement est réservé aux parents, avec des outils à mettre en place à la maison, dans votre réalité familiale.</p>
-    </div>
-    {{parent-cards}}
-  </div>
-</section>
+<nav class="itoc" aria-label="Sommaire de la page"><div class="container"><ul><li><a href="#quotidien">Au quotidien</a></li><li><a href="#methode">La méthode</a></li><li><a href="#parcours">Parcours</a></li><li><a href="#seances">Les 10 séances</a></li><li><a href="#pour-vous">Pour qui</a></li><li><a href="#infos">Infos & tarifs</a></li><li><a href="#paola">Paola</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
 
-<section class="section">
-  <div class="container split wide-right">
-    <div class="img-rounded ratio-45 reveal">
-      <!-- Emplacement photo : assets/img/paola-parental.webp (photo professionnelle, souriante, au cabinet) -->
-      <img src="{{root}}assets/img/paola-parental.webp" alt="Paola Orlando au cabinet – coaching parental à Pully et Fribourg" width="1100" height="1465" loading="lazy" style="object-position:50% 20%">
+<!-- Quand le quotidien devient un combat -->
+<section class="section bg-white" id="quotidien">
+  <div class="container bsplit">
+    <div class="bside">
+      <div class="bphoto reveal"><img src="{{root}}assets/img/tdah-crise.webp" alt="Parents épuisés sur le canapé pendant que les enfants courent autour" width="1600" height="1068" loading="lazy"></div>
+      <aside class="bhelp reveal">
+        <span class="bkick">Comment je peux vous aider&nbsp;?</span>
+        <p class="bhelp-lead">Vous n’êtes ni seul, ni un mauvais parent.</p>
+        <p>Un enfant avec un TDAH et/ou un TOP a besoin d’être <strong>accompagné autrement, et cela s’apprend</strong>.</p>
+        <p>À Pully/Lausanne et Fribourg, je vous transmets une méthode structurée, la <strong>méthode Barkley®</strong>, avec des <strong>outils concrets que vous appliquez dès les premières séances</strong>.</p>
+        <p>Pour <strong>retrouver du calme et une relation plus sereine avec votre enfant.</strong></p>
+      </aside>
     </div>
     <div class="reveal d1">
-      <span class="eyebrow">Mon approche</span>
-      <h2 class="balance">Vous connaissez votre enfant mieux que personne</h2>
-      <div class="handwritten"><p>Je suis Paola Orlando. Depuis plusieurs années, je reçois au cabinet de nombreuses familles, des tout-petits aux enfants d’âge scolaire. Je sais combien les parents peuvent s’épuiser, et combien quelques repères clairs peuvent changer l’ambiance d’une maison.</p></div>
-      {{signature:Coach parentale}}
-      <ul class="checklist mt-1">
-        <li><strong>Sans jugement</strong>&nbsp;: personne ne vous demande de devenir un parent idéal.</li>
-        <li><strong>Des outils concrets</strong>, que vous pouvez appliquer dès la première semaine.</li>
-        <li><strong>En lien avec les professionnels</strong> qui vous entourent&nbsp;: pédiatre, sage-femme, psychologue.</li>
-        <li><strong>En français, en italien ou en anglais</strong>, au cabinet ou en visio.</li>
+      <h2 class="balance">Quand le quotidien avec votre enfant devient un combat… et que vous êtes à bout de souffle</h2>
+      <p class="lead">Les consignes répétées dix fois. Les devoirs qui finissent en larmes. Les crises au moment de partir ou de se coucher.</p>
+      <p class="bq">Vous vous reconnaissez peut-être si…</p>
+      <ul class="bchecks">
+        <li>Vous êtes parent(s) d’un enfant présentant un TDAH et/ou un TOP et vous vous sentez parfois perdu et dépassé par la situation.</li>
+        <li>Votre enfant a du mal à se concentrer, bouge sans arrêt et agit souvent avant de réfléchir.</li>
+        <li>Il s’oppose à presque tout, se met vite en colère, et les conflits s’enchaînent.</li>
+        <li>À l’école, les remarques s’accumulent, et les devoirs tournent au bras de fer.</li>
+        <li>Vous avez l’impression d’avoir tout essayé, sans résultat durable.</li>
+        <li>Vous aimez profondément votre enfant, mais la fatigue s’installe et vous vous sentez dépassé.e(s).</li>
       </ul>
-      <div class="btn-row mt-2">{{rdv:Prendre rendez-vous}}<a class="btn btn-ghost" href="{{phone-link}}">{{icon:phone}}{{phone}}</a></div>
     </div>
   </div>
 </section>
 
-<section class="section tight">
-  <div class="container narrow">{{disclaimer:parent}}</div>
+<!-- La méthode Barkley® -->
+<section class="section bsoft" id="methode">
+  <div class="container">
+    <div class="section-head"><span class="bkick">La méthode Barkley®</span><h2 class="balance">La méthode Barkley®&nbsp;: un coaching parental reconnu, pas à pas, pour les enfants avec TDAH et/ou TOP</h2></div>
+    <div class="bclear">
+      <div class="bclear-txt reveal">
+        <h3>En clair, c’est quoi&nbsp;?</h3>
+        <p>Un enfant avec un TDAH et/ou un TOP <strong>ne fonctionne pas selon le mode d’emploi habituel</strong>&nbsp;: les rappels, les sermons et les punitions glissent sur lui, ou empirent les choses. Le Dr Russell A. Barkley, psychologue et chercheur de référence mondiale sur le TDAH, a conçu un programme <strong>pour donner aux parents le bon mode d’emploi</strong>. Pas de théorie compliquée&nbsp;: une <strong>boîte à outils concrète</strong>, testée depuis plus de trente ans par de <strong>nombreuses études scientifiques</strong>, pour les parents d’enfants de <strong>6 à 12 ans</strong>.</p>
+      </div>
+      <div class="bphoto reveal d1"><img src="{{root}}assets/img/tdah-feedback.webp" alt="Un père tape dans la main de sa fille pendant les devoirs : le feed-back positif" width="1800" height="1225" loading="lazy"></div>
+    </div>
+    <div class="bcols">
+      <div class="bcol reveal">
+        <h3>Un parcours en 10 séances, pas à pas</h3>
+        <p>Chaque séance est consacrée à un <strong>thème précis</strong>. On avance <strong>étape par étape</strong>, et chaque nouvel outil s’appuie sur le précédent. Entre deux séances, <strong>vous le mettez en pratique à la maison</strong>&nbsp;: c’est ainsi que les changements s’installent durablement.</p>
+      </div>
+      <div class="bcol reveal d1">
+        <h3>Séance après séance, vous apprenez à&nbsp;:</h3>
+        <ul class="bchecks">
+          <li><strong>comprendre</strong> ce qui se passe dans la tête de votre enfant, et pourquoi il réagit ainsi&nbsp;;</li>
+          <li>donner des <strong>consignes qu’il entend vraiment</strong>, et qu’il suit plus souvent&nbsp;;</li>
+          <li><strong>encourager ce qui va bien</strong>, pour que les bons comportements se répètent&nbsp;;</li>
+          <li>poser un <strong>cadre clair</strong> et prévisible, sans cris ni escalade&nbsp;;</li>
+          <li>traverser <strong>les moments clés</strong> (matin, devoirs, coucher, sorties) sans bras de fer.</li>
+        </ul>
+      </div>
+      <div class="bcol reveal d2">
+        <h3>Ce que ça change pour vous&nbsp;:</h3>
+        <ul class="bchecks">
+          <li><strong>moins de crises</strong>, moins de conflits, et plus d’énergie en fin de journée&nbsp;;</li>
+          <li>un enfant qui <strong>reprend confiance</strong> en lui, et des parents qui retrouvent la leur&nbsp;;</li>
+          <li>le <strong>plaisir retrouvé</strong> d’être ensemble, pour toute la famille.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="bnote reveal">Personne ne vous demande de devenir un parent parfait, et le programme ne fait pas disparaître le TDAH et/ou le TOP. Il vous donne des repères solides et des outils qui fonctionnent dans votre vraie vie de famille.</p>
+  </div>
 </section>
 
-{{lieux:parent}}
+<!-- Votre parcours + les 10 séances -->
+<section class="section bg-white" id="parcours">
+  <div class="container">
+    <div class="section-head"><span class="bkick">Votre parcours</span><h2>Comment se déroule le coaching parental&nbsp;?</h2><p class="bsub">Le parcours en 3 étapes</p></div>
+    <div class="bparcours">
+      <div>
+        <ol class="bjourney">
+          <li class="reveal"><span class="bj-icon">{{icon:phone}}</span><h3>Un appel découverte de 15 minutes</h3><p><strong>Gratuit et sans engagement.</strong> Vous me décrivez votre situation, et nous voyons ensemble si le programme peut aider votre famille.</p></li>
+          <li class="reveal d1"><span class="bj-icon">{{icon:calendar}}</span><h3>10 séances, pas à pas</h3><p><strong>Réservées aux parents</strong>, au cabinet à Pully/Lausanne ou Fribourg, ou <strong>en visio</strong>.</p></li>
+          <li class="reveal d2"><span class="bj-icon">{{icon:pen}}</span><h3>De la théorie à la pratique</h3><p><strong>Des fiches pratiques</strong> à chaque étape. Entre deux séances, <strong>vous mettez en pratique à la maison</strong>. Et six mois plus tard, <strong>une séance de suivi offerte</strong>.</p></li>
+        </ol>
+        <div class="bbonus reveal">
+          <span class="bbonus-icon">{{icon:gift}}</span>
+          <div><h3>Séance bonus offerte</h3><span class="bbonus-tag">6 mois après · 1&nbsp;h</span><p>Faire le point sur le chemin parcouru, ajuster les outils à l’évolution de votre enfant et repartir avec un nouvel élan.</p></div>
+        </div>
+      </div>
+      <div class="bsessions reveal" id="seances">
+        <h3>Les 10 séances du coaching au cabinet à Pully/Lausanne, Fribourg ou en visio</h3>
+        <ol>
+          <li>Comprendre avant d’agir</li>
+          <li>Poser le cadre</li>
+          <li>Restaurer la relation parent-enfant</li>
+          <li>Miser sur le feed-back positif</li>
+          <li>Donner des consignes claires et efficaces</li>
+          <li>Mettre en place un tableau de motivation</li>
+          <li>Aider l’enfant à retrouver son calme</li>
+          <li>Traverser les crises</li>
+          <li>Gérer les situations sensibles&nbsp;: école, écrans, prises de risques</li>
+          <li>Consolider et maintenir les progrès</li>
+        </ol>
+        <p class="bsessions-note">Chaque étape s’appuie sur la précédente. À chaque séance, on fait le point ensemble&nbsp;: on revoit ce qui a été mis en place, on ajuste si nécessaire, puis on avance, pas à pas et sans pression.</p>
+      </div>
+    </div>
+    <div class="bbtns center mt-3">{{appel}}<a class="btn btn-outline-blue btn-lg" href="{{root}}prendre-rdv/">Réserver directement ma première séance</a></div>
+  </div>
+</section>
+
+<!-- Ce coaching est fait pour vous si… -->
+<section class="section bsoft" id="pour-vous">
+  <div class="container">
+    <div class="section-head"><h2>Ce coaching est fait pour vous si…</h2></div>
+    <ul class="bfor">
+      <li class="reveal"><span class="bf-icon">{{icon:bolt}}</span><p>Vous vous sentez <strong>épuisé</strong> par des conflits qui se répètent</p></li>
+      <li class="reveal d1"><span class="bf-icon">{{icon:steps}}</span><p>Vous voulez des <strong>outils concrets</strong>, pas seulement de la théorie</p></li>
+      <li class="reveal d2"><span class="bf-icon">{{icon:heart}}</span><p>Vous êtes prêt à <strong>pratiquer à la maison</strong> entre les séances</p></li>
+      <li class="reveal d3"><span class="bf-icon">{{icon:book}}</span><p>Vous cherchez un accompagnement <strong>court, structuré et fondé sur la recherche</strong></p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Infos pratiques -->
+<section class="section bg-white" id="infos">
+  <div class="container">
+    <div class="section-head"><h2>Infos pratiques</h2></div>
+    <div class="binfos">
+      <div class="binfo reveal"><span class="bi-icon">{{icon:users}}</span><div><span class="bkick">Pour qui</span><p>Parents d’enfants de <strong>6 à 12 ans</strong> avec un <strong>TDAH et/ou un TOP</strong>, ou des difficultés de comportement. <strong>Pas besoin de diagnostic.</strong></p></div></div>
+      <div class="binfo reveal d1"><span class="bi-icon">{{icon:heart}}</span><div><span class="bkick">Qui participe</span><p><strong>Les parents, sans l’enfant.</strong> Idéalement les deux, mais un seul parent, c’est aussi possible.</p></div></div>
+      <div class="binfo reveal d2"><span class="bi-icon">{{icon:pin}}</span><div><span class="bkick">Où</span><p>Au cabinet à <a href="{{root}}cabinet-pully/"><strong>Pully/Lausanne</strong></a> ou à <a href="{{root}}cabinet-fribourg/"><strong>Fribourg</strong></a>, ou <strong>en visio</strong> partout en Suisse.</p></div></div>
+      <div class="binfo reveal"><span class="bi-icon">{{icon:clock}}</span><div><span class="bkick">Durée</span><p>1<sup>re</sup> séance&nbsp;: <strong>1&nbsp;h&nbsp;15</strong>. Séances suivantes et séance bonus&nbsp;: <strong>1&nbsp;h</strong>. Une séance <strong>toutes les 3 à 4 semaines</strong>, à votre rythme.</p></div></div>
+      <div class="binfo reveal d1"><span class="bi-icon">{{icon:message}}</span><div><span class="bkick">Langues</span><p>Français, italien, anglais.</p></div></div>
+      <div class="binfo reveal d2"><span class="bi-icon">{{icon:shield}}</span><div><span class="bkick">Remboursement</span><p>Ce programme n’est pas pris en charge par l’assurance de base ni par les assurances complémentaires.</p></div></div>
+    </div>
+    <div class="bprice reveal">
+      <div class="bprice-col">
+        <h3>{{icon:cash}}Tarif</h3>
+        <dl>
+          <div><dt>1<sup>re</sup> séance (1&nbsp;h&nbsp;15)</dt><dd>CHF 160.–</dd></div>
+          <div><dt>Séances suivantes (1&nbsp;h)</dt><dd>CHF 130.–</dd></div>
+        </dl>
+        <p class="small muted mb-0">Paiement en fin de séance, en espèces ou par TWINT.</p>
+      </div>
+      <div class="bprice-col">
+        <h3>{{icon:gift}}Ce qui est inclus</h3>
+        <ul class="bchecks">
+          <li>Appel découverte de 15&nbsp;min, <strong>gratuit</strong></li>
+          <li><strong>10 séances</strong> pas à pas</li>
+          <li><strong>Un résumé écrit</strong> après chaque séance</li>
+          <li><strong>Des fiches pratiques</strong> pour chaque étape</li>
+          <li><strong>Bonus&nbsp;: une séance de suivi offerte</strong> à six mois (1&nbsp;h)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Qui vous accompagne -->
+<section class="section bsoft" id="paola">
+  <div class="container bpaola">
+    <div class="bpaola-photo reveal"><img src="{{root}}assets/img/paola-bleu.webp" alt="Paola Orlando, coach parentale, souriante devant un ciel bleu" width="492" height="507" loading="lazy"></div>
+    <div class="reveal d1">
+      <span class="bkick">Qui vous accompagne&nbsp;?</span>
+      <h2 class="balance">Paola ORLANDO, Coach parentale</h2>
+      <div class="handwritten">
+        <p>Depuis plusieurs années, je reçois au cabinet de nombreuses familles d’enfants qui vivent avec un TDAH, des difficultés de concentration ou de comportement. J’ai vu combien les parents s’épuisent, et combien un cadre clair peut changer l’ambiance d’une maison. C’est pour leur apporter des outils concrets et validés que je me suis formée au programme Barkley®.</p>
+      </div>
+      <p class="hand-quote">«&nbsp;Vous connaissez votre enfant mieux que personne. Je vous apporte une Méthode facile avec des outils concrets et pratiques, sans jugement.&nbsp;»</p>
+      {{signature:Coach parentale}}
+      <p class="small muted mt-1"><em>Formation&nbsp;: Programme d’entraînement aux habiletés parentales (PEHP) Enfants – Méthode Barkley®, ASPEDAH, Suisse</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- Et si on commençait ? -->
+<section class="section bg-white bstart-sec">
+  <div class="container">
+    <div class="bstart reveal">
+      <h2>Et si on commençait&nbsp;?</h2>
+      <p>Un 1er contact téléphonique pour savoir comment l’accompagnement pourrait vous aider.</p>
+      <div class="bbtns center">{{appel-light}}<a class="btn btn-outline-light btn-lg" href="{{root}}prendre-rdv/">Réserver directement la première séance</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section bsoft" id="faq">
+  <div class="container">
+    <div class="section-head"><span class="bkick">FAQ</span><h2>Questions fréquentes</h2></div>
+    <div class="faq faq-groups">
+      <div class="faq-col">
+        <div class="faq-group"><h3 class="faq-gt">Le TDAH et le TOP</h3>
+          <details><summary>Qu’est-ce que le TDAH&nbsp;?</summary><div class="answer"><p>C’est un trouble du neurodéveloppement&nbsp;: l’attention, le niveau d’activité et le contrôle des impulsions fonctionnent différemment, au point de compliquer l’école, les relations et la vie de famille. Il se manifeste dès l’enfance et persiste souvent chez les ados comme chez les adultes.</p></div></details>
+          <details><summary>Quels sont les signes du TDAH chez l’enfant&nbsp;?</summary><div class="answer"><p>Chaque enfant a son propre profil. On retrouve souvent&nbsp;: du mal à rester concentré ou à terminer ce qu’il commence, des oublis et des affaires égarées, de l’agitation, de l’impatience, des réactions impulsives. Ce n’est pas le nombre de signes qui compte, mais leur intensité, leur durée et leur impact au quotidien.</p></div></details>
+          <details><summary>Un enfant TDAH est-il toujours hyperactif&nbsp;?</summary><div class="answer"><p>Non. Certains enfants ont surtout des difficultés d’attention, d’autres surtout de l’agitation et de l’impulsivité, d’autres les deux. Chez les filles, le TDAH passe plus souvent inaperçu&nbsp;: l’inattention se voit moins, l’agitation est parfois plus intérieure. Le diagnostic arrive donc souvent plus tard.</p></div></details>
+          <details><summary>Qu’est-ce que le trouble oppositionnel avec provocation (TOP)&nbsp;?</summary><div class="answer"><p>C’est une tendance fréquente et durable (plus de six mois) à la colère, à la contestation des règles et à la confrontation avec les adultes, au point de peser sur le quotidien de toute la famille. Tous les enfants s’opposent par moments&nbsp;; dans le TOP, c’est persistant. Le TOP peut accompagner un TDAH, mais pas forcément.</p></div></details>
+          <details><summary>Le TDAH vient-il d’une mauvaise éducation&nbsp;?</summary><div class="answer"><p>Non. Le TDAH a des origines principalement génétiques et neurobiologiques. En revanche, la manière d’accompagner l’enfant influence beaucoup la façon dont ses difficultés s’expriment au quotidien. C’est justement là que le programme agit.</p></div></details>
+        </div>
+      </div>
+      <div class="faq-col">
+        <div class="faq-group"><h3 class="faq-gt">Le programme</h3>
+          <details><summary>Faut-il un diagnostic pour suivre le programme&nbsp;?</summary><div class="answer"><p>Non. Le programme s’adresse aussi aux parents d’un enfant agité, impulsif, inattentif ou très opposant, même sans diagnostic.</p></div></details>
+          <details><summary>Le programme remplace-t-il un suivi médical ou psychologique&nbsp;?</summary><div class="answer"><p>Non. C’est un accompagnement éducatif destiné aux parents. Il ne pose aucun diagnostic et ne relève pas de la psychothérapie. Le suivi par votre pédiatre, un pédopsychiatre ou un psychologue reste essentiel&nbsp;; le programme vient en complément.</p></div></details>
+          <details><summary>Mon enfant est adolescent, le programme lui convient-il&nbsp;?</summary><div class="answer"><p>Ce programme est conçu pour les enfants. Pour un adolescent, contactez-moi&nbsp;: je vous dirai ce qui est adapté.</p></div></details>
+        </div>
+        <div class="faq-group"><h3 class="faq-gt">Tarifs et remboursement</h3>
+          <details><summary>Combien coûte le coaching parental&nbsp;?</summary><div class="answer"><p>La 1<sup>re</sup> séance (1&nbsp;h&nbsp;15) coûte CHF 160.– et les séances suivantes (1&nbsp;h) CHF 130.–. L’appel découverte de 15 minutes et la séance de suivi à six mois sont offerts.</p></div></details>
+          <details><summary>Les séances sont-elles remboursées par l’assurance de base ou complémentaire&nbsp;?</summary><div class="answer"><p>Ce programme n’est pris en charge ni par l’assurance obligatoire (LAMal), ni par les assurances médecines complémentaires.</p></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Comment me contacter ? -->
+<section class="section bg-white" id="contact">
+  <div class="container">
+    <div class="section-head"><h2>Comment me contacter&nbsp;?</h2></div>
+    <div class="bcontact">
+      <div class="bc-col reveal">
+        <div class="bc-item"><span class="bi-icon">{{icon:phone}}</span><div><span class="bkick">M’appeler</span><p><a href="{{phone-link}}">{{phone}}</a></p></div></div>
+        <div class="bc-item"><span class="bi-icon">{{icon:mail}}</span><div><span class="bkick">Adresse mail</span><p><a href="mailto:{{email}}">{{email}}</a></p></div></div>
+        <div class="bc-item"><span class="bi-icon">{{icon:clock}}</span><div><span class="bkick">Horaires d’ouverture</span><p>Lundi à jeudi&nbsp;: 8&nbsp;h – 18&nbsp;h<br>Vendredi&nbsp;: 8&nbsp;h – 13&nbsp;h<br>Samedi et dimanche&nbsp;: fermé</p></div></div>
+      </div>
+      <div class="bc-col reveal d1">
+        <div class="bc-item"><span class="bi-icon">{{icon:pin}}</span><div><span class="bkick">Coaching parental · Pully – Lausanne</span><p><a href="{{root}}cabinet-pully/">Place Neuve 1, 1009 Pully</a></p></div></div>
+        <div class="bc-item"><span class="bi-icon">{{icon:pin}}</span><div><span class="bkick">Coaching parental · Fribourg</span><p><a href="{{root}}cabinet-fribourg/">Centre ITS – Rue de la Banque 4, 1700 Fribourg</a></p></div></div>
+        <p class="small muted mb-0">Également en visioconférence partout en Suisse.</p>
+      </div>
+      <div class="bc-col bc-info reveal d2">
+        <span class="bkick">{{icon:info}}Informations importantes</span>
+        <p>Le coaching parental est un accompagnement éducatif destiné aux parents. Il ne pose pas de diagnostic et ne remplace pas un suivi médical, psychologique ou pédopsychiatrique.</p>
+        <p>En cas de doute ou d’urgence, veuillez contacter votre médecin ou pédiatre.</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -26,7 +26,7 @@
     var stacks = [];
     document.querySelectorAll(".phero, .ehero, .slide-stack").forEach(function (box) {
       var imgs = box.querySelectorAll(":scope > img.slide");
-      if (imgs.length > 1) stacks.push({ imgs: imgs, i: 0, box: box, paused: false });
+      if (imgs.length > 1) stacks.push({ imgs: imgs, tags: box.querySelectorAll(":scope > .slide-tag"), i: 0, box: box, paused: false });
     });
     stacks.forEach(function (st) {
       st.box.addEventListener("mouseenter", function () { st.paused = true; });
@@ -40,8 +40,10 @@
         if (next.loading === "lazy") next.loading = "eager";
         if (!next.complete) return; // on attend que la photo suivante soit chargée
         st.imgs[st.i].classList.remove("is-on");
+        if (st.tags[st.i]) st.tags[st.i].classList.remove("is-on");
         st.i = (st.i + 1) % st.imgs.length;
         next.classList.add("is-on");
+        if (st.tags[st.i]) st.tags[st.i].classList.add("is-on");
       });
     }, 8000);
     // précharge la 2e photo après le chargement de la page

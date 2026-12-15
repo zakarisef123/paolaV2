@@ -301,8 +301,8 @@ EN = {
     "Urgence homéo": "Acute care",
     "Urgence": "Urgent",
     "Urgence : écrire sur WhatsApp": "Urgent: message on WhatsApp",
-    "Reconnue ASCA · RME · Visana — remboursé par la plupart des assurances complémentaires.":
-        "Recognised by ASCA · RME · Visana — covered by most Swiss supplementary health insurers.",
+    "Reconnue ASCA · RME · Visana — remboursé par la plupart des assurances médecines complémentaires.":
+        "Recognised by ASCA · RME · Visana — covered by most Swiss complementary medicine insurers.",
     "Retour": "Back",
     "Étape 1 sur 3": "Step 1 of 3",
     # Deux cabinets
@@ -440,5 +440,5 @@ EN = {
 EN.update({
     "Première consultation": "First consultation",
     "Au cabinet ou en visio": "In person or by video",
-    "Remboursé par les complémentaires": "Covered by supplementary insurance",
+    "Remboursé par les assurances médecines complémentaires": "Covered by complementary medicine insurance",
 })

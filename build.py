@@ -383,7 +383,7 @@ def emblem_img(root, cls=""):
 
 def cta_band(root, title="Et si on commençait&nbsp;?",
              text="La première consultation permet de poser les bases d’un suivi structuré et individualisé. Je vous reçois à Pully/Lausanne et tous les jeudis à Fribourg."):
-    # Même bandeau que « Faisons connaissance » en bas de l'accueil.
+    # Même bandeau que « Et si on commençait ? » en bas de l'accueil.
     return f"""<section class="meetband">
   <div class="container narrow center">
     <span class="meetband-emblem">{emblem_img(root)}</span>
@@ -984,7 +984,7 @@ def funnel_illustration(root):
   </div>
   {pill("clock", "75 – 90 min", "Première consultation", "p1")}
   {pill("pin", "Pully · Fribourg", "Au cabinet ou en visio", "p2")}
-  {pill("shield", "ASCA · RME · Visana", "Remboursé par les complémentaires", "p3")}
+  {pill("shield", "ASCA · RME · Visana", "Remboursé par les assurances médecines complémentaires", "p3")}
 </div>"""
 
 
@@ -1542,7 +1542,7 @@ MARQUEE = [
     ("google", "", "4,9 ★ sur Google", "4.9 ★ on Google"),
     ("child", "homeo", "Du nourrisson à l’adulte", "From newborns to adults"),
     ("heart", "parent", "TDAH / TOP : des outils concrets", "ADHD / ODD: practical tools"),
-    ("leaf", "homeo", "Reconnue par les assurances complémentaires", "Recognised by supplementary insurers"),
+    ("leaf", "homeo", "Reconnue par les assurances médecines complémentaires", "Recognised by complementary medicine insurers"),
     ("pin", "", "Pully/Lausanne & Fribourg", "Pully/Lausanne & Fribourg"),
     ("video", "insomnie", "Aussi en visio", "Also by video call"),
 ]

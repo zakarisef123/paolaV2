@@ -1,163 +1,809 @@
-<!--meta {"title": "Homéopathie classique à Lausanne & Fribourg | HOMEOMED", "description": "Homéopathie classique pour bébés, enfants, femmes et adultes : ORL, allergies, peau, équilibre hormonal, oncologie. Pully, Fribourg ou visio.", "path": "homeopathie/", "nav": "homeo"} -->
+<!--meta {"title": "Homéopathie classique à Lausanne & Fribourg | HOMEOMED", "description": "Homéopathie classique pour bébés, enfants, femmes et adultes : ORL, allergies, peau, équilibre hormonal, oncologie. Pully, Fribourg ou visio.", "path": "homeopathie/", "nav": "homeo", "image": "hero-granules.webp", "faq_schema": true} -->
+<!-- Page unique de l'homéopathie (déc. 2026) : reprend tout le contenu de l'ancienne page Homéopathie et des quatre pages
+     Enfant & adolescent, Équilibre féminin & hormonal, ORL-allergies-peau et Soins de support en oncologie,
+     avec la même mise en page que les pages Coaching parental et TCC-I (couleurs de l'homéopathie). -->
 
-<section class="phero">
-  {{slides:homeo}}
-  <div class="container phero-in">
-    <div class="phero-txt">
-    <nav class="breadcrumbs" aria-label="Fil d’Ariane"><ol><li><a href="{{root}}">Accueil</a></li><li aria-current="page">Homéopathie</li></ol></nav>
-    <span class="eyebrow">Homéopathie · Mes spécialités</span>
-    <h1 class="balance">Homéopathie classique <em>à Pully, Lausanne et Fribourg</em></h1>
-    <p class="lead">Un accompagnement précis pour chaque étape de la vie&nbsp;: une homéopathie rigoureuse et individualisée pour les troubles chroniques, récurrents ou aigus, toujours en complément de votre suivi médical.</p>
-    <div class="btn-row">{{rdv}}</div></div>
+<!-- Héro -->
+<section class="bhero">
+  <div class="container bhero-grid">
+    <div class="bhero-txt reveal">
+      <nav class="breadcrumbs" aria-label="Fil d’Ariane"><ol><li><a href="{{root}}">Accueil</a></li><li aria-current="page">Homéopathie</li></ol></nav>
+      <span class="bkick">Homéopathie · Mes spécialités</span>
+      <h1 class="balance">Homéopathie classique <em>à Pully, Lausanne et Fribourg</em></h1>
+      <p>Un accompagnement précis pour chaque étape de la vie&nbsp;: une homéopathie rigoureuse et individualisée pour les troubles chroniques, récurrents ou aigus, toujours en complément de votre suivi médical.</p>
+      <div class="bbtns">{{rdv-light}}<a class="btn btn-outline-light btn-lg" href="{{phone-link}}">{{icon:phone}}{{phone}}</a></div>
+    </div>
+    <div class="bhero-photo reveal d1">
+      <img src="{{root}}assets/img/hero-granules.webp" alt="Granules homéopathiques" width="2000" height="1333" fetchpriority="high">
+    </div>
+  </div>
+  <div class="btrust">{{homeo-tape}}</div>
+</section>
+
+<nav class="itoc" aria-label="Sommaire de la page"><div class="container"><ul><li><a href="#symptomes">Symptômes</a></li><li><a href="#enfant-adolescent">Enfant & ado</a></li><li><a href="#feminin">Femme</a></li><li><a href="#orl">ORL, allergies, peau</a></li><li><a href="#oncologie">Oncologie</a></li><li><a href="#complementaires">Et aussi</a></li><li><a href="#pour-vous">Pour qui</a></li><li><a href="#remboursement">Remboursement</a></li><li><a href="#faq">FAQ</a></li><li><a href="#rendez-vous">Prendre rendez-vous</a></li></ul></div></nav>
+
+<!-- Vous vous reconnaissez ? -->
+<section class="section bgrad" id="symptomes">
+  <div class="container">
+    <div class="section-head">
+      <span class="bkick">Vous vous reconnaissez&nbsp;?</span>
+      <h2 class="balance">Quand les symptômes reviennent, encore et encore…</h2>
+      <p>Vous avez consulté, suivi des traitements et des conseils, mais les troubles persistent, parfois sous différentes formes. Peut-être pensez-vous déjà&nbsp;: «&nbsp;Je m’y suis habitué·e. Je ne trouve pas de solution.&nbsp;» Ces mots, je les entends chaque jour dans mon cabinet.</p>
+    </div>
+    <div class="grid grid-4 hsym">
+      <a class="card symptom-card reveal" href="#enfant-adolescent"><div class="sc-img"><img src="{{root}}assets/img/hh-otite.webp" alt="Fillette qui se tient l’oreille, gênée par une otite" width="1400" height="1140" loading="lazy"></div><div class="icon-badge">{{icon:child}}</div><div class="who">Un enfant</div><p>qui enchaîne otites, réveils nocturnes ou troubles du comportement…</p><blockquote>« Dès qu’il va à la crèche, mon fils tombe malade. »</blockquote></a>
+      <a class="card symptom-card reveal d1" href="#feminin"><div class="sc-img"><img src="{{root}}assets/img/femme-fertilite.webp" alt="Femme sereine, les mains posées sur le ventre" width="1800" height="1182" loading="lazy"></div><div class="icon-badge">{{icon:flower}}</div><div class="who">Une femme</div><p>dont le corps ne suit plus&nbsp;: règles douloureuses, fatigue, cycles irréguliers, ménopause, difficultés à concevoir…</p><blockquote>« Mes règles me paralysent. Chaque mois, c’est la même histoire, je suis clouée au lit. »</blockquote></a>
+      <a class="card symptom-card reveal d2" href="#orl"><div class="sc-img"><img src="{{root}}assets/img/hh-eczema.webp" alt="Femme qui se gratte le cou à cause d’un eczéma" width="1400" height="808" loading="lazy"></div><div class="icon-badge">{{icon:wind}}</div><div class="who">Une peau, un souffle</div><p>Une toux saisonnière, un eczéma qui revient, un asthme persistant, une peau qui réagit à tout…</p><blockquote>« Mon eczéma me démange jusqu’au sang, je n’en peux plus&nbsp;! »</blockquote></a>
+      <a class="card symptom-card reveal d3" href="#oncologie"><div class="sc-img"><img src="{{root}}assets/img/onco-mains.webp" alt="Mains qui se tiennent en signe de soutien" width="1800" height="1212" loading="lazy"></div><div class="icon-badge">{{icon:ribbon}}</div><div class="who">Un parcours oncologique</div><p>Soutenir le corps et l’esprit face aux effets secondaires&nbsp;: fatigue, nausées, aphtes, troubles du sommeil, anxiété…</p><blockquote>« Depuis mon traitement, j’ai l’impression que mon corps ne récupère plus comme avant. »</blockquote></a>
+    </div>
   </div>
 </section>
 
-
-<section class="section">
+<!-- ===================== ENFANT & ADOLESCENT ===================== -->
+<section class="bband hchap" id="enfant-adolescent">
   <div class="container">
-    <div class="section-head">
-      <span class="eyebrow center">Vous vous reconnaissez&nbsp;?</span>
-      <h2 class="balance">Quand les symptômes reviennent, <em>encore et encore…</em></h2>
-      <p>Vous avez consulté, suivi des traitements et des conseils, mais les troubles persistent, parfois sous différentes formes. Peut-être pensez-vous déjà&nbsp;: «&nbsp;Je m’y suis habitué·e. Je ne trouve pas de solution.&nbsp;» Ces mots, je les entends chaque jour dans mon cabinet.</p>
-    </div>
-    <div class="grid grid-4">
-      <article class="card symptom-card reveal"><div class="sc-img"><img src="{{root}}assets/img/hh-otite.webp" alt="Fillette qui se tient l’oreille, gênée par une otite" width="1400" height="1140" loading="lazy"></div><div class="icon-badge">{{icon:child}}</div><div class="who">Un enfant</div><p>qui enchaîne otites, réveils nocturnes ou troubles du comportement…</p><blockquote>« Dès qu’il va à la crèche, mon fils tombe malade. »</blockquote></article>
-      <article class="card symptom-card reveal d1"><div class="sc-img"><img src="{{root}}assets/img/femme-fertilite.webp" alt="Femme sereine, les mains posées sur le ventre" width="1800" height="1182" loading="lazy"></div><div class="icon-badge">{{icon:flower}}</div><div class="who">Une femme</div><p>dont le corps ne suit plus&nbsp;: règles douloureuses, fatigue, cycles irréguliers, ménopause, difficultés à concevoir…</p><blockquote>« Mes règles me paralysent. Chaque mois, c’est la même histoire, je suis clouée au lit. »</blockquote></article>
-      <article class="card symptom-card reveal d2"><div class="sc-img"><img src="{{root}}assets/img/hh-eczema.webp" alt="Femme qui se gratte le cou à cause d’un eczéma" width="1400" height="808" loading="lazy"></div><div class="icon-badge">{{icon:wind}}</div><div class="who">Une peau, un souffle</div><p>Une toux saisonnière, un eczéma qui revient, un asthme persistant, une peau qui réagit à tout…</p><blockquote>« Mon eczéma me démange jusqu’au sang, je n’en peux plus&nbsp;! »</blockquote></article>
-      <article class="card symptom-card reveal d3"><div class="sc-img"><img src="{{root}}assets/img/onco-mains.webp" alt="Mains qui se tiennent en signe de soutien" width="1800" height="1212" loading="lazy"></div><div class="icon-badge">{{icon:ribbon}}</div><div class="who">Un parcours oncologique</div><p>Soutenir le corps et l’esprit face aux effets secondaires&nbsp;: fatigue, nausées, aphtes, troubles du sommeil, anxiété…</p><blockquote>« Depuis mon traitement, j’ai l’impression que mon corps ne récupère plus comme avant. »</blockquote></article>
-    </div>
+    <span class="bkick">0 à 18 ans</span>
+    <h2>Enfant & Adolescent</h2>
+    <p class="bband-lead">Homéopathe classique à Pully/Lausanne et Fribourg, j’accompagne grâce à un suivi structuré et personnalisé les enfants dès la naissance — du nouveau-né à l’adolescent — pour les troubles récurrents et chroniques&nbsp;: ORL, sommeil, digestion, peau, TDA/H, apprentissage, comportement…</p>
+    <ul class="hchips"><li><a href="#bebe">Nouveau-né & bébé</a></li><li><a href="#enfant">Enfant</a></li><li><a href="#ado">Adolescent</a></li><li><a href="#temoignages-enfant">Témoignages</a></li><li><a href="#faq-enfant">Questions fréquentes</a></li></ul>
   </div>
 </section>
 
 <section class="section bg-white">
   <div class="container">
-    <div class="topic split" id="enfant-adolescent">
-      <div class="img-rounded ratio-11 reveal"><img src="{{root}}assets/img/spec-enfant.webp" alt="Enfants souriants avec un nouveau-né" width="1600" height="1696" loading="lazy"></div>
-      <div class="reveal d1">
-        <span class="tag">0 à 18 ans</span>
-        <h2>Enfant & Adolescent</h2>
-        <p class="intro">J’accompagne les enfants dès le plus jeune âge pour des problématiques fréquentes telles que&nbsp;:</p>
-        <ul class="checklist">
+    <div class="bclear">
+      <div class="bclear-txt reveal">
+        <h3>En bref</h3>
+        <p>J’accompagne les enfants dès le plus jeune âge pour des problématiques fréquentes telles que&nbsp;:</p>
+        <ul class="bchecks mt-1">
           <li>Infections <strong>ORL</strong> répétées&nbsp;: rhumes, otites, bronchites</li>
           <li>Nuits et <strong>sommeil</strong> difficiles, pipi au lit / énurésie</li>
           <li>Troubles <strong>digestifs</strong>, de la <strong>dentition</strong></li>
           <li><strong>TDAH</strong>, difficultés de concentration, troubles du développement ou du comportement (impulsivité, hyperactivité…)</li>
           <li>Problèmes de <strong>peau</strong>&nbsp;: eczéma, irritations, démangeaisons, allergies, acné</li>
         </ul>
-        <p class="note">Une homéopathie rigoureuse, pour apaiser durablement et renforcer l’équilibre global de l’enfant, limiter les rechutes et favoriser le développement.</p>
-        <div class="btn-row mt-2"><a class="btn btn-primary" href="{{root}}homeopathie/enfant-et-adolescent/">En savoir plus</a><a class="link-arrow" href="{{root}}tdah-homeopathie-accompagnement-individualise/">Article&nbsp;: TDAH & homéopathie</a></div>
+        <p class="bq">Une homéopathie rigoureuse, pour apaiser durablement et renforcer l’équilibre global de l’enfant, limiter les rechutes et favoriser le développement.</p>
+        <p><a class="link-arrow" href="{{root}}tdah-homeopathie-accompagnement-individualise/">Article&nbsp;: TDAH & homéopathie</a></p>
+      </div>
+      <div class="bphoto reveal d1"><img src="{{root}}assets/img/spec-enfant.webp" alt="Enfants souriants avec un nouveau-né" width="1600" height="1696" loading="lazy"></div>
+    </div>
+
+    <div class="bsplit hblock">
+      <div class="reveal">
+        <span class="bkick">Des parents souvent démunis</span>
+        <h3 class="htitle">Des symptômes qui se répètent…</h3>
+        <p>Si vous vous reconnaissez dans ces situations, sachez que vous n’êtes pas seul·e. À Pully, Fribourg, dans la région de Lausanne et les cantons voisins, je rencontre souvent des enfants et des familles confrontés à ces mêmes difficultés.</p>
+        <p><strong>Mon rôle</strong> est de vous aider à comprendre ce qui se cache derrière ces troubles récurrents, et de proposer un suivi structuré et individualisé pour que votre enfant retrouve de la <strong>stabilité</strong>… et vous aussi, un peu de <strong>sérénité</strong>.</p>
+        <p class="bq">Vous vous reconnaissez peut-être si…</p>
+        <ul class="bchecks">
+          <li>Chaque mois amène son lot de maladies&nbsp;: otites, rhumes, infections, et rarement de répit.</li>
+          <li>Les nuits sont imprévisibles, entre réveils, pleurs, fièvre ou cauchemars.</li>
+          <li>Les allergies ou les réactions de peau (eczéma, rougeurs, démangeaisons, sécheresse) reviennent sans arrêt.</li>
+          <li>Le bien-être de votre enfant semble fragile&nbsp;: un symptôme disparaît, un autre apparaît aussitôt.</li>
+          <li>Vous êtes parent(s) d’un enfant TDAH et vous vous sentez parfois perdu·e et dépassé·e.</li>
+        </ul>
+      </div>
+      <div class="questions reveal d1">
+        <figure class="qphoto"><img src="{{root}}assets/img/hh-dentition.webp" alt="Bébé qui mordille un anneau de dentition dans les bras de sa maman" width="1400" height="934" loading="lazy"></figure>
+        <div class="question">«&nbsp;Pourquoi mon enfant souffre-t-il d’otites à répétition, de troubles du sommeil ou d’eczéma qui revient sans cesse&nbsp;?&nbsp;»</div>
+        <div class="question">«&nbsp;Mon bébé se réveille toutes les nuits, on ne comprend pas pourquoi.&nbsp;»</div>
+        <div class="question">«&nbsp;Pourquoi mon enfant tombe malade dès qu’il va à la crèche&nbsp;?&nbsp;»</div>
+        <div class="question">«&nbsp;Est-ce que mon ado doit vraiment souffrir de son acné et de son manque de confiance&nbsp;?&nbsp;»</div>
+        <div class="question">«&nbsp;Comment trouver un équilibre dans la famille avec notre enfant TDA/H&nbsp;?&nbsp;»</div>
+        <div class="question">«&nbsp;Comment apaiser l’impulsivité et l’agitation de mon enfant&nbsp;?&nbsp;»</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bsoft">
+  <div class="container">
+    <div class="bsplit htopic" id="bebe">
+      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/enfant-bebe.webp" alt="Nouveau-né endormi dans des mains" width="1800" height="1200" loading="lazy"></div>
+      <div class="reveal d1">
+        <span class="bkick">Nouveau-né (y compris prématuré) & bébé</span>
+        <h3 class="htitle">Les premiers mois</h3>
+        <p class="lead">Merveilleux… mais parfois terriblement éprouvants. J’accueille souvent des parents épuisés qui décrivent&nbsp;:</p>
+        <ul class="bchecks">
+          <li><strong>Coliques, reflux, régurgitations, troubles digestifs</strong>&nbsp;: chaque repas devient une épreuve.</li>
+          <li><strong>Sommeil difficile</strong>&nbsp;: nuits blanches, pleurs interminables, toute la maison fatiguée.</li>
+          <li><strong>Infections répétées</strong>&nbsp;: otites, bronchiolites, fièvres fréquentes qui inquiètent.</li>
+          <li><strong>Peau réactive</strong>&nbsp;: éruptions, eczéma, acné du nourrisson, rougeurs.</li>
+          <li><strong>Développement lent</strong>&nbsp;: prise de poids difficile, croissance à surveiller.</li>
+          <li><strong>Dentition douloureuse</strong>&nbsp;: joues en feu, cris, fièvre — comment soulager bébé&nbsp;?</li>
+        </ul>
+        <aside class="bhelp">
+          <span class="bkick">Comment je peux vous aider&nbsp;?</span>
+          <p>Lors de la première consultation, je prends le temps d’écouter toute l’histoire&nbsp;: conception, grossesse, naissance, premiers mois. Je cherche à comprendre, avec vous, le fonctionnement de votre bébé dans sa globalité.</p>
+          <p>Je propose un traitement homéopathique individualisé, toujours adapté à son âge et à sa vitalité, souvent avec un suivi rapproché au départ pour ajuster au fur et à mesure, en douceur.</p>
+        </aside>
       </div>
     </div>
 
-    <div class="topic split" id="feminin">
-      <div class="reveal">
-        <span class="tag">Toutes les étapes de la vie hormonale</span>
-        <h2>Équilibre féminin et hormonal</h2>
-        <p class="intro">J’aide les femmes à traverser les différentes étapes de leur vie hormonale avec une approche précise et structurée&nbsp;:</p>
-        <ul class="checklist">
+    <div class="bsplit htopic rev" id="enfant">
+      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/enfant-enfants.webp" alt="Groupe d’enfants souriants" width="1600" height="1130" loading="lazy"></div>
+      <div class="reveal d1">
+        <span class="bkick">Enfant</span>
+        <h3 class="htitle">À mesure que l’enfant grandit</h3>
+        <p class="lead">De nouveaux défis apparaissent&nbsp;:</p>
+        <ul class="bchecks">
+          <li><strong>Infections ORL répétées</strong>&nbsp;: otites, rhumes, toux qui ne cessent de revenir.</li>
+          <li><strong>Peau sensible</strong>&nbsp;: eczéma, démangeaisons, allergies saisonnières qui gênent le quotidien.</li>
+          <li><strong>Sommeil agité</strong>&nbsp;: cauchemars, réveils nocturnes, difficultés à s’endormir.</li>
+          <li><strong>TDA/H, manque de concentration, hyperactivité, impulsivité</strong>&nbsp;: remarques de l’école, tensions à la maison.</li>
+          <li><strong>Digestion capricieuse</strong>&nbsp;: douleurs abdominales, constipation, diarrhées.</li>
+          <li><strong>Fatigue persistante</strong>&nbsp;: énergie basse, difficultés à suivre le rythme scolaire.</li>
+        </ul>
+        <p class="bq">Ces symptômes, quand ils se répètent, finissent par affecter non seulement l’enfant, mais toute la famille.</p>
+        <aside class="bhelp">
+          <span class="bkick">Comment je peux vous aider&nbsp;?</span>
+          <p>Avec l’homéopathie classique, je ne me contente pas de «&nbsp;traiter un symptôme&nbsp;». Je cherche à comprendre comment fonctionne votre enfant&nbsp;: son rythme, ses réactions, son tempérament. Cela me permet de proposer un traitement personnalisé, qui agit en profondeur pour stabiliser son terrain.</p>
+          <p>L’objectif&nbsp;: qu’il tombe moins souvent malade, récupère plus vite, retrouve une énergie stable et un quotidien plus fluide. Et pour vous, parents&nbsp;: moins d’angoisse, moins de nuits hachées, et la joie de le voir grandir plus sereinement.</p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="bsplit htopic" id="ado">
+      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/enfant-ado.webp" alt="Groupe d’adolescents souriants" width="1600" height="1067" loading="lazy"></div>
+      <div class="reveal d1">
+        <span class="bkick">Adolescent</span>
+        <h3 class="htitle">Une période charnière</h3>
+        <p class="lead">De nouveaux déséquilibres apparaissent et pèsent sur le corps autant que sur la confiance en soi. On me consulte régulièrement pour&nbsp;:</p>
+        <ul class="bchecks">
+          <li><strong>Acné et manque de confiance</strong>&nbsp;: source de complexes et de repli.</li>
+          <li><strong>Allergies et rhinites</strong>&nbsp;: symptômes persistants qui gênent la vie scolaire.</li>
+          <li><strong>Changements hormonaux</strong>&nbsp;: règles douloureuses et cycles irréguliers chez la jeune fille, perturbations physiques et émotionnelles chez la jeune fille et le jeune garçon.</li>
+          <li><strong>Troubles du sommeil et fatigue</strong>&nbsp;: insomnies, fatigue chronique, difficultés de concentration, addiction aux écrans.</li>
+          <li><strong>Émotions à fleur de peau</strong>&nbsp;: hypersensibilité au stress, à l’image de soi, au regard des autres.</li>
+        </ul>
+        <aside class="bhelp">
+          <span class="bkick">Comment je peux vous aider&nbsp;?</span>
+          <p>Mon rôle est d’offrir à l’adolescent un espace d’écoute, où il se sent compris. Grâce à un suivi adapté, l’homéopathie soutient à la fois le corps et l’équilibre émotionnel. Peu à peu, les symptômes s’apaisent, la vitalité revient, et la confiance se reconstruit.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container">
+    <div class="bpanel bpanel-dark hcommit reveal">
+      <div>
+        <span class="bkick">Mes engagements</span>
+        <h3>Ce qui compte pour moi dans le suivi de votre enfant</h3>
+        <p>Parce qu’un enfant qui va mieux, c’est toute une famille qui retrouve son équilibre.</p>
+      </div>
+      <ul class="bchecks">
+        <li><strong>Prendre le temps d’écouter</strong> votre enfant… et vous écouter, vous, parents.</li>
+        <li><strong>Comprendre</strong> le fonctionnement propre de votre enfant, au-delà du symptôme.</li>
+        <li>Proposer un <strong>traitement adapté, évolutif, jamais figé</strong>, sans protocole tout fait.</li>
+        <li><strong>Avancer pas à pas, main dans la main</strong>, avec vous, sur la durée.</li>
+        <li>Toujours <strong>en coordination avec le suivi médical</strong> quand il est nécessaire.</li>
+      </ul>
+    </div>
+    <div class="section-head htesti-head" id="temoignages-enfant"><span class="bkick">Témoignages</span><h3 class="htitle">Ce que disent les parents</h3></div>
+    <div class="testimonials">
+      <figure class="testimonial reveal"><div class="stars">★★★★★</div><p>«&nbsp;Notre fils souffrait beaucoup lors des poussées dentaires. Chaque nuit c’était un cauchemar. Avec l’homéopathie, les crises se sont vraiment calmées. Il dort beaucoup mieux. Ce qui nous a le plus touchés chez Paola, c’est sa douceur et la façon dont elle prend en compte l’enfant dans son ensemble.&nbsp;»</p><cite>— Parents de Lucas, 10 mois · juillet 2025</cite></figure>
+      <figure class="testimonial reveal d1"><div class="stars">★★★★★</div><p>«&nbsp;Élise avait beaucoup de coliques et régurgitations ce qui rendait chaque repas difficile. Grâce au suivi bienveillant de Paola, les douleurs se sont apaisées, notre fille peut enfin manger normalement.&nbsp;»</p><cite>— Maman d’Élise, 7 mois · mars 2024</cite></figure>
+      <figure class="testimonial reveal d2"><div class="stars">★★★★★</div><p>«&nbsp;Notre fille enchaînait les otites, c’était antibio sur antibio. Grâce à l’homéopathie, les épisodes sont devenus beaucoup plus rares. Paola comprend l’enfant et arrive à créer un lien spécial avec lui.&nbsp;»</p><cite>— Maman de Clara, 6 ans · février 2025</cite></figure>
+      <figure class="testimonial reveal"><div class="stars">★★★★★</div><p>«&nbsp;L’école était devenue difficile. Maxime n’arrivait pas à rester concentré et recevait souvent des remarques pour son agitation. Depuis qu’il est suivi par Paola Orlando, il est plus calme, ses résultats scolaires s’améliorent et c’est plus agréable aussi à la maison.&nbsp;»</p><cite>— Parents de Maxime, 8 ans · décembre 2024</cite></figure>
+      <figure class="testimonial reveal d1"><div class="stars">★★★★★</div><p>«&nbsp;Dès ses premières règles, ma fille avait beaucoup de douleurs et son cycle était très irrégulier. Depuis qu’elle est suivie par Paola, les choses se sont régulées peu à peu. Elle vit cette période beaucoup plus sereinement.&nbsp;»</p><cite>— Maman de Sofia, 14 ans · juin 2024</cite></figure>
+      <figure class="testimonial reveal d2"><div class="stars">★★★★★</div><p>«&nbsp;Mon fils vivait très mal son acné. Il évitait les photos, ne voulait plus sortir avec ses copains. Le suivi avec Paola a changé les choses. Sa peau va mieux, mais surtout, il a retrouvé de l’assurance et le sourire.&nbsp;»</p><cite>— Papa de Mathieu, 15 ans · avril 2023</cite></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ÉQUILIBRE FÉMININ ===================== -->
+<section class="bband hchap" id="feminin">
+  <div class="container">
+    <span class="bkick">Toutes les étapes de la vie hormonale · de la puberté à la ménopause</span>
+    <h2>Équilibre féminin et hormonal</h2>
+    <p class="bband-lead">Homéopathe classique à Pully/Lausanne et Fribourg, j’accompagne les femmes à chaque étape de leur vie hormonale. Un travail individualisé, pour retrouver rythme, clarté et mieux-être dans son corps.</p>
+    <ul class="hchips"><li><a href="#cycles">Cycles</a></li><li><a href="#sopk">SOPK & endométriose</a></li><li><a href="#fertilite">Fertilité</a></li><li><a href="#grossesse">Grossesse</a></li><li><a href="#menopause">Ménopause</a></li><li><a href="#thyroide">Thyroïde</a></li><li><a href="#temoignages-femme">Témoignages</a></li><li><a href="#faq-femme">Questions fréquentes</a></li></ul>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container">
+    <div class="bclear">
+      <div class="bclear-txt reveal">
+        <h3>En bref</h3>
+        <p>J’aide les femmes à traverser les différentes étapes de leur vie hormonale avec une approche précise et structurée&nbsp;:</p>
+        <ul class="bchecks mt-1">
           <li><strong>Troubles du cycle</strong>, douleurs menstruelles et syndrome prémenstruel</li>
           <li><strong>Douleurs</strong>&nbsp;: ovaires polykystiques, endométriose</li>
           <li><strong>Ménopause</strong> et périménopause</li>
           <li><strong>Mon bébé & moi</strong>&nbsp;: projet de grossesse, difficultés à la conception, accompagnement pendant et après la grossesse, préparation à l’accouchement, allaitement</li>
           <li>Problèmes de <strong>thyroïde et hormonaux</strong>, prise de poids, perte d’énergie</li>
         </ul>
-        <p class="note">Un travail individualisé, pour retrouver un rythme, une clarté et un mieux-être dans son corps.</p>
-        <div class="btn-row mt-2"><a class="btn btn-primary" href="{{root}}homeopathie/equilibre-feminin-et-hormonal/">En savoir plus</a></div>
+        <p class="bq">Un travail individualisé, pour retrouver un rythme, une clarté et un mieux-être dans son corps.</p>
       </div>
-      <div class="img-rounded ratio-11 reveal d1 media-first"><img src="{{root}}assets/img/spec-femme.webp" alt="Mains formant un cœur sur le ventre d’une femme" width="1000" height="1000" loading="lazy"></div>
+      <div class="bphoto reveal d1"><img src="{{root}}assets/img/spec-femme.webp" alt="Mains formant un cœur sur le ventre d’une femme" width="1000" height="1000" loading="lazy"></div>
     </div>
 
-    <div class="topic split" id="orl">
-      <div class="img-rounded ratio-11 reveal"><img src="{{root}}assets/img/spec-orl.webp" alt="Allergies, asthme, eczéma et troubles ORL" width="1400" height="1400" loading="lazy"></div>
+    <div class="bsplit hblock">
+      <div class="reveal">
+        <span class="bkick">Quand l’équilibre hormonal se fragilise</span>
+        <h3 class="htitle">Ces questions, je les entends chaque semaine au cabinet</h3>
+        <p class="lead">Elles révèlent un déséquilibre qui mérite d’être compris autrement.</p>
+      </div>
+      <div class="questions reveal d1">
+        <figure class="qphoto"><img src="{{root}}assets/img/hh-menopause.webp" alt="Femme fatiguée qui s’évente pendant une bouffée de chaleur" width="1400" height="934" loading="lazy"></figure>
+        <div class="question">«&nbsp;Pourquoi mes règles sont-elles si douloureuses et irrégulières&nbsp;?&nbsp;»</div>
+        <div class="question">«&nbsp;Pourquoi est-ce si compliqué de tomber enceinte alors que j’en rêve&nbsp;?&nbsp;»</div>
+        <div class="question">«&nbsp;Dois-je vraiment accepter bouffées de chaleur, insomnies et fatigue comme une fatalité de la ménopause&nbsp;?&nbsp;»</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bsoft">
+  <div class="container">
+    <div class="bsplit htopic" id="cycles">
+      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/femme-cycle.webp" alt="Femme fatiguée devant un tableau : SPM, douleurs, crampes, humeur, fatigue" width="1600" height="900" loading="lazy"></div>
       <div class="reveal d1">
-        <span class="tag">Enfants & adultes</span>
-        <h2>ORL, allergies, peau</h2>
-        <p class="intro">J’accompagne adultes et enfants confrontés à des troubles récurrents, chroniques ou à terrain allergique tels que&nbsp;:</p>
-        <ul class="checklist">
+        <span class="bkick">Cycles menstruels et douleurs féminines</span>
+        <h3 class="htitle">Ces cycles qui rythment la vie des femmes</h3>
+        <ul class="bchecks">
+          <li>Vos <strong>règles</strong> sont <strong>abondantes et douloureuses</strong>, au point de vous empêcher de travailler ou d’étudier.</li>
+          <li>Chaque cycle est accompagné de <strong>migraines</strong>, de <strong>fatigue intense</strong> ou de <strong>douleurs pelviennes</strong>.</li>
+          <li>Le <strong>syndrome prémenstruel (SPM)</strong> perturbe votre humeur, votre appétit, votre sommeil ou votre énergie.</li>
+          <li>Votre <strong>cycle</strong> est <strong>irrégulier, imprévisible</strong>, très abondant voire hémorragique.</li>
+        </ul>
+        <p class="bq">Ces symptômes ne devraient pas être une fatalité.</p>
+        <aside class="bhelp">
+          <span class="bkick">Comment je peux vous aider&nbsp;?</span>
+          <p>Lors de la consultation, je cherche à comprendre la façon dont votre corps vit son cycle. L’homéopathie permet d’accompagner la réduction des douleurs et des crampes, une meilleure régularité du cycle et un apaisement des symptômes émotionnels liés au SPM.</p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="bsplit htopic rev" id="sopk">
+      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/femme-sopk.webp" alt="Femme allongée souffrant de douleurs abdominales" width="1600" height="1068" loading="lazy"></div>
+      <div class="reveal d1">
+        <span class="bkick">SOPK et endométriose</span>
+        <h3 class="htitle">Quand le SOPK ou l’endométriose compliquent le quotidien</h3>
+        <p class="lead">Le SOPK (syndrome des ovaires polykystiques) et l’endométriose peuvent provoquer des douleurs pelviennes, des cycles très longs ou irréguliers, et des difficultés de conception.</p>
+        <ul class="bchecks">
+          <li>Vos <strong>cycles sont très longs</strong>, parfois espacés de plusieurs mois.</li>
+          <li>Vous souffrez de <strong>douleurs pelviennes chroniques</strong>.</li>
+          <li>Vous avez reçu un <strong>diagnostic de SOPK ou d’endométriose</strong> et cherchez un accompagnement complémentaire.</li>
+          <li>Votre <strong>désir d’enfant</strong> est rendu plus difficile par ces pathologies.</li>
+        </ul>
+        <aside class="bhelp">
+          <span class="bkick">Comment je peux vous aider&nbsp;?</span>
+          <p>L’homéopathie ne remplace pas le suivi médical indispensable, mais elle peut apaiser certaines douleurs, soutenir le corps dans sa recherche d’équilibre et améliorer l’énergie et l’humeur au quotidien.</p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="bsplit htopic" id="fertilite">
+      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/femme-fertilite.webp" alt="Couple heureux découvrant un test de grossesse" width="1800" height="1182" loading="lazy"></div>
+      <div class="reveal d1">
+        <span class="bkick">Fertilité et désir de grossesse</span>
+        <h3 class="htitle">Le désir d’avoir un enfant passe parfois par une quête de fertilité</h3>
+        <ul class="bchecks">
+          <li>Votre <strong>projet de grossesse se fait attendre</strong> et cela devient source de stress.</li>
+          <li>Vous êtes en <strong>parcours de fertilité (PMA, stimulation)</strong> et cherchez un soutien complémentaire.</li>
+          <li>Vos <strong>cycles irréguliers</strong> compliquent vos chances de conception.</li>
+          <li>Vous vous sentez <strong>découragée, fatiguée, parfois seule</strong> dans ce parcours.</li>
+        </ul>
+        <aside class="bhelp">
+          <span class="bkick">Comment je peux vous aider&nbsp;?</span>
+          <p>L’objectif&nbsp;: redonner au corps plus de fluidité et de disponibilité pour la conception. Soutenir un cycle plus régulier, améliorer l’énergie et la vitalité, accompagner un parcours de fertilité en complément, et offrir un appui émotionnel dans ce chemin parfois difficile.</p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="bsplit htopic rev" id="grossesse">
+      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/femme-grossesse.webp" alt="Femme enceinte en robe légère" width="1800" height="1771" loading="lazy"></div>
+      <div class="reveal d1">
+        <span class="bkick">Grossesse, accouchement & après la naissance</span>
+        <h3 class="htitle">Une grossesse entre joie et défis</h3>
+        <ul class="bchecks">
+          <li><strong>Nausées, reflux, fatigue, insomnie, douleurs</strong> pendant la grossesse.</li>
+          <li><strong>Appréhension</strong> de l’accouchement, anxiété.</li>
+          <li><strong>Baby-blues, allaitement douloureux</strong>, récupération difficile.</li>
+        </ul>
+        <aside class="bhelp">
+          <span class="bkick">Comment je peux vous aider&nbsp;?</span>
+          <p>Je propose un suivi qui vise à soulager les inconforts de la grossesse, préparer le corps et l’esprit à la naissance, et accompagner le post-partum&nbsp;: prévenir ou apaiser un baby-blues, soutenir l’allaitement, aider à la récupération après l’accouchement.</p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="bsplit htopic" id="menopause">
+      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/femme-menopause.webp" alt="Femme gênée par une bouffée de chaleur" width="1600" height="1068" loading="lazy"></div>
+      <div class="reveal d1">
+        <span class="bkick">Préménopause et ménopause</span>
+        <h3 class="htitle">Une étape de transition qu’il faut accompagner</h3>
+        <ul class="bchecks">
+          <li>Vous êtes gênée par des <strong>bouffées de chaleur et des sueurs nocturnes</strong>.</li>
+          <li>Vos nuits sont perturbées par <strong>l’insomnie</strong>.</li>
+          <li>Vous ressentez une <strong>fatigue constante</strong> et une baisse de vitalité.</li>
+          <li>Votre <strong>humeur est instable</strong>, vous vous sentez plus irritable ou sensible.</li>
+          <li>Vous subissez une <strong>sécheresse vaginale</strong>, une perte de confort intime.</li>
+        </ul>
+        <aside class="bhelp">
+          <span class="bkick">Comment je peux vous aider&nbsp;?</span>
+          <p>Atténuer les bouffées de chaleur, stabiliser le sommeil et l’humeur, réguler la prise de poids, lutter contre la sécheresse et autres inconforts intimes, retrouver plus de vitalité et de confort au quotidien.</p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="bsplit htopic rev" id="thyroide">
+      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/femme-thyroide.webp" alt="Livre ouvert à la page « Déséquilibre hormonal »" width="1600" height="1067" loading="lazy"></div>
+      <div class="reveal d1">
+        <span class="bkick">Thyroïde et métabolisme</span>
+        <h3 class="htitle">Quand la thyroïde dérègle l’énergie</h3>
+        <p class="lead">Hypothyroïdie, hyperthyroïdie, variations de poids ou fatigue inexpliquée&nbsp;: les troubles thyroïdiens et hormonaux touchent de nombreuses femmes.</p>
+        <ul class="bchecks">
+          <li>Vous souffrez d’<strong>hypothyroïdie ou d’hyperthyroïdie</strong>.</li>
+          <li>Votre <strong>poids varie</strong> sans raison claire.</li>
+          <li>Vous ressentez une <strong>fatigue inexpliquée et persistante</strong>.</li>
+          <li>Vous cherchez une <strong>aide complémentaire</strong> à votre suivi médical.</li>
+        </ul>
+        <aside class="bhelp">
+          <span class="bkick">Comment je peux vous aider&nbsp;?</span>
+          <p>En complément des traitements nécessaires, un suivi homéopathique peut soutenir le terrain, améliorer la vitalité et vous aider à retrouver plus de stabilité dans votre énergie et votre métabolisme, toujours en complément des contrôles médicaux.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container">
+    <div class="bpanels hpanels-top">
+      <div class="bpanel reveal">
+        <span class="bkick">Mon accompagnement</span>
+        <h3>Comprendre votre fonctionnement dans sa globalité</h3>
+        <p>Lors de la première consultation, je prends le temps de retracer toute votre histoire&nbsp;: vos symptômes, vos émotions, vos antécédents y compris hormonaux. Mon rôle est de comprendre le fonctionnement de votre organisme dans sa globalité, et de proposer un traitement évolutif et individualisé.</p>
+        <ul class="bchecks">
+          <li>Réduire la douleur et l’inconfort</li>
+          <li>Harmoniser le cycle</li>
+          <li>Mieux vivre la fertilité, la grossesse ou la ménopause</li>
+          <li>Restaurer énergie et stabilité émotionnelle</li>
+        </ul>
+      </div>
+      <div class="bpanel hbook reveal d1">
+        <span class="bi-icon">{{icon:book}}</span>
+        <h3>L’homéopathie pour la santé hormonale féminine</h3>
+        <p>J’ai collaboré à la publication de la version française du dernier ouvrage de mon cher ami, le médecin homéopathe <strong>Dr Gaurang Gaikwad</strong> de Mumbai (Inde)&nbsp;: <em>L’homéopathie pour la santé hormonale féminine – 1ère partie</em>.</p>
+      </div>
+    </div>
+    <div class="bpanel bpanel-dark hcommit reveal">
+      <div>
+        <span class="bkick">Mes engagements</span>
+        <h3>Ce qui compte pour moi dans votre suivi</h3>
+        <p>Parce qu’une femme qui retrouve son équilibre hormonal retrouve aussi confiance, énergie et sérénité.</p>
+      </div>
+      <ul class="bchecks">
+        <li>Vous offrir un espace d’<strong>écoute bienveillant et sans tabou</strong>.</li>
+        <li><strong>Comprendre votre fonctionnement global</strong>&nbsp;: cycle, émotions, énergie.</li>
+        <li>Proposer un <strong>traitement adapté à chaque étape</strong> de votre vie hormonale.</li>
+        <li><strong>Avancer pas à pas</strong>, avec des ajustements au fil du suivi.</li>
+        <li>Toujours <strong>en complémentarité avec votre médecin</strong>, gynécologue ou endocrinologue.</li>
+      </ul>
+    </div>
+    <div class="section-head htesti-head" id="temoignages-femme"><span class="bkick">Témoignages</span><h3 class="htitle">Témoignages de femmes accompagnées</h3></div>
+    <div class="testimonials">
+      <figure class="testimonial reveal"><div class="stars">★★★★★</div><p>«&nbsp;Après des années de cycles très douloureux, je pensais que je devais simplement vivre avec. Grâce à l’homéopathie et au suivi de Paola, mes règles sont beaucoup moins intenses et je peux enfin travailler et sortir normalement.&nbsp;»</p><cite>— Émilie, 28 ans · mars 2025</cite></figure>
+      <figure class="testimonial reveal d1"><div class="stars">★★★★★</div><p>«&nbsp;La ménopause avait complètement déréglé mon sommeil et mon humeur. Depuis que je suis suivie par Paola, je dors mieux, j’ai retrouvé de la vitalité et je vis cette période avec beaucoup plus de calme.&nbsp;»</p><cite>— Eva, 52 ans · janvier 2023</cite></figure>
+      <figure class="testimonial reveal d2"><div class="stars">★★★★★</div><p>«&nbsp;Après la naissance de mon fils, je me sentais vidée, triste et fatiguée. Paola m’a écoutée sans jugement. Au fil du temps, j’ai retrouvé de l’énergie, je me sens plus stable et j’ai pu enfin profiter de mon bébé.&nbsp;»</p><cite>— Mélanie, 29 ans · avril 2025</cite></figure>
+      <figure class="testimonial reveal"><div class="stars">★★★★★</div><p>«&nbsp;Mes deux derniers mois de grossesse étaient terribles, avec des douleurs pelviennes qui me paralysaient. Grâce au suivi avec Paola, elles se sont nettement atténuées. Elle m’a aussi accompagnée pour la préparation à l’accouchement et l’après accouchement.&nbsp;»</p><cite>— Sarah, 30 ans · juillet 2024</cite></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ORL, ALLERGIES, PEAU ===================== -->
+<section class="bband hchap" id="orl">
+  <div class="container">
+    <span class="bkick">Enfants & adultes</span>
+    <h2>ORL, allergies, peau</h2>
+    <p class="bband-lead">J’accompagne enfants, adolescents et adultes pour leurs troubles ORL, respiratoires, asthme, allergiques et cutanés. Un suivi structuré pour respirer plus librement, apaiser la peau et retrouver une stabilité durable.</p>
+    <ul class="hchips"><li><a href="#peau">Peau</a></li><li><a href="#allergies">Allergies saisonnières</a></li><li><a href="#infections-orl">Infections ORL</a></li><li><a href="#asthme">Asthme</a></li><li><a href="#temoignages-orl">Témoignages</a></li><li><a href="#faq-orl">Questions fréquentes</a></li></ul>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container">
+    <div class="bclear">
+      <div class="bclear-txt reveal">
+        <h3>En bref</h3>
+        <p>J’accompagne adultes et enfants confrontés à des troubles récurrents, chroniques ou à terrain allergique tels que&nbsp;:</p>
+        <ul class="bchecks mt-1">
           <li><strong>Éruptions cutanées</strong> dont eczéma, psoriasis, urticaire et dermatoses chroniques</li>
           <li><strong>ORL</strong>&nbsp;: rhinites, sinusites, otites</li>
           <li><strong>Asthme et troubles respiratoires</strong>, rhinite allergique</li>
           <li>Sensibilités / <strong>allergies saisonnières</strong> (rhume des foins), fatigue persistante liée aux défenses immunitaires</li>
           <li>Terrain atopique, réactions cutanées inexpliquées</li>
         </ul>
-        <p class="note">Une homéopathie de terrain qui cherche la cohérence dans la répétition, pour stabiliser en profondeur.</p>
-        <div class="btn-row mt-2"><a class="btn btn-primary" href="{{root}}homeopathie/orl-allergies-peau/">En savoir plus</a></div>
+        <p class="bq">Une homéopathie de terrain qui cherche la cohérence dans la répétition, pour stabiliser en profondeur.</p>
+      </div>
+      <div class="bphoto reveal d1"><img src="{{root}}assets/img/spec-orl.webp" alt="Allergies, asthme, eczéma et troubles ORL" width="1400" height="1400" loading="lazy"></div>
+    </div>
+
+    <div class="hblock hcenter reveal">
+      <span class="bkick">Pour retrouver souffle, confort et stabilité</span>
+      <h3 class="htitle">Quand les symptômes deviennent récurrents…</h3>
+      <p class="lead">Otites, sinusites, eczéma, allergies, asthme… Souvent, les patients me disent qu’ils ont tout essayé, mais que les problèmes finissent toujours par revenir. Ou parfois, on en finit avec un eczéma et c’est un asthme ou un rhume des foins qui commence…</p>
+      <p>Ces troubles deviennent vite chroniques&nbsp;: ils fatiguent le corps, perturbent les nuits, et usent la patience de toute la famille. <strong>Mon rôle</strong> est de comprendre ce que le corps exprime et de proposer un suivi structuré, pour retrouver plus de stabilité et de confort au quotidien.</p>
+      <figure class="wphoto"><img src="{{root}}assets/img/hh-rhume-foins.webp" alt="Femme qui éternue dans un champ de fleurs, rhume des foins" width="1400" height="933" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section bsoft">
+  <div class="container">
+    <div class="bsplit htopic" id="peau">
+      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/orl-peau.webp" alt="Main grattant une peau rouge et irritée" width="1600" height="924" loading="lazy"></div>
+      <div class="reveal d1">
+        <span class="bkick">Peau</span>
+        <h3 class="htitle">Une peau qui gratte, brûle ou s’irrite sans fin</h3>
+        <p class="lead">La peau reflète souvent un déséquilibre plus profond. Quand les symptômes reviennent sans cesse, ils touchent le sommeil, la confiance en soi et la vie sociale.</p>
+        <ul class="bchecks">
+          <li><strong>Eczéma</strong>&nbsp;: plaques rouges, démangeaisons, peau qui se fissure, sommeil perturbé.</li>
+          <li><strong>Psoriasis</strong>&nbsp;: plaques épaisses, sécheresse, inconfort permanent, gêne du regard des autres.</li>
+          <li><strong>Urticaire</strong>&nbsp;: boutons rouges, démangeaisons soudaines, poussées imprévisibles.</li>
+          <li><strong>Autres troubles cutanés chroniques</strong>&nbsp;: irritations, sécheresse, rougeurs persistantes.</li>
+        </ul>
+        <aside class="bhelp">
+          <span class="bkick">Comment je peux vous aider&nbsp;?</span>
+          <p>En homéopathie classique, la peau n’est jamais considérée isolément. Je cherche à comprendre ce que le terrain exprime, mais aussi les antécédents familiaux et le contexte émotionnel — un déclencheur ou facteur aggravant important, souvent négligé.</p>
+          <p>L’accompagnement peut permettre de réduire la fréquence et l’intensité des poussées, apaiser les démangeaisons, améliorer la qualité du sommeil et redonner confiance.</p>
+        </aside>
       </div>
     </div>
 
-    <div class="topic split" id="oncologie">
-      <div class="reveal">
-        <span class="tag">En complément de l’équipe médicale</span>
-        <h2>Soins de support en oncologie</h2>
-        <p class="intro">En tant qu’homéopathe diplômée fédérale, formée en oncologie de support, je propose un accompagnement structuré, individualisé et complémentaire&nbsp;:</p>
-        <ul class="checklist">
+    <div class="bsplit htopic rev" id="allergies">
+      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/orl-allergies.webp" alt="Femme éternuant dans un champ de fleurs" width="1800" height="1200" loading="lazy"></div>
+      <div class="reveal d1">
+        <span class="bkick">Allergies saisonnières</span>
+        <h3 class="htitle">Ces allergies qui empoisonnent la vie</h3>
+        <p class="lead">Avec l’arrivée du printemps, beaucoup redoutent les pollens, les éternuements en chaîne et les nuits sans repos. Ces allergies épuisent le corps, empêchent de se concentrer, et obligent parfois à vivre à l’intérieur.</p>
+        <ul class="bchecks">
+          <li><strong>Rhinites allergiques</strong>&nbsp;: nez bouché ou qui coule sans cesse, éternuements répétés.</li>
+          <li><strong>Conjonctivites</strong>&nbsp;: yeux rouges, larmoyants, démangeaisons insupportables.</li>
+          <li><strong>Réactions aux acariens ou aux animaux</strong>&nbsp;: crises déclenchées dans l’environnement quotidien.</li>
+          <li><strong>Fatigue chronique</strong> liée à la lutte contre ces réactions répétitives.</li>
+        </ul>
+        <aside class="bhelp">
+          <span class="bkick">Comment je peux vous aider&nbsp;?</span>
+          <p>Mon suivi vise à travailler sur la réactivité globale de votre organisme, mais aussi à désensibiliser — un grand soutien pour prévenir les rechutes. L’objectif&nbsp;: atténuer l’intensité des réactions, rendre les saisons plus supportables, améliorer la respiration et la concentration.</p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="bsplit htopic" id="infections-orl">
+      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/orl-infections.webp" alt="Famille enrhumée au lit" width="1600" height="1068" loading="lazy"></div>
+      <div class="reveal d1">
+        <span class="bkick">Infections ORL</span>
+        <h3 class="htitle">Les infections ORL qui ne laissent aucun répit</h3>
+        <p class="lead">Otites, angines, sinusites&nbsp;: quand elles se répètent, ces infections deviennent un vrai cercle vicieux et créent une dépendance aux traitements antibiotiques.</p>
+        <ul class="bchecks">
+          <li><strong>Otites à répétition</strong>&nbsp;: douleurs intenses, fièvre, troubles du sommeil.</li>
+          <li><strong>Sinusites chroniques</strong>&nbsp;: maux de tête, nez bouché, fatigue persistante.</li>
+          <li><strong>Angines fréquentes</strong>&nbsp;: gorge douloureuse, fièvre, recours systématique aux médicaments.</li>
+          <li><strong>Rhinites récurrentes</strong>&nbsp;: nez constamment encombré, respiration difficile.</li>
+        </ul>
+        <aside class="bhelp">
+          <span class="bkick">Comment je peux vous aider&nbsp;?</span>
+          <p>L’homéopathie peut être un soutien efficace pour stabiliser le terrain et éviter que les infections ne reviennent sans cesse&nbsp;: renforcer progressivement la résistance de l’organisme, espacer les épisodes, réduire leur intensité.</p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="bsplit htopic rev" id="asthme">
+      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/orl-asthme.webp" alt="Inhalateur pour l’asthme" width="1600" height="1067" loading="lazy"></div>
+      <div class="reveal d1">
+        <span class="bkick">Asthme & troubles respiratoires</span>
+        <h3 class="htitle">Quand la respiration devient un combat au quotidien</h3>
+        <p class="lead">Les troubles respiratoires comme l’asthme limitent la liberté de bouger, de jouer, de pratiquer un sport ou de passer une nuit sereine.</p>
+        <ul class="bchecks">
+          <li><strong>Asthme</strong>&nbsp;: crises d’oppression, sifflements, peur de manquer d’air.</li>
+          <li><strong>Toux nocturne</strong>&nbsp;: réveils répétés, fatigue accumulée.</li>
+          <li><strong>Essoufflement rapide</strong>&nbsp;: difficultés à l’effort, impact sur la vie scolaire ou professionnelle.</li>
+          <li><strong>Inquiétude familiale</strong>&nbsp;: angoisse de voir l’enfant ou l’adulte en détresse respiratoire.</li>
+        </ul>
+        <aside class="bhelp">
+          <span class="bkick">Comment je peux vous aider&nbsp;?</span>
+          <p>L’homéopathie <strong>ne remplace jamais le traitement médical indispensable</strong> de l’asthme. Mais en complément, elle peut soutenir le terrain respiratoire, réduire certaines sensibilités aux déclencheurs, et améliorer la récupération et la qualité de vie.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container">
+    <div class="bpanel bpanel-dark hcommit reveal">
+      <div>
+        <span class="bkick">Mes engagements</span>
+        <h3>Ce qui compte pour moi dans votre suivi ou celui de votre enfant</h3>
+        <p>Une respiration plus libre, une peau apaisée ou des nuits sans toux&nbsp;: c’est retrouver une vie plus fluide, plus stable et plus sereine.</p>
+      </div>
+      <ul class="bchecks">
+        <li><strong>Écouter toute l’histoire</strong>, pas seulement les symptômes visibles.</li>
+        <li><strong>Comprendre le terrain global</strong> (peau, ORL, respiration, énergie), en prenant en compte les antécédents familiaux et l’émotionnel.</li>
+        <li>Proposer un <strong>suivi structuré</strong>, adapté à chaque patient.</li>
+        <li><strong>Ajuster étape après étape</strong>, dans la durée.</li>
+        <li>Travailler <strong>en complémentarité avec le médecin traitant</strong>.</li>
+      </ul>
+    </div>
+    <div class="section-head htesti-head" id="temoignages-orl"><span class="bkick">Témoignages</span><h3 class="htitle">Ils ont retrouvé du confort</h3></div>
+    <div class="testimonials">
+      <figure class="testimonial reveal"><div class="stars">★★★★★</div><p>«&nbsp;Mon psoriasis recouvrait tout mon corps. Grâce à son écoute attentive et son interrogatoire précis, Mme Orlando a su identifier le déclencheur émotionnel à l’origine de mon psoriasis. Les crises se sont atténuées. Je peux enfin reporter des robes en été&nbsp;!&nbsp;»</p><cite>— Viviane, 46 ans · mars 2025</cite></figure>
+      <figure class="testimonial reveal d1"><div class="stars">★★★★★</div><p>«&nbsp;Chaque printemps, mes allergies me clouaient à la maison&nbsp;: yeux rouges, nez bouché, épuisement. Grâce au suivi sur le long terme avec Paola, les symptômes sont beaucoup moins forts. Je peux de nouveau profiter du printemps et de l’été.&nbsp;»</p><cite>— Sophie, 34 ans · octobre 2024</cite></figure>
+      <figure class="testimonial reveal d2"><div class="stars">★★★★★</div><p>«&nbsp;Ma fille Léa se réveillait la nuit avec des crises d’asthme. Paola nous a accompagnées avec rigueur et douceur, toujours en lien avec le médecin. Les crises sont plus espacées, moins violentes, et Léa peut de nouveau courir et jouer.&nbsp;»</p><cite>— Maman de Léa, 9 ans · janvier 2024</cite></figure>
+      <figure class="testimonial reveal"><div class="stars">★★★★★</div><p>«&nbsp;J’avais un eczéma depuis l’adolescence, au point de ne plus oser me montrer en manches courtes. Aujourd’hui, les poussées sont plus rares et beaucoup moins violentes. Je dors mieux et j’ai retrouvé confiance en moi.&nbsp;»</p><cite>— Julie, 27 ans · novembre 2023</cite></figure>
+      <figure class="testimonial reveal d1"><div class="stars">★★★★★</div><p>«&nbsp;Mon fils faisait des otites tous les mois. Nous vivions au rythme des antibiotiques et des nuits blanches. Depuis son suivi, les otites se sont espacées, et il récupère plus vite.&nbsp;»</p><cite>— Papa de Louis, 5 ans · février 2025</cite></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ONCOLOGIE ===================== -->
+<section class="bband hchap" id="oncologie">
+  <div class="container">
+    <span class="bkick">En complément de l’équipe médicale</span>
+    <h2>Soins de support en oncologie&nbsp;: vous n’êtes pas seul·e</h2>
+    <p class="bband-lead">Spécialisée dans les soins de support à Pully/Lausanne et Fribourg, je vous accompagne avec professionnalisme, écoute et bienveillance pour soutenir votre organisme pendant et après vos protocoles thérapeutiques, en complément de votre suivi médical.</p>
+    <ul class="hchips"><li><a href="#pendant">Pendant les traitements</a></li><li><a href="#apres">Après les traitements</a></li><li><a href="#mon-histoire">Mon histoire</a></li><li><a href="#formations">Formations & recherche</a></li><li><a href="#faq-onco">Questions fréquentes</a></li></ul>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container">
+    <div class="bclear">
+      <div class="bclear-txt reveal">
+        <h3>En bref</h3>
+        <p>En tant qu’homéopathe diplômée fédérale, formée en oncologie de support, je propose un accompagnement structuré, individualisé et complémentaire&nbsp;:</p>
+        <ul class="bchecks mt-1">
           <li><strong>Pendant les traitements</strong> (chirurgie, chimio, radio, hormonothérapie, immunothérapie), pour mieux gérer certains inconforts rencontrés</li>
           <li><strong>Après les traitements</strong>, dans la phase de récupération, pour soutenir la récupération physique et émotionnelle</li>
         </ul>
-        <div class="btn-row mt-2"><a class="btn btn-primary" href="{{root}}homeopathie/soins-support-oncologie/">En savoir plus</a></div>
       </div>
-      <div class="img-rounded ratio-11 reveal d1 media-first"><img src="{{root}}assets/img/spec-onco.webp" alt="Ruban rose tenu dans le creux des mains" width="1800" height="1200" loading="lazy"></div>
+      <div class="bphoto reveal d1"><img src="{{root}}assets/img/spec-onco.webp" alt="Ruban rose tenu dans le creux des mains" width="1800" height="1200" loading="lazy"></div>
     </div>
+
+    <div class="bsplit hblock">
+      <div class="reveal">
+        <span class="bkick">Quand le corps et la vie sont bouleversés</span>
+        <h3 class="htitle">L’annonce d’un cancer marque un tournant</h3>
+        <p class="lead">Un avant et un après. Elle provoque un véritable choc, pour la personne concernée comme pour ses proches.</p>
+        <figure class="sphoto"><img src="{{root}}assets/img/hh-oncologie.webp" alt="Deux mains qui se tendent l’une vers l’autre" width="1400" height="633" loading="lazy"></figure>
+      </div>
+      <div class="reveal d1 hprose">
+        <p>Viennent ensuite les étapes du parcours de soin&nbsp;: la chirurgie, les traitements, les rendez-vous médicaux… Chaque phase met le corps, les émotions et la vie quotidienne à l’épreuve. La fatigue s’installe, les émotions se mêlent, l’entourage cherche comment soutenir, parfois sans savoir comment faire.</p>
+        <p><strong>Les traitements médicaux sont essentiels.</strong> Autour d’eux, il existe un besoin tout aussi fondamental&nbsp;: celui de retrouver un certain équilibre, du sens, du soutien — humain, concret, à chaque étape du chemin.</p>
+        <p>C’est précisément dans cet espace que j’interviens&nbsp;: pour vous aider à traverser, comprendre et adoucir chaque étape de ce parcours, avec bienveillance, méthode, écoute et cohérence. Mon rôle est de travailler <strong>toujours en complémentarité de l’équipe médicale, jamais en substitution</strong>.</p>
+      </div>
+    </div>
+    <blockquote class="bnote reveal">«&nbsp;Cet accompagnement […] a fait pour moi toute la différence et m’a permis de traverser cette étape sans les effets secondaires connus […].&nbsp;» <cite>Sophie C. · Avis Google ★★★★★</cite></blockquote>
   </div>
 </section>
 
-<section class="section bg-teal" id="complementaires">
+<section class="section bsoft">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow center">Et aussi</span>
-      <h2>Domaines complémentaires d’accompagnement</h2>
+      <span class="bkick">Comment je peux vous aider</span>
+      <h3 class="htitle">Un accompagnement personnalisé, à votre rythme</h3>
+      <p>Chaque accompagnement est individualisé, structuré et évolue selon vos besoins, vos réactions et votre rythme — toujours dans le respect total de votre traitement.</p>
     </div>
-    <div class="grid grid-3">
-      <div class="card reveal"><div class="icon-badge">{{icon:bolt}}</div><h3>Déséquilibres métaboliques chroniques</h3><p class="muted">Fatigue persistante, stress chronique, troubles du sommeil, maladies auto-immunes, maladies inflammatoires chroniques, troubles digestifs, rénaux, cardio-vasculaires, etc.</p></div>
-      <div class="card reveal d1"><div class="icon-badge">{{icon:brain}}</div><h3>Troubles neurologiques</h3><p class="muted">Migraines, maux de tête, Alzheimer, Parkinson, vertiges, troubles nerveux, troubles du langage, tremblements, etc.</p></div>
-      <div class="card reveal d2"><div class="icon-badge">{{icon:spark}}</div><h3>Urgences homéopathiques</h3><p class="muted">Infections hivernales, fièvre, otites, maux de gorge, cystites, gastro, toux, etc.</p></div>
+    <div class="bpanels">
+      <div class="bpanel reveal" id="pendant">
+        <span class="bi-icon">{{icon:shield}}</span>
+        <h3>Pendant les traitements</h3>
+        <p>Soutenir le corps et l’esprit pour mieux traverser certaines étapes du parcours de soin et mieux tolérer les effets secondaires (chimiothérapie, radiothérapie, hormonothérapie, thérapies ciblées, immunothérapie)&nbsp;:</p>
+        <ul class="bchecks">
+          <li><strong>Troubles digestifs</strong>&nbsp;: nausées, vomissements, diarrhées, aphtes, perte d’appétit ou du goût</li>
+          <li><strong>Neuropathies périphériques</strong>&nbsp;: fourmillements, douleurs mains et pieds</li>
+          <li><strong>Perte de cheveux, fragilité de la peau</strong> (sécheresse, brûlure, rougeur, réactions allergiques) ou des ongles</li>
+          <li><strong>Douleurs</strong>, tensions musculaires, osseuses ou articulaires</li>
+          <li><strong>Fatigue</strong> persistante, sommeil perturbé</li>
+          <li><strong>Charge émotionnelle</strong>&nbsp;: stress, anxiété, ajustement du quotidien et de la vie sociale</li>
+        </ul>
+      </div>
+      <div class="bpanel bpanel-dark reveal d1" id="apres">
+        <span class="bi-icon">{{icon:leaf}}</span>
+        <h3>Après les traitements</h3>
+        <p>Commence la phase de récupération et de réadaptation&nbsp;: retrouver confiance, énergie et mouvement. Je vous accompagne à&nbsp;:</p>
+        <ul class="bchecks">
+          <li><strong>Soutenir la récupération</strong>&nbsp;: fatigue, sommeil, vitalité</li>
+          <li><strong>Retrouver une relation plus sereine avec votre corps</strong>&nbsp;: image de soi fragilisée, inconforts physiques, apaiser les tensions physiques et psychiques</li>
+          <li><strong>Faciliter le retour au quotidien</strong>&nbsp;: reprise progressive du travail, de vos activités et de la vie sociale, à votre rythme</li>
+        </ul>
+        <p class="bpanel-band">Au fil de l’accompagnement, les personnes décrivent souvent un mieux-être et davantage de confort, le fait de se sentir moins seules, écoutées et comprises, et la capacité de retrouver des repères concrets.</p>
+      </div>
+    </div>
+    <div class="bbtns center mt-3">{{rdv:Prendre rendez-vous|btn btn-primary btn-lg}}</div>
+  </div>
+</section>
+
+<section class="section bg-white" id="mon-histoire">
+  <div class="container bpaola">
+    <div class="bpaola-photo hpapa reveal"><img src="{{root}}assets/img/papa.webp" alt="Paola Orlando et son papa, Cosimo" width="1400" height="1052" loading="lazy" style="object-position:50% 35%"></div>
+    <div class="reveal d1">
+      <span class="bkick">Mon histoire</span>
+      <h3 class="htitle">Une démarche née d’un parcours personnel</h3>
+      <p>Vous êtes nombreux à me demander comment je suis devenue homéopathe et pourquoi avoir choisi l’accompagnement du cancer. Au-delà de mes formations et de ma pratique, mon engagement en soins de support vient avant tout d’une histoire personnelle. <strong>Celle de mon papa.</strong></p>
+      <p>En 2017, alors qu’il venait d’être diagnostiqué d’un cancer du côlon, j’ai découvert pour la première fois la notion de «&nbsp;soins de support&nbsp;». J’ai cherché comment l’aider, comment l’accompagner au mieux dans les différentes étapes de ses traitements. C’est ainsi que j’ai croisé le chemin de l’homéopathie, puis choisi d’en faire mon métier…</p>
+      <p>Cette expérience a façonné ma pratique&nbsp;: exigeante, rigoureuse, profondément humaine.</p>
+      <a class="btn btn-outline-blue btn-lg mt-1" href="{{root}}soin-de-support-en-oncologie-histoire-personnelle/">Lire l’histoire de mon papa, mon héros</a>
     </div>
   </div>
 </section>
 
-<section class="section bg-white" id="remboursement">
-  <div class="container split">
-    <div class="reveal">
-      <span class="eyebrow">Remboursement</span>
-      <h2 class="balance">Pris en charge par les assurances complémentaires</h2>
-      <ul class="checklist mt-1">
-        <li>Reconnue <strong>ASCA, RME et Visana</strong></li>
-        <li>Prise en charge par la plupart des <strong>assurances complémentaires</strong></li>
-        <li>Vérifiez directement auprès de votre caisse, en leur donnant mon nom&nbsp;: <strong>Paola Orlando, homéopathe</strong></li>
-        <li>La facture avec justificatif pour votre assurance complémentaire vous est adressée par e-mail dès réception du règlement</li>
-      </ul>
-      <p class="mt-1"><a class="link-arrow" href="{{root}}tarifs-remboursements/#homeopathie">Voir les tarifs de l’homéopathie</a></p>
+<section class="section bsoft" id="formations">
+  <div class="container">
+    <div class="bsplit">
+      <div class="reveal">
+        <span class="bkick">Formations & recherche</span>
+        <h3 class="htitle">Homéopathie et soins de support en cancérologie</h3>
+        <p>Mon engagement s’appuie sur une formation et une expérience cliniques solides, à l’interface entre homéopathie et soins de support.</p>
+        <div class="hlogos">
+          <img src="{{root}}assets/img/logos/gustave-roussy.webp" alt="Gustave Roussy" loading="lazy">
+          <img src="{{root}}assets/img/logos/shisso.webp" alt="SHISSO" loading="lazy">
+          <img src="{{root}}assets/img/logos/afsos.webp" alt="AFSOS" loading="lazy">
+          <img src="{{root}}assets/img/logos/mascc.webp" alt="MASCC" loading="lazy">
+          <img src="{{root}}assets/img/logos/sio.webp" alt="Society for Integrative Oncology" loading="lazy">
+        </div>
+      </div>
+      <ol class="bjourney htl reveal d1">
+        <li><span class="bj-icon">{{icon:shield}}</span><span class="bkick">Suisse</span><h3>Diplôme fédéral suisse en homéopathie</h3><p>Mémoire clinique&nbsp;: «&nbsp;Prise en charge homéopathique d’une patiente atteinte d’un cancer du sein et des effets secondaires des traitements oncologiques&nbsp;».</p></li>
+        <li><span class="bj-icon">{{icon:book}}</span><span class="bkick">Université Paris-Saclay – Gustave Roussy</span><h3>DU en Sciences cliniques en soins en cancérologie</h3><p>Mémoire&nbsp;: «&nbsp;Oncologie intégrative, soins de support – Diarrhées induites par FOLFIRI et FOLFIRINOX dans les cancers colorectaux et du pancréas&nbsp;: quels apports de la prise en charge complémentaire en homéopathie et médecine fonctionnelle&nbsp;?&nbsp;»</p></li>
+        <li><span class="bj-icon">{{icon:doc}}</span><span class="bkick">Publication · SHISSO · Hegel Vol. 13 N°1 – 2023</span><h3>Traitement homéopathique des diarrhées chroniques non stéatosiques après pancréatectomie</h3><p>Élaboration et utilisation d’un algorithme d’aide à la prescription pour les diarrhées en oncologie.</p></li>
+        <li><span class="bj-icon">{{icon:globe}}</span><span class="bkick">Inde</span><h3>Formations continues internationales</h3><p>Auprès de praticiens de référence (Dr A.U. Ramakrishnan, Dr P. Banerji, Dr G. Gaikwad).</p></li>
+        <li><span class="bj-icon">{{icon:leaf}}</span><span class="bkick">France & Suisse</span><h3>Diplômes complémentaires en micronutrition</h3><p>DU Alimentation, Santé et Micronutrition – Université de Dijon&nbsp;; Diplôme en Micronutrition – Société Suisse de Micronutrition.</p></li>
+      </ol>
     </div>
-    <div class="card reveal d1">
-      <div class="insurers" style="justify-content:center">
-        <img src="{{root}}assets/img/logos/asca.webp" alt="ASCA" loading="lazy">
-        <img src="{{root}}assets/img/logos/rme.webp" alt="RME" loading="lazy">
-        <img src="{{root}}assets/img/logos/visana.webp" alt="Visana" loading="lazy">
+  </div>
+</section>
 
+<section class="section bg-white">
+  <div class="container">
+    <div class="bpanel bpanel-dark hcommit reveal">
+      <div>
+        <span class="bkick">Mon approche</span>
+        <h3>Parce que chaque parcours est unique, chaque accompagnement l’est aussi</h3>
+        <p>Je sais qu’il n’est pas toujours simple de faire le premier pas. Mon parcours personnel m’a appris combien il est essentiel d’être accompagné·e avec méthode, présence et humanité.</p>
+      </div>
+      <ul class="bchecks">
+        <li>Une <strong>compréhension globale</strong> de votre vécu — physique, émotionnel, relationnel.</li>
+        <li>Un <strong>suivi précis et régulier</strong>, ajusté selon vos besoins et vos réactions.</li>
+        <li>Une <strong>relation de confiance</strong> qui s’inscrit dans la continuité du soin.</li>
+        <li>Toujours <strong>en complémentarité</strong>, dans le respect du cadre thérapeutique établi.</li>
+      </ul>
+    </div>
+    <p class="small muted hnote">Cet accompagnement s’inscrit dans le cadre des soins de support et du suivi global, en cohérence et en complémentarité du suivi médical établi par votre équipe soignante.</p>
+  </div>
+</section>
+
+<!-- ===================== ET AUSSI ===================== -->
+<section class="section bsoft" id="complementaires">
+  <div class="container">
+    <div class="section-head"><span class="bkick">Et aussi</span><h2>Domaines complémentaires d’accompagnement</h2></div>
+    <div class="binfos">
+      <div class="binfo reveal"><span class="bi-icon">{{icon:bolt}}</span><div><span class="bkick">Déséquilibres métaboliques chroniques</span><p>Fatigue persistante, stress chronique, troubles du sommeil, maladies auto-immunes, maladies inflammatoires chroniques, troubles digestifs, rénaux, cardio-vasculaires, etc.</p></div></div>
+      <div class="binfo reveal d1"><span class="bi-icon">{{icon:brain}}</span><div><span class="bkick">Troubles neurologiques</span><p>Migraines, maux de tête, Alzheimer, Parkinson, vertiges, troubles nerveux, troubles du langage, tremblements, etc.</p></div></div>
+      <div class="binfo reveal d2"><span class="bi-icon">{{icon:spark}}</span><div><span class="bkick">Urgences homéopathiques</span><p>Infections hivernales, fièvre, otites, maux de gorge, cystites, gastro, toux, etc.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Est-ce pour moi ? -->
+<section class="section bg-white" id="pour-vous">
+  <div class="container">
+    <div class="bpanels">
+      <div class="bpanel bpanel-dark reveal">
+        <span class="bkick">Est-ce pour moi&nbsp;?</span>
+        <h3>L’homéopathie est faite pour vous ou votre enfant si…</h3>
+        <ul class="bfor">
+          <li>{{icon:repeat}}<span>Vous souffrez de <strong>troubles récurrents qui persistent</strong> malgré les traitements.</span></li>
+          <li>{{icon:search}}<span>Vous cherchez une <strong>médecine structurée</strong>, fondée sur une analyse précise de votre terrain unique.</span></li>
+          <li>{{icon:leaf}}<span>Vous souhaitez un <strong>accompagnement global</strong>, qui va au-delà des symptômes et agit sur la cause profonde.</span></li>
+          <li>{{icon:bulb}}<span>Vous voulez <strong>comprendre</strong> ce que votre corps (ou celui de votre enfant) exprime, et agir avec clarté.</span></li>
+          <li>{{icon:trend}}<span>Vous recherchez un <strong>suivi régulier, progressif</strong>, pour obtenir des résultats durables.</span></li>
+        </ul>
+      </div>
+      <div class="bpanel hfam reveal d1">
+        <div class="bphoto"><img src="{{root}}assets/img/famille.webp" alt="Famille souriante allongée dans l’herbe" width="1400" height="1679" loading="lazy"></div>
+        <p class="hmotto"><strong>Avancer avec méthode. Soigner avec sens.</strong> Libéré·e de vos symptômes, vous retrouverez peu à peu une vie plus libre, plus légère, plus proche de ce que vous souhaitez réellement.</p>
+        <h3>Informations importantes</h3>
+        <p class="bpanel-soft">{{icon:info}}L’homéopathie est une médecine complémentaire. Elle ne remplace en aucun cas les traitements médicaux prescrits, ni la consultation d’un médecin ou d’un spécialiste. En cas de doute ou d’urgence, veuillez contacter votre professionnel de santé.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section">
-  <div class="container split">
-    <div class="img-arch ratio-45 reveal"><img src="{{root}}assets/img/famille.webp" alt="Famille souriante allongée dans l’herbe" width="1400" height="1679" loading="lazy"></div>
-    <div>
-      <span class="eyebrow reveal">Est-ce pour moi&nbsp;?</span>
-      <h2 class="reveal d1 balance">L’homéopathie est faite pour vous ou votre enfant si…</h2>
-      <ul class="checklist mt-2 reveal d2">
-        <li>Vous souffrez de <strong>troubles récurrents qui persistent</strong> malgré les traitements.</li>
-        <li>Vous cherchez une <strong>médecine structurée</strong>, fondée sur une analyse précise de votre terrain unique.</li>
-        <li>Vous souhaitez un <strong>accompagnement global</strong>, qui va au-delà des symptômes et agit sur la cause profonde.</li>
-        <li>Vous voulez <strong>comprendre</strong> ce que votre corps (ou celui de votre enfant) exprime, et agir avec clarté.</li>
-        <li>Vous recherchez un <strong>suivi régulier, progressif</strong>, pour obtenir des résultats durables.</li>
-      </ul>
-      <p class="mt-2 reveal d3"><strong>Avancer avec méthode. Soigner avec sens.</strong> Libéré·e de vos symptômes, vous retrouverez peu à peu une vie plus libre, plus légère, plus proche de ce que vous souhaitez réellement.</p>
-      <div class="btn-row mt-2 reveal d3">{{rdv}}</div>
+<!-- Remboursement -->
+<section class="section bsoft" id="remboursement">
+  <div class="container">
+    <div class="section-head"><span class="bkick">Remboursement</span><h2>Pris en charge par les assurances complémentaires</h2></div>
+    <div class="bprice reveal">
+      <div class="bprice-col">
+        <h3>{{icon:card}}Remboursement</h3>
+        <ul class="bchecks">
+          <li>Reconnue <strong>ASCA, RME et Visana</strong></li>
+          <li>Prise en charge par la plupart des <strong>assurances complémentaires</strong></li>
+          <li>Vérifiez directement auprès de votre caisse, en leur donnant mon nom&nbsp;: <strong>Paola Orlando, homéopathe</strong></li>
+          <li>La facture avec justificatif pour votre assurance complémentaire vous est adressée par e-mail dès réception du règlement</li>
+        </ul>
+        <p class="mt-1 mb-0"><a class="link-arrow" href="{{root}}tarifs-remboursements/#homeopathie">Voir les tarifs de l’homéopathie</a></p>
+      </div>
+      <div class="bprice-col">
+        <h3>{{icon:shield}}Thérapeute reconnue</h3>
+        <div class="hins">
+          <img src="{{root}}assets/img/logos/asca.webp" alt="ASCA" loading="lazy">
+          <img src="{{root}}assets/img/logos/rme.webp" alt="RME" loading="lazy">
+          <img src="{{root}}assets/img/logos/visana.webp" alt="Visana" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{reviews}}
+
+<!-- FAQ -->
+<section class="section bg-white" id="faq">
+  <div class="container">
+    <div class="section-head"><h2>Questions fréquentes</h2></div>
+    <div class="faq faq-groups">
+      <div class="faq-col">
+        <div class="faq-group" id="faq-enfant"><h3 class="faq-title">Bébé, enfant & adolescent</h3>
+          <details><summary>Combien de temps faut-il pour voir une amélioration avec l’homéopathie chez un enfant&nbsp;?</summary><div class="answer"><p>Chaque enfant est différent. Parfois, les effets se font sentir très vite&nbsp;; d’autres fois, il faut plusieurs semaines ou mois pour consolider les résultats.</p></div></details>
+          <details><summary>Est-ce que l’homéopathie remplace le médecin / pédiatre&nbsp;?</summary><div class="answer"><p>Non. Mon rôle est complémentaire&nbsp;: je travaille toujours dans le respect du suivi médical de votre enfant.</p></div></details>
+          <details><summary>Puis-je vous consulter aussi pour une fièvre, toux, otite, gastro&nbsp;?</summary><div class="answer"><p>Oui. L’homéopathie peut être utile dans certaines situations aiguës (fièvre, otite, toux…), mais un avis médical reste indispensable pour les urgences.</p></div></details>
+          <details><summary>Est-ce que l’homéopathie peut aider un enfant avec des otites à répétition&nbsp;?</summary><div class="answer"><p>Oui, de nombreux parents me consultent pour des otites à répétition chez leur enfant, parfois dès l’entrée à la crèche ou à l’école. L’homéopathie permet d’accompagner l’enfant dans sa globalité, en tenant compte de son terrain et de sa manière de réagir aux infections. L’objectif n’est pas seulement de soulager la douleur, mais aussi de réduire la fréquence et l’intensité des épisodes, en complément du suivi médical pédiatrique.</p></div></details>
+          <details><summary>Peut-on consulter pour l’eczéma d’un bébé ou d’un adolescent&nbsp;?</summary><div class="answer"><p>Oui, l’eczéma est une raison fréquente de consultation. Chez le nourrisson, il peut se manifester dès les premiers mois et perturber le sommeil ou l’alimentation. À l’adolescence, il a souvent un impact important sur la confiance en soi. Je cherche à comprendre le terrain global de votre enfant pour proposer un traitement individualisé, qui vise à apaiser les poussées, réduire l’inconfort et améliorer la qualité de vie, toujours en complément du suivi dermatologique si nécessaire.</p></div></details>
+        </div>
+        <div class="faq-group" id="faq-orl"><h3 class="faq-title">ORL, allergies, peau</h3>
+          <details><summary>L’homéopathie peut-elle aider en cas d’eczéma&nbsp;?</summary><div class="answer"><p>Oui. Elle peut réduire l’intensité des poussées, calmer les démangeaisons et améliorer la qualité du sommeil, en complément d’un suivi dermatologique.</p></div></details>
+          <details><summary>Est-ce que l’homéopathie remplace le médecin, le pédiatre ou le dermatologue&nbsp;?</summary><div class="answer"><p>Non. Mon rôle est complémentaire&nbsp;: je travaille toujours dans le respect du suivi médical.</p></div></details>
+          <details><summary>L’homéopathie est-elle utile contre les allergies saisonnières (pollen, rhume des foins)&nbsp;?</summary><div class="answer"><p>Oui. Elle permet d’atténuer la réactivité de l’organisme, de rendre les périodes de pollinisation plus vivables et de réduire la dépendance aux traitements symptomatiques.</p></div></details>
+          <details><summary>L’homéopathie peut-elle accompagner l’asthme&nbsp;?</summary><div class="answer"><p>Oui, toujours en complément du traitement prescrit par le médecin. Elle peut soutenir le terrain, réduire certaines sensibilités et améliorer la qualité de vie.</p></div></details>
+          <details><summary>Peut-on être accompagné en cas de sinusites chroniques&nbsp;?</summary><div class="answer"><p>Oui. Les sinusites à répétition fatiguent et diminuent la qualité de vie. L’homéopathie peut aider à diminuer la fréquence et l’intensité des crises, en travaillant sur le terrain global.</p></div></details>
+          <details><summary>L’homéopathie peut-elle accompagner un psoriasis chez l’adulte&nbsp;?</summary><div class="answer"><p>Oui. Le psoriasis n’est pas uniquement un problème de peau, c’est l’expression d’un terrain. Le suivi vise à réduire les poussées, apaiser l’inconfort et soutenir la confiance en soi.</p></div></details>
+          <details><summary>Mon enfant a sans cesse le nez bouché, est-ce que l’homéopathie peut aider&nbsp;?</summary><div class="answer"><p>Oui. Les rhinites chroniques ou récidivantes sont fréquentes chez les enfants. L’homéopathie peut aider à diminuer l’encombrement et améliorer la respiration au quotidien.</p></div></details>
+          <details><summary>Peut-on consulter pour un adulte allergique aux animaux ou à la poussière&nbsp;?</summary><div class="answer"><p>Oui. Les allergies ne concernent pas que les enfants. L’homéopathie peut accompagner aussi les adultes pour réduire la sensibilité aux allergènes et améliorer le confort de vie.</p></div></details>
+        </div>
+      </div>
+      <div class="faq-col">
+        <div class="faq-group" id="faq-femme"><h3 class="faq-title">Équilibre féminin & hormonal</h3>
+          <details><summary>Est-ce que l’homéopathie peut réguler un cycle irrégulier&nbsp;?</summary><div class="answer"><p>Oui. L’homéopathie ne remplace pas un suivi gynécologique, mais elle peut aider à réguler le cycle, atténuer les douleurs et améliorer le confort de vie.</p></div></details>
+          <details><summary>Peut-on consulter pour un désir d’enfant&nbsp;?</summary><div class="answer"><p>Oui. L’homéopathie peut accompagner un projet de grossesse, soutenir la fertilité et préparer le corps à une conception, toujours en lien avec le suivi médical.</p></div></details>
+          <details><summary>L’homéopathie est-elle utile pendant la grossesse&nbsp;?</summary><div class="answer"><p>Oui. Elle peut soulager les inconforts (nausées, reflux, fatigue, insomnie), préparer l’accouchement et soutenir le post-partum (allaitement, baby-blues, récupération).</p></div></details>
+          <details><summary>Peut-on être suivie en période de ménopause&nbsp;?</summary><div class="answer"><p>Oui. Elle peut adoucir les bouffées de chaleur, améliorer le sommeil, stabiliser l’humeur et soutenir l’énergie.</p></div></details>
+        </div>
+        <div class="faq-group" id="faq-onco"><h3 class="faq-title">Soins de support en oncologie</h3>
+          <details><summary>L’homéopathie peut-elle remplacer une chimiothérapie ou une radiothérapie&nbsp;?</summary><div class="answer"><p>Non. L’homéopathie n’est jamais une alternative aux traitements oncologiques. Elle s’inscrit uniquement en complément, pour accompagner le patient dans son parcours.</p></div></details>
+          <details><summary>L’homéopathie présente-t-elle des interactions ou des contre-indications avec les traitements oncologiques&nbsp;?</summary><div class="answer"><p>L’homéopathie, utilisée dans un cadre de soins de support, ne modifie pas l’action des traitements conventionnels (chimiothérapie, radiothérapie, hormonothérapie, immunothérapie, thérapies ciblées). Elle peut donc être proposée en complément, sans risque d’interaction médicamenteuse ni de contre-indication, toujours dans une démarche complémentaire.</p></div></details>
+          <details><summary>Est-ce que l’homéopathie peut être proposée face aux nausées de la chimiothérapie&nbsp;?</summary><div class="answer"><p>Elle peut être proposée en accompagnement, dans le cadre des soins de support, pour aider à mieux vivre certains inconforts liés aux traitements, toujours en accord avec l’équipe médicale.</p></div></details>
+          <details><summary>Peut-on consulter pendant une radiothérapie&nbsp;?</summary><div class="answer"><p>Un suivi homéopathique peut être proposé en soutien, avec pour objectif d’accompagner certains inconforts tels que la fatigue, l’irritabilité, les troubles du sommeil ou l’inconfort cutané.</p></div></details>
+          <details><summary>L’homéopathie peut-elle accompagner après une chirurgie liée au cancer&nbsp;?</summary><div class="answer"><p>Elle peut être proposée en accompagnement, toujours en lien avec l’équipe médicale, pour soutenir la gestion de certains inconforts post-opératoires et accompagner la récupération.</p></div></details>
+          <details><summary>Est-ce possible d’être suivi lors d’une hormonothérapie (ex. cancer du sein ou de la prostate)&nbsp;?</summary><div class="answer"><p>Dans ce cadre, l’homéopathie peut être proposée en soutien pour accompagner certains inconforts tels que les bouffées de chaleur, les douleurs articulaires ou la fatigue, toujours en complément du traitement oncologique.</p></div></details>
+          <details><summary>Peut-on consulter sous immunothérapie ou thérapies ciblées&nbsp;?</summary><div class="answer"><p>L’homéopathie ne modifie pas l’action des traitements, mais elle peut accompagner les patients pour les aider à mieux gérer certains inconforts fréquents (fatigue, troubles digestifs ou cutanés).</p></div></details>
+          <details><summary>L’homéopathie aide-t-elle aussi sur le plan moral et émotionnel&nbsp;?</summary><div class="answer"><p>Le suivi homéopathique prend toujours en compte les dimensions émotionnelles (anxiété, troubles du sommeil, perte de confiance). L’objectif est d’apporter un soutien global, toujours en complément du suivi psychologique ou médical.</p></div></details>
+          <details><summary>Est-ce utile après la fin des traitements&nbsp;?</summary><div class="answer"><p>Certains patients choisissent de poursuivre un accompagnement après leurs traitements, afin d’aborder la récupération globale, de stabiliser leur sommeil, de soutenir leur équilibre émotionnel et de reprendre progressivement confiance.</p></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Encore une question ? -->
+<section class="section bstart-sec" id="rendez-vous">
+  <div class="container">
+    <div class="bstart has-photo reveal">
+      <figure class="bstart-photo"><img src="{{root}}assets/img/paola-cabinet.webp" alt="Paola Orlando dans son cabinet d’homéopathie" width="1100" height="1464" loading="lazy" style="object-position:50% 30%"></figure>
+      <div class="bstart-txt">
+      <h2>Encore une question&nbsp;?</h2>
+      <p>Tout commence par un premier échange&nbsp;: un moment pour parler librement de votre situation actuelle, poser vos questions, exprimer vos besoins et vos attentes, et voir ensemble si et comment je peux vous accompagner.</p>
+      <div class="bbtns center">{{rdv-light}}<a class="btn btn-outline-light btn-lg" href="{{phone-link}}">{{icon:phone}}{{phone}}</a></div>
+      </div>
     </div>
   </div>
 </section>
 
 {{lieux}}
-{{funnel}}
-{{contact}}

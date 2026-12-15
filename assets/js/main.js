@@ -309,7 +309,7 @@
 
 /* Page TCC-I : interactions sobres (compteurs, parcours animé, étapes) */
 (function () {
-  if (!document.body.classList.contains("t-insomnie") && !document.body.classList.contains("t-barkley") && !document.body.classList.contains("t-tarifs") && !document.body.classList.contains("t-apropos")) return;
+  if (!document.body.classList.contains("t-insomnie") && !document.body.classList.contains("t-barkley") && !document.body.classList.contains("t-homeo") && !document.body.classList.contains("t-tarifs") && !document.body.classList.contains("t-apropos")) return;
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var main = document.querySelector("main") || document;
   // Compteurs (241 études, 30 000 adultes)
@@ -405,7 +405,7 @@
     go(1, false);
   }
   // Coaching parental : listes qui apparaissent élément par élément, parcours qui se remplit au défilement
-  if (document.body.classList.contains("t-barkley")) {
+  if (document.body.classList.contains("t-barkley") || document.body.classList.contains("t-homeo")) {
     if (!calm && "IntersectionObserver" in window) {
       document.documentElement.classList.add("js-stg");
       var ioG = new IntersectionObserver(function (es) {

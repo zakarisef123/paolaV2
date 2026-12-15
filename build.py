@@ -173,6 +173,7 @@ PAGE_THEMES = {
     "accompagnement-parental/sommeil-enfant-0-3-ans/": "sommeil",
     "accompagnement-parental/allaitement/": "allaitement",
     "accompagnement-parental/appel-decouverte/": "rdvtdah",
+    "homeopathie/": "homeo",
     "insomnie-tcc-i/": "insomnie",
     "accompagnement-parental/": "barkley",
     "tarifs-remboursements/": "tarifs",
@@ -465,15 +466,15 @@ UNIVERSES = {
 # Chaque service : univers, page, libellés, description, icône, image, sous-services
 # (ancres dans la page ou autres pages) et services liés (toujours dans le même univers).
 _ALL_SERVICES = [
-    dict(uni="homeo", path="homeopathie/enfant-et-adolescent/", short="Enfant & Ado", title="Bébé, enfant & adolescent", icon="child",
+    dict(uni="homeo", path="homeopathie/#enfant-adolescent", short="Enfant & Ado", title="Bébé, enfant & adolescent", icon="child",
          img="spec-enfant.webp", pos="50% 30%", panel_img="enfant-enfants.webp", panel_pos="50% 30%", tagline="Dès la naissance, jusqu’à 18 ans",
          desc="Otites à répétition, sommeil, digestion, eczéma, dentition, comportement, acné et troubles hormonaux de l’ado.",
          subs=[("Nouveau-né & bébé", "#bebe", "Coliques, reflux, sommeil, dentition"),
                ("Enfant", "#enfant", "ORL, peau, sommeil, digestion, concentration"),
                ("Adolescent", "#ado", "Acné, allergies, cycles, fatigue, émotions"),
-               ("Questions fréquentes", "#faq", "")],
-         related=[("Article : TDAH & homéopathie", "tdah-homeopathie-accompagnement-individualise/"), ("ORL, allergies, peau", "homeopathie/orl-allergies-peau/")]),
-    dict(uni="homeo", path="homeopathie/equilibre-feminin-et-hormonal/", short="Femme & hormones", title="Équilibre féminin & hormonal", icon="flower",
+               ("Questions fréquentes", "#faq-enfant", "")],
+         related=[("Article : TDAH & homéopathie", "tdah-homeopathie-accompagnement-individualise/"), ("ORL, allergies, peau", "homeopathie/#orl")]),
+    dict(uni="homeo", path="homeopathie/#feminin", short="Femme & hormones", title="Équilibre féminin & hormonal", icon="flower",
          img="spec-femme.webp", pos="50% 35%", panel_pos="50% 30%", tagline="Toutes les étapes de la vie hormonale",
          desc="Cycles douloureux, SOPK, endométriose, fertilité, grossesse, post-partum, ménopause, thyroïde.",
          subs=[("Cycles & douleurs menstruelles", "#cycles", "Règles douloureuses, SPM, cycles irréguliers"),
@@ -482,23 +483,23 @@ _ALL_SERVICES = [
                ("Grossesse & post-partum", "#grossesse", "Nausées, accouchement, baby-blues"),
                ("Préménopause & ménopause", "#menopause", "Bouffées de chaleur, sommeil, humeur"),
                ("Thyroïde & métabolisme", "#thyroide", "Hypo/hyperthyroïdie, poids, fatigue")],
-         related=[("Bébé, enfant & adolescent", "homeopathie/enfant-et-adolescent/")]),
-    dict(uni="homeo", path="homeopathie/orl-allergies-peau/", short="ORL · Allergies · Peau", title="ORL, allergies, peau", icon="wind",
+         related=[("Bébé, enfant & adolescent", "homeopathie/#enfant-adolescent")]),
+    dict(uni="homeo", path="homeopathie/#orl", short="ORL · Allergies · Peau", title="ORL, allergies, peau", icon="wind",
          img="spec-orl.webp", pos="50% 50%", panel_img="orl-allergies.webp", panel_pos="50% 35%", tagline="Chez l’enfant et l’adulte",
          desc="Eczéma, psoriasis, urticaire, rhume des foins, asthme, otites, sinusites.",
          subs=[("Peau : eczéma, psoriasis, urticaire", "#peau", "Démangeaisons, poussées, sommeil perturbé"),
                ("Allergies saisonnières", "#allergies", "Pollen, acariens, animaux, conjonctivites"),
                ("Infections ORL à répétition", "#infections-orl", "Otites, angines, sinusites, rhinites"),
                ("Asthme & troubles respiratoires", "#asthme", "Toux nocturne, essoufflement"),
-               ("Questions fréquentes", "#faq", "")],
-         related=[("Bébé, enfant & adolescent", "homeopathie/enfant-et-adolescent/")]),
-    dict(uni="homeo", path="homeopathie/soins-support-oncologie/", short="Oncologie", title="Soins de support en oncologie", icon="ribbon",
+               ("Questions fréquentes", "#faq-orl", "")],
+         related=[("Bébé, enfant & adolescent", "homeopathie/#enfant-adolescent")]),
+    dict(uni="homeo", path="homeopathie/#oncologie", short="Oncologie", title="Soins de support en oncologie", icon="ribbon",
          img="spec-onco.webp", pos="50% 45%", tagline="En complément de l’équipe médicale",
          desc="Pendant et après les traitements contre le cancer, pour mieux traverser les effets secondaires.",
          subs=[("Pendant les traitements", "#pendant", "Chimio, radio, hormonothérapie, immunothérapie"),
                ("Après les traitements", "#apres", "Récupération, énergie, retour au quotidien"),
                ("Formations & recherche", "#formations", "Gustave Roussy, SHISSO, publications"),
-               ("Questions fréquentes", "#faq", "")],
+               ("Questions fréquentes", "#faq-onco", "")],
          related=[("Mon histoire : mon papa, mon héros", "soin-de-support-en-oncologie-histoire-personnelle/")]),
     dict(uni="homeo", path="homeopathie/#complementaires", short="Autres troubles", title="Autres accompagnements", icon="bolt",
          img="famille.webp", pos="50% 35%", tagline="Chronique, neurologique, urgences",
@@ -545,7 +546,7 @@ if not BARKLEY_LIVE:
     # Tant que le programme Barkley® n'est pas publié, l'ancienne page TDAH reste accessible depuis l'enfant.
     SERVICES[0]["related"].insert(0, ("Accompagnement TDAH", "accompagnement-tdah/"))
 # Compatibilité (pied de page, etc.)
-SPECIALTIES = [(s["path"], s["title"], s["tagline"], s["icon"]) for s in SERVICES if s["uni"] == "homeo" and "#" not in s["path"]]
+SPECIALTIES = [(s["path"], s["title"], s["tagline"], s["icon"]) for s in SERVICES if s["uni"] == "homeo" and not s["path"].endswith("#complementaires")]
 NEW_SERVICES = [(s["path"], s["title"], s["tagline"], s["icon"]) for s in SERVICES if s["uni"] != "homeo"]
 
 
@@ -619,10 +620,10 @@ def parent_cards(root):
 # Blocs « services » pour les propositions d'accueil
 # --------------------------------------------------------------------------
 SVC_PROFILES = {
-    "homeopathie/enfant-et-adolescent/": "bebe enfant famille",
-    "homeopathie/equilibre-feminin-et-hormonal/": "femme",
-    "homeopathie/orl-allergies-peau/": "bebe enfant adulte",
-    "homeopathie/soins-support-oncologie/": "cancer",
+    "homeopathie/#enfant-adolescent": "bebe enfant famille",
+    "homeopathie/#feminin": "femme",
+    "homeopathie/#orl": "bebe enfant adulte",
+    "homeopathie/#oncologie": "cancer",
     "homeopathie/#complementaires": "adulte",
     "accompagnement-parental/": "enfant famille",
     "accompagnement-parental/sommeil-enfant-0-3-ans/": "bebe famille",
@@ -690,12 +691,12 @@ def svc_tabs(root):
 
 
 PROFILES = [
-    ("child", "Mon bébé", "0 – 2 ans", ["homeopathie/enfant-et-adolescent/#bebe", "accompagnement-parental/sommeil-enfant-0-3-ans/", "accompagnement-parental/allaitement/"]),
-    ("users", "Mon enfant, mon ado", "3 – 18 ans", ["homeopathie/enfant-et-adolescent/", "homeopathie/orl-allergies-peau/"]),
-    ("flower", "Moi, en tant que femme", "Cycles, grossesse, ménopause", ["homeopathie/equilibre-feminin-et-hormonal/", "accompagnement-parental/allaitement/", "insomnie-tcc-i/"]),
-    ("user", "Moi, adulte", "Peau, allergies, sommeil, chronique", ["homeopathie/orl-allergies-peau/", "insomnie-tcc-i/", "homeopathie/#complementaires"]),
-    ("ribbon", "Un parcours contre le cancer", "Pendant et après les traitements", ["homeopathie/soins-support-oncologie/", "insomnie-tcc-i/"]),
-    ("heart", "Toute la famille", "Parents, fratrie, quotidien", ["accompagnement-parental/", "homeopathie/enfant-et-adolescent/"]),
+    ("child", "Mon bébé", "0 – 2 ans", ["homeopathie/#bebe", "accompagnement-parental/sommeil-enfant-0-3-ans/", "accompagnement-parental/allaitement/"]),
+    ("users", "Mon enfant, mon ado", "3 – 18 ans", ["homeopathie/#enfant-adolescent", "homeopathie/#orl"]),
+    ("flower", "Moi, en tant que femme", "Cycles, grossesse, ménopause", ["homeopathie/#feminin", "accompagnement-parental/allaitement/", "insomnie-tcc-i/"]),
+    ("user", "Moi, adulte", "Peau, allergies, sommeil, chronique", ["homeopathie/#orl", "insomnie-tcc-i/", "homeopathie/#complementaires"]),
+    ("ribbon", "Un parcours contre le cancer", "Pendant et après les traitements", ["homeopathie/#oncologie", "insomnie-tcc-i/"]),
+    ("heart", "Toute la famille", "Parents, fratrie, quotidien", ["accompagnement-parental/", "homeopathie/#enfant-adolescent"]),
 ]
 
 
@@ -708,7 +709,7 @@ def svc_profiles(root):
         for l in links:
             sv = by_path.get(l.split("#")[0])
             label = sv["title"] if sv else l
-            if l == "homeopathie/enfant-et-adolescent/#bebe":
+            if l == "homeopathie/#bebe":
                 label = "Nouveau-né & bébé"
             if l == "accompagnement-parental/":
                 label = "Coaching parental"
@@ -1548,6 +1549,16 @@ BARKLEY_PILLS = [  # repris des textes de la page coaching parental
 ]
 
 
+HOMEO_PILLS = [  # repris des textes du site (homéopathie)
+    ("shield", "Homéopathe diplômée fédérale", "Federally certified homeopath"),
+    ("leaf", "Homéopathie classique", "Classical homeopathy"),
+    ("users", "Bébés, enfants, femmes et adultes", "Babies, children, women and adults"),
+    ("card", "Reconnue ASCA · RME · Visana", "Recognised by ASCA · RME · Visana"),
+    ("pin", "Pully/Lausanne · Fribourg", "Pully/Lausanne · Fribourg"),
+    ("message", "Français · Italiano · English", "Français · Italiano · English"),
+]
+
+
 def tcci_tape(en=False, pills=None):
     """Pages TCC-I et Barkley : mots-clés qui défilent lentement en bas du héro."""
     pills = pills or TCCI_PILLS
@@ -1601,6 +1612,8 @@ def expand(body, root):
             return urgences(root, en=key.endswith("-en"))
         if key in ("tcci-tape", "tcci-tape-en"):
             return tcci_tape(key.endswith("-en"))
+        if key in ("homeo-tape", "homeo-tape-en"):
+            return tcci_tape(key.endswith("-en"), HOMEO_PILLS)
         if key in ("barkley-tape", "barkley-tape-en"):
             return tcci_tape(key.endswith("-en"), BARKLEY_PILLS)
         if key in ("marquee", "marquee-en"):
@@ -1700,10 +1713,10 @@ def expand(body, root):
 # Anciennes adresses → nouvelles (301). Les anciennes pages WordPress étaient à la racine ;
 # on couvre aussi /mes-specialites/<page>/ au cas où ces adresses existent encore ailleurs.
 _HOMEO_MOVES = {
-    "enfant-et-adolescent/": "homeopathie/enfant-et-adolescent/",
-    "equilibre-feminin-et-hormonal/": "homeopathie/equilibre-feminin-et-hormonal/",
-    "orl-allergies-peau/": "homeopathie/orl-allergies-peau/",
-    "homeopathie-soins-support-oncologie/": "homeopathie/soins-support-oncologie/",
+    "enfant-et-adolescent/": "homeopathie/#enfant-adolescent",
+    "equilibre-feminin-et-hormonal/": "homeopathie/#feminin",
+    "orl-allergies-peau/": "homeopathie/#orl",
+    "homeopathie-soins-support-oncologie/": "homeopathie/#oncologie",
 }
 REDIRECTS = {
     "declaration-de-confidentialite/": "mentions-legales/",
@@ -1711,15 +1724,24 @@ REDIRECTS = {
     "mes-specialites/": "homeopathie/",
     **_HOMEO_MOVES,
     **{"mes-specialites/" + o: n for o, n in _HOMEO_MOVES.items()},
+    # Déc. 2026 : les quatre pages de l'homéopathie sont regroupées sur une seule page
+    "homeopathie/enfant-et-adolescent/": "homeopathie/#enfant-adolescent",
+    "homeopathie/equilibre-feminin-et-hormonal/": "homeopathie/#feminin",
+    "homeopathie/orl-allergies-peau/": "homeopathie/#orl",
+    "homeopathie/soins-support-oncologie/": "homeopathie/#oncologie",
+    "en/homeopathy/children-and-teens/": "en/homeopathy/#enfant-adolescent",
+    "en/homeopathy/womens-hormonal-health/": "en/homeopathy/#feminin",
+    "en/homeopathy/ent-allergies-skin/": "en/homeopathy/#orl",
+    "en/homeopathy/supportive-cancer-care/": "en/homeopathy/#oncologie",
     "tcc-sommeil/": "insomnie-tcc-i/",
     "bebe-allaitement-sommeil/": "accompagnement-parental/",
     "cancer-et-homeopathie/": "soin-de-support-en-oncologie-histoire-personnelle/",
     # Version anglaise
     "en/specialties/": "en/homeopathy/",
-    "en/children-and-teens/": "en/homeopathy/children-and-teens/",
-    "en/womens-hormonal-health/": "en/homeopathy/womens-hormonal-health/",
-    "en/ent-allergies-skin/": "en/homeopathy/ent-allergies-skin/",
-    "en/supportive-cancer-care/": "en/homeopathy/supportive-cancer-care/",
+    "en/children-and-teens/": "en/homeopathy/#enfant-adolescent",
+    "en/womens-hormonal-health/": "en/homeopathy/#feminin",
+    "en/ent-allergies-skin/": "en/homeopathy/#orl",
+    "en/supportive-cancer-care/": "en/homeopathy/#oncologie",
     "en/cbt-for-insomnia/": "en/insomnia-cbt-i/",
     "en/baby-breastfeeding-sleep/": "en/parent-coaching/",
 }

@@ -2408,3 +2408,37 @@ body.t-homeo main .hcommit-l .bchecks li { color: var(--bk-txt); }
   .site-header .header-actions .header-cta { letter-spacing: .06em; padding-inline: 18px; }
   .site-header .main-nav > ul > li > a, .site-header .main-nav > ul > li > .nav-toggle-sub { padding: .5em .32em; letter-spacing: .08em; }
 }
+
+/* En-tête : boutons « Urgence » (corail) et RDV (bleu / couleur de l'univers) plus vivants —
+   dégradé lumineux, reflet en haut, ombre colorée, reflet qui balaie au survol */
+body .site-header .header-actions .header-urg,
+body .site-header .header-actions .header-cta { position: relative; overflow: hidden; isolation: isolate; font-weight: 700;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease, filter .35s ease; }
+body .site-header .header-actions .header-urg::after,
+body .site-header .header-actions .header-cta::after { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -60%; width: 45%;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .38), rgba(255, 255, 255, 0)); transform: skewX(-20deg); transition: left .7s ease; pointer-events: none; }
+body .site-header .header-actions .header-urg:hover::after,
+body .site-header .header-actions .header-cta:hover::after { left: 120%; }
+
+/* Corail : du saumon lumineux au corail profond */
+body .site-header .header-actions .header-urg { border-color: transparent;
+  background: linear-gradient(135deg, #FF8A5C 0%, #EC6A3F 48%, #D2502A 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 10px 24px -8px rgba(217, 87, 43, .75), 0 2px 6px rgba(217, 87, 43, .2); }
+body .site-header .header-actions .header-urg:hover, body .site-header .header-actions .header-urg:focus-visible {
+  background: linear-gradient(135deg, #FF9668 0%, #EF6F43 48%, #CF4B25 100%); transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 16px 30px -10px rgba(217, 87, 43, .85), 0 3px 8px rgba(217, 87, 43, .25); }
+/* Icône WhatsApp dans une pastille blanche qui pulse doucement */
+body .site-header .header-actions .header-urg svg { box-sizing: content-box; width: 13px; height: 13px; padding: 5px; border-radius: 50%; background: #fff; color: #E0603A; box-shadow: 0 0 0 0 rgba(255, 255, 255, .7); animation: urgDot 2.4s ease-out infinite; }
+@keyframes urgDot { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .7); } 70%, 100% { box-shadow: 0 0 0 7px rgba(255, 255, 255, 0); } }
+
+/* Bleu (ou couleur de l'univers) : même teinte, avec relief et lumière */
+body .site-header .header-actions .header-cta { border-color: transparent;
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, .26) 0%, rgba(255, 255, 255, 0) 55%, rgba(0, 0, 0, .14) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 10px 24px -8px rgba(17, 71, 116, .7), 0 2px 6px rgba(17, 71, 116, .18); }
+body .site-header .header-actions .header-cta:hover, body .site-header .header-actions .header-cta:focus-visible {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, .34) 0%, rgba(255, 255, 255, 0) 55%, rgba(0, 0, 0, .1) 100%); transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 16px 30px -10px rgba(17, 71, 116, .8), 0 3px 8px rgba(17, 71, 116, .22); }
+@media (prefers-reduced-motion: reduce) {
+  body .site-header .header-actions .header-urg svg { animation: none; }
+  body .site-header .header-actions .header-urg::after, body .site-header .header-actions .header-cta::after { transition: none; }
+}

@@ -301,8 +301,8 @@ EN = {
     "Urgence homéo": "Acute care",
     "Urgence": "Urgent",
     "Urgence : écrire sur WhatsApp": "Urgent: message on WhatsApp",
-    "Reconnue ASCA · RME · Visana — remboursé par la plupart des assurances complémentaires.":
-        "Recognised by ASCA · RME · Visana — covered by most Swiss supplementary health insurers.",
+    "Reconnue ASCA · RME · Visana — remboursé par la plupart des assurances médecines complémentaires.":
+        "Recognised by ASCA · RME · Visana — covered by most Swiss complementary medicine insurers.",
     "Retour": "Back",
     "Étape 1 sur 3": "Step 1 of 3",
     # Deux cabinets
@@ -331,6 +331,7 @@ EN = {
     "À propos": "About",
     "Appel découverte gratuit": "Free discovery call",
     "Mon parcours et ma façon de travailler": "My background and how I work",
+    "Homéopathe diplômée fédérale, coach parentale et thérapeute certifiée TCC-i, je vous reçois à Pully/Lausanne, à Fribourg ou en visio.": "Swiss federally certified homeopath, parent coach and certified CBT-I therapist, I see you in Pully/Lausanne, in Fribourg or by video call.",
     "Remboursement, déroulé, durée…": "Insurance, sessions, duration…",
     "Conseils et articles": "Tips and articles",
     "Version française": "Version française",
@@ -439,5 +440,5 @@ EN = {
 EN.update({
     "Première consultation": "First consultation",
     "Au cabinet ou en visio": "In person or by video",
-    "Remboursé par les complémentaires": "Covered by supplementary insurance",
+    "Remboursé par les assurances médecines complémentaires": "Covered by complementary medicine insurance",
 })

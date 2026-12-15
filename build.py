@@ -383,7 +383,7 @@ def emblem_img(root, cls=""):
 
 def cta_band(root, title="Et si on commençait&nbsp;?",
              text="La première consultation permet de poser les bases d’un suivi structuré et individualisé. Je vous reçois à Pully/Lausanne et tous les jeudis à Fribourg."):
-    # Même bandeau que « Faisons connaissance » en bas de l'accueil.
+    # Même bandeau que « Et si on commençait ? » en bas de l'accueil.
     return f"""<section class="meetband">
   <div class="container narrow center">
     <span class="meetband-emblem">{emblem_img(root)}</span>
@@ -586,6 +586,28 @@ def mega_panel(root, key):
     </div>
     <ul class="mega-links">
       <li class="mega-all"><a href="{root}{u['path']}">{icon('arrow')}<span><strong>{u['label']}&nbsp;: vue d’ensemble</strong></span></a></li>
+      {links}
+    </ul>
+  </div>"""
+
+
+def about_panel(root):
+    """Menu « À propos » : même présentation que les menus des univers (photo + texte, liens avec icônes)."""
+    items = [("qui-suis-je/", "user", "Qui suis-je&nbsp;?", "Mon parcours et ma façon de travailler"),
+             ("cabinet-pully/", "pin", "Cabinet de Pully – Lausanne", "Place Neuve 1 · lun, mar, mer, ven"),
+             ("cabinet-fribourg/", "pin", "Cabinet de Fribourg", "Centre ITS · tous les jeudis"),
+             ("faq/", "message", "Questions fréquentes", "Remboursement, déroulé, durée…"),
+             ("blog/", "book", "Blog", "Conseils et articles")]
+    links = "".join(f'<li><a href="{root}{h}">{icon(ic)}<span><strong>{t}</strong><small>{d}</small></span></a></li>'
+                    for h, ic, t, d in items)
+    return f"""<div class="submenu mega ec-about" role="group" aria-label="À propos">
+    <div class="mega-intro">
+      <img src="{root}assets/img/paola-portrait.webp" alt="" loading="lazy" style="object-position:50% 22%">
+      <span class="eyebrow">Paola Orlando</span>
+      <p>Homéopathe diplômée fédérale, coach parentale et thérapeute certifiée TCC-i, je vous reçois à Pully/Lausanne, à Fribourg ou en visio.</p>
+      <a class="btn btn-primary btn-sm" href="{root}qui-suis-je/">Qui suis-je&nbsp;?</a>
+    </div>
+    <ul class="mega-links">
       {links}
     </ul>
   </div>"""
@@ -962,7 +984,7 @@ def funnel_illustration(root):
   </div>
   {pill("clock", "75 – 90 min", "Première consultation", "p1")}
   {pill("pin", "Pully · Fribourg", "Au cabinet ou en visio", "p2")}
-  {pill("shield", "ASCA · RME · Visana", "Remboursé par les complémentaires", "p3")}
+  {pill("shield", "ASCA · RME · Visana", "Remboursé par les assurances médecines complémentaires", "p3")}
 </div>"""
 
 
@@ -1032,15 +1054,9 @@ def header(root, nav, path=""):
           {mega_panel(root, "insomnie")}
         </li>
         <li><a href="{root}tarifs-remboursements/"{cur("tarifs")}>Tarifs</a></li>
-        <li class="has-sub{" is-current" if nav in ("about", "cabinet", "faq", "blog") else ""}">
+        <li class="has-sub has-mega{" is-current" if nav in ("about", "cabinet", "faq", "blog") else ""}">
           <button class="nav-toggle-sub" type="button" aria-expanded="false">À propos {icon("chevron")}</button>
-          <ul class="submenu">
-            <li><a href="{root}qui-suis-je/">Qui suis-je&nbsp;?<span>Mon parcours et ma façon de travailler</span></a></li>
-            <li><a href="{root}cabinet-pully/">Cabinet de Pully – Lausanne<span>Place Neuve 1 · lun, mar, mer, ven</span></a></li>
-            <li><a href="{root}cabinet-fribourg/">Cabinet de Fribourg<span>Centre ITS · tous les jeudis</span></a></li>
-            <li><a href="{root}faq/">Questions fréquentes<span>Remboursement, déroulé, durée…</span></a></li>
-            <li><a href="{root}blog/">Blog<span>Conseils et articles</span></a></li>
-          </ul>
+          {about_panel(root)}
         </li>
       </ul>
       <div class="mobile-nav-cta">
@@ -1526,7 +1542,7 @@ MARQUEE = [
     ("google", "", "4,9 ★ sur Google", "4.9 ★ on Google"),
     ("child", "homeo", "Du nourrisson à l’adulte", "From newborns to adults"),
     ("heart", "parent", "TDAH / TOP : des outils concrets", "ADHD / ODD: practical tools"),
-    ("leaf", "homeo", "Reconnue par les assurances complémentaires", "Recognised by supplementary insurers"),
+    ("leaf", "homeo", "Reconnue par les assurances médecines complémentaires", "Recognised by complementary medicine insurers"),
     ("pin", "", "Pully/Lausanne & Fribourg", "Pully/Lausanne & Fribourg"),
     ("video", "insomnie", "Aussi en visio", "Also by video call"),
 ]

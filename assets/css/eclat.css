@@ -1980,3 +1980,13 @@ body.t-apropos main .alang strong { color: var(--e-deep); }
 }
 body.t-apropos main .section-head { max-width: 860px; }
 body.t-apropos main .section-head h2 { font-weight: 700; letter-spacing: -.01em; }
+
+/* TCC-I : parcours animé comme le coaching parental (ligne qui se remplit, étapes qui s'allument) */
+body.u-insomnie.t-insomnie main .ijourney.is-scroll::after { display: block; content: ""; position: absolute; left: 31px; top: 32px; width: 2px; max-width: none; height: calc((100% - 72px) * var(--fill, 0)); border-radius: 2px; background: linear-gradient(var(--v), var(--v-2)); box-shadow: 0 0 10px rgba(94, 79, 162, .4); transition: none; z-index: 0; }
+body.u-insomnie.t-insomnie main .ijourney.is-scroll .ij-icon { transition: background .45s ease, border-color .45s ease, color .45s ease, transform .5s cubic-bezier(.34, 1.56, .64, 1), box-shadow .45s ease; }
+body.u-insomnie.t-insomnie main .ijourney.is-scroll li.is-on .ij-icon { transform: scale(1.06); box-shadow: 0 0 0 6px rgba(94, 79, 162, .14), 0 10px 22px rgba(94, 79, 162, .3); }
+body.u-insomnie.t-insomnie main .ijourney.is-scroll li h3 { transition: color .4s; }
+body.u-insomnie.t-insomnie main .ijourney.is-scroll li:not(.is-on) h3 { color: #7A7690; }
+html body.u-insomnie.t-insomnie main .ijourney li { transition: translate .4s var(--ease); }
+@media (hover: hover) { html body.u-insomnie.t-insomnie main .ijourney li:hover { translate: 6px 0 !important; } }
+@media (max-width: 560px) { body.u-insomnie.t-insomnie main .ijourney.is-scroll::after { left: 25px; top: 26px; height: calc((100% - 60px) * var(--fill, 0)); } }

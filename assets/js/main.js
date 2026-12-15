@@ -599,3 +599,118 @@
     }
   });
 })();
+
+/* Homéopathie : onglets (spécialités, thèmes, FAQ), liens d'ancre vers un onglet, carrousel de témoignages */
+(function () {
+  if (!document.body.classList.contains("t-homeo")) return;
+  var main = document.querySelector("main");
+  var lists = main ? [].slice.call(main.querySelectorAll("[data-htabs]")) : [];
+  if (!lists.length) return;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  main.classList.add("htabs-on");
+  function tabsOf(l) { return [].slice.call(l.querySelectorAll('[role="tab"]')); }
+  function tabFor(id) { return main.querySelector('[role="tab"][aria-controls="' + id + '"]'); }
+  function select(tab, focus) {
+    var l = tab.closest("[data-htabs]");
+    tabsOf(l).forEach(function (t) {
+      var on = t === tab, p = document.getElementById(t.getAttribute("aria-controls"));
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      if (p) p.hidden = !on;
+    });
+    if (focus) tab.focus();
+    var f = tab.getAttribute("data-faq"), ft = f && tabFor(f);
+    if (ft && ft.getAttribute("aria-selected") !== "true") select(ft);
+    if (l.scrollWidth > l.clientWidth) l.scrollTo({ left: tab.offsetLeft - 20, behavior: calm ? "auto" : "smooth" });
+    window.dispatchEvent(new Event("scroll"));
+    document.dispatchEvent(new Event("htab"));
+  }
+  lists.forEach(function (l) {
+    var tabs = tabsOf(l);
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () {
+        select(t);
+        // Changement de spécialité : on revient en haut de la spécialité si on était plus bas
+        if (l.classList.contains("hspec-tabs")) {
+          var box = l.closest(".hspec"), r = box.getBoundingClientRect();
+          if (r.top < 0) go(box);
+        }
+      });
+      t.addEventListener("keydown", function (e) {
+        var k = e.key, n = null;
+        if (k === "ArrowRight" || k === "ArrowDown") n = tabs[(i + 1) % tabs.length];
+        if (k === "ArrowLeft" || k === "ArrowUp") n = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (k === "Home") n = tabs[0];
+        if (k === "End") n = tabs[tabs.length - 1];
+        if (n) { e.preventDefault(); select(n, true); }
+      });
+    });
+    select(tabs[0]);
+  });
+  function offset() {
+    var h = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 72;
+    var toc = document.querySelector(".itoc"), bar = main.querySelector(".hspec-bar");
+    var v = h + (toc ? toc.offsetHeight : 0) + 12;
+    return v;
+  }
+  function go(el) {
+    var extra = 0, bar = main.querySelector(".hspec-bar");
+    if (bar && getComputedStyle(bar).position === "sticky" && el.closest(".hspec") && !el.classList.contains("hspec")) extra = bar.offsetHeight;
+    var y = el.getBoundingClientRect().top + window.scrollY - offset() - extra;
+    window.scrollTo({ top: Math.max(0, y), behavior: calm ? "auto" : "smooth" });
+  }
+  // Ouvre les onglets qui contiennent la cible, puis y défile
+  function reveal(id) {
+    var el = document.getElementById(id);
+    if (!el || !main.contains(el)) return false;
+    var chain = [];
+    for (var n = el; n && n !== main; n = n.parentElement) if (n.getAttribute("role") === "tabpanel") chain.unshift(n);
+    if (!chain.length) return false;
+    chain.forEach(function (p) { var t = tabFor(p.id); if (t) select(t); });
+    var target = el;
+    if (el.getAttribute("role") === "tabpanel") {
+      var l = tabFor(el.id).closest("[data-htabs]");
+      target = l.classList.contains("hspec-tabs") ? l.closest(".hspec") : l;
+    }
+    setTimeout(function () { go(target); }, 30);
+    return true;
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (!a) return;
+    var u = new URL(a.href, location.href);
+    if (u.pathname !== location.pathname || !u.hash) return;
+    if (reveal(decodeURIComponent(u.hash.slice(1)))) { e.preventDefault(); history.replaceState(null, "", u.hash); }
+  }, true);
+  function fromHash() { if (location.hash) reveal(decodeURIComponent(location.hash.slice(1))); }
+  window.addEventListener("hashchange", fromHash);
+  if (location.hash) setTimeout(fromHash, 80);
+  // Barre des spécialités collée : version compacte
+  var bar = main.querySelector(".hspec-bar");
+  if (bar) {
+    var sentinel = document.createElement("div");
+    bar.parentNode.insertBefore(sentinel, bar);
+    var stuckT = false;
+    function stuck() { stuckT = false; bar.classList.toggle("is-stuck", getComputedStyle(bar).position === "sticky" && sentinel.getBoundingClientRect().top < offset() - 4); }
+    window.addEventListener("scroll", function () { if (!stuckT) { stuckT = true; requestAnimationFrame(stuck); } }, { passive: true });
+    stuck();
+  }
+  // Témoignages : carrousel avec flèches
+  main.querySelectorAll("[data-hcar]").forEach(function (c) {
+    var head = c.previousElementSibling, btns = head ? [].slice.call(head.querySelectorAll("[data-car]")) : [];
+    function upd() {
+      var max = c.scrollWidth - c.clientWidth - 2;
+      btns.forEach(function (b) { b.disabled = b.getAttribute("data-car") === "-1" ? c.scrollLeft <= 2 : c.scrollLeft >= max; });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var card = c.firstElementChild, step = card ? card.offsetWidth + 18 : c.clientWidth;
+        c.scrollBy({ left: step * +b.getAttribute("data-car"), behavior: calm ? "auto" : "smooth" });
+      });
+    });
+    c.addEventListener("scroll", function () { requestAnimationFrame(upd); }, { passive: true });
+    window.addEventListener("resize", upd);
+    document.addEventListener("htab", upd);
+    upd();
+  });
+})();

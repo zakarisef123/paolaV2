@@ -2198,3 +2198,99 @@ body.t-homeo main .bclear-txt .bq { margin: 20px 0 0; }
 body.t-homeo main .bclear-txt .link-arrow { display: inline-block; margin-top: 14px; }
 /* Homéopathie : reflets lumineux dans le même vert (pas de bleu) */
 body.t-homeo main .bhero::after, body.t-homeo main .bband::before { background: rgba(158, 221, 215, .16); }
+/* Homéopathie condensée : onglets (spécialités, thèmes, FAQ), tableaux, carrousel de témoignages */
+body.t-homeo main .section { padding-block: clamp(44px, 5.5vw, 76px); }
+body.t-homeo main .hsec { padding-block: clamp(36px, 4.5vw, 60px); }
+body.t-homeo main .hsec .hblock:first-child, body.t-homeo main .hsec .container > .hblock:first-of-type { margin-top: 0; }
+body.t-homeo main:not(.htabs-on) [role="tablist"][data-htabs], body.t-homeo main:not(.htabs-on) .hspec-pick, body.t-homeo main:not(.htabs-on) .hcar-nav { display: none; }
+body.t-homeo main.htabs-on [role="tabpanel"][hidden] { display: none !important; }
+/* Barre des spécialités */
+body.t-homeo main .hspec-bar { position: relative; z-index: 30; padding: 18px 0 4px; }
+body.t-homeo main .hspec-pick { margin: 0 0 12px; text-align: center; font: 600 .72rem var(--e-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--bk); }
+body.t-homeo main .hspec-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+body.t-homeo main .hspec-tabs button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 10px 16px; border: 1px solid var(--bk-bd); border-radius: 16px; background: #fff; color: var(--bk-txt); font: 600 .95rem var(--e-sans); cursor: pointer; transition: background .3s, color .3s, border-color .3s, box-shadow .3s, translate .3s; }
+body.t-homeo main .hspec-tabs button:hover { border-color: var(--bk); color: var(--bk); translate: 0 -2px; box-shadow: var(--soft); }
+body.t-homeo main .hspec-ic { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--bk-pill); color: var(--bk); transition: background .3s, color .3s; }
+body.t-homeo main .hspec-ic svg { width: 17px; height: 17px; }
+body.t-homeo main .hspec-tabs [aria-selected="true"] { background: var(--bk); border-color: var(--bk); color: #fff; box-shadow: var(--soft); }
+body.t-homeo main .hspec-tabs [aria-selected="true"] .hspec-ic { background: rgba(255, 255, 255, .16); color: #fff; }
+@media (min-width: 1001px) {
+  body.t-homeo main.htabs-on .hspec-bar { position: sticky; top: calc(var(--header-h) + 52px); padding: 10px 0; background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  body.t-homeo main.htabs-on .hspec-bar.is-stuck { border-bottom: 1px solid var(--bk-line); }
+  body.t-homeo main.htabs-on .hspec-bar.is-stuck .hspec-pick { display: none; }
+  body.t-homeo main.htabs-on .hspec-bar.is-stuck .hspec-tabs button { min-height: 44px; padding-block: 6px; }
+}
+body.t-homeo main .hpane { scroll-margin-top: calc(var(--header-h) + 130px); }
+/* Bande de chapitre : titre à gauche, « En bref » à droite */
+body.t-homeo main .hchap { text-align: left; padding-block: clamp(36px, 4.5vw, 60px); }
+body.t-homeo main .hchap-grid { display: grid; grid-template-columns: 1fr minmax(0, .95fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+body.t-homeo main .hchap .bkick { text-align: left; }
+body.t-homeo main .hchap h2, body.t-homeo main .hchap .bband-lead { margin-inline: 0; }
+body.t-homeo main .hchap .hchips { justify-content: flex-start; margin-inline: 0; }
+body.t-homeo main .hbrief { overflow: hidden; border-radius: 22px; background: #fff; color: var(--bk-txt); box-shadow: var(--glow); }
+body.t-homeo main .hbrief-photo { margin: 0; }
+body.t-homeo main .hbrief-photo img { display: block; width: 100%; aspect-ratio: 16 / 6; object-fit: cover; }
+body.t-homeo main .hbrief-txt { padding: 20px 24px 22px; font-size: .95rem; }
+body.t-homeo main .hbrief-txt h3 { margin: 0 0 6px; color: var(--bk); font-size: 1.1rem; }
+body.t-homeo main .hbrief-txt p { margin: 0; line-height: 1.6; }
+body.t-homeo main .hbrief-txt .bchecks { margin: 10px 0 0; }
+body.t-homeo main .hbrief-txt .bchecks li { margin-bottom: 6px; line-height: 1.5; }
+body.t-homeo main .hbrief-txt .bq { margin: 14px 0 0; }
+body.t-homeo main .hbrief-txt .link-arrow { display: inline-block; margin-top: 10px; }
+/* Pastilles de thèmes */
+body.t-homeo main .hsub-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 clamp(22px, 3vw, 34px); }
+body.t-homeo main .hsub-bar button { padding: 9px 18px; border: 1px solid var(--bk-bd); border-radius: 999px; background: #fff; color: var(--bk-txt); font: 600 .9rem var(--e-sans); cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
+body.t-homeo main .hsub-bar button:hover { border-color: var(--bk); color: var(--bk); }
+body.t-homeo main .hsub-bar [aria-selected="true"] { background: var(--bk); border-color: var(--bk); color: #fff; }
+body.t-homeo main.htabs-on .hsub .htopic { margin-top: 0; padding-top: 0; border-top: 0; }
+body.t-homeo main.htabs-on .hsub [role="tabpanel"]:not([hidden]) { animation: hFade .45s var(--ease) both; }
+@keyframes hFade { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+body.t-homeo main .hsub .bsticky { position: static; }
+body.t-homeo main .hsub .htopic .bphoto img { aspect-ratio: 4 / 3; }
+body.t-homeo main .hsub .happr .hnote { margin-top: 18px; }
+/* Tableaux */
+body.t-homeo main .htable { width: 100%; margin: 4px 0 20px; border: 1px solid var(--bk-line); border-radius: 16px; border-collapse: separate; border-spacing: 0; overflow: hidden; background: #fff; font-size: .94rem; line-height: 1.5; }
+body.t-homeo main .htable th, body.t-homeo main .htable td { padding: 11px 16px; vertical-align: top; text-align: left; border-top: 1px solid var(--bk-line); }
+body.t-homeo main .htable tr:first-child > * { border-top: 0; }
+body.t-homeo main .htable th { width: 40%; background: var(--bk-s); color: var(--bk); font-weight: 600; }
+body.t-homeo main .htable td { color: var(--bk-txt); }
+body.t-homeo main .htable tr { transition: background .25s; }
+body.t-homeo main .htable tr:hover td { background: var(--bk-s); }
+/* Témoignages en carrousel */
+body.t-homeo main .htesti-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; max-width: none; margin: clamp(36px, 4.5vw, 52px) 0 18px; text-align: left; }
+body.t-homeo main .htesti-head .bkick { text-align: left; }
+body.t-homeo main .htesti-head .htitle, body.t-homeo main .htesti-head p { margin-bottom: 0; }
+body.t-homeo main .hcar-nav { display: flex; gap: 8px; flex: none; }
+body.t-homeo main .hcar-nav button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--bk-bd); border-radius: 50%; background: #fff; color: var(--bk); cursor: pointer; transition: background .3s, color .3s, opacity .3s; }
+body.t-homeo main .hcar-nav button:hover:not(:disabled) { background: var(--bk); border-color: var(--bk); color: #fff; }
+body.t-homeo main .hcar-nav button:disabled { opacity: .35; cursor: default; }
+body.t-homeo main .testimonials.hcar { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 2px 8px; }
+body.t-homeo main .testimonials.hcar::-webkit-scrollbar { display: none; }
+body.t-homeo main .testimonials.hcar .testimonial { flex: 0 0 calc((100% - 36px) / 3); scroll-snap-align: start; }
+body.t-homeo main .testimonials.hcar .testimonial:hover { translate: none; }
+/* FAQ en onglets */
+body.t-homeo main.htabs-on .hfaq { display: block; max-width: 900px; margin-inline: auto; }
+body.t-homeo main.htabs-on .hfaq .faq-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+body.t-homeo main.htabs-on .hfaq .faq-group[role="tabpanel"]:not([hidden]) { animation: hFade .45s var(--ease) both; }
+body.t-homeo main .hfam .bphoto img { aspect-ratio: 16 / 8; }
+@media (max-width: 1000px) {
+  body.t-homeo main .hchap-grid { grid-template-columns: 1fr; }
+  body.t-homeo main .hspec-tabs { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 980px) {
+  body.t-homeo main .testimonials.hcar .testimonial { flex-basis: calc((100% - 18px) / 2); }
+}
+@media (max-width: 640px) {
+  body.t-homeo main .hspec-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter) 6px; }
+  body.t-homeo main .hspec-tabs::-webkit-scrollbar { display: none; }
+  body.t-homeo main .hspec-tabs button { flex: none; min-height: 48px; font-size: .88rem; padding: 8px 14px 8px 10px; }
+  body.t-homeo main .hsub-bar { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter) 4px; }
+  body.t-homeo main .hsub-bar::-webkit-scrollbar { display: none; }
+  body.t-homeo main .hsub-bar button { flex: none; padding: 8px 15px; font-size: .86rem; }
+  body.t-homeo main .htable th, body.t-homeo main .htable td { display: block; width: auto; }
+  body.t-homeo main .htable th { padding-bottom: 4px; background: none; }
+  body.t-homeo main .htable td { padding-top: 0; border-top: 0; }
+  body.t-homeo main .htable tr + tr th { border-top: 1px solid var(--bk-line); }
+  body.t-homeo main .testimonials.hcar .testimonial { flex-basis: 86%; }
+  body.t-homeo main .htesti-head { align-items: center; }
+}

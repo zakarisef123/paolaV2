@@ -39,34 +39,50 @@
   </div>
 </section>
 
+<!-- Spécialités : un onglet par spécialité -->
+<div class="hspec">
+<div class="hspec-bar"><div class="container">
+  <p class="hspec-pick">Choose a specialty</p>
+  <div class="hspec-tabs" role="tablist" data-htabs aria-label="My specialties">
+      <button type="button" role="tab" id="tab-enfant-adolescent" aria-controls="enfant-adolescent" aria-selected="true" data-faq="faq-enfant"><span class="hspec-ic">{{icon:child}}</span><span>Children & teens</span></button>
+      <button type="button" role="tab" id="tab-feminin" aria-controls="feminin" aria-selected="false" data-faq="faq-femme"><span class="hspec-ic">{{icon:flower}}</span><span>Women</span></button>
+      <button type="button" role="tab" id="tab-orl" aria-controls="orl" aria-selected="false" data-faq="faq-orl"><span class="hspec-ic">{{icon:wind}}</span><span>ENT, allergies & skin</span></button>
+      <button type="button" role="tab" id="tab-oncologie" aria-controls="oncologie" aria-selected="false" data-faq="faq-onco"><span class="hspec-ic">{{icon:ribbon}}</span><span>Cancer care</span></button>
+  </div>
+</div></div>
+
 <!-- ===================== CHILDREN & TEENS ===================== -->
-<section class="bband hchap" id="enfant-adolescent">
-  <div class="container">
-    <span class="bkick">0 to 18 years</span>
-    <h2>Children & teens</h2>
-    <p class="bband-lead">As a classical homeopath in Pully/Lausanne and Fribourg, I offer structured, personalised follow-up for children from birth — from newborns to teenagers — for recurrent and chronic problems: ENT, sleep, digestion, skin, ADHD, learning, behaviour…</p>
-    <ul class="hchips"><li><a href="#bebe">Newborns & babies</a></li><li><a href="#enfant">Children</a></li><li><a href="#ado">Teenagers</a></li><li><a href="#temoignages-enfant">Testimonials</a></li><li><a href="#faq-enfant">Frequently asked questions</a></li></ul>
+<div class="hpane" id="enfant-adolescent" role="tabpanel" aria-labelledby="tab-enfant-adolescent">
+
+<section class="bband hchap">
+  <div class="container hchap-grid">
+    <div class="hchap-txt">
+      <span class="bkick">0 to 18 years</span>
+      <h2>Children & teens</h2>
+      <p class="bband-lead">As a classical homeopath in Pully/Lausanne and Fribourg, I offer structured, personalised follow-up for children from birth — from newborns to teenagers — for recurrent and chronic problems: ENT, sleep, digestion, skin, ADHD, learning, behaviour…</p>
+      <ul class="hchips"><li><a href="#bebe">Newborns & babies</a></li><li><a href="#enfant">Children</a></li><li><a href="#ado">Teenagers</a></li><li><a href="#temoignages-enfant">Testimonials</a></li><li><a href="#faq-enfant">Frequently asked questions</a></li></ul>
+    </div>
+    <div class="hbrief reveal d1">
+      <figure class="hbrief-photo"><img src="{{root}}assets/img/spec-enfant.webp" alt="Smiling children with a newborn" width="1600" height="1696" loading="lazy"></figure>
+      <div class="hbrief-txt">
+          <h3>At a glance</h3>
+          <p>I support children from the earliest age with common issues such as:</p>
+          <ul class="bchecks mt-1">
+            <li>Recurrent <strong>ENT</strong> infections: colds, ear infections, bronchitis</li>
+            <li>Difficult nights and <strong>sleep</strong>, bedwetting / enuresis</li>
+            <li><strong>Digestive</strong> and <strong>teething</strong> problems</li>
+            <li><strong>ADHD</strong>, concentration difficulties, developmental or behavioural issues (impulsivity, hyperactivity…)</li>
+            <li><strong>Skin</strong> problems: eczema, irritation, itching, allergies, acne</li>
+          </ul>
+          <p class="bq">Rigorous homeopathy to bring lasting relief, strengthen the child’s overall balance, limit relapses and support development.</p>
+          <p><a class="link-arrow" href="{{root}}tdah-homeopathie-accompagnement-individualise/">Article: ADHD & homeopathy</a></p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="section bg-white">
+<section class="section bg-white hsec">
   <div class="container">
-    <div class="bclear">
-      <div class="bclear-txt reveal">
-        <h3>At a glance</h3>
-        <p>I support children from the earliest age with common issues such as:</p>
-        <ul class="bchecks mt-1">
-          <li>Recurrent <strong>ENT</strong> infections: colds, ear infections, bronchitis</li>
-          <li>Difficult nights and <strong>sleep</strong>, bedwetting / enuresis</li>
-          <li><strong>Digestive</strong> and <strong>teething</strong> problems</li>
-          <li><strong>ADHD</strong>, concentration difficulties, developmental or behavioural issues (impulsivity, hyperactivity…)</li>
-          <li><strong>Skin</strong> problems: eczema, irritation, itching, allergies, acne</li>
-        </ul>
-        <p class="bq">Rigorous homeopathy to bring lasting relief, strengthen the child’s overall balance, limit relapses and support development.</p>
-        <p><a class="link-arrow" href="{{root}}tdah-homeopathie-accompagnement-individualise/">Article: ADHD & homeopathy</a></p>
-      </div>
-      <div class="bphoto reveal d1"><img src="{{root}}assets/img/spec-enfant.webp" alt="Smiling children with a newborn" width="1600" height="1696" loading="lazy"></div>
-    </div>
 
     <div class="bsplit hblock">
       <div class="reveal">
@@ -96,76 +112,81 @@
   </div>
 </section>
 
-<section class="section bsoft">
+<section class="section bsoft hsec">
   <div class="container">
-    <div class="bsplit htopic" id="bebe">
-      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/enfant-bebe.webp" alt="Newborn asleep in someone’s hands" width="1800" height="1200" loading="lazy"></div>
-      <div class="reveal d1">
-        <span class="bkick">Newborns (including premature) & babies</span>
-        <h3 class="htitle">The first months</h3>
-        <p class="lead">Wonderful… but sometimes terribly exhausting. I often see worn-out parents who describe:</p>
-        <ul class="bchecks">
-          <li><strong>Colic, reflux, spitting up, digestive problems</strong>: every feed becomes an ordeal.</li>
-          <li><strong>Difficult sleep</strong>: sleepless nights, endless crying, the whole house exhausted.</li>
-          <li><strong>Repeated infections</strong>: ear infections, bronchiolitis, frequent worrying fevers.</li>
-          <li><strong>Reactive skin</strong>: rashes, eczema, baby acne, redness.</li>
-          <li><strong>Slow development</strong>: difficult weight gain, growth to monitor.</li>
-          <li><strong>Painful teething</strong>: burning cheeks, screaming, fever — how can you soothe your baby?</li>
-        </ul>
-        <aside class="bhelp">
-          <span class="bkick">How I can help</span>
-          <p>In the first consultation, I take the time to listen to the whole story: conception, pregnancy, birth, the first months. With you, I try to understand how your baby functions as a whole.</p>
-          <p>I propose an individualised homeopathic treatment, always adapted to your baby’s age and vitality, often with close follow-up at the start so I can adjust gently as we go.</p>
-        </aside>
+    <div class="hsub">
+      <div class="hsub-bar" role="tablist" data-htabs aria-label="Choose a topic">
+        <button type="button" role="tab" id="tab-bebe" aria-controls="bebe" aria-selected="true">Newborns & babies</button>
+        <button type="button" role="tab" id="tab-enfant" aria-controls="enfant" aria-selected="false">Children</button>
+        <button type="button" role="tab" id="tab-ado" aria-controls="ado" aria-selected="false">Teenagers</button>
       </div>
-    </div>
-
-    <div class="bsplit htopic rev" id="enfant">
-      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/enfant-enfants.webp" alt="Group of smiling children" width="1600" height="1130" loading="lazy"></div>
-      <div class="reveal d1">
-        <span class="bkick">Children</span>
-        <h3 class="htitle">As your child grows</h3>
-        <p class="lead">New challenges appear:</p>
-        <ul class="bchecks">
-          <li><strong>Recurrent ENT infections</strong>: ear infections, colds, coughs that keep coming back.</li>
-          <li><strong>Sensitive skin</strong>: eczema, itching, seasonal allergies that disrupt daily life.</li>
-          <li><strong>Restless sleep</strong>: nightmares, night waking, difficulty falling asleep.</li>
-          <li><strong>ADHD, poor concentration, hyperactivity, impulsivity</strong>: comments from school, tension at home.</li>
-          <li><strong>Unsettled digestion</strong>: tummy aches, constipation, diarrhoea.</li>
-          <li><strong>Persistent fatigue</strong>: low energy, struggling to keep up at school.</li>
-        </ul>
-        <p class="bq">When these symptoms keep recurring, they end up affecting not only the child, but the whole family.</p>
-        <aside class="bhelp">
-          <span class="bkick">How I can help</span>
-          <p>With classical homeopathy, I don’t just “treat a symptom”. I try to understand how your child functions: their rhythm, their reactions, their temperament. This allows me to propose a personalised treatment that works in depth to stabilise their terrain.</p>
-          <p>The aim: for them to fall ill less often, recover faster, regain stable energy and a smoother daily life. And for you, as parents: less worry, fewer broken nights, and the joy of watching your child grow up more serenely.</p>
-        </aside>
+      <div class="bsplit htopic" id="bebe" role="tabpanel" aria-labelledby="tab-bebe">
+        <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/enfant-bebe.webp" alt="Newborn asleep in someone’s hands" width="1800" height="1200" loading="lazy"></div>
+        <div class="reveal d1">
+          <span class="bkick">Newborns (including premature) & babies</span>
+          <h3 class="htitle">The first months</h3>
+          <p class="lead">Wonderful… but sometimes terribly exhausting. I often see worn-out parents who describe:</p>
+          <table class="htable"><tbody>
+              <tr><th scope="row">Colic, reflux, spitting up, digestive problems</th><td>every feed becomes an ordeal.</td></tr>
+              <tr><th scope="row">Difficult sleep</th><td>sleepless nights, endless crying, the whole house exhausted.</td></tr>
+              <tr><th scope="row">Repeated infections</th><td>ear infections, bronchiolitis, frequent worrying fevers.</td></tr>
+              <tr><th scope="row">Reactive skin</th><td>rashes, eczema, baby acne, redness.</td></tr>
+              <tr><th scope="row">Slow development</th><td>difficult weight gain, growth to monitor.</td></tr>
+              <tr><th scope="row">Painful teething</th><td>burning cheeks, screaming, fever — how can you soothe your baby?</td></tr>
+            </tbody></table>
+          <aside class="bhelp">
+            <span class="bkick">How I can help</span>
+            <p>In the first consultation, I take the time to listen to the whole story: conception, pregnancy, birth, the first months. With you, I try to understand how your baby functions as a whole.</p>
+            <p>I propose an individualised homeopathic treatment, always adapted to your baby’s age and vitality, often with close follow-up at the start so I can adjust gently as we go.</p>
+          </aside>
+        </div>
       </div>
-    </div>
-
-    <div class="bsplit htopic" id="ado">
-      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/enfant-ado.webp" alt="Group of smiling teenagers" width="1600" height="1067" loading="lazy"></div>
-      <div class="reveal d1">
-        <span class="bkick">Teenagers</span>
-        <h3 class="htitle">A pivotal time</h3>
-        <p class="lead">New imbalances appear and weigh on the body as much as on self-confidence. I am regularly consulted for:</p>
-        <ul class="bchecks">
-          <li><strong>Acne and lack of confidence</strong>: a source of self-consciousness and withdrawal.</li>
-          <li><strong>Allergies and rhinitis</strong>: persistent symptoms that disrupt school life.</li>
-          <li><strong>Hormonal changes</strong>: painful periods and irregular cycles in girls, physical and emotional upheavals in girls and boys.</li>
-          <li><strong>Sleep problems and fatigue</strong>: insomnia, chronic fatigue, difficulty concentrating, screen addiction.</li>
-          <li><strong>Emotions on edge</strong>: hypersensitivity to stress, self-image, how others see them.</li>
-        </ul>
-        <aside class="bhelp">
-          <span class="bkick">How I can help</span>
-          <p>My role is to offer the teenager a space where they feel listened to and understood. With suitable follow-up, homeopathy supports both the body and emotional balance. Little by little, symptoms ease, vitality returns and confidence is rebuilt.</p>
-        </aside>
+      <div class="bsplit htopic" id="enfant" role="tabpanel" aria-labelledby="tab-enfant">
+        <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/enfant-enfants.webp" alt="Group of smiling children" width="1600" height="1130" loading="lazy"></div>
+        <div class="reveal d1">
+          <span class="bkick">Children</span>
+          <h3 class="htitle">As your child grows</h3>
+          <p class="lead">New challenges appear:</p>
+          <table class="htable"><tbody>
+              <tr><th scope="row">Recurrent ENT infections</th><td>ear infections, colds, coughs that keep coming back.</td></tr>
+              <tr><th scope="row">Sensitive skin</th><td>eczema, itching, seasonal allergies that disrupt daily life.</td></tr>
+              <tr><th scope="row">Restless sleep</th><td>nightmares, night waking, difficulty falling asleep.</td></tr>
+              <tr><th scope="row">ADHD, poor concentration, hyperactivity, impulsivity</th><td>comments from school, tension at home.</td></tr>
+              <tr><th scope="row">Unsettled digestion</th><td>tummy aches, constipation, diarrhoea.</td></tr>
+              <tr><th scope="row">Persistent fatigue</th><td>low energy, struggling to keep up at school.</td></tr>
+            </tbody></table>
+          <p class="bq">When these symptoms keep recurring, they end up affecting not only the child, but the whole family.</p>
+          <aside class="bhelp">
+            <span class="bkick">How I can help</span>
+            <p>With classical homeopathy, I don’t just “treat a symptom”. I try to understand how your child functions: their rhythm, their reactions, their temperament. This allows me to propose a personalised treatment that works in depth to stabilise their terrain.</p>
+            <p>The aim: for them to fall ill less often, recover faster, regain stable energy and a smoother daily life. And for you, as parents: less worry, fewer broken nights, and the joy of watching your child grow up more serenely.</p>
+          </aside>
+        </div>
+      </div>
+      <div class="bsplit htopic" id="ado" role="tabpanel" aria-labelledby="tab-ado">
+        <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/enfant-ado.webp" alt="Group of smiling teenagers" width="1600" height="1067" loading="lazy"></div>
+        <div class="reveal d1">
+          <span class="bkick">Teenagers</span>
+          <h3 class="htitle">A pivotal time</h3>
+          <p class="lead">New imbalances appear and weigh on the body as much as on self-confidence. I am regularly consulted for:</p>
+          <table class="htable"><tbody>
+              <tr><th scope="row">Acne and lack of confidence</th><td>a source of self-consciousness and withdrawal.</td></tr>
+              <tr><th scope="row">Allergies and rhinitis</th><td>persistent symptoms that disrupt school life.</td></tr>
+              <tr><th scope="row">Hormonal changes</th><td>painful periods and irregular cycles in girls, physical and emotional upheavals in girls and boys.</td></tr>
+              <tr><th scope="row">Sleep problems and fatigue</th><td>insomnia, chronic fatigue, difficulty concentrating, screen addiction.</td></tr>
+              <tr><th scope="row">Emotions on edge</th><td>hypersensitivity to stress, self-image, how others see them.</td></tr>
+            </tbody></table>
+          <aside class="bhelp">
+            <span class="bkick">How I can help</span>
+            <p>My role is to offer the teenager a space where they feel listened to and understood. With suitable follow-up, homeopathy supports both the body and emotional balance. Little by little, symptoms ease, vitality returns and confidence is rebuilt.</p>
+          </aside>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section bg-white">
+<section class="section bg-white hsec">
   <div class="container">
     <div class="bpanel bpanel-dark hcommit reveal">
       <div>
@@ -181,45 +202,51 @@
         <li>Always <strong>coordinated with medical care</strong> when needed.</li>
       </ul>
     </div>
-    <div class="section-head htesti-head" id="temoignages-enfant"><span class="bkick">Testimonials</span><h3 class="htitle">What parents say</h3><p class="small">Testimonials translated from French.</p></div>
-    <div class="testimonials">
-      <figure class="testimonial reveal"><div class="stars">★★★★★</div><p>“Our son suffered a lot when his teeth were coming through. Every night was a nightmare. With homeopathy, the crises really calmed down. He sleeps much better. What touched us most about Paola was her gentleness and the way she takes the whole child into account.”</p><cite>— Lucas’s parents, 10 months · July 2025</cite></figure>
-      <figure class="testimonial reveal d1"><div class="stars">★★★★★</div><p>“Élise had a lot of colic and reflux, which made every feed difficult. Thanks to Paola’s caring follow-up, the pain eased and our daughter can finally eat normally.”</p><cite>— Élise’s mum, 7 months · March 2024</cite></figure>
-      <figure class="testimonial reveal d2"><div class="stars">★★★★★</div><p>“Our daughter went from one ear infection to the next, antibiotic after antibiotic. Thanks to homeopathy, the episodes have become much rarer. Paola understands children and manages to create a special bond with them.”</p><cite>— Clara’s mum, 6 years · February 2025</cite></figure>
-      <figure class="testimonial reveal"><div class="stars">★★★★★</div><p>“School had become difficult. Maxime couldn’t concentrate and was often told off for being restless. Since he has been followed by Paola Orlando, he is calmer, his school results are improving and things are more pleasant at home too.”</p><cite>— Maxime’s parents, 8 years · December 2024</cite></figure>
-      <figure class="testimonial reveal d1"><div class="stars">★★★★★</div><p>“From her very first period, my daughter had a lot of pain and a very irregular cycle. Since she has been followed by Paola, things have gradually settled. She lives through this time much more calmly.”</p><cite>— Sofia’s mum, 14 years · June 2024</cite></figure>
-      <figure class="testimonial reveal d2"><div class="stars">★★★★★</div><p>“My son found his acne very hard. He avoided photos and no longer wanted to go out with his friends. The follow-up with Paola changed things. His skin is better, but above all he has regained his self-assurance and his smile.”</p><cite>— Mathieu’s dad, 15 years · April 2023</cite></figure>
+    <div class="htesti-head" id="temoignages-enfant"><div><span class="bkick">Testimonials</span><h3 class="htitle">What parents say</h3><p class="small">Testimonials translated from French.</p></div><div class="hcar-nav"><button type="button" data-car="-1" aria-label="Previous testimonial"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" data-car="1" aria-label="Next testimonial"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div></div>
+    <div class="testimonials hcar" data-hcar tabindex="0">
+      <figure class="testimonial"><div class="stars">★★★★★</div><p>“Our son suffered a lot when his teeth were coming through. Every night was a nightmare. With homeopathy, the crises really calmed down. He sleeps much better. What touched us most about Paola was her gentleness and the way she takes the whole child into account.”</p><cite>— Lucas’s parents, 10 months · July 2025</cite></figure>
+      <figure class="testimonial"><div class="stars">★★★★★</div><p>“Élise had a lot of colic and reflux, which made every feed difficult. Thanks to Paola’s caring follow-up, the pain eased and our daughter can finally eat normally.”</p><cite>— Élise’s mum, 7 months · March 2024</cite></figure>
+      <figure class="testimonial"><div class="stars">★★★★★</div><p>“Our daughter went from one ear infection to the next, antibiotic after antibiotic. Thanks to homeopathy, the episodes have become much rarer. Paola understands children and manages to create a special bond with them.”</p><cite>— Clara’s mum, 6 years · February 2025</cite></figure>
+      <figure class="testimonial"><div class="stars">★★★★★</div><p>“School had become difficult. Maxime couldn’t concentrate and was often told off for being restless. Since he has been followed by Paola Orlando, he is calmer, his school results are improving and things are more pleasant at home too.”</p><cite>— Maxime’s parents, 8 years · December 2024</cite></figure>
+      <figure class="testimonial"><div class="stars">★★★★★</div><p>“From her very first period, my daughter had a lot of pain and a very irregular cycle. Since she has been followed by Paola, things have gradually settled. She lives through this time much more calmly.”</p><cite>— Sofia’s mum, 14 years · June 2024</cite></figure>
+      <figure class="testimonial"><div class="stars">★★★★★</div><p>“My son found his acne very hard. He avoided photos and no longer wanted to go out with his friends. The follow-up with Paola changed things. His skin is better, but above all he has regained his self-assurance and his smile.”</p><cite>— Mathieu’s dad, 15 years · April 2023</cite></figure>
     </div>
   </div>
 </section>
+
+</div>
 
 <!-- ===================== WOMEN ===================== -->
-<section class="bband hchap" id="feminin">
-  <div class="container">
-    <span class="bkick">Every stage of hormonal life · from puberty to menopause</span>
-    <h2>Women’s & hormonal health</h2>
-    <p class="bband-lead">As a classical homeopath in Pully/Lausanne and Fribourg, I support women at every stage of their hormonal life. Personalised work to regain rhythm, clarity and well-being in your body.</p>
-    <ul class="hchips"><li><a href="#cycles">Cycles</a></li><li><a href="#sopk">PCOS & endometriosis</a></li><li><a href="#fertilite">Fertility</a></li><li><a href="#grossesse">Pregnancy</a></li><li><a href="#menopause">Menopause</a></li><li><a href="#thyroide">Thyroid</a></li><li><a href="#temoignages-femme">Testimonials</a></li><li><a href="#faq-femme">Frequently asked questions</a></li></ul>
+<div class="hpane" id="feminin" role="tabpanel" aria-labelledby="tab-feminin">
+
+<section class="bband hchap">
+  <div class="container hchap-grid">
+    <div class="hchap-txt">
+      <span class="bkick">Every stage of hormonal life · from puberty to menopause</span>
+      <h2>Women’s & hormonal health</h2>
+      <p class="bband-lead">As a classical homeopath in Pully/Lausanne and Fribourg, I support women at every stage of their hormonal life. Personalised work to regain rhythm, clarity and well-being in your body.</p>
+      <ul class="hchips"><li><a href="#cycles">Cycles</a></li><li><a href="#sopk">PCOS & endometriosis</a></li><li><a href="#fertilite">Fertility</a></li><li><a href="#grossesse">Pregnancy</a></li><li><a href="#menopause">Menopause</a></li><li><a href="#thyroide">Thyroid</a></li><li><a href="#temoignages-femme">Testimonials</a></li><li><a href="#faq-femme">Frequently asked questions</a></li></ul>
+    </div>
+    <div class="hbrief reveal d1">
+      <figure class="hbrief-photo"><img src="{{root}}assets/img/spec-femme.webp" alt="Hands forming a heart on a woman’s belly" width="1000" height="1000" loading="lazy"></figure>
+      <div class="hbrief-txt">
+          <h3>At a glance</h3>
+          <p>I help women through the different stages of their hormonal life with a precise, structured approach:</p>
+          <ul class="bchecks mt-1">
+            <li><strong>Cycle problems</strong>, period pain and premenstrual syndrome</li>
+            <li><strong>Pain</strong>: polycystic ovaries, endometriosis</li>
+            <li><strong>Menopause</strong> and perimenopause</li>
+            <li><strong>My baby & me</strong>: planning a pregnancy, difficulty conceiving, support during and after pregnancy, birth preparation, breastfeeding</li>
+            <li><strong>Thyroid and hormonal</strong> problems, weight gain, loss of energy</li>
+          </ul>
+          <p class="bq">Personalised work to regain rhythm, clarity and well-being in your body.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="section bg-white">
+<section class="section bg-white hsec">
   <div class="container">
-    <div class="bclear">
-      <div class="bclear-txt reveal">
-        <h3>At a glance</h3>
-        <p>I help women through the different stages of their hormonal life with a precise, structured approach:</p>
-        <ul class="bchecks mt-1">
-          <li><strong>Cycle problems</strong>, period pain and premenstrual syndrome</li>
-          <li><strong>Pain</strong>: polycystic ovaries, endometriosis</li>
-          <li><strong>Menopause</strong> and perimenopause</li>
-          <li><strong>My baby & me</strong>: planning a pregnancy, difficulty conceiving, support during and after pregnancy, birth preparation, breastfeeding</li>
-          <li><strong>Thyroid and hormonal</strong> problems, weight gain, loss of energy</li>
-        </ul>
-        <p class="bq">Personalised work to regain rhythm, clarity and well-being in your body.</p>
-      </div>
-      <div class="bphoto reveal d1"><img src="{{root}}assets/img/spec-femme.webp" alt="Hands forming a heart on a woman’s belly" width="1000" height="1000" loading="lazy"></div>
-    </div>
 
     <div class="bsplit hblock">
       <div class="reveal">
@@ -237,122 +264,127 @@
   </div>
 </section>
 
-<section class="section bsoft">
+<section class="section bsoft hsec">
   <div class="container">
-    <div class="bsplit htopic" id="cycles">
-      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/femme-cycle.webp" alt="Tired woman in front of a board: PMS, pain, cramps, mood, fatigue" width="1600" height="900" loading="lazy"></div>
-      <div class="reveal d1">
-        <span class="bkick">Menstrual cycles and period pain</span>
-        <h3 class="htitle">The cycles that shape women’s lives</h3>
-        <ul class="bchecks">
-          <li>Your <strong>periods</strong> are <strong>heavy and painful</strong>, to the point of stopping you from working or studying.</li>
-          <li>Every cycle comes with <strong>migraines</strong>, <strong>intense fatigue</strong> or <strong>pelvic pain</strong>.</li>
-          <li><strong>Premenstrual syndrome (PMS)</strong> disrupts your mood, appetite, sleep or energy.</li>
-          <li>Your <strong>cycle</strong> is <strong>irregular, unpredictable</strong>, very heavy or even haemorrhagic.</li>
-        </ul>
-        <p class="bq">These symptoms shouldn’t be something you just have to put up with.</p>
-        <aside class="bhelp">
-          <span class="bkick">How I can help</span>
-          <p>In consultation, I try to understand how your body experiences its cycle. Homeopathy can support a reduction in pain and cramps, a more regular cycle and the easing of PMS-related emotional symptoms.</p>
-        </aside>
+    <div class="hsub">
+      <div class="hsub-bar" role="tablist" data-htabs aria-label="Choose a topic">
+        <button type="button" role="tab" id="tab-cycles" aria-controls="cycles" aria-selected="true">Cycles</button>
+        <button type="button" role="tab" id="tab-sopk" aria-controls="sopk" aria-selected="false">PCOS & endometriosis</button>
+        <button type="button" role="tab" id="tab-fertilite" aria-controls="fertilite" aria-selected="false">Fertility</button>
+        <button type="button" role="tab" id="tab-grossesse" aria-controls="grossesse" aria-selected="false">Pregnancy</button>
+        <button type="button" role="tab" id="tab-menopause" aria-controls="menopause" aria-selected="false">Menopause</button>
+        <button type="button" role="tab" id="tab-thyroide" aria-controls="thyroide" aria-selected="false">Thyroid</button>
       </div>
-    </div>
-
-    <div class="bsplit htopic rev" id="sopk">
-      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/femme-sopk.webp" alt="Woman lying down with abdominal pain" width="1600" height="1068" loading="lazy"></div>
-      <div class="reveal d1">
-        <span class="bkick">PCOS and endometriosis</span>
-        <h3 class="htitle">When PCOS or endometriosis complicate daily life</h3>
-        <p class="lead">PCOS (polycystic ovary syndrome) and endometriosis can cause pelvic pain, very long or irregular cycles and difficulty conceiving.</p>
-        <ul class="bchecks">
-          <li>Your <strong>cycles are very long</strong>, sometimes months apart.</li>
-          <li>You suffer from <strong>chronic pelvic pain</strong>.</li>
-          <li>You have been <strong>diagnosed with PCOS or endometriosis</strong> and are looking for complementary support.</li>
-          <li>Your <strong>wish for a child</strong> is made harder by these conditions.</li>
-        </ul>
-        <aside class="bhelp">
-          <span class="bkick">How I can help</span>
-          <p>Homeopathy does not replace essential medical care, but it can ease some pain, support the body in its search for balance and improve energy and mood day to day.</p>
-        </aside>
+      <div class="bsplit htopic" id="cycles" role="tabpanel" aria-labelledby="tab-cycles">
+        <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/femme-cycle.webp" alt="Tired woman in front of a board: PMS, pain, cramps, mood, fatigue" width="1600" height="900" loading="lazy"></div>
+        <div class="reveal d1">
+          <span class="bkick">Menstrual cycles and period pain</span>
+          <h3 class="htitle">The cycles that shape women’s lives</h3>
+          <ul class="bchecks">
+            <li>Your <strong>periods</strong> are <strong>heavy and painful</strong>, to the point of stopping you from working or studying.</li>
+            <li>Every cycle comes with <strong>migraines</strong>, <strong>intense fatigue</strong> or <strong>pelvic pain</strong>.</li>
+            <li><strong>Premenstrual syndrome (PMS)</strong> disrupts your mood, appetite, sleep or energy.</li>
+            <li>Your <strong>cycle</strong> is <strong>irregular, unpredictable</strong>, very heavy or even haemorrhagic.</li>
+          </ul>
+          <p class="bq">These symptoms shouldn’t be something you just have to put up with.</p>
+          <aside class="bhelp">
+            <span class="bkick">How I can help</span>
+            <p>In consultation, I try to understand how your body experiences its cycle. Homeopathy can support a reduction in pain and cramps, a more regular cycle and the easing of PMS-related emotional symptoms.</p>
+          </aside>
+        </div>
       </div>
-    </div>
-
-    <div class="bsplit htopic" id="fertilite">
-      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/femme-fertilite.webp" alt="Happy couple discovering a pregnancy test" width="1800" height="1182" loading="lazy"></div>
-      <div class="reveal d1">
-        <span class="bkick">Fertility and trying to conceive</span>
-        <h3 class="htitle">Wanting a child sometimes becomes a fertility journey</h3>
-        <ul class="bchecks">
-          <li>Your <strong>pregnancy is taking a long time</strong> and it is becoming a source of stress.</li>
-          <li>You are going through <strong>fertility treatment (IVF, stimulation)</strong> and looking for complementary support.</li>
-          <li>Your <strong>irregular cycles</strong> are reducing your chances of conceiving.</li>
-          <li>You feel <strong>discouraged, tired, sometimes alone</strong> on this journey.</li>
-        </ul>
-        <aside class="bhelp">
-          <span class="bkick">How I can help</span>
-          <p>The aim: to give the body more ease and readiness for conception. Supporting a more regular cycle, improving energy and vitality, complementing fertility treatment, and offering emotional support on what can be a difficult path.</p>
-        </aside>
+      <div class="bsplit htopic" id="sopk" role="tabpanel" aria-labelledby="tab-sopk">
+        <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/femme-sopk.webp" alt="Woman lying down with abdominal pain" width="1600" height="1068" loading="lazy"></div>
+        <div class="reveal d1">
+          <span class="bkick">PCOS and endometriosis</span>
+          <h3 class="htitle">When PCOS or endometriosis complicate daily life</h3>
+          <p class="lead">PCOS (polycystic ovary syndrome) and endometriosis can cause pelvic pain, very long or irregular cycles and difficulty conceiving.</p>
+          <ul class="bchecks">
+            <li>Your <strong>cycles are very long</strong>, sometimes months apart.</li>
+            <li>You suffer from <strong>chronic pelvic pain</strong>.</li>
+            <li>You have been <strong>diagnosed with PCOS or endometriosis</strong> and are looking for complementary support.</li>
+            <li>Your <strong>wish for a child</strong> is made harder by these conditions.</li>
+          </ul>
+          <aside class="bhelp">
+            <span class="bkick">How I can help</span>
+            <p>Homeopathy does not replace essential medical care, but it can ease some pain, support the body in its search for balance and improve energy and mood day to day.</p>
+          </aside>
+        </div>
       </div>
-    </div>
-
-    <div class="bsplit htopic rev" id="grossesse">
-      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/femme-grossesse.webp" alt="Pregnant woman in a light dress" width="1800" height="1771" loading="lazy"></div>
-      <div class="reveal d1">
-        <span class="bkick">Pregnancy, birth & after the birth</span>
-        <h3 class="htitle">A pregnancy between joy and challenges</h3>
-        <ul class="bchecks">
-          <li><strong>Nausea, reflux, fatigue, insomnia, pain</strong> during pregnancy.</li>
-          <li><strong>Apprehension</strong> about the birth, anxiety.</li>
-          <li><strong>Baby blues, painful breastfeeding</strong>, difficult recovery.</li>
-        </ul>
-        <aside class="bhelp">
-          <span class="bkick">How I can help</span>
-          <p>I offer follow-up that aims to relieve the discomforts of pregnancy, prepare body and mind for the birth, and support the postpartum period: preventing or easing the baby blues, supporting breastfeeding and helping recovery after the birth.</p>
-        </aside>
+      <div class="bsplit htopic" id="fertilite" role="tabpanel" aria-labelledby="tab-fertilite">
+        <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/femme-fertilite.webp" alt="Happy couple discovering a pregnancy test" width="1800" height="1182" loading="lazy"></div>
+        <div class="reveal d1">
+          <span class="bkick">Fertility and trying to conceive</span>
+          <h3 class="htitle">Wanting a child sometimes becomes a fertility journey</h3>
+          <ul class="bchecks">
+            <li>Your <strong>pregnancy is taking a long time</strong> and it is becoming a source of stress.</li>
+            <li>You are going through <strong>fertility treatment (IVF, stimulation)</strong> and looking for complementary support.</li>
+            <li>Your <strong>irregular cycles</strong> are reducing your chances of conceiving.</li>
+            <li>You feel <strong>discouraged, tired, sometimes alone</strong> on this journey.</li>
+          </ul>
+          <aside class="bhelp">
+            <span class="bkick">How I can help</span>
+            <p>The aim: to give the body more ease and readiness for conception. Supporting a more regular cycle, improving energy and vitality, complementing fertility treatment, and offering emotional support on what can be a difficult path.</p>
+          </aside>
+        </div>
       </div>
-    </div>
-
-    <div class="bsplit htopic" id="menopause">
-      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/femme-menopause.webp" alt="Woman bothered by a hot flush" width="1600" height="1068" loading="lazy"></div>
-      <div class="reveal d1">
-        <span class="bkick">Perimenopause and menopause</span>
-        <h3 class="htitle">A transition that deserves support</h3>
-        <ul class="bchecks">
-          <li>You are bothered by <strong>hot flushes and night sweats</strong>.</li>
-          <li>Your nights are disrupted by <strong>insomnia</strong>.</li>
-          <li>You feel <strong>constant fatigue</strong> and a drop in vitality.</li>
-          <li>Your <strong>mood is unstable</strong>; you feel more irritable or sensitive.</li>
-          <li>You experience <strong>vaginal dryness</strong> and a loss of intimate comfort.</li>
-        </ul>
-        <aside class="bhelp">
-          <span class="bkick">How I can help</span>
-          <p>Easing hot flushes, stabilising sleep and mood, regulating weight gain, relieving dryness and other intimate discomforts, regaining vitality and comfort day to day.</p>
-        </aside>
+      <div class="bsplit htopic" id="grossesse" role="tabpanel" aria-labelledby="tab-grossesse">
+        <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/femme-grossesse.webp" alt="Pregnant woman in a light dress" width="1800" height="1771" loading="lazy"></div>
+        <div class="reveal d1">
+          <span class="bkick">Pregnancy, birth & after the birth</span>
+          <h3 class="htitle">A pregnancy between joy and challenges</h3>
+          <ul class="bchecks">
+            <li><strong>Nausea, reflux, fatigue, insomnia, pain</strong> during pregnancy.</li>
+            <li><strong>Apprehension</strong> about the birth, anxiety.</li>
+            <li><strong>Baby blues, painful breastfeeding</strong>, difficult recovery.</li>
+          </ul>
+          <aside class="bhelp">
+            <span class="bkick">How I can help</span>
+            <p>I offer follow-up that aims to relieve the discomforts of pregnancy, prepare body and mind for the birth, and support the postpartum period: preventing or easing the baby blues, supporting breastfeeding and helping recovery after the birth.</p>
+          </aside>
+        </div>
       </div>
-    </div>
-
-    <div class="bsplit htopic rev" id="thyroide">
-      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/femme-thyroide.webp" alt="Book open at the page “Hormonal imbalance”" width="1600" height="1067" loading="lazy"></div>
-      <div class="reveal d1">
-        <span class="bkick">Thyroid and metabolism</span>
-        <h3 class="htitle">When the thyroid upsets your energy</h3>
-        <p class="lead">Hypothyroidism, hyperthyroidism, weight changes or unexplained fatigue: thyroid and hormonal disorders affect many women.</p>
-        <ul class="bchecks">
-          <li>You suffer from <strong>hypothyroidism or hyperthyroidism</strong>.</li>
-          <li>Your <strong>weight changes</strong> for no clear reason.</li>
-          <li>You feel <strong>unexplained, persistent fatigue</strong>.</li>
-          <li>You are looking for <strong>complementary support</strong> to your medical care.</li>
-        </ul>
-        <aside class="bhelp">
-          <span class="bkick">How I can help</span>
-          <p>Alongside any necessary treatment, homeopathic follow-up can support the terrain, improve vitality and help you regain more stable energy and metabolism — always in addition to medical check-ups.</p>
-        </aside>
+      <div class="bsplit htopic" id="menopause" role="tabpanel" aria-labelledby="tab-menopause">
+        <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/femme-menopause.webp" alt="Woman bothered by a hot flush" width="1600" height="1068" loading="lazy"></div>
+        <div class="reveal d1">
+          <span class="bkick">Perimenopause and menopause</span>
+          <h3 class="htitle">A transition that deserves support</h3>
+          <ul class="bchecks">
+            <li>You are bothered by <strong>hot flushes and night sweats</strong>.</li>
+            <li>Your nights are disrupted by <strong>insomnia</strong>.</li>
+            <li>You feel <strong>constant fatigue</strong> and a drop in vitality.</li>
+            <li>Your <strong>mood is unstable</strong>; you feel more irritable or sensitive.</li>
+            <li>You experience <strong>vaginal dryness</strong> and a loss of intimate comfort.</li>
+          </ul>
+          <aside class="bhelp">
+            <span class="bkick">How I can help</span>
+            <p>Easing hot flushes, stabilising sleep and mood, regulating weight gain, relieving dryness and other intimate discomforts, regaining vitality and comfort day to day.</p>
+          </aside>
+        </div>
+      </div>
+      <div class="bsplit htopic" id="thyroide" role="tabpanel" aria-labelledby="tab-thyroide">
+        <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/femme-thyroide.webp" alt="Book open at the page “Hormonal imbalance”" width="1600" height="1067" loading="lazy"></div>
+        <div class="reveal d1">
+          <span class="bkick">Thyroid and metabolism</span>
+          <h3 class="htitle">When the thyroid upsets your energy</h3>
+          <p class="lead">Hypothyroidism, hyperthyroidism, weight changes or unexplained fatigue: thyroid and hormonal disorders affect many women.</p>
+          <ul class="bchecks">
+            <li>You suffer from <strong>hypothyroidism or hyperthyroidism</strong>.</li>
+            <li>Your <strong>weight changes</strong> for no clear reason.</li>
+            <li>You feel <strong>unexplained, persistent fatigue</strong>.</li>
+            <li>You are looking for <strong>complementary support</strong> to your medical care.</li>
+          </ul>
+          <aside class="bhelp">
+            <span class="bkick">How I can help</span>
+            <p>Alongside any necessary treatment, homeopathic follow-up can support the terrain, improve vitality and help you regain more stable energy and metabolism — always in addition to medical check-ups.</p>
+          </aside>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section bg-white">
+<section class="section bg-white hsec">
   <div class="container">
     <div class="bpanels hpanels-top">
       <div class="bpanel reveal">
@@ -386,136 +418,149 @@
         <li>Always <strong>alongside your doctor</strong>, gynaecologist or endocrinologist.</li>
       </ul>
     </div>
-    <div class="section-head htesti-head" id="temoignages-femme"><span class="bkick">Testimonials</span><h3 class="htitle">What the women I’ve supported say</h3><p class="small">Testimonials translated from French.</p></div>
-    <div class="testimonials">
-      <figure class="testimonial reveal"><div class="stars">★★★★★</div><p>“After years of very painful cycles, I thought I just had to live with it. Thanks to homeopathy and Paola’s follow-up, my periods are much less intense and I can finally work and go out normally.”</p><cite>— Émilie, 28 · March 2025</cite></figure>
-      <figure class="testimonial reveal d1"><div class="stars">★★★★★</div><p>“Menopause had completely upset my sleep and mood. Since I’ve been followed by Paola, I sleep better, I’ve regained vitality and I’m going through this period much more calmly.”</p><cite>— Eva, 52 · January 2023</cite></figure>
-      <figure class="testimonial reveal d2"><div class="stars">★★★★★</div><p>“After my son was born, I felt drained, sad and exhausted. Paola listened to me without judgement. Over time, I regained energy, I feel more stable and I was finally able to enjoy my baby.”</p><cite>— Mélanie, 29 · April 2025</cite></figure>
-      <figure class="testimonial reveal"><div class="stars">★★★★★</div><p>“My last two months of pregnancy were terrible, with pelvic pain that paralysed me. Thanks to Paola’s follow-up, it eased considerably. She also supported me in preparing for the birth and afterwards.”</p><cite>— Sarah, 30 · July 2024</cite></figure>
+    <div class="htesti-head" id="temoignages-femme"><div><span class="bkick">Testimonials</span><h3 class="htitle">What the women I’ve supported say</h3><p class="small">Testimonials translated from French.</p></div><div class="hcar-nav"><button type="button" data-car="-1" aria-label="Previous testimonial"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" data-car="1" aria-label="Next testimonial"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div></div>
+    <div class="testimonials hcar" data-hcar tabindex="0">
+      <figure class="testimonial"><div class="stars">★★★★★</div><p>“After years of very painful cycles, I thought I just had to live with it. Thanks to homeopathy and Paola’s follow-up, my periods are much less intense and I can finally work and go out normally.”</p><cite>— Émilie, 28 · March 2025</cite></figure>
+      <figure class="testimonial"><div class="stars">★★★★★</div><p>“Menopause had completely upset my sleep and mood. Since I’ve been followed by Paola, I sleep better, I’ve regained vitality and I’m going through this period much more calmly.”</p><cite>— Eva, 52 · January 2023</cite></figure>
+      <figure class="testimonial"><div class="stars">★★★★★</div><p>“After my son was born, I felt drained, sad and exhausted. Paola listened to me without judgement. Over time, I regained energy, I feel more stable and I was finally able to enjoy my baby.”</p><cite>— Mélanie, 29 · April 2025</cite></figure>
+      <figure class="testimonial"><div class="stars">★★★★★</div><p>“My last two months of pregnancy were terrible, with pelvic pain that paralysed me. Thanks to Paola’s follow-up, it eased considerably. She also supported me in preparing for the birth and afterwards.”</p><cite>— Sarah, 30 · July 2024</cite></figure>
     </div>
   </div>
 </section>
+
+</div>
 
 <!-- ===================== ENT, ALLERGIES & SKIN ===================== -->
-<section class="bband hchap" id="orl">
-  <div class="container">
-    <span class="bkick">Children & adults</span>
-    <h2>ENT, allergies & skin</h2>
-    <p class="bband-lead">I support children, teenagers and adults with ENT, respiratory, asthma, allergy and skin problems. Structured follow-up to breathe more freely, soothe the skin and regain lasting stability.</p>
-    <ul class="hchips"><li><a href="#peau">Skin</a></li><li><a href="#allergies">Seasonal allergies</a></li><li><a href="#infections-orl">ENT infections</a></li><li><a href="#asthme">Asthma</a></li><li><a href="#temoignages-orl">Testimonials</a></li><li><a href="#faq-orl">Frequently asked questions</a></li></ul>
-  </div>
-</section>
+<div class="hpane" id="orl" role="tabpanel" aria-labelledby="tab-orl">
 
-<section class="section bg-white">
-  <div class="container">
-    <div class="bclear">
-      <div class="bclear-txt reveal">
-        <h3>At a glance</h3>
-        <p>I support adults and children with recurrent, chronic or allergy-prone conditions such as:</p>
-        <ul class="bchecks mt-1">
-          <li><strong>Skin rashes</strong> including eczema, psoriasis, hives and chronic dermatoses</li>
-          <li><strong>ENT</strong>: rhinitis, sinusitis, ear infections</li>
-          <li><strong>Asthma and breathing problems</strong>, allergic rhinitis</li>
-          <li>Sensitivities / <strong>seasonal allergies</strong> (hay fever), persistent fatigue linked to immune defences</li>
-          <li>Atopic terrain, unexplained skin reactions</li>
-        </ul>
-        <p class="bq">Terrain-based homeopathy that looks for the pattern behind the repetition, to bring deep, lasting stability.</p>
-      </div>
-      <div class="bphoto reveal d1"><img src="{{root}}assets/img/spec-orl.webp" alt="Allergies, asthma, eczema and ENT problems" width="1400" height="1400" loading="lazy"></div>
+<section class="bband hchap">
+  <div class="container hchap-grid">
+    <div class="hchap-txt">
+      <span class="bkick">Children & adults</span>
+      <h2>ENT, allergies & skin</h2>
+      <p class="bband-lead">I support children, teenagers and adults with ENT, respiratory, asthma, allergy and skin problems. Structured follow-up to breathe more freely, soothe the skin and regain lasting stability.</p>
+      <ul class="hchips"><li><a href="#peau">Skin</a></li><li><a href="#allergies">Seasonal allergies</a></li><li><a href="#infections-orl">ENT infections</a></li><li><a href="#asthme">Asthma</a></li><li><a href="#temoignages-orl">Testimonials</a></li><li><a href="#faq-orl">Frequently asked questions</a></li></ul>
     </div>
-
-    <div class="hblock hcenter reveal">
-      <span class="bkick">Regain breath, comfort and stability</span>
-      <h3 class="htitle">When symptoms become recurrent…</h3>
-      <p class="lead">Ear infections, sinusitis, eczema, allergies, asthma… Patients often tell me they have tried everything, but the problems always come back. Or sometimes, the eczema clears and then asthma or hay fever begins…</p>
-      <p>These problems quickly become chronic: they tire the body, disturb nights and wear down the whole family’s patience. <strong>My role</strong> is to understand what the body is expressing and to offer structured follow-up, so that you regain more stability and comfort in daily life.</p>
-      <figure class="wphoto"><img src="{{root}}assets/img/hh-rhume-foins.webp" alt="Woman sneezing in a field of flowers, hay fever" width="1400" height="933" loading="lazy"></figure>
-    </div>
-  </div>
-</section>
-
-<section class="section bsoft">
-  <div class="container">
-    <div class="bsplit htopic" id="peau">
-      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/orl-peau.webp" alt="Hand scratching red, irritated skin" width="1600" height="924" loading="lazy"></div>
-      <div class="reveal d1">
-        <span class="bkick">Skin</span>
-        <h3 class="htitle">Skin that itches, burns or is endlessly irritated</h3>
-        <p class="lead">The skin often reflects a deeper imbalance. When symptoms keep returning, they affect sleep, self-confidence and social life.</p>
-        <ul class="bchecks">
-          <li><strong>Eczema</strong>: red patches, itching, cracked skin, sleep disturbed by scratching.</li>
-          <li><strong>Psoriasis</strong>: thick plaques, dryness, constant discomfort, self-consciousness.</li>
-          <li><strong>Hives</strong>: red bumps, sudden itching, unpredictable flare-ups.</li>
-          <li><strong>Other chronic skin problems</strong>: irritation, dryness, persistent redness.</li>
-        </ul>
-        <aside class="bhelp">
-          <span class="bkick">How I can help</span>
-          <p>In classical homeopathy, the skin is never considered in isolation. I seek to understand what the terrain expresses, as well as family history and the emotional context — an important trigger or aggravating factor that is often overlooked.</p>
-          <p>Support can help reduce the frequency and intensity of flare-ups, calm itching, improve sleep quality and restore confidence.</p>
-        </aside>
-      </div>
-    </div>
-
-    <div class="bsplit htopic rev" id="allergies">
-      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/orl-allergies.webp" alt="Woman sneezing in a field of flowers" width="1800" height="1200" loading="lazy"></div>
-      <div class="reveal d1">
-        <span class="bkick">Seasonal allergies</span>
-        <h3 class="htitle">The allergies that spoil your life</h3>
-        <p class="lead">With the arrival of spring, many people dread pollen, sneezing fits and restless nights. These allergies exhaust the body, make it hard to concentrate and sometimes force people to stay indoors.</p>
-        <ul class="bchecks">
-          <li><strong>Allergic rhinitis</strong>: blocked or constantly runny nose, repeated sneezing.</li>
-          <li><strong>Conjunctivitis</strong>: red, watery, unbearably itchy eyes.</li>
-          <li><strong>Reactions to dust mites or pets</strong>: attacks triggered by your everyday environment.</li>
-          <li><strong>Chronic fatigue</strong> from fighting these repeated reactions.</li>
-        </ul>
-        <aside class="bhelp">
-          <span class="bkick">How I can help</span>
-          <p>My follow-up works on your body’s overall reactivity and also on desensitisation — a great help in preventing relapses. The aim: reduce the intensity of reactions, make the seasons more bearable and improve breathing and concentration.</p>
-        </aside>
-      </div>
-    </div>
-
-    <div class="bsplit htopic" id="infections-orl">
-      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/orl-infections.webp" alt="Family with colds in bed" width="1600" height="1068" loading="lazy"></div>
-      <div class="reveal d1">
-        <span class="bkick">ENT infections</span>
-        <h3 class="htitle">ENT infections that never let up</h3>
-        <p class="lead">Ear infections, sore throats, sinusitis: when they keep recurring, these infections become a vicious circle and create dependence on antibiotics.</p>
-        <ul class="bchecks">
-          <li><strong>Recurrent ear infections</strong>: intense pain, fever, sleep problems.</li>
-          <li><strong>Chronic sinusitis</strong>: headaches, blocked nose, persistent fatigue.</li>
-          <li><strong>Frequent sore throats</strong>: painful throat, fever, routine use of medication.</li>
-          <li><strong>Recurrent rhinitis</strong>: constantly congested nose, difficulty breathing.</li>
-        </ul>
-        <aside class="bhelp">
-          <span class="bkick">How I can help</span>
-          <p>Homeopathy can be effective support to stabilise the terrain and stop infections from constantly returning: gradually strengthening the body’s resistance, spacing out episodes and reducing their intensity.</p>
-        </aside>
-      </div>
-    </div>
-
-    <div class="bsplit htopic rev" id="asthme">
-      <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/orl-asthme.webp" alt="Asthma inhaler" width="1600" height="1067" loading="lazy"></div>
-      <div class="reveal d1">
-        <span class="bkick">Asthma & breathing problems</span>
-        <h3 class="htitle">When breathing becomes a daily struggle</h3>
-        <p class="lead">Breathing problems such as asthma limit the freedom to move, play, do sport or sleep peacefully.</p>
-        <ul class="bchecks">
-          <li><strong>Asthma</strong>: tightness, wheezing, fear of not getting enough air.</li>
-          <li><strong>Night-time cough</strong>: repeated waking, accumulated fatigue.</li>
-          <li><strong>Quick breathlessness</strong>: difficulty with exertion, impact on school or work.</li>
-          <li><strong>Family worry</strong>: anxiety at seeing a child or adult in respiratory distress.</li>
-        </ul>
-        <aside class="bhelp">
-          <span class="bkick">How I can help</span>
-          <p>Homeopathy <strong>never replaces the essential medical treatment</strong> of asthma. But alongside it, it can support the respiratory terrain, reduce some sensitivities to triggers and improve recovery and quality of life.</p>
-        </aside>
+    <div class="hbrief reveal d1">
+      <figure class="hbrief-photo"><img src="{{root}}assets/img/spec-orl.webp" alt="Allergies, asthma, eczema and ENT problems" width="1400" height="1400" loading="lazy"></figure>
+      <div class="hbrief-txt">
+          <h3>At a glance</h3>
+          <p>I support adults and children with recurrent, chronic or allergy-prone conditions such as:</p>
+          <ul class="bchecks mt-1">
+            <li><strong>Skin rashes</strong> including eczema, psoriasis, hives and chronic dermatoses</li>
+            <li><strong>ENT</strong>: rhinitis, sinusitis, ear infections</li>
+            <li><strong>Asthma and breathing problems</strong>, allergic rhinitis</li>
+            <li>Sensitivities / <strong>seasonal allergies</strong> (hay fever), persistent fatigue linked to immune defences</li>
+            <li>Atopic terrain, unexplained skin reactions</li>
+          </ul>
+          <p class="bq">Terrain-based homeopathy that looks for the pattern behind the repetition, to bring deep, lasting stability.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section bg-white">
+<section class="section bg-white hsec">
+  <div class="container">
+
+    <div class="bsplit hblock">
+      <div class="reveal">
+        <span class="bkick">Regain breath, comfort and stability</span>
+        <h3 class="htitle">When symptoms become recurrent…</h3>
+        <p class="lead">Ear infections, sinusitis, eczema, allergies, asthma… Patients often tell me they have tried everything, but the problems always come back. Or sometimes, the eczema clears and then asthma or hay fever begins…</p>
+        <p>These problems quickly become chronic: they tire the body, disturb nights and wear down the whole family’s patience. <strong>My role</strong> is to understand what the body is expressing and to offer structured follow-up, so that you regain more stability and comfort in daily life.</p>
+      </div>
+      <div class="bphoto reveal d1"><img src="{{root}}assets/img/hh-rhume-foins.webp" alt="Woman sneezing in a field of flowers, hay fever" width="1400" height="933" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section bsoft hsec">
+  <div class="container">
+    <div class="hsub">
+      <div class="hsub-bar" role="tablist" data-htabs aria-label="Choose a topic">
+        <button type="button" role="tab" id="tab-peau" aria-controls="peau" aria-selected="true">Skin</button>
+        <button type="button" role="tab" id="tab-allergies" aria-controls="allergies" aria-selected="false">Seasonal allergies</button>
+        <button type="button" role="tab" id="tab-infections-orl" aria-controls="infections-orl" aria-selected="false">ENT infections</button>
+        <button type="button" role="tab" id="tab-asthme" aria-controls="asthme" aria-selected="false">Asthma</button>
+      </div>
+      <div class="bsplit htopic" id="peau" role="tabpanel" aria-labelledby="tab-peau">
+        <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/orl-peau.webp" alt="Hand scratching red, irritated skin" width="1600" height="924" loading="lazy"></div>
+        <div class="reveal d1">
+          <span class="bkick">Skin</span>
+          <h3 class="htitle">Skin that itches, burns or is endlessly irritated</h3>
+          <p class="lead">The skin often reflects a deeper imbalance. When symptoms keep returning, they affect sleep, self-confidence and social life.</p>
+          <table class="htable"><tbody>
+              <tr><th scope="row">Eczema</th><td>red patches, itching, cracked skin, sleep disturbed by scratching.</td></tr>
+              <tr><th scope="row">Psoriasis</th><td>thick plaques, dryness, constant discomfort, self-consciousness.</td></tr>
+              <tr><th scope="row">Hives</th><td>red bumps, sudden itching, unpredictable flare-ups.</td></tr>
+              <tr><th scope="row">Other chronic skin problems</th><td>irritation, dryness, persistent redness.</td></tr>
+            </tbody></table>
+          <aside class="bhelp">
+            <span class="bkick">How I can help</span>
+            <p>In classical homeopathy, the skin is never considered in isolation. I seek to understand what the terrain expresses, as well as family history and the emotional context — an important trigger or aggravating factor that is often overlooked.</p>
+            <p>Support can help reduce the frequency and intensity of flare-ups, calm itching, improve sleep quality and restore confidence.</p>
+          </aside>
+        </div>
+      </div>
+      <div class="bsplit htopic" id="allergies" role="tabpanel" aria-labelledby="tab-allergies">
+        <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/orl-allergies.webp" alt="Woman sneezing in a field of flowers" width="1800" height="1200" loading="lazy"></div>
+        <div class="reveal d1">
+          <span class="bkick">Seasonal allergies</span>
+          <h3 class="htitle">The allergies that spoil your life</h3>
+          <p class="lead">With the arrival of spring, many people dread pollen, sneezing fits and restless nights. These allergies exhaust the body, make it hard to concentrate and sometimes force people to stay indoors.</p>
+          <ul class="bchecks">
+            <li><strong>Allergic rhinitis</strong>: blocked or constantly runny nose, repeated sneezing.</li>
+            <li><strong>Conjunctivitis</strong>: red, watery, unbearably itchy eyes.</li>
+            <li><strong>Reactions to dust mites or pets</strong>: attacks triggered by your everyday environment.</li>
+            <li><strong>Chronic fatigue</strong> from fighting these repeated reactions.</li>
+          </ul>
+          <aside class="bhelp">
+            <span class="bkick">How I can help</span>
+            <p>My follow-up works on your body’s overall reactivity and also on desensitisation — a great help in preventing relapses. The aim: reduce the intensity of reactions, make the seasons more bearable and improve breathing and concentration.</p>
+          </aside>
+        </div>
+      </div>
+      <div class="bsplit htopic" id="infections-orl" role="tabpanel" aria-labelledby="tab-infections-orl">
+        <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/orl-infections.webp" alt="Family with colds in bed" width="1600" height="1068" loading="lazy"></div>
+        <div class="reveal d1">
+          <span class="bkick">ENT infections</span>
+          <h3 class="htitle">ENT infections that never let up</h3>
+          <p class="lead">Ear infections, sore throats, sinusitis: when they keep recurring, these infections become a vicious circle and create dependence on antibiotics.</p>
+          <table class="htable"><tbody>
+              <tr><th scope="row">Recurrent ear infections</th><td>intense pain, fever, sleep problems.</td></tr>
+              <tr><th scope="row">Chronic sinusitis</th><td>headaches, blocked nose, persistent fatigue.</td></tr>
+              <tr><th scope="row">Frequent sore throats</th><td>painful throat, fever, routine use of medication.</td></tr>
+              <tr><th scope="row">Recurrent rhinitis</th><td>constantly congested nose, difficulty breathing.</td></tr>
+            </tbody></table>
+          <aside class="bhelp">
+            <span class="bkick">How I can help</span>
+            <p>Homeopathy can be effective support to stabilise the terrain and stop infections from constantly returning: gradually strengthening the body’s resistance, spacing out episodes and reducing their intensity.</p>
+          </aside>
+        </div>
+      </div>
+      <div class="bsplit htopic" id="asthme" role="tabpanel" aria-labelledby="tab-asthme">
+        <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/orl-asthme.webp" alt="Asthma inhaler" width="1600" height="1067" loading="lazy"></div>
+        <div class="reveal d1">
+          <span class="bkick">Asthma & breathing problems</span>
+          <h3 class="htitle">When breathing becomes a daily struggle</h3>
+          <p class="lead">Breathing problems such as asthma limit the freedom to move, play, do sport or sleep peacefully.</p>
+          <table class="htable"><tbody>
+              <tr><th scope="row">Asthma</th><td>tightness, wheezing, fear of not getting enough air.</td></tr>
+              <tr><th scope="row">Night-time cough</th><td>repeated waking, accumulated fatigue.</td></tr>
+              <tr><th scope="row">Quick breathlessness</th><td>difficulty with exertion, impact on school or work.</td></tr>
+              <tr><th scope="row">Family worry</th><td>anxiety at seeing a child or adult in respiratory distress.</td></tr>
+            </tbody></table>
+          <aside class="bhelp">
+            <span class="bkick">How I can help</span>
+            <p>Homeopathy <strong>never replaces the essential medical treatment</strong> of asthma. But alongside it, it can support the respiratory terrain, reduce some sensitivities to triggers and improve recovery and quality of life.</p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white hsec">
   <div class="container">
     <div class="bpanel bpanel-dark hcommit reveal">
       <div>
@@ -531,40 +576,46 @@
         <li>Working <strong>alongside your doctor</strong>.</li>
       </ul>
     </div>
-    <div class="section-head htesti-head" id="temoignages-orl"><span class="bkick">Testimonials</span><h3 class="htitle">They regained their comfort</h3><p class="small">Testimonials translated from French.</p></div>
-    <div class="testimonials">
-      <figure class="testimonial reveal"><div class="stars">★★★★★</div><p>“My psoriasis covered my whole body. Thanks to her attentive listening and precise questioning, Ms Orlando identified the emotional trigger behind my psoriasis. The flare-ups eased. I can finally wear dresses again in summer!”</p><cite>— Viviane, 46 · March 2025</cite></figure>
-      <figure class="testimonial reveal d1"><div class="stars">★★★★★</div><p>“Every spring, my allergies kept me stuck at home: red eyes, blocked nose, exhaustion. Thanks to long-term follow-up with Paola, the symptoms are much milder. I can enjoy spring and summer again.”</p><cite>— Sophie, 34 · October 2024</cite></figure>
-      <figure class="testimonial reveal d2"><div class="stars">★★★★★</div><p>“My daughter Léa woke up at night with asthma attacks. Paola supported us with rigour and gentleness, always in contact with the doctor. The attacks are further apart and less violent, and Léa can run and play again.”</p><cite>— Léa’s mum, 9 years · January 2024</cite></figure>
-      <figure class="testimonial reveal"><div class="stars">★★★★★</div><p>“I’d had eczema since adolescence, to the point of not daring to wear short sleeves. Today the flare-ups are rarer and much less violent. I sleep better and I’ve regained my confidence.”</p><cite>— Julie, 27 · November 2023</cite></figure>
-      <figure class="testimonial reveal d1"><div class="stars">★★★★★</div><p>“My son had an ear infection every month. We lived to the rhythm of antibiotics and sleepless nights. Since his follow-up, the infections have become less frequent and he recovers faster.”</p><cite>— Louis’s dad, 5 years · February 2025</cite></figure>
+    <div class="htesti-head" id="temoignages-orl"><div><span class="bkick">Testimonials</span><h3 class="htitle">They regained their comfort</h3><p class="small">Testimonials translated from French.</p></div><div class="hcar-nav"><button type="button" data-car="-1" aria-label="Previous testimonial"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" data-car="1" aria-label="Next testimonial"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div></div>
+    <div class="testimonials hcar" data-hcar tabindex="0">
+      <figure class="testimonial"><div class="stars">★★★★★</div><p>“My psoriasis covered my whole body. Thanks to her attentive listening and precise questioning, Ms Orlando identified the emotional trigger behind my psoriasis. The flare-ups eased. I can finally wear dresses again in summer!”</p><cite>— Viviane, 46 · March 2025</cite></figure>
+      <figure class="testimonial"><div class="stars">★★★★★</div><p>“Every spring, my allergies kept me stuck at home: red eyes, blocked nose, exhaustion. Thanks to long-term follow-up with Paola, the symptoms are much milder. I can enjoy spring and summer again.”</p><cite>— Sophie, 34 · October 2024</cite></figure>
+      <figure class="testimonial"><div class="stars">★★★★★</div><p>“My daughter Léa woke up at night with asthma attacks. Paola supported us with rigour and gentleness, always in contact with the doctor. The attacks are further apart and less violent, and Léa can run and play again.”</p><cite>— Léa’s mum, 9 years · January 2024</cite></figure>
+      <figure class="testimonial"><div class="stars">★★★★★</div><p>“I’d had eczema since adolescence, to the point of not daring to wear short sleeves. Today the flare-ups are rarer and much less violent. I sleep better and I’ve regained my confidence.”</p><cite>— Julie, 27 · November 2023</cite></figure>
+      <figure class="testimonial"><div class="stars">★★★★★</div><p>“My son had an ear infection every month. We lived to the rhythm of antibiotics and sleepless nights. Since his follow-up, the infections have become less frequent and he recovers faster.”</p><cite>— Louis’s dad, 5 years · February 2025</cite></figure>
     </div>
   </div>
 </section>
+
+</div>
 
 <!-- ===================== SUPPORTIVE CANCER CARE ===================== -->
-<section class="bband hchap" id="oncologie">
-  <div class="container">
-    <span class="bkick">Alongside your medical team</span>
-    <h2>Supportive cancer care: you are not alone</h2>
-    <p class="bband-lead">Specialised in supportive care in Pully/Lausanne and Fribourg, I support you with professionalism, attentiveness and kindness to help your body during and after your treatment protocols, alongside your medical care.</p>
-    <ul class="hchips"><li><a href="#pendant">During treatment</a></li><li><a href="#apres">After treatment</a></li><li><a href="#mon-histoire">My story</a></li><li><a href="#formations">Training & research</a></li><li><a href="#faq-onco">Frequently asked questions</a></li></ul>
+<div class="hpane" id="oncologie" role="tabpanel" aria-labelledby="tab-oncologie">
+
+<section class="bband hchap">
+  <div class="container hchap-grid">
+    <div class="hchap-txt">
+      <span class="bkick">Alongside your medical team</span>
+      <h2>Supportive cancer care: you are not alone</h2>
+      <p class="bband-lead">Specialised in supportive care in Pully/Lausanne and Fribourg, I support you with professionalism, attentiveness and kindness to help your body during and after your treatment protocols, alongside your medical care.</p>
+      <ul class="hchips"><li><a href="#pendant">During treatment</a></li><li><a href="#apres">After treatment</a></li><li><a href="#mon-histoire">My story</a></li><li><a href="#formations">Training & research</a></li><li><a href="#faq-onco">Frequently asked questions</a></li></ul>
+    </div>
+    <div class="hbrief reveal d1">
+      <figure class="hbrief-photo"><img src="{{root}}assets/img/spec-onco.webp" alt="Pink ribbon held in cupped hands" width="1800" height="1200" loading="lazy"></figure>
+      <div class="hbrief-txt">
+          <h3>At a glance</h3>
+          <p>As a Swiss federally certified homeopath trained in supportive oncology, I offer structured, personalised and complementary support:</p>
+          <ul class="bchecks mt-1">
+            <li><strong>During treatment</strong> (surgery, chemo, radiotherapy, hormone therapy, immunotherapy), to better manage some of the discomforts you may experience</li>
+            <li><strong>After treatment</strong>, during recovery, to support physical and emotional recuperation</li>
+          </ul>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="section bg-white">
+<section class="section bg-white hsec">
   <div class="container">
-    <div class="bclear">
-      <div class="bclear-txt reveal">
-        <h3>At a glance</h3>
-        <p>As a Swiss federally certified homeopath trained in supportive oncology, I offer structured, personalised and complementary support:</p>
-        <ul class="bchecks mt-1">
-          <li><strong>During treatment</strong> (surgery, chemo, radiotherapy, hormone therapy, immunotherapy), to better manage some of the discomforts you may experience</li>
-          <li><strong>After treatment</strong>, during recovery, to support physical and emotional recuperation</li>
-        </ul>
-      </div>
-      <div class="bphoto reveal d1"><img src="{{root}}assets/img/spec-onco.webp" alt="Pink ribbon held in cupped hands" width="1800" height="1200" loading="lazy"></div>
-    </div>
 
     <div class="bsplit hblock">
       <div class="reveal">
@@ -583,7 +634,7 @@
   </div>
 </section>
 
-<section class="section bsoft">
+<section class="section bsoft hsec">
   <div class="container">
     <div class="section-head">
       <span class="bkick">How I can help</span>
@@ -620,64 +671,68 @@
   </div>
 </section>
 
-<section class="section bg-white" id="mon-histoire">
-  <div class="container bpaola">
-    <div class="bpaola-photo hpapa reveal"><img src="{{root}}assets/img/papa.webp" alt="Paola Orlando and her father, Cosimo" width="1400" height="1052" loading="lazy" style="object-position:50% 35%"></div>
-    <div class="reveal d1">
-      <span class="bkick">My story</span>
-      <h3 class="htitle">An approach born from a personal journey</h3>
-      <p>Many of you ask me how I became a homeopath and why I chose to support people with cancer. Beyond my training and practice, my commitment to supportive care comes above all from a personal story. <strong>My father’s.</strong></p>
-      <p>In 2017, when he had just been diagnosed with colon cancer, I discovered the notion of “supportive care” for the first time. I looked for ways to help him, to support him as best I could through the different stages of his treatment. That is how I came across homeopathy, and then chose to make it my profession…</p>
-      <p>This experience shaped my practice: demanding, rigorous, deeply human.</p>
-      <a class="btn btn-outline-blue btn-lg mt-1" href="{{root}}soin-de-support-en-oncologie-histoire-personnelle/">Read the story of my father, my hero</a>
-    </div>
-  </div>
-</section>
-
-<section class="section bsoft" id="formations">
+<section class="section bg-white hsec">
   <div class="container">
-    <div class="bsplit">
-      <div class="reveal">
-        <span class="bkick">Training & research</span>
-        <h3 class="htitle">Homeopathy and supportive cancer care</h3>
-        <p>My commitment is based on solid clinical training and experience, at the interface between homeopathy and supportive care.</p>
-        <div class="hlogos">
-          <img src="{{root}}assets/img/logos/gustave-roussy.webp" alt="Gustave Roussy" loading="lazy">
-          <img src="{{root}}assets/img/logos/shisso.webp" alt="SHISSO" loading="lazy">
-          <img src="{{root}}assets/img/logos/afsos.webp" alt="AFSOS" loading="lazy">
-          <img src="{{root}}assets/img/logos/mascc.webp" alt="MASCC" loading="lazy">
-          <img src="{{root}}assets/img/logos/sio.webp" alt="Society for Integrative Oncology" loading="lazy">
+    <div class="hsub">
+      <div class="hsub-bar" role="tablist" data-htabs aria-label="Choose a topic">
+        <button type="button" role="tab" id="tab-mon-histoire" aria-controls="mon-histoire" aria-selected="true">My story</button>
+        <button type="button" role="tab" id="tab-formations" aria-controls="formations" aria-selected="false">Training & research</button>
+        <button type="button" role="tab" id="tab-approche" aria-controls="approche" aria-selected="false">My approach</button>
+      </div>
+      <div class="bpaola" id="mon-histoire" role="tabpanel" aria-labelledby="tab-mon-histoire">
+      <div class="bpaola-photo hpapa reveal"><img src="{{root}}assets/img/papa.webp" alt="Paola Orlando and her father, Cosimo" width="1400" height="1052" loading="lazy" style="object-position:50% 35%"></div>
+      <div class="reveal d1">
+        <span class="bkick">My story</span>
+        <h3 class="htitle">An approach born from a personal journey</h3>
+        <p>Many of you ask me how I became a homeopath and why I chose to support people with cancer. Beyond my training and practice, my commitment to supportive care comes above all from a personal story. <strong>My father’s.</strong></p>
+        <p>In 2017, when he had just been diagnosed with colon cancer, I discovered the notion of “supportive care” for the first time. I looked for ways to help him, to support him as best I could through the different stages of his treatment. That is how I came across homeopathy, and then chose to make it my profession…</p>
+        <p>This experience shaped my practice: demanding, rigorous, deeply human.</p>
+        <a class="btn btn-outline-blue btn-lg mt-1" href="{{root}}soin-de-support-en-oncologie-histoire-personnelle/">Read the story of my father, my hero</a>
+      </div>
+      </div>
+      <div class="bsplit" id="formations" role="tabpanel" aria-labelledby="tab-formations">
+        <div class="reveal">
+          <span class="bkick">Training & research</span>
+          <h3 class="htitle">Homeopathy and supportive cancer care</h3>
+          <p>My commitment is based on solid clinical training and experience, at the interface between homeopathy and supportive care.</p>
+          <div class="hlogos">
+            <img src="{{root}}assets/img/logos/gustave-roussy.webp" alt="Gustave Roussy" loading="lazy">
+            <img src="{{root}}assets/img/logos/shisso.webp" alt="SHISSO" loading="lazy">
+            <img src="{{root}}assets/img/logos/afsos.webp" alt="AFSOS" loading="lazy">
+            <img src="{{root}}assets/img/logos/mascc.webp" alt="MASCC" loading="lazy">
+            <img src="{{root}}assets/img/logos/sio.webp" alt="Society for Integrative Oncology" loading="lazy">
+          </div>
         </div>
+        <ol class="bjourney htl reveal d1">
+          <li><span class="bj-icon">{{icon:shield}}</span><span class="bkick">Switzerland</span><h3>Swiss federal diploma in homeopathy</h3><p>Clinical dissertation: “Homeopathic care of a patient with breast cancer and the side effects of oncology treatments”.</p></li>
+          <li><span class="bj-icon">{{icon:book}}</span><span class="bkick">Université Paris-Saclay – Gustave Roussy</span><h3>University Diploma in Clinical Sciences in Cancer Care</h3><p>Dissertation: “Integrative oncology, supportive care – Diarrhoea induced by FOLFIRI and FOLFIRINOX in colorectal and pancreatic cancers: what can complementary homeopathic and functional medicine care contribute?”</p></li>
+          <li><span class="bj-icon">{{icon:doc}}</span><span class="bkick">Publication · SHISSO · Hegel Vol. 13 No. 1 – 2023</span><h3>Homeopathic treatment of chronic non-steatorrhoeic diarrhoea after pancreatectomy</h3><p>Development and use of a prescription-support algorithm for diarrhoea in oncology.</p></li>
+          <li><span class="bj-icon">{{icon:globe}}</span><span class="bkick">India</span><h3>International continuing education</h3><p>With leading practitioners (Dr A.U. Ramakrishnan, Dr P. Banerji, Dr G. Gaikwad).</p></li>
+          <li><span class="bj-icon">{{icon:leaf}}</span><span class="bkick">France & Switzerland</span><h3>Additional diplomas in micronutrition</h3><p>University Diploma in Nutrition, Health and Micronutrition – University of Dijon; Diploma in Micronutrition – Swiss Society of Micronutrition.</p></li>
+        </ol>
       </div>
-      <ol class="bjourney htl reveal d1">
-        <li><span class="bj-icon">{{icon:shield}}</span><span class="bkick">Switzerland</span><h3>Swiss federal diploma in homeopathy</h3><p>Clinical dissertation: “Homeopathic care of a patient with breast cancer and the side effects of oncology treatments”.</p></li>
-        <li><span class="bj-icon">{{icon:book}}</span><span class="bkick">Université Paris-Saclay – Gustave Roussy</span><h3>University Diploma in Clinical Sciences in Cancer Care</h3><p>Dissertation: “Integrative oncology, supportive care – Diarrhoea induced by FOLFIRI and FOLFIRINOX in colorectal and pancreatic cancers: what can complementary homeopathic and functional medicine care contribute?”</p></li>
-        <li><span class="bj-icon">{{icon:doc}}</span><span class="bkick">Publication · SHISSO · Hegel Vol. 13 No. 1 – 2023</span><h3>Homeopathic treatment of chronic non-steatorrhoeic diarrhoea after pancreatectomy</h3><p>Development and use of a prescription-support algorithm for diarrhoea in oncology.</p></li>
-        <li><span class="bj-icon">{{icon:globe}}</span><span class="bkick">India</span><h3>International continuing education</h3><p>With leading practitioners (Dr A.U. Ramakrishnan, Dr P. Banerji, Dr G. Gaikwad).</p></li>
-        <li><span class="bj-icon">{{icon:leaf}}</span><span class="bkick">France & Switzerland</span><h3>Additional diplomas in micronutrition</h3><p>University Diploma in Nutrition, Health and Micronutrition – University of Dijon; Diploma in Micronutrition – Swiss Society of Micronutrition.</p></li>
-      </ol>
+      <div class="happr" id="approche" role="tabpanel" aria-labelledby="tab-approche">
+        <div class="bpanel bpanel-dark hcommit reveal">
+          <div>
+            <span class="bkick">My approach</span>
+            <h3>Because every journey is unique, every support plan is too</h3>
+            <p>I know it isn’t always easy to take the first step. My own story taught me how essential it is to be supported with method, presence and humanity.</p>
+          </div>
+          <ul class="bchecks">
+            <li>A <strong>global understanding</strong> of your experience — physical, emotional, relational.</li>
+            <li><strong>Precise, regular follow-up</strong>, adjusted to your needs and reactions.</li>
+            <li>A <strong>relationship of trust</strong> as part of continuous care.</li>
+            <li>Always <strong>complementary</strong>, respecting the established treatment plan.</li>
+          </ul>
+        </div>
+        <p class="small muted hnote">This support is part of supportive care and overall follow-up, consistent with and complementary to the medical care established by your healthcare team.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section bg-white">
-  <div class="container">
-    <div class="bpanel bpanel-dark hcommit reveal">
-      <div>
-        <span class="bkick">My approach</span>
-        <h3>Because every journey is unique, every support plan is too</h3>
-        <p>I know it isn’t always easy to take the first step. My own story taught me how essential it is to be supported with method, presence and humanity.</p>
-      </div>
-      <ul class="bchecks">
-        <li>A <strong>global understanding</strong> of your experience — physical, emotional, relational.</li>
-        <li><strong>Precise, regular follow-up</strong>, adjusted to your needs and reactions.</li>
-        <li>A <strong>relationship of trust</strong> as part of continuous care.</li>
-        <li>Always <strong>complementary</strong>, respecting the established treatment plan.</li>
-      </ul>
-    </div>
-    <p class="small muted hnote">This support is part of supportive care and overall follow-up, consistent with and complementary to the medical care established by your healthcare team.</p>
-  </div>
-</section>
+</div>
+</div>
 
 <!-- ===================== ALSO ===================== -->
 <section class="section bsoft" id="complementaires">
@@ -749,16 +804,27 @@
 <section class="section bg-white" id="faq">
   <div class="container">
     <div class="section-head"><h2>Frequently asked questions</h2></div>
-    <div class="faq faq-groups">
-      <div class="faq-col">
-        <div class="faq-group" id="faq-enfant"><h3 class="faq-title">Babies, children & teens</h3>
+    <div class="faq faq-groups hfaq">
+      <div class="hsub-bar hfaq-bar" role="tablist" data-htabs aria-label="Question topics">
+        <button type="button" role="tab" id="tab-faq-enfant" aria-controls="faq-enfant" aria-selected="true">Babies, children & teens</button>
+        <button type="button" role="tab" id="tab-faq-femme" aria-controls="faq-femme" aria-selected="false">Women’s & hormonal health</button>
+        <button type="button" role="tab" id="tab-faq-orl" aria-controls="faq-orl" aria-selected="false">ENT, allergies & skin</button>
+        <button type="button" role="tab" id="tab-faq-onco" aria-controls="faq-onco" aria-selected="false">Supportive cancer care</button>
+      </div>
+        <div class="faq-group" id="faq-enfant" role="tabpanel" aria-labelledby="tab-faq-enfant"><h3 class="faq-title">Babies, children & teens</h3>
           <details><summary>How long does it take to see an improvement with homeopathy in a child?</summary><div class="answer"><p>Every child is different. Sometimes the effects are felt very quickly; at other times it takes several weeks or months to consolidate the results.</p></div></details>
           <details><summary>Does homeopathy replace the doctor / paediatrician?</summary><div class="answer"><p>No. My role is complementary: I always work with respect for your child’s medical care.</p></div></details>
           <details><summary>Can I also see you for a fever, cough, ear infection or stomach bug?</summary><div class="answer"><p>Yes. Homeopathy can be useful in some acute situations (fever, ear infection, cough…), but medical advice remains essential in an emergency.</p></div></details>
           <details><summary>Can homeopathy help a child with recurrent ear infections?</summary><div class="answer"><p>Yes, many parents consult me for recurrent ear infections, sometimes from the moment their child starts nursery or school. Homeopathy supports the child as a whole, taking into account their terrain and the way they react to infections. The aim is not only to relieve pain, but also to reduce the frequency and intensity of episodes, alongside paediatric care.</p></div></details>
           <details><summary>Can I consult for a baby’s or teenager’s eczema?</summary><div class="answer"><p>Yes, eczema is a common reason for consultation. In babies it can appear in the first months and disrupt sleep or feeding. In adolescence it often has a significant impact on self-confidence. I seek to understand your child’s overall terrain in order to propose an individualised treatment that aims to calm flare-ups and improve quality of life, alongside dermatological care if needed.</p></div></details>
         </div>
-        <div class="faq-group" id="faq-orl"><h3 class="faq-title">ENT, allergies & skin</h3>
+        <div class="faq-group" id="faq-femme" role="tabpanel" aria-labelledby="tab-faq-femme"><h3 class="faq-title">Women’s & hormonal health</h3>
+          <details><summary>Can homeopathy regulate an irregular cycle?</summary><div class="answer"><p>Yes. Homeopathy does not replace gynaecological care, but it can help regulate the cycle, ease pain and improve quality of life.</p></div></details>
+          <details><summary>Can I consult if I want to have a baby?</summary><div class="answer"><p>Yes. Homeopathy can support a pregnancy plan, support fertility and prepare the body for conception, always in coordination with medical care.</p></div></details>
+          <details><summary>Is homeopathy useful during pregnancy?</summary><div class="answer"><p>Yes. It can relieve discomforts (nausea, reflux, fatigue, insomnia), prepare for the birth and support the postpartum period (breastfeeding, baby blues, recovery).</p></div></details>
+          <details><summary>Can I be followed during menopause?</summary><div class="answer"><p>Yes. It can soften hot flushes, improve sleep, stabilise mood and support energy.</p></div></details>
+        </div>
+        <div class="faq-group" id="faq-orl" role="tabpanel" aria-labelledby="tab-faq-orl"><h3 class="faq-title">ENT, allergies & skin</h3>
           <details><summary>Can homeopathy help with eczema?</summary><div class="answer"><p>Yes. It can reduce the intensity of flare-ups, calm itching and improve sleep quality, alongside dermatological care.</p></div></details>
           <details><summary>Does homeopathy replace the doctor, paediatrician or dermatologist?</summary><div class="answer"><p>No. My role is complementary: I always work with respect for medical care.</p></div></details>
           <details><summary>Is homeopathy useful for seasonal allergies (pollen, hay fever)?</summary><div class="answer"><p>Yes. It helps reduce the body’s reactivity, make pollen seasons more bearable and reduce dependence on symptomatic treatments.</p></div></details>
@@ -768,15 +834,7 @@
           <details><summary>My child’s nose is always blocked — can homeopathy help?</summary><div class="answer"><p>Yes. Chronic or recurrent rhinitis is common in children. Homeopathy can help reduce congestion and improve everyday breathing.</p></div></details>
           <details><summary>Can adults with pet or dust allergies consult too?</summary><div class="answer"><p>Yes. Allergies don’t only affect children. Homeopathy can also support adults in reducing sensitivity to allergens and improving comfort.</p></div></details>
         </div>
-      </div>
-      <div class="faq-col">
-        <div class="faq-group" id="faq-femme"><h3 class="faq-title">Women’s & hormonal health</h3>
-          <details><summary>Can homeopathy regulate an irregular cycle?</summary><div class="answer"><p>Yes. Homeopathy does not replace gynaecological care, but it can help regulate the cycle, ease pain and improve quality of life.</p></div></details>
-          <details><summary>Can I consult if I want to have a baby?</summary><div class="answer"><p>Yes. Homeopathy can support a pregnancy plan, support fertility and prepare the body for conception, always in coordination with medical care.</p></div></details>
-          <details><summary>Is homeopathy useful during pregnancy?</summary><div class="answer"><p>Yes. It can relieve discomforts (nausea, reflux, fatigue, insomnia), prepare for the birth and support the postpartum period (breastfeeding, baby blues, recovery).</p></div></details>
-          <details><summary>Can I be followed during menopause?</summary><div class="answer"><p>Yes. It can soften hot flushes, improve sleep, stabilise mood and support energy.</p></div></details>
-        </div>
-        <div class="faq-group" id="faq-onco"><h3 class="faq-title">Supportive cancer care</h3>
+        <div class="faq-group" id="faq-onco" role="tabpanel" aria-labelledby="tab-faq-onco"><h3 class="faq-title">Supportive cancer care</h3>
           <details><summary>Can homeopathy replace chemotherapy or radiotherapy?</summary><div class="answer"><p>No. Homeopathy is never an alternative to cancer treatment. It is used only as a complement, to support the patient on their journey.</p></div></details>
           <details><summary>Does homeopathy interact with or have contraindications to cancer treatments?</summary><div class="answer"><p>Used in a supportive-care setting, homeopathy does not alter the action of conventional treatments (chemotherapy, radiotherapy, hormone therapy, immunotherapy, targeted therapies). It can therefore be offered as a complement, without risk of drug interaction or contraindication, always as a complementary approach.</p></div></details>
           <details><summary>Can homeopathy be offered for chemotherapy-induced nausea?</summary><div class="answer"><p>It can be offered as support, within supportive care, to help you cope better with some of the discomforts linked to treatment, always in agreement with the medical team.</p></div></details>
@@ -787,7 +845,6 @@
           <details><summary>Does homeopathy also help on a mental and emotional level?</summary><div class="answer"><p>Homeopathic follow-up always takes emotional aspects into account (anxiety, sleep problems, loss of confidence). The aim is to provide global support, always alongside psychological or medical care.</p></div></details>
           <details><summary>Is it useful after treatment has ended?</summary><div class="answer"><p>Some patients choose to continue support after their treatment, to address overall recovery, stabilise their sleep, support their emotional balance and gradually regain confidence.</p></div></details>
         </div>
-      </div>
     </div>
   </div>
 </section>

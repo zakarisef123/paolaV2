@@ -419,17 +419,18 @@
         g.classList.add("stg"); ioG.observe(g);
       });
     }
-    var bj = main.querySelector(".bjourney"), toc2 = document.querySelector(".itoc"), bt = false;
-    var bjItems = bj ? [].slice.call(bj.children) : [];
+    // Toutes les frises de la page (l'homéopathie en a deux, dont une dans un onglet)
+    var bjs = [].slice.call(main.querySelectorAll(".bjourney")), toc2 = document.querySelector(".itoc"), bt = false;
     var bs = main.querySelector(".bsessions ol"), bsItems = bs ? [].slice.call(bs.children) : [], bsBox = main.querySelector(".bparcours");
     function paint() {
       bt = false;
-      if (bj) {
+      bjs.forEach(function (bj) {
         var r = bj.getBoundingClientRect(), line = window.innerHeight * .62;
+        if (!r.height) return;
         var f = Math.max(0, Math.min(1, (line - r.top) / r.height));
         bj.style.setProperty("--fill", f.toFixed(4));
-        bjItems.forEach(function (li) { li.classList.toggle("is-active", li.getBoundingClientRect().top + 28 <= line); });
-      }
+        [].slice.call(bj.children).forEach(function (li) { li.classList.toggle("is-active", li.getBoundingClientRect().top + 28 <= line); });
+      });
       if (bs) {
         // Les 10 séances s'allument au fil du défilement (panneau collant sur ordinateur : on suit tout le bloc)
         var panel = bs.parentNode, sticky = getComputedStyle(panel).position === "sticky";

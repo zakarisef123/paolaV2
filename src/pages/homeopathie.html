@@ -20,21 +20,22 @@
   <div class="btrust">{{homeo-tape}}</div>
 </section>
 
-<nav class="itoc" aria-label="Sommaire de la page"><div class="container"><ul><li><a href="#symptomes">Symptômes</a></li><li><a href="#enfant-adolescent">Enfant & ado</a></li><li><a href="#feminin">Femme</a></li><li><a href="#orl">ORL, allergies, peau</a></li><li><a href="#oncologie">Oncologie</a></li><li><a href="#complementaires">Et aussi</a></li><li><a href="#pour-vous">Pour qui</a></li><li><a href="#remboursement">Remboursement</a></li><li><a href="#faq">FAQ</a></li><li><a href="#rendez-vous">Prendre rendez-vous</a></li></ul></div></nav>
+<nav class="itoc" aria-label="Sommaire de la page"><div class="container"><ul><li><a href="#symptomes">Symptômes</a></li><li><a href="#enfant-adolescent">Enfant & ado</a></li><li><a href="#feminin">Femme</a></li><li><a href="#orl">ORL, peau</a></li><li><a href="#oncologie">Oncologie</a></li><li><a href="#deroulement">Déroulement</a></li><li><a href="#pour-vous">Pour qui</a></li><li><a href="#infos">Infos & tarifs</a></li><li><a href="#paola">Paola</a></li><li><a href="#faq">FAQ</a></li><li><a href="#rendez-vous">Prendre rendez-vous</a></li></ul></div></nav>
 
 <!-- Vous vous reconnaissez ? -->
 <section class="section bgrad" id="symptomes">
-  <div class="container">
-    <div class="section-head">
+  <div class="container bsplit">
+    <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/situations.webp" alt="Situations fréquentes : rhume des foins, sommeil d’un enfant, douleurs abdominales, peau irritée" width="1200" height="1200" loading="lazy"></div>
+    <div class="reveal d1">
       <span class="bkick">Vous vous reconnaissez&nbsp;?</span>
       <h2 class="balance">Quand les symptômes reviennent, encore et encore…</h2>
-      <p>Vous avez consulté, suivi des traitements et des conseils, mais les troubles persistent, parfois sous différentes formes. Peut-être pensez-vous déjà&nbsp;: «&nbsp;Je m’y suis habitué·e. Je ne trouve pas de solution.&nbsp;» Ces mots, je les entends chaque jour dans mon cabinet.</p>
-    </div>
-    <div class="grid grid-4 hsym">
-      <a class="card symptom-card reveal" href="#enfant-adolescent"><div class="sc-img"><img src="{{root}}assets/img/hh-otite.webp" alt="Fillette qui se tient l’oreille, gênée par une otite" width="1400" height="1140" loading="lazy"></div><div class="icon-badge">{{icon:child}}</div><div class="who">Un enfant</div><p>qui enchaîne otites, réveils nocturnes ou troubles du comportement…</p><blockquote>« Dès qu’il va à la crèche, mon fils tombe malade. »</blockquote></a>
-      <a class="card symptom-card reveal d1" href="#feminin"><div class="sc-img"><img src="{{root}}assets/img/femme-fertilite.webp" alt="Femme sereine, les mains posées sur le ventre" width="1800" height="1182" loading="lazy"></div><div class="icon-badge">{{icon:flower}}</div><div class="who">Une femme</div><p>dont le corps ne suit plus&nbsp;: règles douloureuses, fatigue, cycles irréguliers, ménopause, difficultés à concevoir…</p><blockquote>« Mes règles me paralysent. Chaque mois, c’est la même histoire, je suis clouée au lit. »</blockquote></a>
-      <a class="card symptom-card reveal d2" href="#orl"><div class="sc-img"><img src="{{root}}assets/img/hh-eczema.webp" alt="Femme qui se gratte le cou à cause d’un eczéma" width="1400" height="808" loading="lazy"></div><div class="icon-badge">{{icon:wind}}</div><div class="who">Une peau, un souffle</div><p>Une toux saisonnière, un eczéma qui revient, un asthme persistant, une peau qui réagit à tout…</p><blockquote>« Mon eczéma me démange jusqu’au sang, je n’en peux plus&nbsp;! »</blockquote></a>
-      <a class="card symptom-card reveal d3" href="#oncologie"><div class="sc-img"><img src="{{root}}assets/img/onco-mains.webp" alt="Mains qui se tiennent en signe de soutien" width="1800" height="1212" loading="lazy"></div><div class="icon-badge">{{icon:ribbon}}</div><div class="who">Un parcours oncologique</div><p>Soutenir le corps et l’esprit face aux effets secondaires&nbsp;: fatigue, nausées, aphtes, troubles du sommeil, anxiété…</p><blockquote>« Depuis mon traitement, j’ai l’impression que mon corps ne récupère plus comme avant. »</blockquote></a>
+      <p class="lead">Vous avez consulté, suivi des traitements et des conseils, mais les troubles persistent, parfois sous différentes formes. Peut-être pensez-vous déjà&nbsp;: «&nbsp;Je m’y suis habitué·e. Je ne trouve pas de solution.&nbsp;» Ces mots, je les entends chaque jour dans mon cabinet.</p>
+      <ul class="hsit">
+        <li><a href="#enfant-adolescent"><span class="hsit-img"><img src="{{root}}assets/img/hh-otite.webp" alt="Fillette qui se tient l’oreille, gênée par une otite" width="1400" height="1140" loading="lazy"></span><span class="hsit-txt"><span class="hsit-who">{{icon:child}}Un enfant</span><span class="hsit-d">qui enchaîne otites, réveils nocturnes ou troubles du comportement…</span><em class="hsit-q">« Dès qu’il va à la crèche, mon fils tombe malade. »</em></span><span class="hsit-go"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a href="#feminin"><span class="hsit-img"><img src="{{root}}assets/img/femme-fertilite.webp" alt="Femme sereine, les mains posées sur le ventre" width="1800" height="1182" loading="lazy"></span><span class="hsit-txt"><span class="hsit-who">{{icon:flower}}Une femme</span><span class="hsit-d">dont le corps ne suit plus&nbsp;: règles douloureuses, fatigue, cycles irréguliers, ménopause, difficultés à concevoir…</span><em class="hsit-q">« Mes règles me paralysent. Chaque mois, c’est la même histoire, je suis clouée au lit. »</em></span><span class="hsit-go"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a href="#orl"><span class="hsit-img"><img src="{{root}}assets/img/hh-eczema.webp" alt="Femme qui se gratte le cou à cause d’un eczéma" width="1400" height="808" loading="lazy"></span><span class="hsit-txt"><span class="hsit-who">{{icon:wind}}Une peau, un souffle</span><span class="hsit-d">Une toux saisonnière, un eczéma qui revient, un asthme persistant, une peau qui réagit à tout…</span><em class="hsit-q">« Mon eczéma me démange jusqu’au sang, je n’en peux plus&nbsp;! »</em></span><span class="hsit-go"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a href="#oncologie"><span class="hsit-img"><img src="{{root}}assets/img/onco-mains.webp" alt="Mains qui se tiennent en signe de soutien" width="1800" height="1212" loading="lazy"></span><span class="hsit-txt"><span class="hsit-who">{{icon:ribbon}}Un parcours oncologique</span><span class="hsit-d">Soutenir le corps et l’esprit face aux effets secondaires&nbsp;: fatigue, nausées, aphtes, troubles du sommeil, anxiété…</span><em class="hsit-q">« Depuis mon traitement, j’ai l’impression que mon corps ne récupère plus comme avant. »</em></span><span class="hsit-go"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -734,19 +735,37 @@
 </div>
 </div>
 
-<!-- ===================== ET AUSSI ===================== -->
-<section class="section bsoft" id="complementaires">
+<!-- Déroulement -->
+<section class="section bsoft" id="deroulement">
   <div class="container">
-    <div class="section-head"><span class="bkick">Et aussi</span><h2>Domaines complémentaires d’accompagnement</h2></div>
-    <div class="binfos">
-      <div class="binfo reveal"><span class="bi-icon">{{icon:bolt}}</span><div><span class="bkick">Déséquilibres métaboliques chroniques</span><p>Fatigue persistante, stress chronique, troubles du sommeil, maladies auto-immunes, maladies inflammatoires chroniques, troubles digestifs, rénaux, cardio-vasculaires, etc.</p></div></div>
-      <div class="binfo reveal d1"><span class="bi-icon">{{icon:brain}}</span><div><span class="bkick">Troubles neurologiques</span><p>Migraines, maux de tête, Alzheimer, Parkinson, vertiges, troubles nerveux, troubles du langage, tremblements, etc.</p></div></div>
-      <div class="binfo reveal d2"><span class="bi-icon">{{icon:spark}}</span><div><span class="bkick">Urgences homéopathiques</span><p>Infections hivernales, fièvre, otites, maux de gorge, cystites, gastro, toux, etc.</p></div></div>
+    <div class="section-head"><span class="bkick">Votre parcours</span><h2>Comment se déroule une consultation d’homéopathie&nbsp;?</h2><p class="bsub">Le parcours en 3 étapes</p></div>
+    <div class="bparcours">
+      <div>
+        <ol class="bjourney">
+          <li class="reveal"><span class="bj-icon">{{icon:chat}}</span><h3>Première consultation · 75 à 90&nbsp;min</h3><p>Je prends le temps de retracer <strong>toute votre histoire</strong>&nbsp;: vos symptômes, vos émotions, vos antécédents.</p></li>
+          <li class="reveal d1"><span class="bj-icon">{{icon:search}}</span><h3>L’analyse de votre situation</h3><p>Chaque consultation comprend l’analyse de votre situation et le <strong>conseil thérapeutique</strong>&nbsp;: choix du remède et posologie.</p></li>
+          <li class="reveal d2"><span class="bj-icon">{{icon:repeat}}</span><h3>Le suivi, pas à pas</h3><p>Suivi adulte <strong>45 à 60&nbsp;min</strong>, suivi enfant <strong>30 à 45&nbsp;min</strong>. Un <strong>traitement adapté, évolutif, jamais figé</strong>, avec des ajustements au fil du suivi.</p></li>
+          <li class="is-bonus reveal d3"><span class="bj-icon">{{icon:bolt}}</span><h3>Urgence homéopathique</h3><span class="bbonus-tag">Fièvre, otite, grippe, toux, cystite…</span><p>Prise en charge rapide d’un trouble aigu avec adaptation du traitement si nécessaire.</p></li>
+        </ol>
+      </div>
+      <div class="bsessions reveal">
+        <h3>Les domaines que j’accompagne au cabinet à Pully/Lausanne, Fribourg ou en visio</h3>
+        <ol>
+          <li><span class="bs-ic">{{icon:child}}</span><a class="bs-t" href="#enfant-adolescent">Enfant & adolescent</a></li>
+          <li><span class="bs-ic">{{icon:flower}}</span><a class="bs-t" href="#feminin">Équilibre féminin & hormonal</a></li>
+          <li><span class="bs-ic">{{icon:wind}}</span><a class="bs-t" href="#orl">ORL, allergies, peau</a></li>
+          <li><span class="bs-ic">{{icon:ribbon}}</span><a class="bs-t" href="#oncologie">Soins de support en oncologie</a></li>
+          <li><span class="bs-ic">{{icon:leaf}}</span><a class="bs-t" href="#complementaires">Déséquilibres métaboliques chroniques</a></li>
+          <li><span class="bs-ic">{{icon:brain}}</span><a class="bs-t" href="#complementaires">Troubles neurologiques</a></li>
+          <li><span class="bs-ic">{{icon:spark}}</span><a class="bs-t" href="#complementaires">Urgences homéopathiques</a></li>
+        </ol>
+        <p class="bsessions-note">Chaque accompagnement est individualisé, structuré et évolue selon vos besoins, vos réactions et votre rythme.</p>
+      </div>
     </div>
+    <div class="bbtns center mt-3">{{rdv:Prendre rendez-vous|btn btn-primary btn-lg}}<a class="btn btn-outline-blue btn-lg" href="{{phone-link}}">{{icon:phone}}{{phone}}</a></div>
   </div>
 </section>
 
-<!-- Est-ce pour moi ? -->
 <section class="section bg-white" id="pour-vous">
   <div class="container">
     <div class="bpanels">
@@ -763,19 +782,45 @@
       </div>
       <div class="bpanel hfam reveal d1">
         <div class="bphoto"><img src="{{root}}assets/img/famille.webp" alt="Famille souriante allongée dans l’herbe" width="1400" height="1679" loading="lazy"></div>
-        <p class="hmotto"><strong>Avancer avec méthode. Soigner avec sens.</strong> Libéré·e de vos symptômes, vous retrouverez peu à peu une vie plus libre, plus légère, plus proche de ce que vous souhaitez réellement.</p>
         <h3>Informations importantes</h3>
         <p class="bpanel-soft">{{icon:info}}L’homéopathie est une médecine complémentaire. Elle ne remplace en aucun cas les traitements médicaux prescrits, ni la consultation d’un médecin ou d’un spécialiste. En cas de doute ou d’urgence, veuillez contacter votre professionnel de santé.</p>
+      </div>
+    </div>
+    <div class="hcompl" id="complementaires">
+      <div class="section-head"><span class="bkick">Et aussi</span><h3 class="htitle">Domaines complémentaires d’accompagnement</h3></div>
+      <div class="binfos">
+        <div class="binfo reveal"><span class="bi-icon">{{icon:bolt}}</span><div><span class="bkick">Déséquilibres métaboliques chroniques</span><p>Fatigue persistante, stress chronique, troubles du sommeil, maladies auto-immunes, maladies inflammatoires chroniques, troubles digestifs, rénaux, cardio-vasculaires, etc.</p></div></div>
+        <div class="binfo reveal d1"><span class="bi-icon">{{icon:brain}}</span><div><span class="bkick">Troubles neurologiques</span><p>Migraines, maux de tête, Alzheimer, Parkinson, vertiges, troubles nerveux, troubles du langage, tremblements, etc.</p></div></div>
+        <div class="binfo reveal d2"><span class="bi-icon">{{icon:spark}}</span><div><span class="bkick">Urgences homéopathiques</span><p>Infections hivernales, fièvre, otites, maux de gorge, cystites, gastro, toux, etc.</p></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Remboursement -->
-<section class="section bsoft" id="remboursement">
+<!-- Infos pratiques -->
+<section class="section bsoft" id="infos">
   <div class="container">
-    <div class="section-head"><span class="bkick">Remboursement</span><h2>Pris en charge par les assurances complémentaires</h2></div>
-    <div class="bprice reveal">
+    <div class="section-head"><h2>Infos pratiques</h2></div>
+    <div class="binfos">
+      <div class="binfo reveal"><span class="bi-icon">{{icon:users}}</span><div><span class="bkick">Pour qui</span><p><strong>Bébés, enfants, femmes et adultes.</strong></p></div></div>
+      <div class="binfo reveal d1"><span class="bi-icon">{{icon:pin}}</span><div><span class="bkick">Où</span><p>Au cabinet à <a href="{{root}}cabinet-pully/"><strong>Pully/Lausanne</strong></a> ou à <a href="{{root}}cabinet-fribourg/"><strong>Fribourg</strong></a>, ou <strong>en visio</strong> partout en Suisse.</p></div></div>
+      <div class="binfo reveal d2"><span class="bi-icon">{{icon:clock}}</span><div><span class="bkick">Durée</span><p>1<sup>re</sup> consultation&nbsp;: <strong>75 à 90&nbsp;min</strong>. Suivi adulte&nbsp;: <strong>45 à 60&nbsp;min</strong>. Suivi enfant (moins de 18 ans)&nbsp;: <strong>30 à 45&nbsp;min</strong>.</p></div></div>
+      <div class="binfo reveal"><span class="bi-icon">{{icon:globe}}</span><div><span class="bkick">Langues</span><p>Français, italien, anglais.</p></div></div>
+      <div class="binfo reveal d1"><span class="bi-icon">{{icon:repeat}}</span><div><span class="bkick">Renouvellement</span><p>Pas de renouvellement des conseils de traitement homéopathique sans consultation de suivi.</p></div></div>
+      <div class="binfo reveal d2"><span class="bi-icon">{{icon:card}}</span><div><span class="bkick">Paiement</span><p>Sur place uniquement en espèces (montant exact) ou par TWINT. Facture et quittance envoyées par e-mail.</p></div></div>
+    </div>
+    <div class="bprice reveal" id="remboursement">
+      <div class="bprice-col">
+        <h3>{{icon:cash}}Tarif</h3>
+        <dl>
+          <div><dt>1<sup>re</sup> consultation (75 à 90&nbsp;min)</dt><dd>CHF 230.–</dd></div>
+          <div><dt>Suivi adulte (45 à 60&nbsp;min)</dt><dd>CHF 150.–</dd></div>
+          <div><dt>Suivi enfant, moins de 18 ans (30 à 45&nbsp;min)</dt><dd>CHF 100.–</dd></div>
+          <div><dt>Forfait urgence homéopathique</dt><dd>CHF 150.–</dd></div>
+        </dl>
+        <p class="small muted">Chaque tarif comprend la consultation, l’analyse de votre situation et le conseil thérapeutique&nbsp;: choix du remède et posologie.</p>
+        <p class="mt-1 mb-0"><a class="link-arrow" href="{{root}}tarifs-remboursements/#homeopathie">Voir les tarifs de l’homéopathie</a></p>
+      </div>
       <div class="bprice-col">
         <h3>{{icon:card}}Remboursement</h3>
         <ul class="bchecks">
@@ -784,10 +829,7 @@
           <li>Vérifiez directement auprès de votre caisse, en leur donnant mon nom&nbsp;: <strong>Paola Orlando, homéopathe</strong></li>
           <li>La facture avec justificatif pour votre assurance complémentaire vous est adressée par e-mail dès réception du règlement</li>
         </ul>
-        <p class="mt-1 mb-0"><a class="link-arrow" href="{{root}}tarifs-remboursements/#homeopathie">Voir les tarifs de l’homéopathie</a></p>
-      </div>
-      <div class="bprice-col">
-        <h3>{{icon:shield}}Thérapeute reconnue</h3>
+        <span class="bkick hins-k">{{icon:shield}}Thérapeute reconnue</span>
         <div class="hins">
           <img src="{{root}}assets/img/logos/asca.webp" alt="ASCA" loading="lazy">
           <img src="{{root}}assets/img/logos/rme.webp" alt="RME" loading="lazy">
@@ -798,10 +840,28 @@
   </div>
 </section>
 
+<!-- Qui vous accompagne -->
+<section class="section bg-white" id="paola">
+  <div class="container bpaola">
+    <div class="bpaola-photo icircle-b reveal"><img src="{{root}}assets/img/paola-portrait.webp" alt="Paola Orlando, homéopathe, dans son cabinet devant ses diplômes" width="1300" height="1731" loading="lazy" style="object-position:50% 22%"></div>
+    <div class="reveal d1">
+      <span class="bkick">Qui vous accompagne&nbsp;?</span>
+      <h2 class="balance">Paola ORLANDO, Homéopathe diplômée fédérale</h2>
+      <div class="handwritten">
+        <p>Suissesse d’adoption, je suis née à Paris, d’une double culture franco-italienne. J’ai d’abord mené une longue carrière internationale dans le droit, la finance et le luxe. Mais à 40&nbsp;ans, suite à un souci de santé, j’ai tout repris à zéro pour me former à l’homéopathie.</p>
+        <p>Aujourd’hui, j’accompagne enfants, parents et adultes, avec la même exigence de rigueur et d’écoute.</p>
+      </div>
+      <p class="hand-quote">«&nbsp;Je ne promets pas de miracle. Je propose un chemin, construit avec vous, pas à pas.&nbsp;»</p>
+      {{signature:Homéopathe diplômée fédérale}}
+      <p class="small muted mt-1"><em>Formation&nbsp;: Diplôme fédéral d’homéopathe, Suisse. Formations continues chaque année à l’étranger, notamment en Inde auprès des plus grands praticiens de l’homéopathie classique.</em></p>
+    </div>
+  </div>
+</section>
+
 {{reviews}}
 
 <!-- FAQ -->
-<section class="section bg-white" id="faq">
+<section class="section bsoft" id="faq">
   <div class="container">
     <div class="section-head"><h2>Questions fréquentes</h2></div>
     <div class="faq faq-groups hfaq">
@@ -853,9 +913,11 @@
 <section class="section bstart-sec" id="rendez-vous">
   <div class="container">
     <div class="bstart has-photo reveal">
-      <figure class="bstart-photo"><img src="{{root}}assets/img/paola-cabinet.webp" alt="Paola Orlando dans son cabinet d’homéopathie" width="1100" height="1464" loading="lazy" style="object-position:50% 30%"></figure>
+      <figure class="bstart-photo"><img src="{{root}}assets/img/famille-jeu.webp" alt="Famille souriante qui joue ensemble dans le salon" width="1600" height="533" loading="lazy"></figure>
       <div class="bstart-txt">
-      <h2>Encore une question&nbsp;?</h2>
+      <span class="bkick">Encore une question&nbsp;?</span>
+      <h2>Avancer avec méthode. Soigner avec sens.</h2>
+      <p>Libéré·e de vos symptômes, vous retrouverez peu à peu une vie plus libre, plus légère, plus proche de ce que vous souhaitez réellement.</p>
       <p>Tout commence par un premier échange&nbsp;: un moment pour parler librement de votre situation actuelle, poser vos questions, exprimer vos besoins et vos attentes, et voir ensemble si et comment je peux vous accompagner.</p>
       <div class="bbtns center">{{rdv-light}}<a class="btn btn-outline-light btn-lg" href="{{phone-link}}">{{icon:phone}}{{phone}}</a></div>
       </div>

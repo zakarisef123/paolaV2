@@ -20,21 +20,22 @@
   <div class="btrust">{{homeo-tape-en}}</div>
 </section>
 
-<nav class="itoc" aria-label="On this page"><div class="container"><ul><li><a href="#symptomes">Symptoms</a></li><li><a href="#enfant-adolescent">Children & teens</a></li><li><a href="#feminin">Women</a></li><li><a href="#orl">ENT, allergies & skin</a></li><li><a href="#oncologie">Cancer care</a></li><li><a href="#complementaires">Also</a></li><li><a href="#pour-vous">Who it’s for</a></li><li><a href="#remboursement">Insurance</a></li><li><a href="#faq">FAQ</a></li><li><a href="#rendez-vous">Book an appointment</a></li></ul></div></nav>
+<nav class="itoc" aria-label="On this page"><div class="container"><ul><li><a href="#symptomes">Symptoms</a></li><li><a href="#enfant-adolescent">Children & teens</a></li><li><a href="#feminin">Women</a></li><li><a href="#orl">ENT & skin</a></li><li><a href="#oncologie">Cancer care</a></li><li><a href="#deroulement">How it works</a></li><li><a href="#pour-vous">Who it’s for</a></li><li><a href="#infos">Info & fees</a></li><li><a href="#paola">Paola</a></li><li><a href="#faq">FAQ</a></li><li><a href="#rendez-vous">Book an appointment</a></li></ul></div></nav>
 
 <!-- Does this sound familiar? -->
 <section class="section bgrad" id="symptomes">
-  <div class="container">
-    <div class="section-head">
+  <div class="container bsplit">
+    <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/situations.webp" alt="Common situations: hay fever, a child’s sleep, abdominal pain, irritated skin" width="1200" height="1200" loading="lazy"></div>
+    <div class="reveal d1">
       <span class="bkick">Does this sound familiar?</span>
       <h2 class="balance">When symptoms keep coming back, again and again…</h2>
-      <p>You have seen doctors, followed treatments and advice, yet the problems persist, sometimes in different forms. Perhaps you’re already thinking: “I’ve got used to it. I can’t find a solution.” I hear these words every day in my practice.</p>
-    </div>
-    <div class="grid grid-4 hsym">
-      <a class="card symptom-card reveal" href="#enfant-adolescent"><div class="sc-img"><img src="{{root}}assets/img/hh-otite.webp" alt="Little girl holding her ear, bothered by an ear infection" width="1400" height="1140" loading="lazy"></div><div class="icon-badge">{{icon:child}}</div><div class="who">A child</div><p>who goes from one ear infection to the next, wakes at night or has behavioural difficulties…</p><blockquote>“As soon as he goes to nursery, my son gets ill.”</blockquote></a>
-      <a class="card symptom-card reveal d1" href="#feminin"><div class="sc-img"><img src="{{root}}assets/img/femme-fertilite.webp" alt="Serene woman with her hands on her belly" width="1800" height="1182" loading="lazy"></div><div class="icon-badge">{{icon:flower}}</div><div class="who">A woman</div><p>whose body no longer keeps up: painful periods, fatigue, irregular cycles, menopause, difficulty conceiving…</p><blockquote>“My periods floor me. Every month it’s the same story, I’m stuck in bed.”</blockquote></a>
-      <a class="card symptom-card reveal d2" href="#orl"><div class="sc-img"><img src="{{root}}assets/img/hh-eczema.webp" alt="Woman scratching her neck because of eczema" width="1400" height="808" loading="lazy"></div><div class="icon-badge">{{icon:wind}}</div><div class="who">Skin and breathing</div><p>A seasonal cough, eczema that keeps returning, persistent asthma, skin that reacts to everything…</p><blockquote>“My eczema itches until it bleeds, I can’t take it any more!”</blockquote></a>
-      <a class="card symptom-card reveal d3" href="#oncologie"><div class="sc-img"><img src="{{root}}assets/img/onco-mains.webp" alt="Hands held together in support" width="1800" height="1212" loading="lazy"></div><div class="icon-badge">{{icon:ribbon}}</div><div class="who">A cancer journey</div><p>Supporting body and mind through side effects: fatigue, nausea, mouth ulcers, sleep problems, anxiety…</p><blockquote>“Since my treatment, I feel my body doesn’t recover the way it used to.”</blockquote></a>
+      <p class="lead">You have seen doctors, followed treatments and advice, yet the problems persist, sometimes in different forms. Perhaps you’re already thinking: “I’ve got used to it. I can’t find a solution.” I hear these words every day in my practice.</p>
+      <ul class="hsit">
+        <li><a href="#enfant-adolescent"><span class="hsit-img"><img src="{{root}}assets/img/hh-otite.webp" alt="Little girl holding her ear, bothered by an ear infection" width="1400" height="1140" loading="lazy"></span><span class="hsit-txt"><span class="hsit-who">{{icon:child}}A child</span><span class="hsit-d">who goes from one ear infection to the next, wakes at night or has behavioural difficulties…</span><em class="hsit-q">“As soon as he goes to nursery, my son gets ill.”</em></span><span class="hsit-go"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a href="#feminin"><span class="hsit-img"><img src="{{root}}assets/img/femme-fertilite.webp" alt="Serene woman with her hands on her belly" width="1800" height="1182" loading="lazy"></span><span class="hsit-txt"><span class="hsit-who">{{icon:flower}}A woman</span><span class="hsit-d">whose body no longer keeps up: painful periods, fatigue, irregular cycles, menopause, difficulty conceiving…</span><em class="hsit-q">“My periods floor me. Every month it’s the same story, I’m stuck in bed.”</em></span><span class="hsit-go"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a href="#orl"><span class="hsit-img"><img src="{{root}}assets/img/hh-eczema.webp" alt="Woman scratching her neck because of eczema" width="1400" height="808" loading="lazy"></span><span class="hsit-txt"><span class="hsit-who">{{icon:wind}}Skin and breathing</span><span class="hsit-d">A seasonal cough, eczema that keeps returning, persistent asthma, skin that reacts to everything…</span><em class="hsit-q">“My eczema itches until it bleeds, I can’t take it any more!”</em></span><span class="hsit-go"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a href="#oncologie"><span class="hsit-img"><img src="{{root}}assets/img/onco-mains.webp" alt="Hands held together in support" width="1800" height="1212" loading="lazy"></span><span class="hsit-txt"><span class="hsit-who">{{icon:ribbon}}A cancer journey</span><span class="hsit-d">Supporting body and mind through side effects: fatigue, nausea, mouth ulcers, sleep problems, anxiety…</span><em class="hsit-q">“Since my treatment, I feel my body doesn’t recover the way it used to.”</em></span><span class="hsit-go"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -276,7 +277,7 @@
         <button type="button" role="tab" id="tab-thyroide" aria-controls="thyroide" aria-selected="false">Thyroid</button>
       </div>
       <div class="bsplit htopic" id="cycles" role="tabpanel" aria-labelledby="tab-cycles">
-        <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/femme-cycle.webp" alt="Tired woman in front of a board: PMS, pain, cramps, mood, fatigue" width="1600" height="900" loading="lazy"></div>
+        <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/femme-cycle-en.webp" alt="Tired woman in front of a board: PMS, pain, cramps, mood, fatigue" width="1600" height="900" loading="lazy"></div>
         <div class="reveal d1">
           <span class="bkick">Menstrual cycles and period pain</span>
           <h3 class="htitle">The cycles that shape women’s lives</h3>
@@ -363,7 +364,7 @@
         </div>
       </div>
       <div class="bsplit htopic" id="thyroide" role="tabpanel" aria-labelledby="tab-thyroide">
-        <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/femme-thyroide.webp" alt="Book open at the page “Hormonal imbalance”" width="1600" height="1067" loading="lazy"></div>
+        <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/femme-thyroide-en.webp" alt="Book open at the page “Hormonal imbalance”" width="1600" height="1067" loading="lazy"></div>
         <div class="reveal d1">
           <span class="bkick">Thyroid and metabolism</span>
           <h3 class="htitle">When the thyroid upsets your energy</h3>
@@ -734,19 +735,37 @@
 </div>
 </div>
 
-<!-- ===================== ALSO ===================== -->
-<section class="section bsoft" id="complementaires">
+<!-- How it works -->
+<section class="section bsoft" id="deroulement">
   <div class="container">
-    <div class="section-head"><span class="bkick">Also</span><h2>Other areas of support</h2></div>
-    <div class="binfos">
-      <div class="binfo reveal"><span class="bi-icon">{{icon:bolt}}</span><div><span class="bkick">Chronic metabolic imbalances</span><p>Persistent fatigue, chronic stress, sleep problems, autoimmune diseases, chronic inflammatory diseases, digestive, kidney and cardiovascular problems, etc.</p></div></div>
-      <div class="binfo reveal d1"><span class="bi-icon">{{icon:brain}}</span><div><span class="bkick">Neurological conditions</span><p>Migraines, headaches, Alzheimer’s, Parkinson’s, dizziness, nervous disorders, speech disorders, tremors, etc.</p></div></div>
-      <div class="binfo reveal d2"><span class="bi-icon">{{icon:spark}}</span><div><span class="bkick">Acute homeopathic care</span><p>Winter infections, fever, ear infections, sore throats, cystitis, stomach bugs, coughs, etc.</p></div></div>
+    <div class="section-head"><span class="bkick">Your journey</span><h2>How does a homeopathy consultation work?</h2><p class="bsub">The journey in 3 steps</p></div>
+    <div class="bparcours">
+      <div>
+        <ol class="bjourney">
+          <li class="reveal"><span class="bj-icon">{{icon:chat}}</span><h3>First consultation · 75 to 90&nbsp;min</h3><p>I take the time to retrace <strong>your whole story</strong>: your symptoms, your emotions, your history.</p></li>
+          <li class="reveal d1"><span class="bj-icon">{{icon:search}}</span><h3>The analysis of your situation</h3><p>Each consultation includes the analysis of your situation and the <strong>therapeutic advice</strong>: choice of remedy and dosage.</p></li>
+          <li class="reveal d2"><span class="bj-icon">{{icon:repeat}}</span><h3>Follow-up, step by step</h3><p>Adult follow-up <strong>45 to 60&nbsp;min</strong>, child follow-up <strong>30 to 45&nbsp;min</strong>. A <strong>tailored, evolving treatment, never fixed</strong>, adjusted step by step.</p></li>
+          <li class="is-bonus reveal d3"><span class="bj-icon">{{icon:bolt}}</span><h3>Homeopathic acute care</h3><span class="bbonus-tag">Fever, ear infection, flu, cough, cystitis…</span><p>Prompt care of an acute condition, with the treatment adjusted if needed.</p></li>
+        </ol>
+      </div>
+      <div class="bsessions reveal">
+        <h3>The areas I support at the practice in Pully/Lausanne, Fribourg or by video call</h3>
+        <ol>
+          <li><span class="bs-ic">{{icon:child}}</span><a class="bs-t" href="#enfant-adolescent">Children & teens</a></li>
+          <li><span class="bs-ic">{{icon:flower}}</span><a class="bs-t" href="#feminin">Women’s & hormonal health</a></li>
+          <li><span class="bs-ic">{{icon:wind}}</span><a class="bs-t" href="#orl">ENT, allergies & skin</a></li>
+          <li><span class="bs-ic">{{icon:ribbon}}</span><a class="bs-t" href="#oncologie">Supportive cancer care</a></li>
+          <li><span class="bs-ic">{{icon:leaf}}</span><a class="bs-t" href="#complementaires">Chronic metabolic imbalances</a></li>
+          <li><span class="bs-ic">{{icon:brain}}</span><a class="bs-t" href="#complementaires">Neurological conditions</a></li>
+          <li><span class="bs-ic">{{icon:spark}}</span><a class="bs-t" href="#complementaires">Acute homeopathic care</a></li>
+        </ol>
+        <p class="bsessions-note">Every support plan is individualised, structured and evolves according to your needs, your reactions and your pace.</p>
+      </div>
     </div>
+    <div class="bbtns center mt-3">{{rdv:Prendre rendez-vous|btn btn-primary btn-lg}}<a class="btn btn-outline-blue btn-lg" href="{{phone-link}}">{{icon:phone}}{{phone}}</a></div>
   </div>
 </section>
 
-<!-- Is it right for me? -->
 <section class="section bg-white" id="pour-vous">
   <div class="container">
     <div class="bpanels">
@@ -763,19 +782,45 @@
       </div>
       <div class="bpanel hfam reveal d1">
         <div class="bphoto"><img src="{{root}}assets/img/famille.webp" alt="Smiling family lying in the grass" width="1400" height="1679" loading="lazy"></div>
-        <p class="hmotto"><strong>Move forward with method. Heal with meaning.</strong> Freed from your symptoms, you will gradually regain a freer, lighter life, closer to what you truly want.</p>
         <h3>Important information</h3>
         <p class="bpanel-soft">{{icon:info}}Homeopathy is a complementary medicine. It never replaces prescribed medical treatment or a consultation with a doctor or specialist. If in doubt or in an emergency, please contact your healthcare professional.</p>
+      </div>
+    </div>
+    <div class="hcompl" id="complementaires">
+      <div class="section-head"><span class="bkick">Also</span><h3 class="htitle">Other areas of support</h3></div>
+      <div class="binfos">
+        <div class="binfo reveal"><span class="bi-icon">{{icon:bolt}}</span><div><span class="bkick">Chronic metabolic imbalances</span><p>Persistent fatigue, chronic stress, sleep problems, autoimmune diseases, chronic inflammatory diseases, digestive, kidney and cardiovascular problems, etc.</p></div></div>
+        <div class="binfo reveal d1"><span class="bi-icon">{{icon:brain}}</span><div><span class="bkick">Neurological conditions</span><p>Migraines, headaches, Alzheimer’s, Parkinson’s, dizziness, nervous disorders, speech disorders, tremors, etc.</p></div></div>
+        <div class="binfo reveal d2"><span class="bi-icon">{{icon:spark}}</span><div><span class="bkick">Acute homeopathic care</span><p>Winter infections, fever, ear infections, sore throats, cystitis, stomach bugs, coughs, etc.</p></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Insurance -->
-<section class="section bsoft" id="remboursement">
+<!-- Infos pratiques -->
+<section class="section bsoft" id="infos">
   <div class="container">
-    <div class="section-head"><span class="bkick">Insurance cover</span><h2>Covered by supplementary health insurance</h2></div>
-    <div class="bprice reveal">
+    <div class="section-head"><h2>Practical information</h2></div>
+    <div class="binfos">
+      <div class="binfo reveal"><span class="bi-icon">{{icon:users}}</span><div><span class="bkick">Who it’s for</span><p><strong>Babies, children, women and adults.</strong></p></div></div>
+      <div class="binfo reveal d1"><span class="bi-icon">{{icon:pin}}</span><div><span class="bkick">Where</span><p>At the practice in <a href="{{root}}cabinet-pully/"><strong>Pully/Lausanne</strong></a> or <a href="{{root}}cabinet-fribourg/"><strong>Fribourg</strong></a>, or <strong>by video call</strong> anywhere in Switzerland.</p></div></div>
+      <div class="binfo reveal d2"><span class="bi-icon">{{icon:clock}}</span><div><span class="bkick">Duration</span><p>First consultation: <strong>75 to 90&nbsp;min</strong>. Adult follow-up: <strong>45 to 60&nbsp;min</strong>. Child follow-up (under 18): <strong>30 to 45&nbsp;min</strong>.</p></div></div>
+      <div class="binfo reveal"><span class="bi-icon">{{icon:globe}}</span><div><span class="bkick">Languages</span><p>French, Italian, English.</p></div></div>
+      <div class="binfo reveal d1"><span class="bi-icon">{{icon:repeat}}</span><div><span class="bkick">Renewal</span><p>Homeopathic treatment advice is not renewed without a follow-up consultation.</p></div></div>
+      <div class="binfo reveal d2"><span class="bi-icon">{{icon:card}}</span><div><span class="bkick">Payment</span><p>On site, in cash only (exact amount) or by TWINT. Invoice and receipt sent by email.</p></div></div>
+    </div>
+    <div class="bprice reveal" id="remboursement">
+      <div class="bprice-col">
+        <h3>{{icon:cash}}Fees</h3>
+        <dl>
+          <div><dt>First consultation (75 to 90&nbsp;min)</dt><dd>CHF 230.–</dd></div>
+          <div><dt>Adult follow-up (45 to 60&nbsp;min)</dt><dd>CHF 150.–</dd></div>
+          <div><dt>Child follow-up, under 18 (30 to 45&nbsp;min)</dt><dd>CHF 100.–</dd></div>
+          <div><dt>Homeopathic acute care flat rate</dt><dd>CHF 150.–</dd></div>
+        </dl>
+        <p class="small muted">Each fee includes the consultation, the analysis of your situation and the therapeutic advice: choice of remedy and dosage.</p>
+        <p class="mt-1 mb-0"><a class="link-arrow" href="{{root}}tarifs-remboursements/#homeopathie">See homeopathy fees</a></p>
+      </div>
       <div class="bprice-col">
         <h3>{{icon:card}}Insurance cover</h3>
         <ul class="bchecks">
@@ -784,10 +829,7 @@
           <li>Check directly with your insurer, giving them my name: <strong>Paola Orlando, homeopath</strong></li>
           <li>The invoice with the receipt for your supplementary insurer is emailed to you as soon as payment is received</li>
         </ul>
-        <p class="mt-1 mb-0"><a class="link-arrow" href="{{root}}tarifs-remboursements/#homeopathie">See homeopathy fees</a></p>
-      </div>
-      <div class="bprice-col">
-        <h3>{{icon:shield}}Recognised therapist</h3>
+        <span class="bkick hins-k">{{icon:shield}}Recognised therapist</span>
         <div class="hins">
           <img src="{{root}}assets/img/logos/asca.webp" alt="ASCA" loading="lazy">
           <img src="{{root}}assets/img/logos/rme.webp" alt="RME" loading="lazy">
@@ -798,10 +840,28 @@
   </div>
 </section>
 
+<!-- Who will support you -->
+<section class="section bg-white" id="paola">
+  <div class="container bpaola">
+    <div class="bpaola-photo icircle-b reveal"><img src="{{root}}assets/img/paola-portrait.webp" alt="Paola Orlando, homeopath, in her practice in front of her diplomas" width="1300" height="1731" loading="lazy" style="object-position:50% 22%"></div>
+    <div class="reveal d1">
+      <span class="bkick">Who will support you?</span>
+      <h2 class="balance">Paola ORLANDO, Swiss federally certified homeopath</h2>
+      <div class="handwritten">
+        <p>Swiss by adoption, I was born in Paris into a dual French-Italian culture. I first had a long international career in law, finance and luxury. But at 40, after a health problem, I started again from scratch to train in homeopathy.</p>
+        <p>Today, I support children, parents and adults, with the same commitment to rigour and listening.</p>
+      </div>
+      <p class="hand-quote">“I don’t promise miracles. I offer a path, built with you, step by step.”</p>
+      {{signature:Swiss federally certified homeopath}}
+      <p class="small muted mt-1"><em>Training: Swiss federal diploma in homeopathy. Continuing training abroad every year, notably in India with the greatest practitioners of classical homeopathy.</em></p>
+    </div>
+  </div>
+</section>
+
 {{reviews}}
 
 <!-- FAQ -->
-<section class="section bg-white" id="faq">
+<section class="section bsoft" id="faq">
   <div class="container">
     <div class="section-head"><h2>Frequently asked questions</h2></div>
     <div class="faq faq-groups hfaq">
@@ -853,9 +913,11 @@
 <section class="section bstart-sec" id="rendez-vous">
   <div class="container">
     <div class="bstart has-photo reveal">
-      <figure class="bstart-photo"><img src="{{root}}assets/img/paola-cabinet.webp" alt="Paola Orlando in her homeopathy practice" width="1100" height="1464" loading="lazy" style="object-position:50% 30%"></figure>
+      <figure class="bstart-photo"><img src="{{root}}assets/img/famille-jeu.webp" alt="Smiling family playing together in the living room" width="1600" height="533" loading="lazy"></figure>
       <div class="bstart-txt">
-      <h2>Still have a question?</h2>
+      <span class="bkick">Still have a question?</span>
+      <h2>Move forward with method. Heal with meaning.</h2>
+      <p>Freed from your symptoms, you will gradually regain a freer, lighter life, closer to what you truly want.</p>
       <p>Everything starts with a first conversation: a moment to talk freely about your current situation, ask your questions, express your needs and expectations, and see together whether and how I can support you.</p>
       <div class="bbtns center">{{rdv-light}}<a class="btn btn-outline-light btn-lg" href="{{phone-link}}">{{icon:phone}}{{phone}}</a></div>
       </div>

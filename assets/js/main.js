@@ -357,10 +357,10 @@
       // Position sans les animations d'apparition (transform) : offsetTop cumulé
       function y(el) { var v = 0; while (el) { v += el.offsetTop; el = el.offsetParent; } return v - window.scrollY; }
       var line = window.innerHeight * .35, pick = null, top = -Infinity, row = [];
-      secs.forEach(function (sa) { var t = y(sa[0]); if (t <= line && t >= top - 2) { pick = sa; top = t; } });
+      secs.forEach(function (sa) { if (!sa[0].offsetParent) return; var t = y(sa[0]); if (t <= line && t >= top - 2) { pick = sa; top = t; } });
       if (pick && top + pick[0].offsetHeight < 0) pick = null;
       // Sections côte à côte (même hauteur) : on les souligne ensemble
-      if (pick) secs.forEach(function (sa) { if (Math.abs(y(sa[0]) - top) < 3) row.push(sa[1]); });
+      if (pick) secs.forEach(function (sa) { if (sa[0].offsetParent && Math.abs(y(sa[0]) - top) < 3) row.push(sa[1]); });
       var a = row.length ? row[0] : null, key = row.map(function (x) { return x.getAttribute("href"); }).join();
       if (key === curA) return;
       links.forEach(function (l) { l.classList.remove("is-on"); l.removeAttribute("aria-current"); });

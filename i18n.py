@@ -331,6 +331,7 @@ EN = {
     "À propos": "About",
     "Appel découverte gratuit": "Free discovery call",
     "Mon parcours et ma façon de travailler": "My background and how I work",
+    "Homéopathe diplômée fédérale, coach parentale et thérapeute certifiée TCC-i, je vous reçois à Pully/Lausanne, à Fribourg ou en visio.": "Swiss federally certified homeopath, parent coach and certified CBT-I therapist, I see you in Pully/Lausanne, in Fribourg or by video call.",
     "Remboursement, déroulé, durée…": "Insurance, sessions, duration…",
     "Conseils et articles": "Tips and articles",
     "Version française": "Version française",

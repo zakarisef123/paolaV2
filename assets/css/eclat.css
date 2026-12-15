@@ -349,6 +349,7 @@ main :is(.ihero-card, .ihero-photo, .ihero-photo img, .ipanel, .istat, .itiles l
    --acc = couleur de la section · --acc-ink = version lisible pour le texte · --acc-l = version claire (sur fond sombre)
    ========================================================================== */
 .ec-homeo, body.u-homeo { --acc: #38A79F; --acc-ink: #1F7F77; --acc-l: #9EDDD7; --acc-2: #7FD0C8; }
+.ec-about { --acc: #1C75BB; --acc-ink: #1C75BB; --acc-l: #A9CBEA; --acc-2: #69C3CB; }
 .ec-parent, body.u-parent { --acc: #2C6CB5; --acc-ink: #2C6CB5; --acc-l: #A9C9EE; --acc-2: #6FA3DE; }
 .ec-insomnie, body.u-insomnie { --acc: #6D5EAF; --acc-ink: #5E4FA2; --acc-l: #CABFF0; --acc-2: #A699DD; }
 

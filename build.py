@@ -591,6 +591,28 @@ def mega_panel(root, key):
   </div>"""
 
 
+def about_panel(root):
+    """Menu « À propos » : même présentation que les menus des univers (photo + texte, liens avec icônes)."""
+    items = [("qui-suis-je/", "user", "Qui suis-je&nbsp;?", "Mon parcours et ma façon de travailler"),
+             ("cabinet-pully/", "pin", "Cabinet de Pully – Lausanne", "Place Neuve 1 · lun, mar, mer, ven"),
+             ("cabinet-fribourg/", "pin", "Cabinet de Fribourg", "Centre ITS · tous les jeudis"),
+             ("faq/", "message", "Questions fréquentes", "Remboursement, déroulé, durée…"),
+             ("blog/", "book", "Blog", "Conseils et articles")]
+    links = "".join(f'<li><a href="{root}{h}">{icon(ic)}<span><strong>{t}</strong><small>{d}</small></span></a></li>'
+                    for h, ic, t, d in items)
+    return f"""<div class="submenu mega ec-about" role="group" aria-label="À propos">
+    <div class="mega-intro">
+      <img src="{root}assets/img/paola-portrait.webp" alt="" loading="lazy" style="object-position:50% 22%">
+      <span class="eyebrow">Paola Orlando</span>
+      <p>Homéopathe diplômée fédérale, coach parentale et thérapeute certifiée TCC-i, je vous reçois à Pully/Lausanne, à Fribourg ou en visio.</p>
+      <a class="btn btn-primary btn-sm" href="{root}qui-suis-je/">Qui suis-je&nbsp;?</a>
+    </div>
+    <ul class="mega-links">
+      {links}
+    </ul>
+  </div>"""
+
+
 def universe_cards(root):
     """Accueil : trois cartes d'entrée, une par univers."""
     cards = "".join(f"""<a class="uni-card uni-{k} reveal d{i}" href="{root}{u['path']}">
@@ -1032,15 +1054,9 @@ def header(root, nav, path=""):
           {mega_panel(root, "insomnie")}
         </li>
         <li><a href="{root}tarifs-remboursements/"{cur("tarifs")}>Tarifs</a></li>
-        <li class="has-sub{" is-current" if nav in ("about", "cabinet", "faq", "blog") else ""}">
+        <li class="has-sub has-mega{" is-current" if nav in ("about", "cabinet", "faq", "blog") else ""}">
           <button class="nav-toggle-sub" type="button" aria-expanded="false">À propos {icon("chevron")}</button>
-          <ul class="submenu">
-            <li><a href="{root}qui-suis-je/">Qui suis-je&nbsp;?<span>Mon parcours et ma façon de travailler</span></a></li>
-            <li><a href="{root}cabinet-pully/">Cabinet de Pully – Lausanne<span>Place Neuve 1 · lun, mar, mer, ven</span></a></li>
-            <li><a href="{root}cabinet-fribourg/">Cabinet de Fribourg<span>Centre ITS · tous les jeudis</span></a></li>
-            <li><a href="{root}faq/">Questions fréquentes<span>Remboursement, déroulé, durée…</span></a></li>
-            <li><a href="{root}blog/">Blog<span>Conseils et articles</span></a></li>
-          </ul>
+          {about_panel(root)}
         </li>
       </ul>
       <div class="mobile-nav-cta">

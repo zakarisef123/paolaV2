@@ -1990,3 +1990,33 @@ body.u-insomnie.t-insomnie main .ijourney.is-scroll li:not(.is-on) h3 { color: #
 html body.u-insomnie.t-insomnie main .ijourney li { transition: translate .4s var(--ease); }
 @media (hover: hover) { html body.u-insomnie.t-insomnie main .ijourney li:hover { translate: 6px 0 !important; } }
 @media (max-width: 560px) { body.u-insomnie.t-insomnie main .ijourney.is-scroll::after { left: 25px; top: 26px; height: calc((100% - 60px) * var(--fill, 0)); } }
+
+/* ---------- Photos ajoutées dans les contenus ---------- */
+/* Photo en tête des citations : la 1re citation vient se poser sur la photo */
+.questions .qphoto { margin: 0 0 -38px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 2px; }
+.questions .qphoto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.questions .qphoto + .question { position: relative; z-index: 1; margin-inline: 18px 0; box-shadow: 0 14px 30px rgba(16, 66, 109, .14); }
+/* Cartes symptômes : photo en haut de carte */
+.symptom-card .sc-img { margin: calc(-1 * var(--card-pad, 28px)) calc(-1 * var(--card-pad, 28px)) 18px; aspect-ratio: 16 / 10; overflow: hidden; }
+.symptom-card .sc-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.symptom-card:hover .sc-img img { transform: scale(1.04); }
+.symptom-card:has(.sc-img) { overflow: hidden; }
+/* Photo large sous un texte centré, photo dans une colonne de texte */
+.wphoto { margin: 34px auto 0; max-width: 900px; aspect-ratio: 21 / 9; overflow: hidden; border-radius: 2px; }
+.sphoto { margin: 26px 0 0; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 2px; }
+:is(.wphoto, .sphoto) img { display: block; width: 100%; height: 100%; object-fit: cover; }
+body.t-insomnie main .sphoto { border-radius: 28px; box-shadow: var(--glow); }
+/* Coaching : appel final avec la photo d'une famille apaisée */
+body.t-barkley main .bstart.has-photo { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 4vw, 48px); padding: clamp(14px, 1.6vw, 20px) clamp(24px, 4vw, 52px) clamp(14px, 1.6vw, 20px) clamp(14px, 1.6vw, 20px); text-align: left; }
+body.t-barkley main .bstart-photo { margin: 0; height: 100%; min-height: 280px; overflow: hidden; border-radius: 20px; }
+body.t-barkley main .bstart-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+body.t-barkley main .bstart.has-photo p { margin-left: 0; }
+body.t-barkley main .bstart.has-photo .bbtns { justify-content: flex-start; }
+@media (max-width: 860px) {
+  body.t-barkley main .bstart.has-photo { grid-template-columns: 1fr; padding: 14px 14px 32px; text-align: center; }
+  body.t-barkley main .bstart-photo { min-height: 0; aspect-ratio: 16 / 9; }
+  body.t-barkley main .bstart.has-photo .bstart-txt { padding-inline: 10px; }
+  body.t-barkley main .bstart.has-photo p { margin-inline: auto; }
+  body.t-barkley main .bstart.has-photo .bbtns { justify-content: center; }
+}
+.symptom-card { --card-pad: clamp(24px, 3vw, 36px); }

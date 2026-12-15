@@ -1384,7 +1384,7 @@ def conditionals(body):
 SLIDES = {
     "home": [("paola-portrait.webp", "50% 24%"), ("hero-granules.webp", "50% 50%"), ("parental-hero.webp", "50% 40%"), ("insomnie.webp", "40% 40%")],
     "homeo": [("hero-granules.webp", "50% 55%"), ("famille.webp", "50% 40%"), ("enfant-granules.webp", "50% 50%"), ("femme-mains.webp", "50% 50%")],
-    "enfant": [("spec-enfant.webp", "50% 40%"), ("enfant-bebe.webp", "50% 50%"), ("enfant-dentition.webp", "50% 35%"), ("enfant-enfants.webp", "50% 35%"), ("enfant-ado.webp", "50% 30%")],
+    "enfant": [("spec-enfant.webp", "50% 40%"), ("enfant-bebe.webp", "50% 50%"), ("enfant-dentition.webp", "50% 35%"), ("enfant-enfants.webp", "50% 35%"), ("enfant-ado.webp", "50% 30%"), ("hh-adolescence.webp", "50% 30%")],
     "femme": [("femme-mains.webp", "50% 50%"), ("femme-fertilite.webp", "50% 35%"), ("femme-grossesse.webp", "50% 30%"), ("onco-apres.webp", "50% 30%")],
     "orl": [("orl-allergies.webp", "50% 40%"), ("orl-garcon.webp", "50% 35%"), ("orl-famille.webp", "50% 50%"), ("orl-libre.webp", "50% 40%")],
     "onco": [("spec-onco.webp", "50% 45%"), ("onco-mains.webp", "50% 50%"), ("onco-main-enfant.webp", "50% 50%"), ("onco-plage.webp", "50% 40%")],
@@ -1393,7 +1393,7 @@ SLIDES = {
     "allaitement": [("allaitement.webp", "50% 35%"), ("allaitement-2.webp", "50% 30%"), ("bebe-main.webp", "50% 50%"), ("enfant-parents.webp", "50% 40%")],
     "parental": [("parental-hero.webp", "50% 45%"), ("tdah-hero.webp", "50% 40%"), ("tdah-feedback.webp", "50% 40%"), ("allaitement.webp", "50% 35%")],
     "barkley": [("tdah-hero.webp", "50% 40%"), ("tdah-feedback.webp", "50% 40%"), ("tdah-accompagnement.webp", "50% 40%"), ("parental-hero.webp", "50% 45%")],
-    "tdah-homeo": [("tdah-accompagnement.webp", "50% 40%"), ("tdah-devoirs.webp", "50% 40%"), ("tdah-concentration.webp", "50% 40%"), ("granules-bleu.webp", "50% 50%")],
+    "tdah-homeo": [("tdah-accompagnement.webp", "50% 40%"), ("hh-concentration.webp", "50% 35%"), ("tdah-devoirs.webp", "50% 40%"), ("tdah-concentration.webp", "50% 40%"), ("granules-bleu.webp", "50% 50%")],
     "about": [("paola-portrait.webp", "50% 24%"), ("paola-gaikwad.webp", "50% 30%"), ("paola-cabinet.webp", "50% 30%"), ("paola-parental.webp", "50% 25%")],
     "pully": [("pully-1.webp", "50% 50%"), ("pully-2.webp", "50% 50%"), ("pully-3.webp", "50% 50%"), ("pully-4.webp", "50% 50%")],
     "fribourg": [("fribourg-1.webp", "50% 50%"), ("fribourg-2.webp", "50% 50%"), ("fribourg-accueil-1.webp", "50% 50%"), ("fribourg-accueil-2.webp", "50% 50%")],
@@ -1402,7 +1402,7 @@ SLIDES = {
     "legal": [("pully-1.webp", "50% 50%"), ("pully-4.webp", "50% 50%"), ("hero-granules.webp", "50% 55%")],
     "rdv": [("pully-1.webp", "50% 50%"), ("paola-cabinet.webp", "50% 30%"), ("fribourg-1.webp", "50% 50%"), ("pully-4.webp", "50% 50%")],
     "papa": [("onco-mains.webp", "50% 50%"), ("onco-main-enfant.webp", "50% 50%"), ("onco-plage.webp", "50% 50%")],
-    "tdah-article": [("tdah-concentration.webp", "50% 40%"), ("tdah-devoirs.webp", "50% 40%"), ("tdah-accompagnement.webp", "50% 40%"), ("granules-bleu.webp", "50% 50%")],
+    "tdah-article": [("tdah-concentration.webp", "50% 40%"), ("hh-concentration.webp", "50% 35%"), ("tdah-devoirs.webp", "50% 40%"), ("tdah-accompagnement.webp", "50% 40%"), ("granules-bleu.webp", "50% 50%")],
     "blog": [("tdah.webp", "50% 50%"), ("papa.webp", "50% 35%"), ("hero-granules.webp", "50% 55%")],
 }
 _SIZES = {}

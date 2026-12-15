@@ -1,46 +1,65 @@
 <!--meta {"title": "About – Paola Orlando, homeopath, parent coach and CBT-I therapist | HOMEOMED", "description": "Paola Orlando: Swiss federally certified homeopath, parent coach (Barkley method) and certified CBT-I therapist in Pully/Lausanne, Fribourg and by video call. Background, philosophy, training and affiliations.", "path": "en/about/", "nav": "about", "image": "paola-portrait.webp"} -->
 
-<section class="ahero">
-  <div class="container ahero-grid">
-    <div class="ahero-photo"><img src="{{root}}assets/img/paola-hero.webp" alt="Paola Orlando" width="900" height="919" fetchpriority="high"></div>
-    <div class="ahero-txt">
+<!-- Hero: same layout as the coaching / homeopathy pages -->
+<section class="bhero">
+  <div class="container bhero-grid">
+    <div class="bhero-txt reveal">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="{{root}}">Home</a></li><li aria-current="page">About</li></ol></nav>
-      <span class="akick">About</span>
+      <span class="bkick">About</span>
       <h1>Paola Orlando</h1>
-      <ul class="aroles">
+      <ul class="broles">
         <li class="r-homeo">Swiss federally certified homeopath</li>
         <li class="r-parent">Parent coach · Barkley method</li>
         <li class="r-insom">Certified CBT-I therapist</li>
       </ul>
-      <p class="ahero-where">HOMEOMED · Pully/Lausanne and Fribourg · by video call</p>
+      <p class="bhero-where">HOMEOMED · Pully/Lausanne and Fribourg · by video call</p>
+      <div class="bbtns">{{rdv:Prendre rendez-vous|btn btn-light btn-lg}}<a class="btn btn-outline-light btn-lg" href="{{phone-link}}">{{icon:phone}}{{phone}}</a></div>
+    </div>
+    <div class="bhero-photo reveal d1">
+      <img src="{{root}}assets/img/paola-portrait.webp" alt="Paola Orlando" width="1300" height="1731" fetchpriority="high" style="object-position:50% 28%">
+    </div>
+  </div>
+  <div class="btrust">{{tape:about-en}}</div>
+</section>
+
+<nav class="itoc" aria-label="On this page"><div class="container"><ul><li><a href="#parcours">My background</a></li><li><a href="#philosophie">My philosophy</a></li><li><a href="#formations">Training & diplomas</a></li><li><a href="#affiliations">Affiliations</a></li><li><a href="#rdv">Book an appointment</a></li></ul></div></nav>
+
+<!-- My background: photo + story -->
+<section class="section bgrad" id="parcours">
+  <div class="container bsplit">
+    <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/paola-gaikwad.webp" alt="Paola Orlando in her practice, holding a homeopathy book" width="{{w:paola-gaikwad.webp}}" height="{{h:paola-gaikwad.webp}}" loading="lazy" style="object-position:50% 58%"></div>
+    <div class="reveal d1">
+      <span class="bkick">My background</span>
+      <h2 class="balance">From an international career to care</h2>
+      <div class="astory">
+        <p>Swiss by adoption, I was born in Paris into a dual French-Italian culture. I first had a long international career in law, finance and luxury. But at 40, after a health problem, I started again from scratch to train in homeopathy.</p>
+        <p>I quickly understood that to fully meet my patients’ needs, I had to broaden my practice. I trained in other approaches and tools, and my path led me naturally to parent coaching and cognitive behavioural therapy for insomnia (CBT-I).</p>
+      </div>
+      <aside class="bhelp">
+        <p class="bhelp-lead">Today, I support children, parents and adults, with the same commitment to rigour and listening.</p>
+      </aside>
     </div>
   </div>
 </section>
 
-<nav class="itoc" aria-label="On this page"><div class="container"><ul><li><a href="#parcours">My background</a></li><li><a href="#philosophie">My philosophy</a></li><li><a href="#formations">Training & diplomas</a></li><li><a href="#affiliations">Affiliations</a></li><li><a href="{{root}}en/book-an-appointment/">Book an appointment</a></li></ul></div></nav>
-
-<section class="section bg-white" id="parcours">
-  <div class="container narrow">
-    <div class="section-head"><span class="akick center">My background</span><h2>From an international career to care</h2></div>
-    <div class="astory reveal">
-      <p>Swiss by adoption, I was born in Paris into a dual French-Italian culture. I first had a long international career in law, finance and luxury. But at 40, after a health problem, I started again from scratch to train in homeopathy.</p>
-      <p>I quickly understood that to fully meet my patients’ needs, I had to broaden my practice. I trained in other approaches and tools, and my path led me naturally to parent coaching and cognitive behavioural therapy for insomnia (CBT-I).</p>
-      <p>Today, I support children, parents and adults, with the same commitment to rigour and listening.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section asoft" id="philosophie">
+<!-- My philosophy -->
+<section class="section bsoft" id="philosophie">
   <div class="container">
-    <div class="section-head"><span class="akick center">My philosophy</span><h2>What guides my work</h2></div>
+    <div class="section-head"><span class="bkick">My philosophy</span><h2>What guides my work</h2></div>
     <ol class="aphilo"><li><span class="ap-n">01</span><h3>Understand before acting</h3><p>I first look for why an imbalance sets in, rather than only looking at the symptom.</p></li><li><span class="ap-n">02</span><h3>Every person is unique</h3><p>No ready-made protocol: the support adapts to your story, your pace and your daily life.</p></li><li><span class="ap-n">03</span><h3>Listening and method</h3><p>A clear framework, recognised tools and real time to listen, at every session.</p></li><li><span class="ap-n">04</span><h3>Making you independent</h3><p>My aim: that you leave with landmarks and tools you can use on your own.</p></li></ol>
-    <figure class="aquote reveal"><blockquote>“I don’t promise miracles. I offer a path, built with you, step by step.”</blockquote><figcaption>Paola Orlando</figcaption></figure>
+  </div>
+</section>
+
+<!-- Quote: dark band -->
+<section class="bband bband-quote">
+  <div class="container">
+    <figure class="aquote"><blockquote>“I don’t promise miracles. I offer a path, built with you, step by step.”</blockquote><figcaption>Paola Orlando</figcaption></figure>
   </div>
 </section>
 
 <section class="section bg-white" id="formations">
   <div class="container">
-    <div class="section-head"><span class="akick center">Training & diplomas</span><h2>Demanding training, updated every year</h2></div>
+    <div class="section-head"><span class="bkick">Training & diplomas</span><h2>Demanding training, updated every year</h2></div>
     <div class="tgrid">
       <article class="tcard tc-homeo reveal">
         <header class="tc-head"><h3><span class="tc-ic">{{icon:vial}}</span>Homeopathy</h3></header>
@@ -82,9 +101,9 @@
   </div>
 </section>
 
-<section class="section asoft" id="affiliations">
+<section class="section bsoft" id="affiliations">
   <div class="container">
-    <div class="section-head"><span class="akick center">Affiliations</span><h2>Recognised and trained</h2><p>Recognised by complementary medicine insurers · Member of and trained with:</p></div>
+    <div class="section-head"><span class="bkick">Affiliations</span><h2>Recognised and trained</h2><p>Recognised by complementary medicine insurers · Member of and trained with:</p></div>
     <ul class="alogos"><li><img src="{{root}}assets/img/logos/asca.webp" alt="ASCA – Swiss Foundation for Complementary Medicine" loading="lazy"></li><li><img src="{{root}}assets/img/logos/rme.webp" alt="RME – Register of Empirical Medicine" loading="lazy"></li><li><img src="{{root}}assets/img/logos/visana.webp" alt="Visana" loading="lazy"></li><li><img src="{{root}}assets/img/logos/shisso.webp" alt="SHISSO – International Homeopathic Society for Supportive Care in Oncology" loading="lazy"></li><li><img src="{{root}}assets/img/logos/aspedah.webp" alt="ASPEDAH – French-speaking Swiss ADHD association" loading="lazy"></li><li><img src="{{root}}assets/img/logos/academy.webp" alt="The Academy of Classical Homeopathy, Mumbai" loading="lazy"></li><li><img src="{{root}}assets/img/logos/gustave-roussy.webp" alt="Gustave Roussy – Cancer Campus Grand Paris" loading="lazy"></li><li><img src="{{root}}assets/img/logos/ortra.webp" alt="OrTra MA – Swiss alternative medicine professional organisation" loading="lazy"></li></ul>
   </div>
 </section>
@@ -94,3 +113,5 @@
     <p class="alang reveal">{{icon:globe}}<span><strong>Languages</strong> · Consultations in French, Italian and English.</span></p>
   </div>
 </section>
+
+{{bstart:paola-cabinet.webp|Paola Orlando smiling in her practice|50% 25%}}

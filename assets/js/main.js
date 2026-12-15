@@ -309,7 +309,7 @@
 
 /* Page TCC-I : interactions sobres (compteurs, parcours animé, étapes) */
 (function () {
-  if (!document.body.classList.contains("t-insomnie") && !document.body.classList.contains("t-barkley") && !document.body.classList.contains("t-homeo") && !document.body.classList.contains("t-tarifs") && !document.body.classList.contains("t-apropos")) return;
+  if (!document.body.classList.contains("t-insomnie") && !document.body.classList.contains("t-barkley") && !document.body.classList.contains("t-homeo") && !document.body.classList.contains("t-tarifs") && !document.body.classList.contains("t-about")) return;
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var main = document.querySelector("main") || document;
   // Compteurs (241 études, 30 000 adultes)
@@ -405,7 +405,7 @@
     go(1, false);
   }
   // Coaching parental : listes qui apparaissent élément par élément, parcours qui se remplit au défilement
-  if (document.body.classList.contains("t-barkley") || document.body.classList.contains("t-homeo")) {
+  if (document.body.classList.contains("t-barkley") || document.body.classList.contains("t-homeo") || document.body.classList.contains("t-about")) {
     if (!calm && "IntersectionObserver" in window) {
       document.documentElement.classList.add("js-stg");
       var ioG = new IntersectionObserver(function (es) {
@@ -413,6 +413,7 @@
       }, { rootMargin: "0px 0px -12% 0px", threshold: .15 });
       var grp = ".bchecks, .bfor, .binfos, .bcontact, .faq-col";
       // Homéopathie : mêmes apparitions une à une sur ses blocs propres
+      if (document.body.classList.contains("t-about")) grp += ", .bzones, .ville-services, .contact-grid, .bgallery";
       if (document.body.classList.contains("t-homeo")) grp += ", .hsit, .hspec-tabs, .htable tbody, .questions, .hlogos, .hins, .hchips, .hsub-bar, .hfaq .faq-group, .bprice dl";
       main.querySelectorAll(grp).forEach(function (g) {
         [].slice.call(g.children).forEach(function (c, k) { c.style.setProperty("--i", Math.min(k, 8)); });
@@ -452,7 +453,7 @@
     paint();
   }
   // Tarifs : lignes et cartes qui apparaissent une à une, progression de lecture dans le sommaire
-  if (document.body.classList.contains("t-tarifs") || document.body.classList.contains("t-apropos")) {
+  if (document.body.classList.contains("t-tarifs") || document.body.classList.contains("t-about")) {
     if (!calm && "IntersectionObserver" in window) {
       document.documentElement.classList.add("js-stg");
       var ioT = new IntersectionObserver(function (es) {

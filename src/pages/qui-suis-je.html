@@ -1,46 +1,65 @@
 <!--meta {"title": "À propos – Paola Orlando, homéopathe, coach parentale et thérapeute TCC-i | HOMEOMED", "description": "Paola Orlando : homéopathe diplômée fédérale, coach parentale (méthode Barkley) et thérapeute certifiée TCC-i à Pully/Lausanne, Fribourg et en visio. Parcours, philosophie, formations et affiliations.", "path": "qui-suis-je/", "nav": "about", "image": "paola-portrait.webp"} -->
 
-<section class="ahero">
-  <div class="container ahero-grid">
-    <div class="ahero-photo"><img src="{{root}}assets/img/paola-hero.webp" alt="Paola Orlando" width="900" height="919" fetchpriority="high"></div>
-    <div class="ahero-txt">
+<!-- Héro : même présentation que les pages coaching / homéopathie -->
+<section class="bhero">
+  <div class="container bhero-grid">
+    <div class="bhero-txt reveal">
       <nav class="breadcrumbs" aria-label="Fil d’Ariane"><ol><li><a href="{{root}}">Accueil</a></li><li aria-current="page">À propos</li></ol></nav>
-      <span class="akick">À propos</span>
+      <span class="bkick">À propos</span>
       <h1>Paola Orlando</h1>
-      <ul class="aroles">
+      <ul class="broles">
         <li class="r-homeo">Homéopathe diplômée fédérale</li>
         <li class="r-parent">Coach parentale · méthode Barkley</li>
         <li class="r-insom">Thérapeute certifiée TCC-i</li>
       </ul>
-      <p class="ahero-where">HOMEOMED · Pully/Lausanne et Fribourg · en visioconférence</p>
+      <p class="bhero-where">HOMEOMED · Pully/Lausanne et Fribourg · en visioconférence</p>
+      <div class="bbtns">{{rdv:Prendre rendez-vous|btn btn-light btn-lg}}<a class="btn btn-outline-light btn-lg" href="{{phone-link}}">{{icon:phone}}{{phone}}</a></div>
+    </div>
+    <div class="bhero-photo reveal d1">
+      <img src="{{root}}assets/img/paola-portrait.webp" alt="Paola Orlando" width="1300" height="1731" fetchpriority="high" style="object-position:50% 28%">
+    </div>
+  </div>
+  <div class="btrust">{{tape:about}}</div>
+</section>
+
+<nav class="itoc" aria-label="Sommaire de la page"><div class="container"><ul><li><a href="#parcours">Mon parcours</a></li><li><a href="#philosophie">Ma philosophie</a></li><li><a href="#formations">Formations & diplômes</a></li><li><a href="#affiliations">Affiliations</a></li><li><a href="#rdv">Prendre rendez-vous</a></li></ul></div></nav>
+
+<!-- Mon parcours : photo + récit -->
+<section class="section bgrad" id="parcours">
+  <div class="container bsplit">
+    <div class="bphoto bsticky reveal"><img src="{{root}}assets/img/paola-gaikwad.webp" alt="Paola Orlando dans son cabinet, un livre d’homéopathie à la main" width="{{w:paola-gaikwad.webp}}" height="{{h:paola-gaikwad.webp}}" loading="lazy" style="object-position:50% 58%"></div>
+    <div class="reveal d1">
+      <span class="bkick">Mon parcours</span>
+      <h2 class="balance">D’une carrière internationale au soin</h2>
+      <div class="astory">
+        <p>Suissesse d’adoption, je suis née à Paris, d’une double culture franco-italienne. J’ai d’abord mené une longue carrière internationale dans le droit, la finance et le luxe. Mais à 40&nbsp;ans, suite à un souci de santé, j’ai tout repris à zéro pour me former à l’homéopathie.</p>
+        <p>Très vite, j’ai compris que pour répondre pleinement aux besoins de mes patients, je devais élargir ma pratique. Je me suis formée à d’autres approches et outils, et mon chemin m’a menée naturellement vers le coaching parental et la thérapie cognitive et comportementale de l’insomnie (TCC-i).</p>
+      </div>
+      <aside class="bhelp">
+        <p class="bhelp-lead">Aujourd’hui, j’accompagne enfants, parents et adultes, avec la même exigence de rigueur et d’écoute.</p>
+      </aside>
     </div>
   </div>
 </section>
 
-<nav class="itoc" aria-label="Sommaire de la page"><div class="container"><ul><li><a href="#parcours">Mon parcours</a></li><li><a href="#philosophie">Ma philosophie</a></li><li><a href="#formations">Formations & diplômes</a></li><li><a href="#affiliations">Affiliations</a></li><li><a href="{{root}}prendre-rdv/">Prendre rendez-vous</a></li></ul></div></nav>
-
-<section class="section bg-white" id="parcours">
-  <div class="container narrow">
-    <div class="section-head"><span class="akick center">Mon parcours</span><h2>D’une carrière internationale au soin</h2></div>
-    <div class="astory reveal">
-      <p>Suissesse d’adoption, je suis née à Paris, d’une double culture franco-italienne. J’ai d’abord mené une longue carrière internationale dans le droit, la finance et le luxe. Mais à 40&nbsp;ans, suite à un souci de santé, j’ai tout repris à zéro pour me former à l’homéopathie.</p>
-      <p>Très vite, j’ai compris que pour répondre pleinement aux besoins de mes patients, je devais élargir ma pratique. Je me suis formée à d’autres approches et outils, et mon chemin m’a menée naturellement vers le coaching parental et la thérapie cognitive et comportementale de l’insomnie (TCC-i).</p>
-      <p>Aujourd’hui, j’accompagne enfants, parents et adultes, avec la même exigence de rigueur et d’écoute.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section asoft" id="philosophie">
+<!-- Ma philosophie -->
+<section class="section bsoft" id="philosophie">
   <div class="container">
-    <div class="section-head"><span class="akick center">Ma philosophie</span><h2>Ce qui guide mon travail</h2></div>
+    <div class="section-head"><span class="bkick">Ma philosophie</span><h2>Ce qui guide mon travail</h2></div>
     <ol class="aphilo"><li><span class="ap-n">01</span><h3>Comprendre avant d’agir</h3><p>Je cherche d’abord pourquoi un déséquilibre s’installe, plutôt que de ne regarder que le symptôme.</p></li><li><span class="ap-n">02</span><h3>Chaque personne est unique</h3><p>Pas de protocole tout fait&nbsp;: l’accompagnement s’adapte à votre histoire, à votre rythme et à votre quotidien.</p></li><li><span class="ap-n">03</span><h3>Écoute et méthode</h3><p>Un cadre clair, des outils reconnus et un vrai temps d’écoute, à chaque séance.</p></li><li><span class="ap-n">04</span><h3>Vous rendre autonome</h3><p>Mon objectif&nbsp;: que vous repartiez avec des repères et des outils que vous pouvez utiliser seuls.</p></li></ol>
-    <figure class="aquote reveal"><blockquote>«&nbsp;Je ne promets pas de miracle. Je propose un chemin, construit avec vous, pas à pas.&nbsp;»</blockquote><figcaption>Paola Orlando</figcaption></figure>
+  </div>
+</section>
+
+<!-- Citation : bande foncée -->
+<section class="bband bband-quote">
+  <div class="container">
+    <figure class="aquote"><blockquote>«&nbsp;Je ne promets pas de miracle. Je propose un chemin, construit avec vous, pas à pas.&nbsp;»</blockquote><figcaption>Paola Orlando</figcaption></figure>
   </div>
 </section>
 
 <section class="section bg-white" id="formations">
   <div class="container">
-    <div class="section-head"><span class="akick center">Formations & diplômes</span><h2>Une formation exigeante, mise à jour chaque année</h2></div>
+    <div class="section-head"><span class="bkick">Formations & diplômes</span><h2>Une formation exigeante, mise à jour chaque année</h2></div>
     <div class="tgrid">
       <article class="tcard tc-homeo reveal">
         <header class="tc-head"><h3><span class="tc-ic">{{icon:vial}}</span>Homéopathie</h3></header>
@@ -82,9 +101,9 @@
   </div>
 </section>
 
-<section class="section asoft" id="affiliations">
+<section class="section bsoft" id="affiliations">
   <div class="container">
-    <div class="section-head"><span class="akick center">Affiliations</span><h2>Reconnue et formée</h2><p>Reconnue par les assurances médecines complémentaires · Membre & formée auprès de&nbsp;:</p></div>
+    <div class="section-head"><span class="bkick">Affiliations</span><h2>Reconnue et formée</h2><p>Reconnue par les assurances médecines complémentaires · Membre & formée auprès de&nbsp;:</p></div>
     <ul class="alogos"><li><img src="{{root}}assets/img/logos/asca.webp" alt="ASCA – Fondation suisse pour les médecines complémentaires" loading="lazy"></li><li><img src="{{root}}assets/img/logos/rme.webp" alt="RME – Registre de Médecine Empirique" loading="lazy"></li><li><img src="{{root}}assets/img/logos/visana.webp" alt="Visana" loading="lazy"></li><li><img src="{{root}}assets/img/logos/shisso.webp" alt="SHISSO – Société Homéopathique Internationale de Soins de Support en Oncologie" loading="lazy"></li><li><img src="{{root}}assets/img/logos/aspedah.webp" alt="ASPEDAH – Association suisse romande du TDAH" loading="lazy"></li><li><img src="{{root}}assets/img/logos/academy.webp" alt="The Academy of Classical Homeopathy, Mumbai" loading="lazy"></li><li><img src="{{root}}assets/img/logos/gustave-roussy.webp" alt="Gustave Roussy – Cancer Campus Grand Paris" loading="lazy"></li><li><img src="{{root}}assets/img/logos/ortra.webp" alt="OrTra MA – Organisation du monde du travail de la médecine alternative suisse" loading="lazy"></li></ul>
   </div>
 </section>
@@ -94,3 +113,5 @@
     <p class="alang reveal">{{icon:globe}}<span><strong>Langues</strong> · Consultations en français, en italien et en anglais.</span></p>
   </div>
 </section>
+
+{{bstart:paola-cabinet.webp|Paola Orlando souriante dans son cabinet|50% 25%}}

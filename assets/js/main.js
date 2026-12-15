@@ -376,7 +376,7 @@
     mark();
   }
   // Formulaire d'appel en 2 étapes
-  var tf = main.querySelector("form[data-tri-form]");
+  var tf = main.querySelector("form[data-tri-form]:not([data-appel-form])");
   if (tf && tf.querySelector("[data-step]")) {
     var en = (tf.querySelector("[name=langue]") || {}).value === "EN";
     var steps = [].slice.call(tf.querySelectorAll("[data-step]"));
@@ -521,20 +521,24 @@
   go(1, false);
 
   // Âge hors 6-12 ans : on le signale et on ne passe pas au créneau
-  var ageNote = f.querySelector("[data-age-note]"), stop = f.querySelector("[data-age-stop]");
-  function ageOut() { return !!f.querySelector("input[name=age-enfant][data-out]:checked"); }
-  f.querySelectorAll("input[name=age-enfant]").forEach(function (r) {
+  // (TCC-I : même principe si l'insomnie dure depuis moins de 3 mois)
+  var ageBox = f.querySelector("[data-age]"), ageNote = f.querySelector("[data-age-note]"), stop = f.querySelector("[data-age-stop]");
+  function ageOut() { return !!(ageBox && ageBox.querySelector("input[data-out]:checked")); }
+  (ageBox ? ageBox.querySelectorAll("input[type=radio]") : []).forEach(function (r) {
     r.addEventListener("change", function () {
       var out = ageOut();
       ageNote.classList.toggle("is-warn", out);
       if (!out) stop.hidden = true;
     });
   });
-  // « Autre » : champ libre affiché seulement s'il est coché
-  var other = f.querySelector("[data-other]"), otherField = f.querySelector("[data-other-field]");
-  function syncOther() { otherField.hidden = !other.checked; }
-  other.addEventListener("change", function () { syncOther(); if (other.checked) otherField.querySelector("input").focus(); });
-  syncOther();
+  // « Autre » : champ libre affiché seulement s'il est coché (un champ par groupe de réponses)
+  f.querySelectorAll("[data-other]").forEach(function (other) {
+    var otherField = other.closest(".itri-chips").nextElementSibling;
+    if (!otherField || !otherField.hasAttribute("data-other-field")) return;
+    function syncOther() { otherField.hidden = !other.checked; }
+    other.addEventListener("change", function () { syncOther(); if (other.checked) otherField.querySelector("input").focus(); });
+    syncOther();
+  });
 
   f.querySelector("[data-next]").addEventListener("click", function () {
     var bad = [].slice.call(steps[0].querySelectorAll("input, textarea")).filter(function (i) { return !i.checkValidity(); });

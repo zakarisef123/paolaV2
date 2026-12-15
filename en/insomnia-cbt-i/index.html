@@ -193,7 +193,7 @@
         <li><strong>Releasing physical tension</strong></li>
       </ul>
       <p class="igoal">The goal is not to sleep longer at all costs. It is to sleep better, more continuously, and to trust your nights again.</p>
-      <figure class="sphoto"><img src="../../assets/img/hh-reveil-repose.webp" alt="Woman stretching as she wakes up rested in a bright bedroom" width="1400" height="933" loading="lazy"></figure>
+      <figure class="sphoto"><img src="../../assets/img/hh-couple-sommeil.webp" alt="Couple sleeping peacefully" width="1400" height="933" loading="lazy"></figure>
     </div>
     <div class="iretain reveal d1">
       <div class="iretain-head"><span class="iretain-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg></span><div><span class="ikicker">Key points</span><h3>To remember</h3></div></div>
@@ -381,128 +381,140 @@
 
 
 <!-- Discovery call + pre-screening questionnaire -->
-<section class="section itri" id="appel-decouverte">
-  <div class="container itri-grid">
-    <div class="itri-intro reveal">
-      <span class="ikicker">Discovery call · 15 min · free</span>
-      <h2 class="balance">Let’s talk about your nights</h2>
-      <p>A <strong>free, no-commitment</strong> 15-minute call to review your sleep and see whether CBT-I is right for you.</p>
-      <ol class="itri-steps">
-        <li><span>1</span><div><strong>You answer a few questions</strong><p>2 minutes, so I can already understand your situation.</p></div></li>
-        <li><span>2</span><div><strong>I get back to you</strong><p>By phone or email, to set a time for the call.</p></div></li>
-        <li><span>3</span><div><strong>We talk for 15 minutes</strong><p>If CBT-I suits you, we schedule the first appointment. If not, I refer you to the right person.</p></div></li>
-      </ol>
-      <p class="itri-first">Already know it’s for you? <a href="../book-an-appointment/">Book your first appointment directly<span aria-hidden="true">→</span></a></p>
-      <p class="itri-alt">Prefer to call directly? <a href="tel:+41215661815"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+41 (0)21 566 18 15</a></p>
-    </div>
+<section class="section itri rdvt-sec" id="appel-decouverte">
+  <div class="container">
+    <article class="rdvt-offer reveal">
+      <figure class="rdvt-photo"><img src="../../assets/img/insomnie-reveil.webp" alt="Woman stretching as she wakes up in a white bed" width="1400" height="934" loading="lazy"></figure>
+      <div class="rdvt-info">
+        <h2>Discovery call <span>(Insomnia – CBT-I)</span></h2>
+        <p class="rdvt-price">CHF 0.00 <small>/ 15 min.</small></p>
+        <p>A first phone conversation to get to know each other and see how the programme can help you. For adults with chronic insomnia: trouble falling asleep, waking up at night, waking too early in the morning, daytime fatigue. A programme of 6 to 8 sessions of cognitive behavioural therapy for insomnia (CBT-I). No commitment.</p>
+        <p class="rdvt-slots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Time slots:</strong> Monday, Tuesday and Thursday, 12 pm to 1 pm.</span></p>
+        <button class="btn btn-primary btn-lg" type="button" data-rdvt-select>Select</button>
+      </div>
+    </article>
 
-    <div class="itri-card reveal d1">
-      <form class="itri-form" name="tcci-pretri" method="POST" action="/en/insomnia-cbt-i/?sent=1#appel-decouverte" data-netlify="true" netlify-honeypot="bot-field" data-tri-form>
+    <div class="itri-card rdvt-card" id="questionnaire">
+      <form class="itri-form" name="tcci-pretri" method="POST" action="/en/insomnia-cbt-i/?sent=1#questionnaire" data-netlify="true" netlify-honeypot="bot-field" data-tri-form data-appel-form>
         <input type="hidden" name="form-name" value="tcci-pretri">
         <input type="hidden" name="langue" value="EN">
         <p class="itri-hp" hidden><label>Do not fill in: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
-        <div class="itri-prog" aria-live="polite"><div class="itri-prog-top"><span><b data-step-n>Step 1 of 2</b> · <span data-step-t>Your details</span></span><span data-step-d>30 seconds</span></div><div class="itri-prog-bar"><i></i></div></div>
+        <div class="itri-prog" aria-live="polite"><div class="itri-prog-top"><span><b data-step-n>Step 1 of 2</b> · <span data-step-t>Questionnaire</span></span><span data-step-d>about 2 minutes</span></div><div class="itri-prog-bar"><i></i></div></div>
+
         <div class="itri-step" data-step="1">
-        <fieldset>
-          <legend>Your details</legend>
-          <div class="itri-row">
-            <label class="itri-field">First and last name <span class="req" aria-hidden="true">*</span><input type="text" name="nom" autocomplete="name" required></label>
-            <label class="itri-field">Phone <span class="req" aria-hidden="true">*</span><input type="tel" name="telephone" autocomplete="tel" required></label>
-          </div>
-          <div class="itri-row">
-            <label class="itri-field">Email <span class="req" aria-hidden="true">*</span><input type="email" name="email" autocomplete="email" required></label>
-            <label class="itri-field">When can I reach you for the call?<input type="text" name="disponibilites" placeholder="E.g. Tuesday after 6 pm"></label>
-          </div>
-          <div class="itri-q">
-            <span class="itri-label">Where would you like to be seen?</span>
-            <div class="itri-chips">
-              <label><input type="radio" name="lieu" value="Pully/Lausanne"><span>Pully/Lausanne</span></label>
-              <label><input type="radio" name="lieu" value="Fribourg"><span>Fribourg</span></label>
-              <label><input type="radio" name="lieu" value="Video call"><span>By video call</span></label>
-              <label><input type="radio" name="lieu" value="Not sure yet"><span>Not sure yet</span></label>
+          <fieldset>
+            <legend>Questionnaire</legend>
+            <p class="rdvt-lead">To prepare our conversation, please answer 5 questions before choosing your time slot.</p>
+
+            <div class="itri-q" data-age>
+              <span class="itri-label">1. How long have you been sleeping badly? <span class="req" aria-hidden="true">*</span></span>
+              <p class="rdvt-help" data-age-note>This programme is only for adults with chronic insomnia.</p>
+              <div class="itri-chips">
+                <label><input type="radio" name="duree" value="Moins de 3 mois" data-out required><span>Less than 3 months</span></label>
+                <label><input type="radio" name="duree" value="3 à 12 mois"><span>3 to 12 months</span></label>
+                <label><input type="radio" name="duree" value="1 à 5 ans"><span>1 to 5 years</span></label>
+                <label><input type="radio" name="duree" value="Plus de 5 ans"><span>More than 5 years</span></label>
+              </div>
             </div>
-          </div>
-        </fieldset>
-          <div class="itri-next"><button class="btn btn-primary btn-lg" type="button" data-next>Continue<span aria-hidden="true">→</span></button><p class="itri-reassure"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Confidential</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No commitment</span></p></div>
+
+            <div class="itri-q">
+              <span class="itri-label">2. How many nights a week are affected? <span class="req" aria-hidden="true">*</span></span>
+              <div class="itri-chips">
+                <label><input type="radio" name="frequence" value="1 à 2 nuits" required><span>1 to 2 nights</span></label>
+                <label><input type="radio" name="frequence" value="3 à 4 nuits"><span>3 to 4 nights</span></label>
+                <label><input type="radio" name="frequence" value="5 à 7 nuits"><span>5 to 7 nights</span></label>
+              </div>
+            </div>
+
+            <div class="itri-q">
+              <span class="itri-label">3. What is hardest for you? <small>(several answers possible)</small></span>
+              <div class="itri-chips">
+                <label><input type="checkbox" name="difficulte[]" value="M’endormir"><span>Falling asleep</span></label>
+                <label><input type="checkbox" name="difficulte[]" value="Réveils pendant la nuit"><span>Waking up during the night</span></label>
+                <label><input type="checkbox" name="difficulte[]" value="Réveil trop tôt le matin"><span>Waking too early in the morning</span></label>
+                <label><input type="checkbox" name="difficulte[]" value="Sommeil non réparateur"><span>Unrefreshing sleep</span></label>
+                <label><input type="checkbox" name="difficulte[]" value="Fatigue en journée"><span>Daytime fatigue</span></label>
+                <label><input type="checkbox" name="difficulte[]" value="Inquiétude au moment du coucher"><span>Worry at bedtime</span></label>
+                <label><input type="checkbox" name="difficulte[]" value="Autre" data-other><span>Other</span></label>
+              </div>
+              <label class="itri-field rdvt-other" data-other-field>Other:<input type="text" name="difficulte-autre"></label>
+            </div>
+
+            <div class="itri-q">
+              <span class="itri-label">4. Have you already seen someone about your sleep? <small>(several answers possible)</small></span>
+              <div class="itri-chips">
+                <label><input type="checkbox" name="consultation[]" value="Oui, mon médecin traitant"><span>Yes, my GP</span></label>
+                <label><input type="checkbox" name="consultation[]" value="Oui, un centre du sommeil"><span>Yes, a sleep centre</span></label>
+                <label><input type="checkbox" name="consultation[]" value="Un examen du sommeil a déjà été réalisé"><span>A sleep study has already been done</span></label>
+                <label><input type="checkbox" name="consultation[]" value="Non, pas encore"><span>No, not yet</span></label>
+              </div>
+              <span class="itri-label rdvt-label2">Has another sleep disorder been diagnosed or is one suspected?</span>
+              <div class="itri-chips">
+                <label><input type="checkbox" name="autre-trouble[]" value="Apnées du sommeil"><span>Sleep apnoea (loud snoring, pauses in breathing)</span></label>
+                <label><input type="checkbox" name="autre-trouble[]" value="Syndrome des jambes sans repos"><span>Restless legs syndrome</span></label>
+                <label><input type="checkbox" name="autre-trouble[]" value="Autre" data-other><span>Other</span></label>
+                <label><input type="checkbox" name="autre-trouble[]" value="Non / je ne sais pas"><span>No / I don’t know</span></label>
+              </div>
+              <label class="itri-field rdvt-other" data-other-field>Other:<input type="text" name="autre-trouble-precision"></label>
+            </div>
+
+            <div class="itri-q">
+              <span class="itri-label">5. How would you like to follow the programme?</span>
+              <div class="rdvt-sub">
+                <span class="rdvt-sublabel">Language <span class="req" aria-hidden="true">*</span></span>
+                <div class="itri-chips">
+                  <label><input type="radio" name="langue-programme" value="Français" required><span>French</span></label>
+                  <label><input type="radio" name="langue-programme" value="Italien"><span>Italian</span></label>
+                  <label><input type="radio" name="langue-programme" value="Anglais"><span>English</span></label>
+                </div>
+              </div>
+              <div class="rdvt-sub">
+                <span class="rdvt-sublabel">Location <span class="req" aria-hidden="true">*</span></span>
+                <div class="itri-chips">
+                  <label><input type="radio" name="lieu" value="Pully/Lausanne" required><span>Pully/Lausanne</span></label>
+                  <label><input type="radio" name="lieu" value="Fribourg"><span>Fribourg</span></label>
+                  <label><input type="radio" name="lieu" value="En visioconférence"><span>By video call</span></label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Your details</legend>
+            <label class="itri-field">Full name <span class="req" aria-hidden="true">*</span><input type="text" name="nom" autocomplete="name" required></label>
+            <div class="itri-row">
+              <label class="itri-field">Phone <span class="req" aria-hidden="true">*</span><input type="tel" name="telephone" autocomplete="tel" required></label>
+              <label class="itri-field">Email <span class="req" aria-hidden="true">*</span><input type="email" name="email" autocomplete="email" required></label>
+            </div>
+          </fieldset>
+          <p class="itri-error rdvt-stop" role="alert" hidden data-age-stop>This programme is only for adults with chronic insomnia. To talk about it, call <a href="tel:+41215661815">+41 (0)21 566 18 15</a>.</p>
+          <div class="itri-next"><button class="btn btn-primary btn-lg" type="button" data-next><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Choose my time slot<span aria-hidden="true">→</span></button><p class="itri-reassure"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Confidential data</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No commitment</span></p></div>
         </div>
+
         <div class="itri-step" data-step="2">
-
-
-        <fieldset>
-          <legend>Your sleep</legend>
-          <div class="itri-q">
-            <span class="itri-label">What is your main difficulty? <small>(several answers possible)</small></span>
-            <div class="itri-chips">
-              <label><input type="checkbox" name="difficulte[]" value="Falling asleep"><span>Falling asleep</span></label>
-              <label><input type="checkbox" name="difficulte[]" value="Night waking"><span>I wake up during the night</span></label>
-              <label><input type="checkbox" name="difficulte[]" value="Waking too early"><span>I wake up too early</span></label>
-              <label><input type="checkbox" name="difficulte[]" value="Unrefreshing sleep"><span>My sleep isn’t refreshing</span></label>
-            </div>
-          </div>
-          <div class="itri-q">
-            <span class="itri-label">For how long? <span class="req" aria-hidden="true">*</span></span>
-            <div class="itri-chips">
-              <label><input type="radio" name="duree" value="Less than a month" required><span>Less than a month</span></label>
-              <label><input type="radio" name="duree" value="1 to 3 months"><span>1 to 3 months</span></label>
-              <label><input type="radio" name="duree" value="3 to 12 months"><span>3 to 12 months</span></label>
-              <label><input type="radio" name="duree" value="More than a year"><span>More than a year</span></label>
-            </div>
-          </div>
-          <div class="itri-q">
-            <span class="itri-label">How many nights a week? <span class="req" aria-hidden="true">*</span></span>
-            <div class="itri-chips">
-              <label><input type="radio" name="frequence" value="1 to 2 nights" required><span>1 to 2 nights</span></label>
-              <label><input type="radio" name="frequence" value="3 nights or more"><span>3 nights or more</span></label>
-            </div>
-          </div>
-          <div class="itri-q">
-            <span class="itri-label">The next day, you feel… <small>(several answers possible)</small></span>
-            <div class="itri-chips">
-              <label><input type="checkbox" name="journee[]" value="Fatigue"><span>Tired</span></label>
-              <label><input type="checkbox" name="journee[]" value="Poor concentration"><span>Unable to concentrate</span></label>
-              <label><input type="checkbox" name="journee[]" value="Irritability / mood"><span>Irritable</span></label>
-              <label><input type="checkbox" name="journee[]" value="Worry about the next night"><span>Worried about the next night</span></label>
-            </div>
-          </div>
-          <div class="itri-q">
-            <span class="itri-label">Do you take anything to help you sleep?</span>
-            <div class="itri-chips">
-              <label><input type="radio" name="somniferes" value="No"><span>No</span></label>
-              <label><input type="radio" name="somniferes" value="Occasionally"><span>Occasionally</span></label>
-              <label><input type="radio" name="somniferes" value="Regularly"><span>Regularly</span></label>
-            </div>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>A few things to check</legend>
-          <div class="itri-q">
-            <span class="itri-label">Do any of these apply to you? <small>(several answers possible)</small></span>
-            <div class="itri-checks">
-              <label><input type="checkbox" name="points[]" value="Loud snoring or breathing pauses"><span>I’ve been told I snore loudly or stop breathing</span></label>
-              <label><input type="checkbox" name="points[]" value="Daytime / driving sleepiness"><span>I fall asleep without meaning to during the day or at the wheel</span></label>
-              <label><input type="checkbox" name="points[]" value="Restless legs"><span>I have an irresistible urge to move my legs in the evening</span></label>
-              <label><input type="checkbox" name="points[]" value="Night / shift work"><span>I work nights or rotating shifts</span></label>
-              <label><input type="checkbox" name="points[]" value="Diagnosed bipolar disorder, epilepsy or sleep apnoea"><span>I have been diagnosed with bipolar disorder, epilepsy or sleep apnoea</span></label>
-              <label><input type="checkbox" name="points[]" value="Pregnancy"><span>I am pregnant</span></label>
-            </div>
-            <p class="itri-help">These don’t necessarily rule out CBT-I: they help me guide you in the best way.</p>
-          </div>
-          <label class="itri-field">What you have already tried <small>(optional)</small><textarea name="deja-essaye" rows="2"></textarea></label>
-          <label class="itri-field">A word about your situation <small>(optional)</small><textarea name="message" rows="3"></textarea></label>
-        </fieldset>
-
-        <label class="itri-consent"><input type="checkbox" name="consentement" value="Oui" required><span>I am 18 or older and agree that this information is used only to prepare our discovery call (<a href="../legal-notice-and-privacy/">privacy</a>). <span class="req" aria-hidden="true">*</span></span></label>
-        <div class="itri-send"><button class="itri-back" type="button" data-back><span aria-hidden="true">←</span>Back</button><button class="btn btn-primary btn-lg" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Send and request my call</button></div>
+          <fieldset>
+            <legend>Your time slot</legend>
+            <p class="rdvt-lead">Monday, Tuesday and Thursday, 12 pm to 1 pm · 15-minute call.</p>
+            <div class="rdvt-days" data-days role="radiogroup" aria-label="Day"></div>
+            <div class="rdvt-times" data-times role="radiogroup" aria-label="Time"></div>
+            <label class="itri-field rdvt-manual">Preferred time slot <span class="req" aria-hidden="true">*</span><input type="text" name="creneau" required data-slot placeholder="E.g. Monday 12:15"></label>
+            <p class="rdvt-chosen" data-chosen hidden></p>
+          </fieldset>
+          <fieldset>
+            <label class="itri-field">What you have already tried <small>(optional)</small><textarea name="deja-essaye" rows="2"></textarea></label>
+            <label class="itri-field">A few words about your situation <small>(optional)</small><textarea name="message" rows="3"></textarea></label>
+          </fieldset>
+          <label class="itri-consent"><input type="checkbox" name="consentement" value="Oui" required><span>I am 18 or older and I agree that this information will be used only to prepare our discovery call (<a href="../legal-notice-and-privacy/">privacy</a>). <span class="req" aria-hidden="true">*</span></span></label>
+          <div class="itri-send"><button class="itri-back" type="button" data-back><span aria-hidden="true">←</span>Back</button><button class="btn btn-primary btn-lg" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Confirm my time slot</button></div>
         </div>
         <p class="itri-note">This questionnaire does not replace a medical consultation. In an emergency, call 144.</p>
-        <p class="itri-error" role="alert" hidden>Sending failed. Please try again or call me on <a href="tel:+41215661815">+41 (0)21 566 18 15</a>.</p>
+        <p class="itri-error" role="alert" hidden>Sending did not work. Please try again or call me on <a href="tel:+41215661815">+41 (0)21 566 18 15</a>.</p>
       </form>
       <div class="itri-thanks" role="status" tabindex="-1" hidden>
         <span class="itri-thanks-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
         <h3>Thank you, your request has been sent</h3>
-        <p>I’ll get back to you shortly to set up our 15-minute discovery call.</p>
+        <p>I will confirm your time slot shortly, by email or by phone.</p>
       </div>
     </div>
   </div>

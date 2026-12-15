@@ -1538,6 +1538,16 @@ TCCI_PILLS = [  # textes exacts de la maquette de Paola
 ]
 
 
+BARKLEY_PILLS = [  # repris des textes de la page coaching parental
+    ("users", "Méthode Barkley®", "Barkley® method"),
+    ("child", "Enfants de 6 à 12 ans", "Children aged 6 to 12"),
+    ("steps", "10 séances pas à pas", "10 step-by-step sessions"),
+    ("pin", "Pully/Lausanne · Fribourg", "Pully/Lausanne · Fribourg"),
+    ("video", "Visio partout en Suisse", "Video calls anywhere in Switzerland"),
+    ("message", "Français · Italiano · English", "Français · Italiano · English"),
+]
+
+
 def tcci_tape(en=False, pills=None):
     """Pages TCC-I et Barkley : mots-clés qui défilent lentement en bas du héro."""
     pills = pills or TCCI_PILLS
@@ -1591,6 +1601,8 @@ def expand(body, root):
             return urgences(root, en=key.endswith("-en"))
         if key in ("tcci-tape", "tcci-tape-en"):
             return tcci_tape(key.endswith("-en"))
+        if key in ("barkley-tape", "barkley-tape-en"):
+            return tcci_tape(key.endswith("-en"), BARKLEY_PILLS)
         if key in ("marquee", "marquee-en"):
             return marquee(en=key.endswith("-en"))
         if key in ("gcabinets", "gcabinets-en"):

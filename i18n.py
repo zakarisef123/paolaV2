@@ -299,6 +299,8 @@ EN = {
     "Première consultation": "First consultation",
     "Consultation de suivi": "Follow-up consultation",
     "Urgence homéo": "Acute care",
+    "Urgence": "Urgent",
+    "Urgence : écrire sur WhatsApp": "Urgent: message on WhatsApp",
     "Reconnue ASCA · RME · Visana — remboursé par la plupart des assurances complémentaires.":
         "Recognised by ASCA · RME · Visana — covered by most Swiss supplementary health insurers.",
     "Retour": "Back",

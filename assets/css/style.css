@@ -257,7 +257,7 @@ h1 em, h2 em, h3 em { font-style: normal; color: var(--blue); font-weight: inher
 .menu-open .menu-btn span::before { transform: translateY(6px) rotate(45deg); }
 .menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg); }
 
-@media (max-width: 1240px) {
+@media (max-width: 1400px) {
   .menu-btn { display: inline-flex; }
   .header-cta { display: none; }
   .main-nav {
@@ -883,7 +883,7 @@ html { scroll-padding-top: 150px; }
 .header-phone { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .92rem; margin-right: 6px; }
 .header-phone svg { width: 18px; height: 18px; color: var(--teal-600); }
 @media (max-width: 1300px) { .header-phone span { display: none; } }
-@media (max-width: 1240px) { .header-phone { display: none; } }
+@media (max-width: 1400px) { .header-phone { display: none; } }
 
 .svc-bar { border-top: 1px solid var(--line); background: rgba(255, 255, 255, .7); }
 .svc-list { list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; gap: 2px; }
@@ -935,7 +935,7 @@ html { scroll-padding-top: 150px; }
   .svc-link > svg:first-child { width: 17px; height: 17px; }
 }
 /* Tablette & mobile : rangée de pastilles défilante, sous-services dans le menu */
-@media (max-width: 1240px) {
+@media (max-width: 1400px) {
   html { scroll-padding-top: 140px; }
   .svc-bar { overflow: hidden; }
   .svc-bar .container { padding-inline: 0; }
@@ -949,7 +949,7 @@ html { scroll-padding-top: 150px; }
   .svc-panel { display: none; }
 }
 .mobile-services { display: none; }
-@media (max-width: 1240px) {
+@media (max-width: 1400px) {
   .main-nav { inset: var(--header-h) 0 0 0; }
   .mobile-services { display: block; margin-bottom: 16px; }
   .mobile-services .svc-panel-label { margin: 8px 0 6px; }
@@ -1075,16 +1075,16 @@ html { scroll-padding-top: 150px; }
 }
 .hero-compact { padding-top: clamp(28px, 3.5vw, 44px); }
 .svc-link .dot-new + .chev { margin-left: -2px; }
-@media (max-width: 1240px) {
+@media (max-width: 1400px) {
   .main-nav { z-index: 130; }
   body.menu-open .svc-bar { visibility: hidden; }
 }
 /* Le flou (backdrop-filter) crée un bloc conteneur pour les éléments fixes :
    on le retire sur mobile pour que le menu couvre tout l’écran. */
-@media (max-width: 1240px) {
+@media (max-width: 1400px) {
   .site-header, .site-header.scrolled { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--cream); }
 }
-@media (max-width: 1240px) {
+@media (max-width: 1400px) {
   .main-nav .m-svc ul a { width: auto; justify-content: flex-start; padding: .5em 0; border-radius: 0; font-family: var(--font-sans); font-size: 1rem; font-weight: 500; }
   .main-nav .m-svc ul a.all { font-weight: 700; }
   .main-nav .m-svc ul a.rel { font-size: .94rem; }
@@ -1233,7 +1233,7 @@ html { scroll-padding-top: 150px; }
 .lang-switch a:hover { color: var(--ink); }
 .lang-switch a[aria-current="true"] { background: var(--ink); color: #fff; }
 .mobile-nav-cta .lang-switch { justify-self: start; margin: 0 0 4px; }
-@media (max-width: 1240px) { .header-actions .lang-switch { display: inline-flex; } }
+@media (max-width: 1400px) { .header-actions .lang-switch { display: inline-flex; } }
 @media (max-width: 420px) { .header-actions .lang-switch a { padding: .3em .55em; } }
 html:lang(fr) .rev-note { display: none; }
 .rev-note { margin: -8px 0 18px; }
@@ -1268,7 +1268,7 @@ html:lang(fr) .rev-note { display: none; }
 .mega-links .mega-all strong { color: var(--teal-600); }
 .mega-links .mega-all { border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 4px; }
 .has-mega:hover > .submenu, .has-mega.open > .submenu, .has-mega:focus-within > .submenu { transform: translate(-50%, 0); }
-@media (max-width: 1240px) {
+@media (max-width: 1400px) {
   .nav-home { display: block; }
   .submenu.mega { display: none; width: auto; grid-template-columns: 1fr; overflow: visible; }
   .has-sub.open > .submenu.mega { display: block; }
@@ -1365,11 +1365,11 @@ a.parent-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-l); 
 .main-nav > ul > li > a, .main-nav > ul > li > .nav-toggle-sub { padding: .5em .58em; font-size: .93rem; }
 .header-cta { margin-left: 4px; }
 @media (max-width: 1420px) { .header-phone { display: none; } }
-@media (max-width: 1240px) { .main-nav > ul > li > a, .main-nav > ul > li > .nav-toggle-sub { padding: 1em .2em; font-size: 1.12rem; } }
+@media (max-width: 1400px) { .main-nav > ul > li > a, .main-nav > ul > li > .nav-toggle-sub { padding: 1em .2em; font-size: 1.12rem; } }
 .main-nav .mega-intro .btn { background: var(--bg); color: var(--fg); border-radius: 999px; padding: .7em 1.2em; font-size: .88rem; font-weight: 600; font-family: var(--font-sans); }
 .main-nav .mega-intro .btn:hover { color: var(--fg); }
 .main-nav .mega-links a { justify-content: flex-start; }
-@media (max-width: 1240px) {
+@media (max-width: 1400px) {
   .has-mega:hover > .submenu, .has-mega.open > .submenu, .has-mega:focus-within > .submenu { transform: none; }
   .main-nav .mega-links a { padding: .6em .2em; font-size: 1rem; }
 }
@@ -1462,7 +1462,7 @@ a:hover { color: var(--ink); }
 .header-phone:hover b { color: var(--blue); }
 @media (max-width: 1500px) { .header-phone { display: none !important; } }
 .header-cta { margin-left: 6px; }
-@media (max-width: 1240px) {
+@media (max-width: 1400px) {
   .main-nav { background: #fff; inset: var(--nav-top, var(--header-h)) 0 0 0; }
   /* backdrop-filter crée un bloc conteneur pour position:fixed : on le retire menu ouvert */
   .menu-open .site-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: #fff; }
@@ -2014,7 +2014,7 @@ strong { font-weight: 700; }
 
 /* Slogan dans la barre du haut : une seule ligne */
 .tb-status, .tb-right > * { white-space: nowrap; }
-@media (max-width: 1240px) { .tb-extra, .tb-hours { display: none; } }
+@media (max-width: 1400px) { .tb-extra, .tb-hours { display: none; } }
 @media (max-width: 1060px) { .topbar .tb-right > a[href^="mailto"] { display: none; } }
 @media (max-width: 900px) { .tb-status { overflow: hidden; text-overflow: ellipsis; min-width: 0; } }
 
@@ -2056,8 +2056,8 @@ strong { font-weight: 700; }
 .handwritten { font-size: 1.5rem; line-height: 1.5; }
 .handwritten.stack > * + * { margin-top: .9rem; }
 @media (max-width: 700px) { .handwritten { font-size: 1.32rem; } .hand-quote { font-size: 1.45rem; } }
-/* Largeurs 1241–1400 px : menu plus compact pour que tout tienne sur une ligne */
-@media (min-width: 1241px) and (max-width: 1400px) {
+/* Largeurs 1401–1460 px : menu plus compact pour que tout tienne sur une ligne */
+@media (min-width: 1401px) and (max-width: 1460px) {
   .header-inner { gap: 10px; }
   .main-nav > ul > li > a, .main-nav > ul > li > .nav-toggle-sub { padding: .5em .4em; font-size: .86rem; }
   .header-cta { padding-inline: 1em; font-size: .86rem; }
@@ -2071,8 +2071,8 @@ strong { font-weight: 700; }
 .hdr-tel-ic svg { width: 17px; height: 17px; }
 .hdr-tel:hover { color: var(--blue); }
 .hdr-tel:hover .hdr-tel-ic { background: var(--blue); border-color: var(--blue); color: #fff; }
-@media (min-width: 1241px) { .topbar .tb-right > a.tb-phone { display: none; } }
-@media (max-width: 1240px) { .hdr-tel { display: none; } }
+@media (min-width: 1401px) { .topbar .tb-right > a.tb-phone { display: none; } }
+@media (max-width: 1400px) { .hdr-tel { display: none; } }
 /* Quand la place manque, seule la pastille téléphone reste (le numéro s'affiche dès 1600 px) */
 @media (max-width: 1599px) { .hdr-tel-num { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .header-rdv { gap: 10px; } }
 
@@ -2081,12 +2081,12 @@ strong { font-weight: 700; }
 .brand img.brand-logo, .brand:has(.brand-sig) img.brand-logo { height: 32px; width: auto; }
 .brand-name { display: block; font-size: .6rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; line-height: 1; color: var(--blue); white-space: nowrap; }
 .brand .brand-sig { margin-top: 3px; }
-@media (min-width: 1241px) and (max-width: 1400px) { .brand img.brand-logo, .brand:has(.brand-sig) img.brand-logo { height: 28px; } .brand-name { font-size: .56rem; } }
+@media (min-width: 1401px) and (max-width: 1460px) { .brand img.brand-logo, .brand:has(.brand-sig) img.brand-logo { height: 28px; } .brand-name { font-size: .56rem; } }
 .footer-wordmark { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .footer-brand .footer-wordmark img.brand-logo { height: 30px; width: auto; margin: 0; }
 
 /* Logo = caducée seul (en-tête et pied de page) */
 .brand img.brand-emblem { height: 64px; width: auto; display: block; }
 
-@media (max-width: 1240px) { .brand img.brand-emblem { height: 52px; } }
+@media (max-width: 1400px) { .brand img.brand-emblem { height: 52px; } }
 @media (max-width: 600px) { .brand img.brand-emblem { height: 46px; } }

@@ -1051,6 +1051,7 @@ def header(root, nav, path=""):
     </nav>
     <div class="btn-row header-actions">
       <!--LANGPILL-->
+      <a class="btn header-urg" href="{WHATSAPP}" target="_blank" rel="noopener" aria-label="Urgence : écrire sur WhatsApp">{icon("whatsapp")}<span>Urgence</span></a>
       {f'<a class="btn btn-primary header-cta" href="{root}insomnie-tcc-i/#appel-decouverte">Appel découverte gratuit</a>' if nav == "insomnie" else f'<a class="btn btn-primary header-cta" href="{root}prendre-rdv/">Prendre rendez-vous</a>'}
       <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><span></span></button>
     </div>

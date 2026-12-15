@@ -1,20 +1,26 @@
 <!--meta {"title": "Homeo’Conseils blog – Paola Orlando, homeopath | HOMEOMED", "description": "Practical articles, clear explanations of classical homeopathy, commented homeopathic literature and field experience, by Paola Orlando.", "path": "en/blog/", "nav": "blog"} -->
-
-<section class="phero">
-  {{slides:blog}}
-  <div class="container phero-in">
-    <div class="phero-txt">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="{{root}}">Home</a></li><li aria-current="page">Blog</li></ol></nav>
-    <span class="eyebrow">My blog</span>
-    <h1>Homeo’<em>Conseils</em></h1>
-    <p class="lead">Content to help you better understand homeopathy, through a rigorous, accessible approach grounded in real-life care. Always with rigour, clarity and respect.</p></div>
+<!-- Héro : même présentation que les pages coaching / homéopathie -->
+<section class="bhero">
+  <div class="container bhero-grid">
+    <div class="bhero-txt reveal">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="{{root}}">Home</a></li><li aria-current="page">Blog</li></ol></nav>
+      <span class="bkick">My blog</span>
+      <h1>Homeo’<em>Conseils</em></h1>
+      <p>Content to help you better understand homeopathy, through a rigorous, accessible approach grounded in real-life care. Always with rigour, clarity and respect.</p>
+      <div class="bbtns">{{rdv:Prendre rendez-vous|btn btn-light btn-lg}}<a class="btn btn-outline-light btn-lg" href="{{phone-link}}">{{icon:phone}}{{phone}}</a></div>
+    </div>
+    <div class="bhero-photo reveal d1"><div class="bslides slide-stack">
+      {{slides-in:blog}}
+    </div></div>
   </div>
+  <div class="btrust">{{homeo-tape-en}}</div>
 </section>
 
-<section class="section tight" style="padding-top:0">
+<!-- Articles -->
+<section class="section bsoft" id="articles">
   <div class="container">
-    <div class="grid grid-2">
-      <a class="spec-card post-card reveal" href="{{root}}tdah-homeopathie-accompagnement-individualise/">
+    <div class="grid grid-2 bposts">
+      <a class="spec-card post-card bpost reveal" href="{{root}}tdah-homeopathie-accompagnement-individualise/">
         <div class="img"><img src="{{root}}assets/img/tdah.webp" alt="ADHD & homeopathy" width="1600" height="1066" loading="lazy"></div>
         <div class="body">
           <div class="meta">16 October 2025 · Homeopathy, Specialties, ADHD</div>
@@ -23,7 +29,7 @@
           <span class="link-arrow">Read the article</span>
         </div>
       </a>
-      <a class="spec-card post-card reveal d1" href="{{root}}soin-de-support-en-oncologie-histoire-personnelle/">
+      <a class="spec-card post-card bpost reveal d1" href="{{root}}soin-de-support-en-oncologie-histoire-personnelle/">
         <div class="img"><img src="{{root}}assets/img/papa.webp" alt="Paola Orlando and her father" width="1400" height="1052" loading="lazy" style="object-position:50% 35%"></div>
         <div class="body">
           <div class="meta">22 September 2025 · Homeopathy, Oncology, Specialties</div>
@@ -36,19 +42,21 @@
   </div>
 </section>
 
-<section class="section bg-white">
-  <div class="container split">
-    <div class="reveal">
-      <span class="eyebrow">What you’ll find here</span>
+<!-- Ce que vous trouverez ici -->
+<section class="section bgrad">
+  <div class="container bsplit">
+    <div class="bphoto reveal"><img src="{{root}}assets/img/paola-gaikwad.webp" alt="Paola Orlando in her practice, holding a homeopathy book" width="{{w:paola-gaikwad.webp}}" height="{{h:paola-gaikwad.webp}}" loading="lazy" style="object-position:50% 58%"></div>
+    <div class="reveal d1">
+      <span class="bkick">What you’ll find here</span>
       <h2 class="balance">Move forward with more clarity and autonomy</h2>
-    </div>
-    <ul class="checklist reveal d1">
+      <ul class="bchecks">
       <li><strong>Practical articles</strong> on common problems (fever, warts, fatigue, sleep, stress…)</li>
       <li><strong>Simple explanations</strong> of how classical (unicist) homeopathy works</li>
       <li>Commented extracts from <strong>homeopathic literature</strong></li>
       <li>And sometimes <strong>field experience</strong>, when it helps you find your bearings</li>
     </ul>
+    </div>
   </div>
 </section>
 
-{{funnel}}
+{{bstart:paola-cabinet.webp|Paola Orlando smiling in her practice|50% 25%}}

@@ -1,20 +1,26 @@
 <!--meta {"title": "Blog Homeo’Conseils – Paola Orlando, homéopathe | HOMEOMED", "description": "Articles pratiques, explications sur l’homéopathie classique (uniciste), littérature homéopathique commentée et retours de terrain, par Paola Orlando.", "path": "blog/", "nav": "blog"} -->
-
-<section class="phero">
-  {{slides:blog}}
-  <div class="container phero-in">
-    <div class="phero-txt">
-    <nav class="breadcrumbs" aria-label="Fil d’Ariane"><ol><li><a href="{{root}}">Accueil</a></li><li aria-current="page">Blog</li></ol></nav>
-    <span class="eyebrow">Mon blog</span>
-    <h1>Homeo’<em>Conseils</em></h1>
-    <p class="lead">Des contenus pour vous aider à mieux comprendre l’homéopathie, à travers une approche rigoureuse, accessible et ancrée dans la réalité des soins. Toujours avec exigence, pédagogie et respect.</p></div>
+<!-- Héro : même présentation que les pages coaching / homéopathie -->
+<section class="bhero">
+  <div class="container bhero-grid">
+    <div class="bhero-txt reveal">
+      <nav class="breadcrumbs" aria-label="Fil d’Ariane"><ol><li><a href="{{root}}">Accueil</a></li><li aria-current="page">Blog</li></ol></nav>
+      <span class="bkick">Mon blog</span>
+      <h1>Homeo’<em>Conseils</em></h1>
+      <p>Des contenus pour vous aider à mieux comprendre l’homéopathie, à travers une approche rigoureuse, accessible et ancrée dans la réalité des soins. Toujours avec exigence, pédagogie et respect.</p>
+      <div class="bbtns">{{rdv:Prendre rendez-vous|btn btn-light btn-lg}}<a class="btn btn-outline-light btn-lg" href="{{phone-link}}">{{icon:phone}}{{phone}}</a></div>
+    </div>
+    <div class="bhero-photo reveal d1"><div class="bslides slide-stack">
+      {{slides-in:blog}}
+    </div></div>
   </div>
+  <div class="btrust">{{homeo-tape}}</div>
 </section>
 
-<section class="section tight" style="padding-top:0">
+<!-- Articles -->
+<section class="section bsoft" id="articles">
   <div class="container">
-    <div class="grid grid-2">
-      <a class="spec-card post-card reveal" href="{{root}}tdah-homeopathie-accompagnement-individualise/">
+    <div class="grid grid-2 bposts">
+      <a class="spec-card post-card bpost reveal" href="{{root}}tdah-homeopathie-accompagnement-individualise/">
         <div class="img"><img src="{{root}}assets/img/tdah.webp" alt="TDAH & homéopathie" width="1600" height="1066" loading="lazy"></div>
         <div class="body">
           <div class="meta">16 octobre 2025 · Homéopathie, Spécialités, TDAH</div>
@@ -23,7 +29,7 @@
           <span class="link-arrow">Lire l’article</span>
         </div>
       </a>
-      <a class="spec-card post-card reveal d1" href="{{root}}soin-de-support-en-oncologie-histoire-personnelle/">
+      <a class="spec-card post-card bpost reveal d1" href="{{root}}soin-de-support-en-oncologie-histoire-personnelle/">
         <div class="img"><img src="{{root}}assets/img/papa.webp" alt="Paola Orlando et son papa" width="1400" height="1052" loading="lazy" style="object-position:50% 35%"></div>
         <div class="body">
           <div class="meta">22 septembre 2025 · Homéopathie, Oncologie, Spécialités</div>
@@ -36,19 +42,21 @@
   </div>
 </section>
 
-<section class="section bg-white">
-  <div class="container split">
-    <div class="reveal">
-      <span class="eyebrow">Ce que vous trouverez ici</span>
+<!-- Ce que vous trouverez ici -->
+<section class="section bgrad">
+  <div class="container bsplit">
+    <div class="bphoto reveal"><img src="{{root}}assets/img/paola-gaikwad.webp" alt="Paola Orlando dans son cabinet, un livre d’homéopathie à la main" width="{{w:paola-gaikwad.webp}}" height="{{h:paola-gaikwad.webp}}" loading="lazy" style="object-position:50% 58%"></div>
+    <div class="reveal d1">
+      <span class="bkick">Ce que vous trouverez ici</span>
       <h2 class="balance">Avancer avec plus de clarté et d’autonomie</h2>
-    </div>
-    <ul class="checklist reveal d1">
+      <ul class="bchecks">
       <li>Des <strong>articles pratiques</strong> sur les troubles fréquents (fièvre, verrues, fatigue, sommeil, stress…)</li>
       <li>Des <strong>explications simples</strong> sur le fonctionnement de l’homéopathie classique (uniciste)</li>
       <li>Des extraits de <strong>littérature homéopathique</strong> commentés</li>
       <li>Et parfois des <strong>retours de terrain</strong>, quand c’est pertinent pour mieux se repérer</li>
     </ul>
+    </div>
   </div>
 </section>
 
-{{funnel}}
+{{bstart:paola-cabinet.webp|Paola Orlando souriante dans son cabinet|50% 25%}}

@@ -177,7 +177,11 @@ PAGE_THEMES = {
     "insomnie-tcc-i/": "insomnie",
     "accompagnement-parental/": "barkley",
     "tarifs-remboursements/": "tarifs",
-    "qui-suis-je/": "apropos",
+    "qui-suis-je/": "about",
+    "cabinet-pully/": "about",
+    "cabinet-fribourg/": "about",
+    "faq/": "about",
+    "blog/": "about",
 }
 # Tuiles et cartes (accueil, page pivot) : même univers que la page de destination
 CARD_THEMES = {**PAGE_THEMES, "homeopathie/#complementaires": "autres"}
@@ -786,7 +790,7 @@ def services_ville(root, key):
     l = LOCATIONS[key]
     items = "".join(f'<li><a href="{root}{sv["path"]}">{icon(sv["icon"])}<span><strong>{sv["title"]}</strong><small>à {l["short"]}</small></span></a></li>'
                     for sv in SERVICES)
-    return f"""<section class="section bg-white">
+    return f"""<section class="section bg-white" id="services">
   <div class="container">
     <div class="section-head"><span class="eyebrow center">Accompagnements</span><h2>Mes services à {l['short']}</h2><p>Tous mes accompagnements sont proposés au cabinet de {l['city']}.</p></div>
     <ul class="ville-services">{items}</ul>
@@ -1576,6 +1580,53 @@ HOMEO_PILLS = [  # repris des textes du site (homéopathie)
 ]
 
 
+# Pages « À propos », cabinets : mots-clés repris des textes du site
+ABOUT_PILLS = {
+    "about": [
+        ("shield", "Homéopathe diplômée fédérale", "Swiss federally certified homeopath"),
+        ("family", "Coach parentale · méthode Barkley", "Parent coach · Barkley method"),
+        ("moon", "Thérapeute certifiée TCC-i", "Certified CBT-I therapist"),
+        ("card", "Reconnue ASCA · RME · Visana", "Recognised by ASCA · RME · Visana"),
+        ("pin", "Pully/Lausanne · Fribourg", "Pully/Lausanne · Fribourg"),
+        ("message", "Français · Italiano · English", "Français · Italiano · English"),
+    ],
+    "pully": [
+        ("pin", "Place Neuve 1, 1009 Pully", "Place Neuve 1, 1009 Pully"),
+        ("calendar", "Lundi, mardi, mercredi, vendredi", "Monday, Tuesday, Wednesday, Friday"),
+        ("elevator", "1er étage, bâtiment Visilab", "1st floor, Visilab building"),
+        ("train", "Gare de Pully à 1 minute à pied", "Pully station, 1 minute on foot"),
+        ("clock", "Sur rendez-vous uniquement", "By appointment only"),
+        ("message", "Français · Italiano · English", "Français · Italiano · English"),
+    ],
+    "fribourg": [
+        ("pin", "Rue de la Banque 4, 1700 Fribourg", "Rue de la Banque 4, 1700 Fribourg"),
+        ("calendar", "Tous les jeudis", "Every Thursday"),
+        ("elevator", "Centre ITS, 3e étage", "Centre ITS, 3rd floor"),
+        ("train", "Gare de Fribourg à 3 minutes à pied", "Fribourg station, 3 minutes on foot"),
+        ("clock", "Sur rendez-vous uniquement", "By appointment only"),
+        ("message", "Français · Italiano · English", "Français · Italiano · English"),
+    ],
+}
+
+
+def bstart_cta(root, img, alt="", title="Et si on commençait&nbsp;?",
+               text="La première consultation permet de poser les bases d’un suivi structuré et individualisé. Je vous reçois à Pully/Lausanne et tous les jeudis à Fribourg.",
+               pos="50% 50%"):
+    """Appel final en carte avec photo (même bloc que la fin des pages coaching / homéopathie)."""
+    w, h = _img_size(img)
+    return f"""<section class="section bstart-sec" id="rdv">
+  <div class="container">
+    <div class="bstart has-photo reveal">
+      <figure class="bstart-photo"><img src="{root}assets/img/{img}" alt="{alt}" width="{w}" height="{h}" loading="lazy" style="object-position:{pos}"></figure>
+      <div class="bstart-txt">
+      <h2>{title}</h2>
+      <p>{text}</p>
+      <div class="bbtns center">{rdv_btn(root, "Prendre rendez-vous", "btn btn-light btn-lg")}<a class="btn btn-outline-light btn-lg" href="{PHONE_LINK}">{icon("phone")}{PHONE}</a></div>
+      </div>
+    </div>
+  </div>
+</section>"""
+
 def tcci_tape(en=False, pills=None):
     """Pages TCC-I et Barkley : mots-clés qui défilent lentement en bas du héro."""
     pills = pills or TCCI_PILLS
@@ -1631,6 +1682,20 @@ def expand(body, root):
             return tcci_tape(key.endswith("-en"))
         if key in ("homeo-tape", "homeo-tape-en"):
             return tcci_tape(key.endswith("-en"), HOMEO_PILLS)
+        if key.startswith(("w:", "h:")):
+            w, h = _img_size(key[2:])
+            return str(w if key[0] == "w" else h)
+        if key.startswith("tape:"):
+            k = key[5:]
+            return tcci_tape(k.endswith("-en"), ABOUT_PILLS[k.removesuffix("-en")])
+        if key.startswith("bstart:"):
+            # {{bstart:image|alt|position}} ou {{bstart:image|alt|position|cab:pully}} (titre et texte du rendez-vous au cabinet)
+            parts = key[7:].split("|") + ["", "", ""]
+            img, alt, pos, kind = parts[0], parts[1], parts[2] or "50% 50%", parts[3]
+            if kind.startswith("cab:"):
+                return bstart_cta(root, img, alt, "Votre rendez-vous à " + LOCATIONS[kind[4:]]["short"],
+                                  "Réservez en ligne 24h/24 sur OneDoc, ou appelez le secrétariat.", pos)
+            return bstart_cta(root, img, alt, pos=pos)
         if key in ("barkley-tape", "barkley-tape-en"):
             return tcci_tape(key.endswith("-en"), BARKLEY_PILLS)
         if key in ("marquee", "marquee-en"):

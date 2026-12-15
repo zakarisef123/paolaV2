@@ -685,16 +685,6 @@
   function fromHash() { if (location.hash) reveal(decodeURIComponent(location.hash.slice(1))); }
   window.addEventListener("hashchange", fromHash);
   if (location.hash) setTimeout(fromHash, 80);
-  // Barre des spécialités collée : version compacte
-  var bar = main.querySelector(".hspec-bar");
-  if (bar) {
-    var sentinel = document.createElement("div");
-    bar.parentNode.insertBefore(sentinel, bar);
-    var stuckT = false;
-    function stuck() { stuckT = false; bar.classList.toggle("is-stuck", getComputedStyle(bar).position === "sticky" && sentinel.getBoundingClientRect().top < offset() - 4); }
-    window.addEventListener("scroll", function () { if (!stuckT) { stuckT = true; requestAnimationFrame(stuck); } }, { passive: true });
-    stuck();
-  }
   // Témoignages : carrousel avec flèches
   main.querySelectorAll("[data-hcar]").forEach(function (c) {
     var head = c.previousElementSibling, btns = head ? [].slice.call(head.querySelectorAll("[data-car]")) : [];

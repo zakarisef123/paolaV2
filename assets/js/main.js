@@ -331,16 +331,20 @@
     }, { threshold: .6 });
     nums.forEach(function (n) { if (/\d/.test(n.textContent)) ioN.observe(n); });
   }
-  // Parcours : survol / focus met une étape en avant (la première l'est par défaut)
+  // Parcours : comme sur le coaching parental, la ligne se remplit au défilement et chaque étape s'allume
   var jr = main.querySelector(".ijourney");
   if (jr) {
-    var items = [].slice.call(jr.children);
-    function setOn(i) { items.forEach(function (li, k) { li.classList.toggle("is-on", k === i); }); }
-    items.forEach(function (li, k) {
-      li.addEventListener("mouseenter", function () { setOn(k); });
-    });
-    jr.addEventListener("mouseleave", function () { setOn(0); });
-    setOn(0);
+    var items = [].slice.call(jr.children), jt = false;
+    jr.classList.add("is-scroll");
+    function jpaint() {
+      jt = false;
+      var r = jr.getBoundingClientRect(), line = window.innerHeight * .62;
+      jr.style.setProperty("--fill", Math.max(0, Math.min(1, (line - r.top) / r.height)).toFixed(4));
+      items.forEach(function (li) { li.classList.toggle("is-on", li.getBoundingClientRect().top + 32 <= line); });
+    }
+    window.addEventListener("scroll", function () { if (!jt) { jt = true; requestAnimationFrame(jpaint); } }, { passive: true });
+    window.addEventListener("resize", jpaint);
+    jpaint();
   }
   // Sommaire collant : la section en cours est soulignée
   var toc = document.querySelector(".itoc");

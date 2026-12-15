@@ -2443,3 +2443,21 @@ body .site-header .header-actions .header-cta:hover, body .site-header .header-a
   body .site-header .header-actions .header-urg svg { animation: none; }
   body .site-header .header-actions .header-urg::after, body .site-header .header-actions .header-cta::after { transition: none; }
 }
+
+/* Étiquette du héro : version plus large et plus lisible */
+.hh-tag { gap: 16px !important; padding: 15px 28px 15px 22px !important; }
+.hh-tag::before { width: 12px !important; height: 12px !important; }
+.hh-tag-name { font-size: clamp(1.1rem, 1.5vw, 1.35rem) !important; }
+.hh-tag-part { font-size: .76rem !important; padding-right: 16px !important; }
+@media (max-width: 700px) {
+  .hh-tag { gap: 12px !important; padding: 11px 18px 11px 15px !important; }
+  .hh-tag::before { width: 10px !important; height: 10px !important; }
+  .hh-tag { max-width: calc(100% - 40px) !important; }
+  .hh-tag-name { font-size: 1rem !important; white-space: normal; text-align: left; }
+  .hh-tag-part { font-size: .66rem !important; padding-right: 12px !important; }
+}
+
+/* Bandeau défilant : écriture légèrement plus grande */
+.emarquee .mq-item { font-size: .86rem !important; padding: 22px 30px !important; color: #4E5F6F !important; }
+.emarquee .mq-item::after { width: 6px; height: 6px; right: -3px; }
+@media (max-width: 700px) { .emarquee .mq-item { font-size: .8rem !important; padding: 18px 24px !important; } }

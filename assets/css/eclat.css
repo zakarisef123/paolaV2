@@ -2350,3 +2350,40 @@ body.t-homeo main .hspec-tabs button:focus-visible { outline: 3px solid var(--bk
   body.t-homeo main .hspec-t { font-size: .9rem; }
 }
 body.t-homeo main .hspec-foot { flex: 1; }
+/* Homéopathie plus vivante : badges du héro, chiffres clés, bandeau de spécialité, engagements clairs */
+body.t-homeo main .hrate, body.t-homeo main .hpaola { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; border-radius: 18px; background: rgba(255, 255, 255, .96); box-shadow: 0 18px 40px rgba(10, 43, 40, .22); color: var(--bk-1); text-decoration: none; transition: translate .35s var(--ease), box-shadow .35s; animation: hFloat 6s ease-in-out infinite; }
+body.t-homeo main .hrate:hover, body.t-homeo main .hpaola:hover { translate: 0 -3px; box-shadow: 0 22px 46px rgba(10, 43, 40, .28); }
+body.t-homeo main .hrate { top: -18px; right: -18px; padding: 10px 16px 10px 12px; }
+body.t-homeo main .hrate-n { font: 800 1.7rem/1 var(--e-serif); color: var(--bk); }
+body.t-homeo main .hrate-m { display: grid; gap: 2px; font: 600 .74rem/1.2 var(--e-sans); color: var(--bk-mute); }
+body.t-homeo main .hrate-m .stars { color: #E2A93B; font-size: .82rem; letter-spacing: .06em; }
+body.t-homeo main .hpaola { left: -22px; bottom: -22px; padding: 8px 18px 8px 8px; animation-delay: -3s; }
+body.t-homeo main .hpaola img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--bk-pill); }
+body.t-homeo main .hpaola b { display: block; font: 700 .98rem/1.2 var(--e-serif); color: var(--bk-1); }
+body.t-homeo main .hpaola small { display: block; margin-top: 2px; font: 600 .74rem/1.25 var(--e-sans); color: var(--bk); }
+@keyframes hFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { body.t-homeo main .hrate, body.t-homeo main .hpaola { animation: none; } }
+@media (max-width: 1000px) {
+  body.t-homeo main .hrate { top: 12px; right: 12px; padding: 8px 12px 8px 10px; }
+  body.t-homeo main .hrate-n { font-size: 1.35rem; }
+  body.t-homeo main .hpaola { left: 12px; bottom: 12px; padding: 6px 14px 6px 6px; }
+  body.t-homeo main .hpaola img { width: 40px; height: 40px; }
+  body.t-homeo main .hpaola b { font-size: .86rem; }
+  body.t-homeo main .hpaola small { font-size: .68rem; }
+}
+/* Chiffres clés */
+body.t-homeo main .hfigs { padding-block: clamp(28px, 4vw, 48px); }
+body.t-homeo main .hfigs .bfigs { margin-top: 0; }
+body.t-homeo main .hfigs .bfig b { font-size: clamp(2rem, 3.2vw, 2.6rem); }
+body.t-homeo main .hfigs .bfig span:not(.bfig-icon) { margin-top: 6px; }
+/* Bandeau de spécialité : titre et photo à gauche, « En bref » à droite, alignés en haut */
+body.t-homeo main .hchap-grid { align-items: start; grid-template-columns: 1fr minmax(0, .9fr); }
+body.t-homeo main .hchap-txt .hbrief-photo { margin: 26px 0 0; overflow: hidden; border-radius: 22px; box-shadow: 0 24px 50px rgba(0, 0, 0, .22); }
+body.t-homeo main .hchap-txt .hbrief-photo img { aspect-ratio: 16 / 7; }
+body.t-homeo main .hbrief-txt { padding: 24px 26px 26px; }
+/* Engagements : panneau clair, bordure verte */
+body.t-homeo main .hcommit-l { background: linear-gradient(135deg, var(--bk-s), #fff 70%); border: 1px solid var(--bk-line); border-left: 4px solid var(--bk); box-shadow: var(--soft); }
+body.t-homeo main .hcommit-l h3 { color: var(--bk-1); }
+body.t-homeo main .hcommit-l > div > p { color: var(--bk-txt); }
+body.t-homeo main .hcommit-l .bkick { color: var(--bk); }
+body.t-homeo main .hcommit-l .bchecks li { color: var(--bk-txt); }

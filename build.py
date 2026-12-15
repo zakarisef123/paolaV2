@@ -54,6 +54,8 @@ ECLAT = True
 PETITE_ENFANCE_LIVE = False
 # Destination du bouton « Réserver mon appel découverte gratuit » (à remplacer par le lien OneDoc dédié).
 APPEL_URL = "prendre-rdv/"
+# Appel découverte du coaching parental TDAH/TOP : questionnaire + choix du créneau
+APPEL_TDAH_URL = "accompagnement-parental/appel-decouverte/"
 # Émission RTS « 36,9° – Thérapie de l’insomnie : émission spéciale, un an après » (remplacer par le lien exact)
 RTS_URL = "https://www.rts.ch/play/tv/recherche?query=36.9%20th%C3%A9rapie%20insomnie"
 
@@ -170,6 +172,7 @@ THEMES = {
 PAGE_THEMES = {
     "accompagnement-parental/sommeil-enfant-0-3-ans/": "sommeil",
     "accompagnement-parental/allaitement/": "allaitement",
+    "accompagnement-parental/appel-decouverte/": "rdvtdah",
     "insomnie-tcc-i/": "insomnie",
     "accompagnement-parental/": "barkley",
     "tarifs-remboursements/": "tarifs",
@@ -770,7 +773,7 @@ def services_ville(root, key):
 
 def appel_btn(root, cls="btn btn-primary btn-lg"):
     """Bouton principal des pages parentales : appel découverte gratuit."""
-    return f'<a class="{cls}" href="{root}{APPEL_URL}">{icon("phone")}Réserver mon appel découverte gratuit</a>'
+    return f'<a class="{cls}" href="{root}{APPEL_TDAH_URL}">{icon("phone")}Réserver mon appel découverte gratuit</a>'
 
 
 NAV_UNIVERSE = {"homeo": "homeo", "parent": "parent", "insomnie": "insomnie"}
@@ -1068,7 +1071,7 @@ FOOTER_INTRO = {
 }
 
 
-def footer(root, nav=""):
+def footer(root, nav="", fr_path=""):
     uni = NAV_UNIVERSE.get(nav)
     homeo = "".join(f'<li><a href="{root}{p}">{t}</a></li>' for p, t, _, _ in SPECIALTIES)
     other = "".join(f'<li><a href="{root}{p}">{t}</a></li>' for p, t, _, _ in NEW_SERVICES if p != "accompagnement-parental/")
@@ -1080,7 +1083,8 @@ def footer(root, nav=""):
         disc = DISCLAIMERS[uni]
     else:
         disc = DISCLAIMERS["all"]
-    mobile_cta = (f'<a class="btn btn-primary" href="{root}{APPEL_URL}">{icon("phone")}Appel découverte</a>'
+    appel = APPEL_TDAH_URL if fr_path in ("accompagnement-parental/", APPEL_TDAH_URL) else APPEL_URL
+    mobile_cta = (f'<a class="btn btn-primary" href="{root}{appel}">{icon("phone")}Appel découverte</a>'
                   if uni == "parent" else rdv_btn(root, "Prendre RDV"))
     return f"""<footer class="site-footer">
   <div class="container">
@@ -1286,7 +1290,7 @@ def page(meta, body):
 <main id="contenu">
 {body}
 </main>
-{footer(root, meta.get("nav", ""))}
+{footer(root, meta.get("nav", ""), fr_path)}
 <script src="{root}assets/js/main.js" defer></script>
 </body>
 </html>

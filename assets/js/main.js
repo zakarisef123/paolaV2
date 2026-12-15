@@ -478,3 +478,120 @@
     ioS.observe(st);
   }
 })();
+
+/* Appel découverte TDAH/TOP : « Sélectionner », questionnaire en 2 étapes, choix du créneau */
+(function () {
+  "use strict";
+  var f = document.querySelector("form[data-appel-form]");
+  if (!f) return;
+  var en = (f.querySelector("[name=langue]") || {}).value === "EN";
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var card = f.closest(".rdvt-card"), sel = document.querySelector("[data-rdvt-select]");
+  var steps = [].slice.call(f.querySelectorAll("[data-step]"));
+  var lab = en ? [["Step 1 of 2", "Questionnaire", "about 2 minutes"], ["Step 2 of 2", "Your time slot", "30 seconds"]]
+               : [["Étape 1 sur 2", "Questionnaire", "environ 2 minutes"], ["Étape 2 sur 2", "Votre créneau", "30 secondes"]];
+  function goTo(el) {
+    var r = el.getBoundingClientRect();
+    window.scrollTo({ top: r.top + window.scrollY - 110, behavior: calm ? "auto" : "smooth" });
+  }
+  function first(el) { return el.querySelector("input:not([type=hidden]):not([hidden]), textarea, button"); }
+
+  // 1. L'offre : le questionnaire s'ouvre au clic sur « Sélectionner »
+  function open(focus) {
+    card.hidden = false;
+    sel.classList.add("is-on");
+    sel.setAttribute("aria-expanded", "true");
+    sel.innerHTML = (en ? "Selected" : "Sélectionné") + ' <span aria-hidden="true">✓</span>';
+    if (focus) { goTo(card); var i = first(steps[0]); if (i) i.focus({ preventScroll: true }); }
+  }
+  if (/[?&](envoye|sent)=1/.test(location.search) || location.hash === "#questionnaire") open(false);
+  else { card.hidden = true; sel.setAttribute("aria-expanded", "false"); sel.setAttribute("aria-controls", "questionnaire"); }
+  sel.addEventListener("click", function () { open(true); });
+
+  // 2. Deux étapes : questionnaire + coordonnées, puis créneau
+  function go(n, focus) {
+    steps.forEach(function (s) { s.hidden = +s.getAttribute("data-step") !== n; });
+    f.setAttribute("data-on", n);
+    f.querySelector("[data-step-n]").textContent = lab[n - 1][0];
+    f.querySelector("[data-step-t]").textContent = lab[n - 1][1];
+    f.querySelector("[data-step-d]").textContent = lab[n - 1][2];
+    if (focus) { goTo(card); var i = first(steps[n - 1]); if (i) i.focus({ preventScroll: true }); }
+  }
+  f.classList.add("is-stepped");
+  go(1, false);
+
+  // Âge hors 6-12 ans : on le signale et on ne passe pas au créneau
+  var ageNote = f.querySelector("[data-age-note]"), stop = f.querySelector("[data-age-stop]");
+  function ageOut() { return !!f.querySelector("input[name=age-enfant][data-out]:checked"); }
+  f.querySelectorAll("input[name=age-enfant]").forEach(function (r) {
+    r.addEventListener("change", function () {
+      var out = ageOut();
+      ageNote.classList.toggle("is-warn", out);
+      if (!out) stop.hidden = true;
+    });
+  });
+  // « Autre » : champ libre affiché seulement s'il est coché
+  var other = f.querySelector("[data-other]"), otherField = f.querySelector("[data-other-field]");
+  function syncOther() { otherField.hidden = !other.checked; }
+  other.addEventListener("change", function () { syncOther(); if (other.checked) otherField.querySelector("input").focus(); });
+  syncOther();
+
+  f.querySelector("[data-next]").addEventListener("click", function () {
+    var bad = [].slice.call(steps[0].querySelectorAll("input, textarea")).filter(function (i) { return !i.checkValidity(); });
+    if (bad.length) { bad[0].reportValidity(); return; }
+    if (ageOut()) { stop.hidden = false; ageNote.classList.add("is-warn"); goTo(f.querySelector("[data-age]")); return; }
+    go(2, true);
+  });
+  f.querySelector("[data-back]").addEventListener("click", function () { go(1, true); });
+
+  // 3. Créneaux : les 6 prochains lundis, mardis et jeudis, de 12 h à 13 h (appels de 15 min)
+  var slot = f.querySelector("[data-slot]"), manual = slot.closest(".rdvt-manual");
+  var daysBox = f.querySelector("[data-days]"), timesBox = f.querySelector("[data-times]"), chosen = f.querySelector("[data-chosen]");
+  var loc = en ? "en-GB" : "fr-CH", day = null, time = null;
+  var TIMES = ["12:00", "12:15", "12:30", "12:45"];
+  function tLabel(t) { return en ? t.replace(/^12/, "12") + " pm" : t.replace(":", " h ").replace(" h 00", " h"); }
+  manual.hidden = true;
+  slot.required = false;
+  var d = new Date(); d.setHours(12, 0, 0, 0);
+  var dates = [];
+  for (var k = 1; dates.length < 6 && k < 30; k++) {
+    var x = new Date(d); x.setDate(d.getDate() + k);
+    if ([1, 2, 4].indexOf(x.getDay()) > -1) dates.push(x);
+  }
+  function btn(box, text, sub, onPick) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "rdvt-pick"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false");
+    b.innerHTML = sub ? "<small>" + sub + "</small><b>" + text + "</b>" : "<b>" + text + "</b>";
+    b.addEventListener("click", function () {
+      box.querySelectorAll(".rdvt-pick").forEach(function (o) { o.setAttribute("aria-checked", "false"); });
+      b.setAttribute("aria-checked", "true");
+      onPick();
+    });
+    box.appendChild(b);
+  }
+  function update() {
+    timesBox.hidden = !day;
+    if (day && time) {
+      var long = day.toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      slot.value = long + (en ? " at " : " à ") + tLabel(time);
+      chosen.hidden = false;
+      chosen.innerHTML = (en ? "Your time slot: " : "Votre créneau&nbsp;: ") + "<strong>" + slot.value + "</strong>";
+      f.classList.remove("rdvt-missing");
+    } else { slot.value = ""; chosen.hidden = true; }
+  }
+  dates.forEach(function (x) {
+    btn(daysBox, x.toLocaleDateString(loc, { day: "numeric", month: "short" }), x.toLocaleDateString(loc, { weekday: "long" }), function () { day = x; update(); });
+  });
+  TIMES.forEach(function (t) { btn(timesBox, tLabel(t), "", function () { time = t; update(); }); });
+  update();
+  // Pas d'envoi sans créneau choisi
+  f.querySelector("[type=submit]").addEventListener("click", function (e) {
+    if (!slot.value) {
+      e.preventDefault();
+      f.classList.add("rdvt-missing");
+      chosen.hidden = false;
+      chosen.textContent = en ? "Please choose a day and a time." : "Merci de choisir un jour et une heure.";
+      goTo(daysBox);
+    }
+  });
+})();

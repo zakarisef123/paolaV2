@@ -22,6 +22,7 @@ PATHS = {
     "accompagnement-parental/": "en/parent-coaching/",
     "accompagnement-parental/sommeil-enfant-0-3-ans/": "en/parent-coaching/child-sleep-0-3/",
     "accompagnement-parental/allaitement/": "en/parent-coaching/breastfeeding/",
+    "accompagnement-parental/appel-decouverte/": "en/parent-coaching/discovery-call/",
     "insomnie-tcc-i/": "en/insomnia-cbt-i/",
     "accompagnement-tdah/": "en/adhd-support/",
     "tarifs-remboursements/": "en/fees-and-insurance/",

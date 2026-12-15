@@ -2214,12 +2214,6 @@ body.t-homeo main .hspec-ic { display: inline-grid; place-items: center; width: 
 body.t-homeo main .hspec-ic svg { width: 17px; height: 17px; }
 body.t-homeo main .hspec-tabs [aria-selected="true"] { background: var(--bk); border-color: var(--bk); color: #fff; box-shadow: var(--soft); }
 body.t-homeo main .hspec-tabs [aria-selected="true"] .hspec-ic { background: rgba(255, 255, 255, .16); color: #fff; }
-@media (min-width: 1001px) {
-  body.t-homeo main.htabs-on .hspec-bar { position: sticky; top: calc(var(--header-h) + 52px); padding: 10px 0; background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-  body.t-homeo main.htabs-on .hspec-bar.is-stuck { border-bottom: 1px solid var(--bk-line); }
-  body.t-homeo main.htabs-on .hspec-bar.is-stuck .hspec-pick { display: none; }
-  body.t-homeo main.htabs-on .hspec-bar.is-stuck .hspec-tabs button { min-height: 44px; padding-block: 6px; }
-}
 body.t-homeo main .hpane { scroll-margin-top: calc(var(--header-h) + 130px); }
 /* Bande de chapitre : titre à gauche, « En bref » à droite */
 body.t-homeo main .hchap { text-align: left; padding-block: clamp(36px, 4.5vw, 60px); }
@@ -2321,3 +2315,38 @@ body.t-homeo main #symptomes .bphoto img { aspect-ratio: 1; }
   body.t-homeo main .hsit-img img { width: 52px; height: 52px; }
   body.t-homeo main .hsit-go { display: none; }
 }
+/* Homéopathie : choix de la spécialité en 4 cartes photo (la carte choisie pointe vers son contenu) */
+body.t-homeo main .hspec-bar { padding: clamp(8px, 1.5vw, 16px) 0 6px; }
+body.t-homeo main .hspec-pick { margin-bottom: 16px; }
+body.t-homeo main .hspec-tabs { gap: clamp(12px, 1.6vw, 20px); }
+body.t-homeo main .hspec-tabs button { position: relative; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; min-height: 0; padding: 0; border: 1px solid var(--bk-line); border-radius: 22px; background: #fff; color: var(--bk-txt); text-align: left; box-shadow: var(--soft); transition: translate .4s var(--ease), box-shadow .4s, border-color .3s; }
+body.t-homeo main .hspec-tabs button:hover { translate: 0 -4px; box-shadow: var(--glow); border-color: var(--bk-bd); color: var(--bk-txt); }
+body.t-homeo main .hspec-img { display: block; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 21px 21px 0 0; }
+body.t-homeo main .hspec-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+body.t-homeo main .hspec-tabs button:hover .hspec-img img { transform: scale(1.05); }
+body.t-homeo main .hspec-foot { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 0 0 21px 21px; transition: background .35s, color .35s; }
+body.t-homeo main .hspec-txt { display: grid; gap: 2px; min-width: 0; }
+body.t-homeo main .hspec-t { font: 600 1.02rem/1.25 var(--e-sans); color: var(--bk-1); transition: color .35s; }
+body.t-homeo main .hspec-s { font-size: .8rem; line-height: 1.35; color: var(--bk-mute); transition: color .35s; }
+body.t-homeo main .hspec-go { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--bk-pill); color: var(--bk); transition: background .35s, color .35s, rotate .35s; }
+body.t-homeo main .hspec-tabs button:hover .hspec-go { background: var(--bk); color: #fff; }
+body.t-homeo main .hspec-tabs [aria-selected="true"] { border-color: var(--bk); box-shadow: var(--glow); background: #fff; }
+body.t-homeo main .hspec-tabs [aria-selected="true"] .hspec-foot { background: var(--bk); }
+body.t-homeo main .hspec-tabs [aria-selected="true"] .hspec-t { color: #fff; }
+body.t-homeo main .hspec-tabs [aria-selected="true"] .hspec-s { color: rgba(255, 255, 255, .78); }
+body.t-homeo main .hspec-tabs [aria-selected="true"] .hspec-ic { background: rgba(255, 255, 255, .16); color: #fff; }
+body.t-homeo main .hspec-tabs [aria-selected="true"] .hspec-go { background: #fff; color: var(--bk); rotate: 90deg; }
+body.t-homeo main .hspec-tabs [aria-selected="true"]::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 16px; height: 16px; background: var(--bk); border-radius: 0 0 4px 0; transform: translateX(-50%) rotate(45deg); }
+body.t-homeo main .hspec-tabs button:focus-visible { outline: 3px solid var(--bk-l); outline-offset: 3px; }
+@media (max-width: 1000px) {
+  body.t-homeo main .hspec-tabs { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  body.t-homeo main .hspec-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; overflow: visible; margin-inline: 0; padding: 0; }
+  body.t-homeo main .hspec-tabs button { flex: initial; border-radius: 18px; }
+  body.t-homeo main .hspec-img { aspect-ratio: 16 / 9; border-radius: 17px 17px 0 0; }
+  body.t-homeo main .hspec-foot { grid-template-columns: 1fr; gap: 0; padding: 10px 12px; border-radius: 0 0 17px 17px; }
+  body.t-homeo main .hspec-foot .hspec-ic, body.t-homeo main .hspec-go, body.t-homeo main .hspec-s { display: none; }
+  body.t-homeo main .hspec-t { font-size: .9rem; }
+}
+body.t-homeo main .hspec-foot { flex: 1; }

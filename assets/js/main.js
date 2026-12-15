@@ -411,8 +411,11 @@
       var ioG = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-seen"); ioG.unobserve(e.target); } });
       }, { rootMargin: "0px 0px -12% 0px", threshold: .15 });
-      main.querySelectorAll(".bchecks, .bfor, .binfos, .bcontact, .faq-col").forEach(function (g) {
-        [].slice.call(g.children).forEach(function (c, k) { c.style.setProperty("--i", k); });
+      var grp = ".bchecks, .bfor, .binfos, .bcontact, .faq-col";
+      // Homéopathie : mêmes apparitions une à une sur ses blocs propres
+      if (document.body.classList.contains("t-homeo")) grp += ", .hsit, .hspec-tabs, .htable tbody, .questions, .hlogos, .hins, .hchips, .hsub-bar, .hfaq .faq-group, .bprice dl";
+      main.querySelectorAll(grp).forEach(function (g) {
+        [].slice.call(g.children).forEach(function (c, k) { c.style.setProperty("--i", Math.min(k, 8)); });
         g.classList.add("stg"); ioG.observe(g);
       });
     }
@@ -619,11 +622,22 @@
       if (p) p.hidden = !on;
     });
     if (focus) tab.focus();
+    if (ready) replay(document.getElementById(tab.getAttribute("aria-controls")));
     var f = tab.getAttribute("data-faq"), ft = f && tabFor(f);
     if (ft && ft.getAttribute("aria-selected") !== "true") select(ft);
     if (l.scrollWidth > l.clientWidth) l.scrollTo({ left: tab.offsetLeft - 20, behavior: calm ? "auto" : "smooth" });
     window.dispatchEvent(new Event("scroll"));
     document.dispatchEvent(new Event("htab"));
+  }
+  var ready = false;
+  // Rejoue les animations d'apparition du contenu qui vient de s'afficher (comme au premier défilement)
+  function replay(p) {
+    if (!p || calm) return;
+    var els = [].slice.call(p.querySelectorAll(".stg.is-seen, .reveal.in"));
+    els.forEach(function (e) { e.classList.remove(e.classList.contains("stg") ? "is-seen" : "in"); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      els.forEach(function (e) { e.classList.add(e.classList.contains("stg") ? "is-seen" : "in"); });
+    }); });
   }
   lists.forEach(function (l) {
     var tabs = tabsOf(l);
@@ -647,6 +661,7 @@
     });
     select(tabs[0]);
   });
+  ready = true;
   function offset() {
     var h = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 72;
     var toc = document.querySelector(".itoc"), bar = main.querySelector(".hspec-bar");

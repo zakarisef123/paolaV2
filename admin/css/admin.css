@@ -505,11 +505,11 @@ ul.plain li { padding: 3px 0; color: var(--soft); }
   .body { margin-left: 0; padding-bottom: calc(var(--tab) + env(safe-area-inset-bottom)); }
   .top { padding: 0 12px; gap: 8px; height: 56px; padding-top: env(safe-area-inset-top); height: calc(56px + env(safe-area-inset-top)); }
   .top h1 { font-size: 1.02rem; flex: 1; }
-  .gsearch { position: static; max-width: none; flex: 0 0 auto; margin-left: 0; }
+  .gsearch { max-width: none; flex: 0 0 auto; margin-left: 0; }
   .gsearch input { width: 40px; padding: 0; color: transparent; cursor: pointer; background: transparent; }
   .gsearch input::placeholder { color: transparent; }
   .gsearch > .ic { left: 11px; pointer-events: none; color: var(--soft); }
-  .gsearch input:focus { position: absolute; left: 10px; right: 10px; width: auto; padding-left: 12px; color: var(--ink); background: #fff; z-index: 2; top: calc(9px + env(safe-area-inset-top)); }
+  .gsearch input:focus { position: fixed; left: 10px; right: 10px; width: auto; padding-left: 12px; color: var(--ink); background: #fff; z-index: 2; top: calc(9px + env(safe-area-inset-top)); }
   .gsearch input:focus::placeholder { color: var(--faint); }
   .gres { position: fixed; top: calc(56px + env(safe-area-inset-top)); left: 8px; right: 8px; }
   .sync span { display: none; }

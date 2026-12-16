@@ -174,7 +174,6 @@ PAGE_THEMES = {
     "accompagnement-parental/sommeil-enfant-0-3-ans/": "sommeil",
     "accompagnement-parental/allaitement/": "allaitement",
     "accompagnement-parental/appel-decouverte/": "rdvtdah",
-    "mon-rendez-vous/": "rdvtdah",
     "homeopathie/": "homeo",
     "insomnie-tcc-i/": "insomnie",
     "accompagnement-parental/": "barkley",
@@ -1875,10 +1874,7 @@ def main():
             f'<meta http-equiv="refresh" content="0; url={up}{new}"></head>'
             f'<body><p><a href="{up}{new}">Cette page a été déplacée.</a></p></body></html>\n', encoding="utf-8")
     # « 301! » : force la redirection même si une page de repli existe à l'ancienne adresse (Netlify)
-    # Code du serveur et sources du site : jamais servis tels quels.
-    hidden = ["/netlify/*", "/node_modules/*", "/src/*", "/package.json", "/package-lock.json", "/build.py"]
     (ROOT / "_redirects").write_text(
-        "".join(f"{h} /404.html 404!\n" for h in hidden) +
         "".join(f"/{o} /{n} 301!\n/{o.rstrip('/')} /{n} 301!\n" for o, n in REDIRECTS.items()), encoding="utf-8")
     print(f"✓ {len(REDIRECTS)} redirections")
 

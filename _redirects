@@ -1,9 +1,3 @@
-/netlify/* /404.html 404!
-/node_modules/* /404.html 404!
-/src/* /404.html 404!
-/package.json /404.html 404!
-/package-lock.json /404.html 404!
-/build.py /404.html 404!
 /declaration-de-confidentialite/ /mentions-legales/ 301!
 /declaration-de-confidentialite /mentions-legales/ 301!
 /politique-de-cookies-ue/ /mentions-legales/ 301!

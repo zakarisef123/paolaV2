@@ -324,7 +324,7 @@
     }
     requestAnimationFrame(step);
   }
-  var nums = main.querySelectorAll(".istat strong, .istat em, .bfig b, .tc-rows .tc-n");
+  var nums = main.querySelectorAll(".istat strong, .istat em, .bfig b");
   if (nums.length && !calm && "IntersectionObserver" in window) {
     var ioN = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); ioN.unobserve(e.target); } });

@@ -174,6 +174,7 @@ PAGE_THEMES = {
     "accompagnement-parental/sommeil-enfant-0-3-ans/": "sommeil",
     "accompagnement-parental/allaitement/": "allaitement",
     "accompagnement-parental/appel-decouverte/": "rdvtdah",
+    "mon-rendez-vous/": "rdvtdah",
     "homeopathie/": "homeo",
     "insomnie-tcc-i/": "insomnie",
     "accompagnement-parental/": "barkley",
@@ -607,7 +608,7 @@ def about_panel(root):
                     for h, ic, t, d in items)
     return f"""<div class="submenu mega ec-about" role="group" aria-label="À propos">
     <div class="mega-intro">
-      <img src="{root}assets/img/paola-portrait.webp" alt="" loading="lazy" style="object-position:50% 22%">
+      <img src="{root}assets/img/paola-cabinet.webp" alt="" loading="lazy" style="object-position:50% 30%">
       <span class="eyebrow">Paola Orlando</span>
       <p>Homéopathe diplômée fédérale, coach parentale et thérapeute certifiée TCC-i, je vous reçois à Pully/Lausanne, à Fribourg ou en visio.</p>
       <a class="btn btn-primary btn-sm" href="{root}qui-suis-je/">Qui suis-je&nbsp;?</a>
@@ -1919,7 +1920,10 @@ def main():
             f'<meta http-equiv="refresh" content="0; url={up}{new}"></head>'
             f'<body><p><a href="{up}{new}">Cette page a été déplacée.</a></p></body></html>\n', encoding="utf-8")
     # « 301! » : force la redirection même si une page de repli existe à l'ancienne adresse (Netlify)
+    # Code du serveur et sources du site : jamais servis tels quels.
+    hidden = ["/netlify/*", "/node_modules/*", "/src/*", "/package.json", "/package-lock.json", "/build.py"]
     (ROOT / "_redirects").write_text(
+        "".join(f"{h} /404.html 404!\n" for h in hidden) +
         "".join(f"/{o} /{n} 301!\n/{o.rstrip('/')} /{n} 301!\n" for o, n in REDIRECTS.items()), encoding="utf-8")
     print(f"✓ {len(REDIRECTS)} redirections")
 

@@ -1,9 +1,10 @@
-// Tâche planifiée : rappels par e-mail 24 h avant les rendez-vous, envois en attente, ménage.
+// Tâche planifiée : rappels par e-mail et SMS 24 h avant les rendez-vous, envois en attente, ménage.
 import { getStore } from "@netlify/blobs";
 import { createApi } from "../shared/admin-core.mjs";
 import { sendMail } from "../shared/mailer.mjs";
+import { aspsms } from "../shared/sms.mjs";
 
-const api = createApi(() => getStore({ name: "homeomed-admin", region: "eu-central-1", consistency: "strong" }), { sendMail });
+const api = createApi(() => getStore({ name: "homeomed-admin", region: "eu-central-1", consistency: "strong" }), { sendMail, sms: aspsms });
 
 export default async () => {
   try {

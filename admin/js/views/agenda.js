@@ -13,7 +13,7 @@ import {
 import { patientPicker, bindPatientPicker, requirePicked, statutPill, uniChip } from "../components.js";
 import { calState, externalEvents, getConn, forgetAppt } from "../calsync.js";
 import { openPatientForm } from "./patients.js";
-import { mailSettings, mailRecipient, markSeen } from "../notify.js";
+import { mailSettings, mailRecipient, smsSettings, smsRecipient, markSeen } from "../notify.js";
 
 const mobile = () => matchMedia("(max-width: 899px)").matches;
 const A = { view: null, date: today(), ext: true, scrollKey: "" };
@@ -412,6 +412,7 @@ export function openApptForm(opts = {}) {
   const bEnd = a && kind === "bloc" && !bAllDay ? timeOf(a.end) : hm(Math.min(1439, (tmin(bStart) || 720) + 60));
   const groups = Object.entries(UNIVERS).map(([k, u]) => [u, st.prestations.filter((s) => (s.univers || "autre") === k)]).filter(([, l]) => l.length);
   const mailOn = mailSettings(st).on;
+  const smsOn = smsSettings(st).on;
 
   return formModal({
     title: a ? (kind === "bloc" ? "Modifier la plage" : "Modifier le rendez-vous") : kind === "bloc" ? "Bloquer une plage" : "Nouveau rendez-vous",
@@ -437,6 +438,7 @@ export function openApptForm(opts = {}) {
         </div>
         <label class="f">Remarque<textarea name="notes" rows="2" placeholder="Visible seulement ici">${(a && a.notes) || ""}</textarea></label>
         ${mailOn ? html`<label class="check"><input type="checkbox" name="mail"${chk(!a || a.mail !== false)}> <span>E-mails automatiques au patient <span class="small muted" data-mailhint>${mailHint(p0)}</span></span></label>` : ""}
+        ${smsOn ? html`<label class="check"><input type="checkbox" name="sms"${chk(!a || a.sms !== false)}> <span>SMS au patient <span class="small muted" data-smshint>${smsHint(p0)}</span></span></label>` : ""}
         ${a ? "" : html`<details class="series"><summary>Créer une série de rendez-vous</summary>
           <div class="fgrid keep2" style="margin-top:8px">
             <label class="f">Fréquence<select name="freq" data-type="number"><option value="1">Chaque semaine</option><option value="2">Toutes les 2 semaines</option><option value="3">Toutes les 3 semaines</option><option value="4">Toutes les 4 semaines</option></select></label>
@@ -490,6 +492,8 @@ export function openApptForm(opts = {}) {
           if (!touchedLieu && p.lieu) q("[name=lieu]").value = p.lieu;
           const h = q("[data-mailhint]");
           if (h) h.textContent = mailHint(p);
+          const hs = q("[data-smshint]");
+          if (hs) hs.textContent = smsHint(p);
         },
         onCreate: (pre) => openPatientForm(null, pre),
       });
@@ -526,6 +530,7 @@ export function openApptForm(opts = {}) {
           kind: "rdv", patientId: data.patientId, service: data.service, univers: s ? s.univers || "autre" : "autre",
           lieu: data.lieu, statut: data.statut, notes: data.notes, start: st0, end: addMinutes(st0, data.duree || 60),
           ...(mailOn ? { mail: !!data.mail } : {}),
+          ...(smsOn ? { sms: !!data.sms } : {}),
         };
         if (a && a.selfResched && (st0 !== a.start)) base.selfResched = { ...a.selfResched, seen: true };
         const n = a ? 1 : Math.max(1, Math.min(20, Number(data.count) || 1));
@@ -579,6 +584,11 @@ function mailHint(p) {
   const r = mailRecipient(p);
   return r ? `(confirmation, rappel 24 h avant – ${r.email})` : "– pas d'adresse e-mail dans la fiche";
 }
+function smsHint(p) {
+  if (!p) return "(confirmation, rappel 24 h avant)";
+  const r = smsRecipient(p);
+  return r ? `(confirmation, rappel 24 h avant – ${fmtPhone(r.tel)})` : "– pas de numéro de portable dans la fiche";
+}
 
 export function apptDetails(a, occ = "") {
   if (!a) return;
@@ -612,6 +622,7 @@ export function apptDetails(a, occ = "") {
         ${a.macEdit ? html`<dt>Calendrier</dt><dd class="small">Horaire modifié depuis le Mac</dd>` : ""}
         ${a.selfResched ? html`<dt>Changement</dt><dd class="small">Déplacé en ligne par le patient le ${fmtDate(new Date(a.selfResched.at).toISOString().slice(0, 10), { short: true })} (ancien horaire : ${fmtDate(a.selfResched.from.slice(0, 10), { short: true })} à ${timeOf(a.selfResched.from)})</dd>` : ""}
         ${!isBloc && mailSettings(st).on ? html`<dt>E-mails</dt><dd class="small">${a.mail === false ? "Désactivés pour ce rendez-vous" : mailRecipient(p) ? html`Confirmation et rappel 24 h avant à ${mailRecipient(p).email}` : "Pas d'adresse e-mail dans la fiche"}</dd>` : ""}
+        ${!isBloc && smsSettings(st).on ? html`<dt>SMS</dt><dd class="small">${a.sms === false ? "Désactivés pour ce rendez-vous" : smsRecipient(p) ? html`Confirmation et rappel 24 h avant au ${fmtPhone(smsRecipient(p).tel)}` : "Pas de numéro de portable dans la fiche"}</dd>` : ""}
       </dl>
       ${calLine ? html`<p class="small" style="margin-top:10px">${calLine}</p>` : ""}
       ${isBloc ? "" : html`<p class="small muted" style="margin:14px 0 6px">Changer le statut</p>

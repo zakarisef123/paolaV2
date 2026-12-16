@@ -10,7 +10,8 @@ import { DAYS, today, addDays, fmtDate } from "../dates.js";
 import { ibanValid, isQrIban, formatIban, cleanIban } from "../lib/qrbill.js";
 import { invoicePdf } from "../lib/docpdf.js";
 import { getConn, discover, calErrorText, clearCalCache, reconcile, calState } from "../calsync.js";
-import { mailSettings, MAIL_KINDS, notifyApi, notifyConfig, runNotify, notifyState } from "../notify.js";
+import { mailSettings, MAIL_KINDS, smsSettings, SMS_KINDS, notifyApi, notifyConfig, runNotify, notifyState } from "../notify.js";
+import { smsLength, smsSender, mobileE164 } from "../lib/sms.js";
 import { uniChip } from "../components.js";
 import { toCSV, phoneNat } from "../lib/csv.js";
 import { changePassword } from "../app.js";
@@ -23,6 +24,7 @@ const SECTIONS = [
   { id: "facturation", label: "Facturation", icon: "invoice" },
   { id: "calendrier", label: "Calendrier du Mac", icon: "cal" },
   { id: "emails", label: "E-mails automatiques", icon: "mail" },
+  { id: "sms", label: "SMS automatiques", icon: "sms" },
   { id: "equipe", label: "Équipe", icon: "users", owner: true },
   { id: "securite", label: "Sécurité", icon: "key" },
   { id: "sauvegarde", label: "Sauvegarde", icon: "download", owner: true },
@@ -33,7 +35,7 @@ const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : "");
 const WEEK = [1, 2, 3, 4, 5, 6, 0];
 
 // Données chargées depuis le serveur (état des e-mails, équipe, journal).
-const L = { status: null, users: null, audit: null, busy: new Set() };
+const L = { status: null, credits: null, users: null, audit: null, busy: new Set() };
 function load(key, fn) {
   if (L.busy.has(key)) return;
   L.busy.add(key);
@@ -94,7 +96,8 @@ export default {
   },
   mount(root, args) {
     const id = args[0] || "";
-    if (id === "emails" && !L.status) load("status", notifyApi.status);
+    if ((id === "emails" || id === "sms") && !L.status) load("status", notifyApi.status);
+    if (id === "sms" && !L.credits && app.isOwner()) load("credits", notifyApi.smsCredits);
     if (id === "equipe" && !L.users && app.isOwner()) load("users", api.usersList);
     if (id === "journal" && !L.audit && app.isOwner()) load("audit", api.audit);
   },
@@ -687,6 +690,182 @@ A["srv-cal"] = async (el) => {
   }
   L.status = null;
   app.refresh();
+};
+
+// ---------------------------------------------------------------- SMS automatiques
+const SMS_VARS = "{prenom} {nom} {date} {jour} {heure} {fin} {lieu} {adresse} {praticienne} {cabinet} {telephone} {site} {lien}";
+const nbFr = (n) => String(Math.round(n * 100) / 100).replace(".", ",");
+SECTION_RENDER.sms = (st) => {
+  const s = smsSettings(st);
+  const owner = app.isOwner();
+  const S = L.status;
+  const acc = !!(S && S.sms);
+  const cr = L.credits;
+  const ns = notifyState();
+  return html`
+    <div class="card">
+      <header><h2>SMS automatiques aux patients</h2>${s.on ? html`<span class="pill" style="--c:var(--ok)">Activés</span>` : html`<span class="pill">Désactivés</span>`}</header>
+      <p>Chaque patient qui a un numéro de portable dans sa fiche reçoit un SMS de confirmation à la prise de rendez-vous et un SMS de rappel 24 h avant. Pour un enfant, le SMS part au portable du représentant. Un rendez-vous peut être exclu des SMS depuis sa fiche.</p>
+      <p class="hint">Les SMS partent par ASPSMS, un service suisse : environ 10 centimes par SMS, sur un crédit prépayé. Le serveur garde en plus le numéro de portable, avec les mêmes règles que pour les e-mails (effacé 2 jours après le rendez-vous). Le texte ne cite jamais la prestation, car un SMS s'affiche sur l'écran verrouillé. Les patients ne peuvent pas répondre à ces SMS.</p>
+      ${S && S.error ? html`<div class="note err">${icon("alert")}<span>État du serveur indisponible : ${S.error}</span></div>` : ""}
+      <dl class="kv">
+        <dt>Compte ASPSMS</dt><dd>${!S ? "…" : acc ? html`${icon("check")} Userkey ${S.sms.user}` : html`<span class="t-err">Pas encore réglé</span>`}</dd>
+        ${acc && owner ? html`<dt>Crédit restant</dt><dd>${!cr ? "…" : cr.credits != null ? `${nbFr(cr.credits)} crédits` : html`<span class="t-err">${cr.error || "inconnu"}</span>`}</dd>` : ""}
+        ${S && !S.error ? html`<dt>Envoyés ce mois-ci</dt><dd>${S.smsMonth || 0} SMS</dd>` : ""}
+        ${ns.error ? html`<dt>Synchronisation</dt><dd class="t-err">${ns.error}</dd>` : ""}
+      </dl>
+      <div class="row" style="margin-top:14px">
+        ${s.on ? html`<button class="btn" data-act="sms-toggle" data-on="0">Désactiver</button><button class="btn ghost" data-act="mail-sync">${icon("sync")} Synchroniser maintenant</button>`
+          : owner ? html`<button class="btn primary" data-act="sms-toggle" data-on="1"${acc ? "" : html` disabled title="Réglez d'abord le compte ASPSMS"`}>Activer les SMS automatiques</button>` : html`<p class="muted small">Seule la praticienne peut activer les SMS.</p>`}
+        <button class="btn ghost" data-act="sms-refresh">Actualiser l'état</button>
+      </div>
+    </div>
+
+    ${owner ? html`<form class="card" data-submit="save-sms-account" data-guard autocomplete="off">
+      <header><h2>Compte ASPSMS</h2></header>
+      <ol class="small" style="margin:0 0 12px;padding-left:20px">
+        <li>Créez un compte sur aspsms.com et achetez un premier crédit.</li>
+        <li>Dans votre compte ASPSMS, copiez votre Userkey.</li>
+        <li>Collez ici la Userkey et votre mot de passe ASPSMS. Ils sont vérifiés auprès d'ASPSMS, puis gardés sur le serveur et jamais réaffichés.</li>
+      </ol>
+      <div class="fgrid">
+        <label class="f">Userkey<input name="user" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="${acc ? "Inchangée" : ""}"${acc ? "" : " required"}></label>
+        <label class="f">Mot de passe ASPSMS<input name="pass" type="password" autocomplete="new-password" placeholder="${acc ? "Inchangé" : ""}"${acc ? "" : " required"}></label>
+      </div>
+      <div class="row">
+        <button class="btn primary">Enregistrer</button>
+        ${acc ? html`<button type="button" class="btn" data-act="sms-test">${icon("sms")} Envoyer un SMS de test</button><span class="grow"></span><button type="button" class="btn ghost t-err" data-act="sms-del">Supprimer</button>` : ""}
+      </div>
+    </form>` : ""}
+
+    <form class="card" data-submit="save-sms" data-guard autocomplete="off">
+      <header><h2>Réglages</h2></header>
+      <fieldset><legend>SMS envoyés</legend>
+        ${Object.entries(SMS_KINDS).map(([k, x]) => html`<label class="check"><input type="checkbox" name="k_${k}"${chk(s.enabled[k])}> ${x.nom}</label>`)}
+      </fieldset>
+      <div class="fgrid">
+        <label class="f">Nom de l'expéditeur<input name="from" maxlength="11" value="${s.from}" placeholder="${smsSender(st.cabinet.nom)}" spellcheck="false"></label>
+      </div>
+      <p class="hint">Le nom affiché à la place d'un numéro : 11 lettres ou chiffres au plus, sans accent.</p>
+      <div class="row end"><button class="btn primary">Enregistrer</button></div>
+    </form>
+
+    <div class="card">
+      <header><h2>Textes des SMS</h2></header>
+      <p class="hint">Un SMS contient 160 caractères ; au-delà, il compte pour deux (ou plus). Les accents rares sont remplacés (ê → e, ç → c) pour que le SMS s'affiche sur tous les téléphones.</p>
+      <ul class="list">${Object.entries(SMS_KINDS).map(([k, x]) => html`<li class="li">
+        <div class="grow"><div class="t">${x.nom}</div><div class="s">${s.templates[k] ? "Texte personnalisé" : "Texte proposé"}</div></div>
+        <button class="btn xs" data-act="sms-tpl" data-k="${k}">${icon("edit")}<span class="hide-m">Modifier</span></button></li>`)}</ul>
+    </div>`;
+};
+A["sms-refresh"] = () => { L.status = null; L.credits = null; app.refresh(); };
+A["save-sms-account"] = async (form) => {
+  const d = readForm(form);
+  try {
+    await notifyApi.secrets({ sms: { user: String(d.user || "").trim(), pass: d.pass || "" } });
+    toast("Compte ASPSMS enregistré");
+    L.status = null; L.credits = null;
+    app.refresh();
+  } catch (e) {
+    toast(e.code === "sms_refused" ? `ASPSMS refuse ces identifiants : ${String(e.detail || "vérifiez la Userkey et le mot de passe").replace(/^SMS refusé : /, "")}.` : e.code === "missing" ? "Userkey et mot de passe nécessaires." : errorText(e), "err", 8000);
+  }
+};
+A["sms-del"] = async () => {
+  if (!(await confirmBox("Supprimer le compte ASPSMS de l'espace admin ? Les SMS automatiques ne pourront plus partir.", { danger: true, ok: "Supprimer" }))) return;
+  await notifyApi.secrets({ sms: null });
+  L.status = null; L.credits = null;
+  app.refresh();
+};
+A["sms-test"] = async () => {
+  const st = getSettings(app.vault);
+  return formModal({
+    title: "SMS de test", submit: "Envoyer",
+    body: html`<label class="f">Envoyer au portable<input name="to" type="tel" required value="${mobileE164(st.cabinet.tel) ? st.cabinet.tel : ""}" placeholder="079 123 45 67"></label>
+      <label class="f">Modèle<select name="kind">${Object.entries(SMS_KINDS).map(([k, x]) => html`<option value="${k}">${x.nom}</option>`)}</select></label>
+      <p class="hint">Un SMS de test est facturé comme un SMS normal.</p>`,
+    onSubmit: async (d) => {
+      if (!mobileE164(d.to)) { toast("Numéro de portable invalide (ex. 079 123 45 67 ou +33 6 12 34 56 78).", "err"); return false; }
+      try {
+        await notifyApi.smsTest(d.to, d.kind, notifyConfig(getSettings(app.vault)));
+        toast(`SMS de test envoyé au ${d.to}`);
+        L.credits = null; L.status = null;
+        app.refresh();
+        return true;
+      } catch (e) { toast(e.code === "send_failed" ? `Envoi refusé : ${String(e.detail || "vérifiez le compte ASPSMS").replace(/^SMS refusé : /, "")}.` : e.code === "bad_phone" ? "Numéro de portable invalide." : errorText(e), "err", 8000); return false; }
+    },
+  });
+};
+A["sms-toggle"] = async (el) => {
+  const st = getSettings(app.vault);
+  const on = el.dataset.on === "1";
+  const sms = { ...(st.sms || {}) };
+  if (on) {
+    if (!(await confirmBox("Activer les SMS automatiques ? Les rappels partiront pour tous les rendez-vous à venir des patients qui ont un portable ; les confirmations, pour les rendez-vous pris à partir de maintenant.", { ok: "Activer" }))) return;
+    Object.assign(sms, { on: true, since: Date.now() });
+    delete sms.off;
+  } else {
+    if (!(await confirmBox("Désactiver les SMS automatiques ? Plus aucun SMS ne partira.", { danger: true, ok: "Désactiver" }))) return;
+    Object.assign(sms, { on: false, off: Date.now().toString(36) });
+  }
+  await saveSettings({ sms }, on ? "SMS automatiques activés" : "SMS automatiques désactivés");
+  await runNotify({ force: true });
+  L.status = null;
+  app.refresh();
+};
+A["save-sms"] = async (form) => {
+  const d = readForm(form);
+  const st = getSettings(app.vault);
+  const enabled = {};
+  for (const k of Object.keys(SMS_KINDS)) enabled[k] = !!d["k_" + k];
+  const raw = String(d.from || "").trim();
+  const from = raw ? smsSender(raw, "") : "";
+  await saveSettings({ sms: { ...(st.sms || {}), enabled, from } });
+  if (raw && from !== raw) toast(`Nom de l'expéditeur : « ${from || smsSender(st.cabinet.nom)} » (11 lettres ou chiffres au plus, sans accent).`, "info", 6000);
+};
+A["sms-tpl"] = (el) => {
+  const k = el.dataset.k;
+  const st = getSettings(app.vault);
+  const s = smsSettings(st);
+  const cur = s.templates[k] || "";
+  let def = "", timer = 0;
+  // Aperçu rempli par le serveur (comme le SMS réel), mis à jour pendant la saisie.
+  const preview = async (form) => {
+    try {
+      const cfg = notifyConfig(st);
+      cfg.smsTemplates = { ...cfg.smsTemplates, [k]: form.elements.texte.value };
+      const r = await notifyApi.smsPreview(k, cfg);
+      const box = form.querySelector("[data-prev]");
+      box.hidden = false;
+      box.innerHTML = String(html`<p class="small muted" style="margin:0 0 6px">Exemple · de ${r.from} · ${r.parts > 1 ? html`<b class="t-err">${r.parts} SMS</b>` : "1 SMS"} (${r.chars} caractères sur 160)</p><pre>${r.text}</pre>`);
+    } catch { /* hors ligne */ }
+  };
+  return formModal({
+    title: SMS_KINDS[k].nom, wide: true,
+    body: html`
+      <label class="f">Message<textarea name="texte" rows="4" maxlength="640" placeholder="Laisser vide pour garder le texte proposé">${cur}</textarea></label>
+      <p class="hint">Champs : ${SMS_VARS}. {jour} = « demain » ou « le mardi 12.01 » ; {lien} = le lien pour changer d'horaire (s'il est activé dans les e-mails ; rallonge le SMS).</p>
+      <div class="tpl-prev" data-prev hidden></div>`,
+    extra: cur ? html`<button class="btn ghost" value="reset">Texte proposé</button>` : "",
+    onOpen: async (d) => {
+      const form = d.querySelector("form");
+      form.elements.texte.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => preview(form), 500); });
+      try {
+        const r = await notifyApi.smsPreview(k, { ...notifyConfig(st), smsTemplates: {} });
+        def = (r && r.raw) || "";
+        if (def && !cur) form.elements.texte.value = def;
+      } catch { /* hors ligne */ }
+      preview(form);
+    },
+    onSubmit: async (d, form, close, val) => {
+      clearTimeout(timer);
+      const templates = { ...(st.sms && st.sms.templates) };
+      const t = String(d.texte || "").replace(/\r/g, "").trim();
+      if (val === "reset" || !t || t === def) delete templates[k];
+      else templates[k] = t;
+      await saveSettings({ sms: { ...(st.sms || {}), templates } }, "Texte enregistré");
+      return true;
+    },
+  });
 };
 
 // ---------------------------------------------------------------- Équipe

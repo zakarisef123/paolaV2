@@ -1,12 +1,15 @@
-// E-mails automatiques aux patients : l'espace admin envoie au serveur les rendez-vous
-// à venir (prénom, nom, e-mail, horaire, lieu, prestation — jamais de données médicales)
-// et récupère les changements d'horaire faits en ligne par les patients.
+// E-mails et SMS automatiques aux patients : l'espace admin envoie au serveur les
+// rendez-vous à venir (prénom, nom, e-mail, portable, horaire, lieu, prestation — jamais
+// de données médicales) et récupère les changements d'horaire faits en ligne par les patients.
 import { app } from "./state.js";
 import { call } from "./api.js";
 import { getSettings, lieuOf, lieuAdresse, serviceOf, uni, contactEmail, isCancelled, fmtPhone, fullName } from "./model.js";
 import { today, addDays, fmtDate, timeOf } from "./dates.js";
 import { ownEvents } from "./views/agenda.js";
 import { externalEvents, getConn } from "./calsync.js";
+import { mobileE164, SMS_KINDS } from "./lib/sms.js";
+
+export { SMS_KINDS };
 
 export const MAIL_KINDS = {
   confirm: { nom: "Confirmation à la prise de rendez-vous", court: "Confirmation" },
@@ -38,9 +41,27 @@ export function mailRecipient(p) {
 }
 export const apptMailOn = (a) => a && a.kind !== "bloc" && a.mail !== false;
 
+// ---------------------------------------------------------------- SMS
+export function smsSettings(st = getSettings(app.vault)) {
+  const s = st.sms || {};
+  return { on: !!s.on, since: s.since || 0, enabled: { confirm: true, remind: true, ...(s.enabled || {}) }, from: s.from || "", templates: s.templates || {} };
+}
+// Portable du patient, sinon de son représentant (enfant).
+export function smsRecipient(p) {
+  if (!p) return null;
+  const t = mobileE164(p.tel);
+  if (t) return { tel: t, prenom: p.prenom || "", nom: p.nom || "", pour: "" };
+  const r = p.representant || {};
+  const rt = mobileE164(r.tel);
+  if (rt) return { tel: rt, prenom: r.nom || "", nom: "", pour: p.prenom || fullName(p) };
+  return null;
+}
+export const apptSmsOn = (a) => a && a.kind !== "bloc" && a.sms !== false;
+
 const physical = (l) => !!(l && l.rue);
 export function notifyConfig(st = getSettings(app.vault)) {
   const m = mailSettings(st);
+  const sm = smsSettings(st);
   const c = st.cabinet || {};
   const first = st.lieux.find(physical);
   const site = m.siteUrl || (/^https:/.test(location.origin) || /^http:\/\/(127\.0\.0\.1|localhost)/.test(location.origin) ? location.origin : "");
@@ -51,22 +72,26 @@ export function notifyConfig(st = getSettings(app.vault)) {
     cabinet: { nom: c.nom, praticienne: c.praticienne, titre: c.titre, tel: fmtPhone(c.tel), email: c.email, site: c.site, adresse: lieuAdresse(first) },
     pas: m.pas, fenetre: m.fenetre, delaiH: m.delaiH, maxChanges: m.maxChanges,
     notifyEmail: m.notifyEmail, replyTo: m.replyTo, fromName: m.fromName, siteUrl: site,
+    sms: sm.on ? sm.enabled : {}, smsFrom: sm.from, smsTemplates: sm.templates,
   };
 }
 
-function jobFor(a, st, m) {
-  if (!apptMailOn(a) || !/^appt-/.test(a.id)) return null;
+function jobFor(a, st, m, sm) {
+  if (!a || a.kind === "bloc" || !/^appt-/.test(a.id)) return null;
   const p = app.vault.get(a.patientId);
-  const to = mailRecipient(p);
-  if (!to) return null;
+  const to = m.on && apptMailOn(a) ? mailRecipient(p) : null;
+  const ph = sm.on && apptSmsOn(a) ? smsRecipient(p) : null;
+  if (!to && !ph) return null;
+  const who = to || ph;
   const l = lieuOf(st, a.lieu);
   const svc = serviceOf(st, a.service);
-  const what = (svc ? svc.libelle || svc.nom : uni(a.univers).nom) + (to.pour ? ` (${to.pour})` : "");
+  const what = (svc ? svc.libelle || svc.nom : uni(a.univers).nom) + (who.pour ? ` (${who.pour})` : "");
   return {
-    id: a.id, email: to.email, prenom: to.prenom, nom: to.nom, start: a.start, end: a.end, service: what,
+    id: a.id, email: to ? to.email : "", prenom: who.prenom, nom: who.nom, start: a.start, end: a.end, service: what,
     lieu: a.lieu || "", lieuNom: l ? l.nom : "", lieuAdresse: lieuAdresse(l), statut: a.statut || "prevu",
-    calHref: (a.cal && a.cal.state === "ok" && a.cal.href) || "", mail: true,
-    confirm: !!(m.since && (a.createdAt || 0) >= m.since), resched: a.resched !== false,
+    calHref: (a.cal && a.cal.state === "ok" && a.cal.href) || "", mail: !!to, resched: a.resched !== false,
+    confirm: !!(to && m.since && (a.createdAt || 0) >= m.since),
+    tel: ph ? ph.tel : "", sms: !!ph, confirmSms: !!(ph && sm.since && (a.createdAt || 0) >= sm.since),
   };
 }
 
@@ -126,16 +151,18 @@ async function notifyOnce(force) {
     if (!app.vault || !navigator.onLine) return;
     const st = getSettings(app.vault);
     const m = mailSettings(st);
-    if (!m.on) {
-      // Désactivé : on efface une seule fois ce que le serveur garde encore.
-      if (st.mail && st.mail.off && st.mail.off !== state.hash) {
+    const sm = smsSettings(st);
+    if (!m.on && !sm.on) {
+      // Tout est désactivé : on efface une seule fois ce que le serveur garde encore.
+      const off = [st.mail && st.mail.off, st.sms && st.sms.off].filter(Boolean).sort().pop();
+      if (off && off !== state.hash) {
         await call("notify/sync", { config: notifyConfig(st), jobs: [], full: true, from: "2000-01-01", busy: { items: [] } });
-        state.hash = st.mail.off;
+        state.hash = off;
       }
       return;
     }
     const from = addDays(today(), -1);
-    const jobs = app.vault.all("appt").filter((a) => a.start >= from + "T00:00").map((a) => jobFor(a, st, m)).filter(Boolean);
+    const jobs = app.vault.all("appt").filter((a) => a.start >= from + "T00:00").map((a) => jobFor(a, st, m, sm)).filter(Boolean);
     const config = notifyConfig(st);
     const items = await busyItems(st, m);
     const h = hashOf(JSON.stringify([config, jobs, items]));
@@ -190,4 +217,7 @@ export const notifyApi = {
   secrets: (b) => call("notify/secrets", b),
   test: (to, kind) => call("notify/test", { to, kind }),
   preview: (kind, config) => call("notify/preview", { kind, config }),
+  smsTest: (to, kind, config) => call("notify/test", { channel: "sms", to, kind, config }),
+  smsPreview: (kind, config) => call("notify/preview", { channel: "sms", kind, config }),
+  smsCredits: () => call("notify/smscredits", {}),
 };

@@ -123,7 +123,7 @@ export function createApi(getStore, opts = {}) {
   const doFetch = opts.fetch || ((...a) => fetch(...a));
   const getEnv = opts.getEnv || ((name) => globalThis.Netlify?.env?.get?.(name) ?? process.env[name]);
 
-  const notifyFor = (store) => createNotify({ store, now, doFetch, sendMail: opts.sendMail, allowLocal: !!opts.allowLocalRelay, timeout: Number(opts.relayTimeout || 8000) });
+  const notifyFor = (store) => createNotify({ store, now, doFetch, sendMail: opts.sendMail, sms: opts.sms, allowLocal: !!opts.allowLocalRelay, timeout: Number(opts.relayTimeout || 8000) });
 
   async function handle(req, ctx = {}) {
     const url = new URL(req.url);

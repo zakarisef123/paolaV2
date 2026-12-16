@@ -19,6 +19,7 @@ const CORE = [
   "/admin/js/lib/pdf.js",
   "/admin/js/lib/qrbill.js",
   "/admin/js/lib/qrcode.js",
+  "/admin/js/lib/sms.js",
   "/admin/js/model.js",
   "/admin/js/notify.js",
   "/admin/js/state.js",

@@ -1,14 +1,16 @@
 // E-mails automatiques aux patients (confirmation, rappel 24 h avant, modification,
-// annulation) et changement d'horaire en ligne par le patient.
+// annulation), SMS de confirmation et de rappel 24 h avant, et changement d'horaire en
+// ligne par le patient.
 //
 // Exception voulue au chiffrement de bout en bout : pour écrire aux patients même quand
 // l'espace admin est fermé, le serveur garde, pour chaque rendez-vous À VENIR, le prénom,
-// le nom, l'e-mail, l'horaire, le lieu et la prestation. Jamais le dossier médical, les
-// notes ou les factures. Ces fiches sont effacées 2 jours après le rendez-vous.
+// le nom, l'e-mail, le numéro de portable, l'horaire, le lieu et la prestation. Jamais le
+// dossier médical, les notes ou les factures. Ces fiches sont effacées 2 jours après le
+// rendez-vous.
 //
 // Clés (magasin « homeomed-admin ») :
 //   n/config        réglages : textes des e-mails, horaires, lieux, options
-//   n/secrets       serveur d'envoi (SMTP) et accès au calendrier (praticienne seule)
+//   n/secrets       serveur d'envoi (SMTP), compte SMS et accès au calendrier (praticienne seule)
 //   n/busy          plages occupées envoyées par l'espace admin (sans noms)
 //   n/job/<id>      rendez-vous à venir (données ci-dessus + jeton du lien patient)
 //   n/at/<…>~<id>~… index : horaire, empreinte et état de chaque fiche, dans le nom de la clé
@@ -18,10 +20,12 @@
 //   n/log/<ms>      erreurs d'envoi (sans contenu des messages)
 //   n/rl/<ip>       limite de requêtes de la page publique
 //   n/state         dernier passage de la tâche planifiée
+//   n/smsn/<mois>   nombre de SMS envoyés dans le mois (pour suivre le coût)
 
 import { createHash, randomBytes } from "node:crypto";
 import { parseICS, expandAll, buildICS } from "../../admin/js/lib/ics.js";
 import { utcToLocal, zonedToUtc, addDays, addMinutes, fmtDate, dow, hm, daysBetween, minutesBetween, timeOf } from "../../admin/js/dates.js";
+import { gsm, smsLength, smsSender, mobileE164, DEFAULT_SMS } from "../../admin/js/lib/sms.js";
 
 const DT_RE = /^\d{4}-\d\d-\d\dT\d\d:\d\d$/;
 const D_RE = /^\d{4}-\d\d-\d\d$/;
@@ -31,6 +35,7 @@ const EMAIL_RE = /^[^\s@<>()[\]",;:\\]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24
 const CANCELLED = new Set(["annule", "tardif"]);
 const STATUTS = new Set(["prevu", "confirme", "termine", "absent", "annule", "tardif"]);
 const KINDS = ["confirm", "remind", "change", "cancel", "resched", "notify"];
+const SMS_KINDS = ["confirm", "remind"];
 const sha = (s) => createHash("sha256").update(String(s)).digest("hex");
 const str = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").slice(0, n);
 const line = (v, n) => str(v, n).replace(/[\r\n]+/g, " ").trim();
@@ -125,6 +130,11 @@ export function cleanConfig(c = {}) {
   out.notifyEmail = email(c.notifyEmail);
   out.replyTo = email(c.replyTo);
   out.fromName = line(c.fromName, 80);
+  out.sms = {};
+  for (const k of SMS_KINDS) out.sms[k] = !!(c.sms && c.sms[k]);
+  out.smsFrom = smsSender(c.smsFrom, smsSender(out.cabinet.nom));
+  out.smsTemplates = {};
+  for (const k of SMS_KINDS) { const t = c.smsTemplates && c.smsTemplates[k]; if (t && typeof t === "string") out.smsTemplates[k] = str(t, 640); }
   try { const u = new URL(String(c.siteUrl || "")); out.siteUrl = u.protocol === "https:" || u.hostname === "127.0.0.1" || u.hostname === "localhost" ? u.origin : ""; } catch { out.siteUrl = ""; }
   return out;
 }
@@ -138,6 +148,7 @@ function cleanJob(j) {
     id: j.id, email: email(j.email), prenom: line(j.prenom, 80), nom: line(j.nom, 80),
     start: j.start, end: j.end, service: line(j.service, 140), lieu: line(j.lieu, 40), lieuNom: line(j.lieuNom, 120), lieuAdresse: line(j.lieuAdresse, 200),
     statut: STATUTS.has(j.statut) ? j.statut : "prevu", calHref, mail: j.mail !== false, confirm: !!j.confirm, resched: j.resched !== false,
+    tel: mobileE164(j.tel), sms: j.sms === true, confirmSms: !!j.confirmSms,
   };
 }
 
@@ -159,7 +170,7 @@ const decodeXml = (s) => String(s || "").trim().replace(/^<!\[CDATA\[([\s\S]*)\]
   });
 
 // ---------------------------------------------------------------- Module
-export function createNotify({ store, now, doFetch, sendMail, allowLocal = false, timeout = 8000 }) {
+export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allowLocal = false, timeout = 8000 }) {
   const T = () => now();
   const W = () => utcToLocal(T());
   const getJSON = async (key) => { try { return await store.get(key, { type: "json", consistency: "strong" }); } catch { return null; } };
@@ -173,14 +184,17 @@ export function createNotify({ store, now, doFetch, sendMail, allowLocal = false
   // Une petite clé vide par rendez-vous : « n/at/<début>-<fin>~<id>~<empreinte>~<drapeaux> ».
   // Lister ces clés (un seul appel) suffit pour savoir quelles fiches relire, sans fichier
   // d'index partagé que deux appareils pourraient écraser en même temps.
-  //   drapeaux : q = e-mail en attente d'un nouvel essai, r = rappel envoyé,
+  //   drapeaux : q = e-mail ou SMS en attente d'un nouvel essai, r = rappel(s) envoyé(s),
   //              c = annulé ou absent (ne bloque pas l'agenda), x = pas de rappel à prévoir
+  const mailCh = (job) => job.mail !== false && !!job.email;
+  const smsCh = (job) => job.sms === true && !!job.tel;
   const flagsOf = (job) => {
     let f = "";
+    const sent = job.sent || {};
     if ((job.q || []).length) f += "q";
-    if ((job.sent || {}).remind) f += "r";
+    if ((mailCh(job) || smsCh(job)) && (!mailCh(job) || sent.remind) && (!smsCh(job) || sent["sms:remind"])) f += "r";
     if (CANCELLED.has(job.statut) || job.statut === "absent") f += "c";
-    if (CANCELLED.has(job.statut) || job.statut === "termine" || job.statut === "absent" || job.mail === false || !job.email) f += "x";
+    if (CANCELLED.has(job.statut) || job.statut === "termine" || job.statut === "absent" || (!mailCh(job) && !smsCh(job))) f += "x";
     return f || "0";
   };
   const compact = (dt) => dt.replace(/[-:]/g, "");
@@ -357,17 +371,59 @@ export function createNotify({ store, now, doFetch, sendMail, allowLocal = false
     await sendMail(smtp, msg);
   }
 
-  // Traite les e-mails en attente d'une fiche (avec un budget de temps).
+  // ---------- SMS ----------
+  // Textes courts, alphabet GSM (1 SMS = 160 caractères), heure à la suisse (9h30).
+  const JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+  const smsHour = (s) => { const [h, m] = timeOf(s).split(":"); return `${+h}h${m === "00" ? "" : m}`; };
+  const smsDay = (d) => `${JOURS[dow(d)]} ${d.slice(8, 10)}.${d.slice(5, 7)}`;
+  function smsVars(job, cfg) {
+    const d = job.start.slice(0, 10);
+    const n = daysBetween(W().slice(0, 10), d);
+    return {
+      ...vars(job, cfg), date: smsDay(d), heure: smsHour(job.start), fin: smsHour(job.end),
+      jour: n === 0 ? "aujourd'hui" : n === 1 ? "demain" : "le " + smsDay(d), lieu: job.lieuNom || "",
+    };
+  }
+  function composeSms(kind, job, cfg) {
+    const t = (cfg.smsTemplates || {})[kind] || DEFAULT_SMS[kind];
+    const text = gsm(fill(t, smsVars(job, cfg)).replace(/\(\s*\)/g, "").replace(/ +([.,])/g, "$1"));
+    return { text, ...smsLength(text) };
+  }
+  async function countSms(n) {
+    const key = "n/smsn/" + W().slice(0, 7);
+    const c = (await getJSON(key)) || { n: 0 };
+    await store.setJSON(key, { n: (c.n || 0) + n }).catch(() => {});
+  }
+  async function deliverSms(kind, job, cfg, sec) {
+    if (!smsApi) throw new Error("envoi de SMS non disponible");
+    const cred = sec.sms;
+    if (!cred || !cred.user || !cred.pass) throw new Error("compte SMS non configuré");
+    if (!job.tel) throw new Error("pas de numéro de portable");
+    const m = composeSms(kind, job, cfg);
+    if (!m.text) throw new Error("SMS vide");
+    await smsApi.send(cred, { to: job.tel, text: m.text, from: cfg.smsFrom || "HOMEOMED" }, { timeout: Math.max(timeout, 8000) });
+    await countSms(m.parts);
+  }
+
+  // Traite les e-mails et SMS en attente d'une fiche (avec un budget de temps).
+  // File : "confirm", "remind"… pour les e-mails ; "sms:confirm", "sms:remind" pour les SMS.
   async function flush(job, cfg, sec, deadline) {
     const q = job.q || [];
     const keep = [];
     const nowW = W();
     for (const kind of q) {
       if (T() > deadline) { keep.push(kind); continue; }
-      if (!cfg.enabled[kind] || job.mail === false || !job.email) continue;
-      if (kind !== "cancel" && job.start <= nowW) continue;
-      if (kind !== "cancel" && CANCELLED.has(job.statut)) continue;
-      try { await deliver(kind, job, cfg, sec); job.sent = { ...(job.sent || {}), [kind]: T() }; delete job.err; }
+      const isSms = kind.startsWith("sms:");
+      const k = isSms ? kind.slice(4) : kind;
+      if (isSms ? !(cfg.sms || {})[k] || !smsCh(job) : !cfg.enabled[kind] || !mailCh(job)) continue;
+      if (k !== "cancel" && job.start <= nowW) continue;
+      if (k !== "cancel" && CANCELLED.has(job.statut)) continue;
+      try {
+        if (isSms) await deliverSms(k, job, cfg, sec);
+        else await deliver(kind, job, cfg, sec);
+        job.sent = { ...(job.sent || {}), [kind]: T() };
+        delete job.err;
+      }
       catch (e) {
         job.tries = (job.tries || 0) + 1;
         job.err = String(e && e.message || e).slice(0, 200);
@@ -380,12 +436,23 @@ export function createNotify({ store, now, doFetch, sendMail, allowLocal = false
     return job;
   }
   function remindDue(job, cfg) {
-    if (!cfg.enabled.remind || job.mail === false || !job.email || (job.sent || {}).remind || (job.q || []).includes("remind")) return false;
+    if (!cfg.enabled.remind || !mailCh(job) || (job.sent || {}).remind || (job.q || []).includes("remind")) return false;
     if (CANCELLED.has(job.statut) || job.statut === "termine" || job.statut === "absent") return false;
     const startMs = zonedToUtc(job.start);
     const t = T();
     if (t < startMs - 24 * 3600_000 || t > startMs - 30 * 60_000) return false;
     const conf = (job.sent || {}).confirm || (job.sent || {}).change || (job.sent || {}).resched || 0;
+    return !(conf && conf > startMs - 25 * 3600_000);
+  }
+  // SMS de rappel : même fenêtre ; pas de rappel si le SMS de confirmation vient de partir.
+  function smsRemindDue(job, cfg) {
+    const sent = job.sent || {};
+    if (!(cfg.sms || {}).remind || !smsCh(job) || sent["sms:remind"] || (job.q || []).includes("sms:remind")) return false;
+    if (CANCELLED.has(job.statut) || job.statut === "termine" || job.statut === "absent") return false;
+    const startMs = zonedToUtc(job.start);
+    const t = T();
+    if (t < startMs - 24 * 3600_000 || t > startMs - 30 * 60_000) return false;
+    const conf = sent["sms:confirm"] || 0;
     return !(conf && conf > startMs - 25 * 3600_000);
   }
 
@@ -490,19 +557,22 @@ export function createNotify({ store, now, doFetch, sendMail, allowLocal = false
           const keepTime = chg && j.start === chg.from.start && j.end === chg.from.end;
           const timeChanged = prev && !keepTime && (prev.start !== j.start || prev.end !== j.end || prev.lieu !== j.lieu);
           const nowCancelled = CANCELLED.has(j.statut) && (!prev || !CANCELLED.has(prev.statut));
-          const same = prev && !timeChanged && !nowCancelled && ["email", "prenom", "nom", "service", "lieuNom", "lieuAdresse", "statut", "calHref", "mail", "resched"].every((k) => prev[k] === j[k]);
+          const same = prev && !timeChanged && !nowCancelled && ["email", "prenom", "nom", "service", "lieuNom", "lieuAdresse", "statut", "calHref", "mail", "resched", "tel", "sms"].every((k) => prev[k] === j[k]);
           job.h = j.h;
           if (same && !(prev.q || []).length) { await saveJob(job, idx); return; }
-          Object.assign(job, { email: j.email, prenom: j.prenom, nom: j.nom, service: j.service, lieuNom: j.lieuNom, lieuAdresse: j.lieuAdresse, statut: j.statut, calHref: j.calHref, mail: j.mail, resched: j.resched, updated: t0 });
+          Object.assign(job, { email: j.email, prenom: j.prenom, nom: j.nom, service: j.service, lieuNom: j.lieuNom, lieuAdresse: j.lieuAdresse, statut: j.statut, calHref: j.calHref, mail: j.mail, resched: j.resched, tel: j.tel, sms: j.sms, updated: t0 });
           if (!keepTime) Object.assign(job, { start: j.start, end: j.end, lieu: j.lieu });
           const sent = job.sent || {};
           if (!prev && j.confirm && !CANCELLED.has(j.statut)) job.q = [...new Set([...(job.q || []), "confirm"])];
+          if (!prev && j.confirmSms && !CANCELLED.has(j.statut)) job.q = [...new Set([...(job.q || []), "sms:confirm"])];
           if (timeChanged) {
             job.rev = (job.rev || 0) + 1;
             delete sent.remind;
+            delete sent["sms:remind"];
             if (sent.confirm || sent.change || sent.resched) job.q = [...new Set([...(job.q || []).filter((k) => k !== "confirm"), "change"])];
           }
-          if (nowCancelled && (sent.confirm || sent.change || sent.resched || sent.remind)) job.q = [...new Set([...(job.q || []).filter((k) => k !== "confirm" && k !== "change"), "cancel"])];
+          if (nowCancelled && (sent.confirm || sent.change || sent.resched || sent.remind)) job.q = [...new Set([...(job.q || []).filter((k) => k !== "confirm" && k !== "change" && !k.startsWith("sms:")), "cancel"])];
+          else if (nowCancelled) job.q = (job.q || []).filter((k) => !k.startsWith("sms:"));
           if (nowCancelled && !(sent.confirm || sent.change || sent.resched || sent.remind)) job.q = [];
           job.sent = sent;
           if (!prev) await store.setJSON("n/tok/" + job.token, { id: job.id });
@@ -542,6 +612,7 @@ export function createNotify({ store, now, doFetch, sendMail, allowLocal = false
         const busy = await getJSON("n/busy");
         return {
           smtp: sec.smtp ? { host: sec.smtp.host, port: sec.smtp.port, user: sec.smtp.user, from: sec.smtp.from || sec.smtp.user } : null,
+          sms: sec.sms ? { user: sec.sms.user.slice(0, 4) + "…" } : null, smsMonth: ((await getJSON("n/smsn/" + W().slice(0, 7))) || {}).n || 0,
           caldav: sec.caldav ? { user: sec.caldav.user, calendars: (sec.caldav.calendars || []).length } : null,
           jobs: idx.size, upcoming: [...idx.values()].filter((e) => e.start > W() && !e.f.includes("x")).length, lastCron: (st && st.at) || 0, busyAt: (busy && busy.at) || 0, errors: recent, configured: !!(cfg.cabinet && cfg.cabinet.nom),
         };
@@ -559,6 +630,19 @@ export function createNotify({ store, now, doFetch, sendMail, allowLocal = false
           sec.smtp = { host, port, user: line(s.user, 200), pass: s.pass ? str(s.pass, 300) : prev.pass || "", from: email(s.from) || email(s.user) };
           if (!sec.smtp.user || !sec.smtp.pass) throw new NotifyError(400, "missing");
         }
+        if (body.sms === null) delete sec.sms;
+        else if (body.sms) {
+          const prev = sec.sms || {};
+          // Champ laissé vide = inchangé (le formulaire ne réaffiche jamais les identifiants).
+          const cred = { user: line(body.sms.user, 100) || prev.user || "", pass: body.sms.pass ? str(body.sms.pass, 200) : prev.pass || "" };
+          if (!cred.user || !cred.pass) throw new NotifyError(400, "missing");
+          // Vérifié auprès du service avant d'être gardé.
+          if (smsApi) {
+            try { await smsApi.credits(cred, { timeout: Math.max(timeout, 8000) }); }
+            catch (e) { throw new NotifyError(400, "sms_refused", String(e && e.message || e).slice(0, 200)); }
+          }
+          sec.sms = cred;
+        }
         if (body.caldav === null) delete sec.caldav;
         else if (body.caldav) {
           const c = body.caldav;
@@ -569,6 +653,24 @@ export function createNotify({ store, now, doFetch, sendMail, allowLocal = false
         }
         await store.setJSON("n/secrets", sec);
         return { ok: true };
+      }
+      if (path === "notify/test" && body.channel === "sms") {
+        if (user.role !== "owner") throw new NotifyError(403, "forbidden");
+        const cfg = body.config ? cleanConfig(body.config) : await loadConfig();
+        const sec = await loadSecrets();
+        const tel = mobileE164(body.to);
+        if (!tel) throw new NotifyError(400, "bad_phone");
+        const start = addDays(W().slice(0, 10), 1) + "T14:00";
+        const demo = { id: "appt-demo", token: "", tel, sms: true, prenom: "Exemple", nom: "", start, end: addMinutes(start, 60), service: "", lieuNom: (cfg.lieux[0] || {}).nom || "", lieuAdresse: (cfg.lieux[0] || {}).adresse || "" };
+        try { await deliverSms(body.kind === "remind" ? "remind" : "confirm", demo, cfg, sec); }
+        catch (e) { throw new NotifyError(502, "send_failed", String(e && e.message || e).slice(0, 300)); }
+        return { ok: true };
+      }
+      if (path === "notify/smscredits") {
+        const sec = await loadSecrets();
+        if (!sec.sms || !smsApi) return { credits: null };
+        try { return await smsApi.credits(sec.sms, { timeout: Math.max(timeout, 8000) }); }
+        catch (e) { return { credits: null, error: String(e && e.message || e).slice(0, 200) }; }
       }
       if (path === "notify/test") {
         if (user.role !== "owner") throw new NotifyError(403, "forbidden");
@@ -589,6 +691,13 @@ export function createNotify({ store, now, doFetch, sendMail, allowLocal = false
       if (path === "notify/ack") {
         for (const id of (Array.isArray(body.ids) ? body.ids : []).slice(0, 200)) if (ID_RE.test(String(id))) await store.delete("n/chg/" + id).catch(() => {});
         return { ok: true };
+      }
+      if (path === "notify/preview" && body.channel === "sms") {
+        const cfg = body.config ? cleanConfig(body.config) : await loadConfig();
+        const kind = SMS_KINDS.includes(body.kind) ? body.kind : "confirm";
+        const start = addDays(W().slice(0, 10), kind === "remind" ? 1 : 3) + "T14:30";
+        const job = { id: "appt-demo", token: "EXEMPLE", prenom: "Marie", nom: "Exemple", start, end: addMinutes(start, 60), service: "", lieuNom: (cfg.lieux[0] || {}).nom || "Cabinet", lieuAdresse: (cfg.lieux[0] || {}).adresse || "" };
+        return { ...composeSms(kind, job, cfg), raw: DEFAULT_SMS[kind], from: cfg.smsFrom };
       }
       if (path === "notify/preview") {
         const cfg = body.config ? cleanConfig(body.config) : await loadConfig();
@@ -645,6 +754,7 @@ export function createNotify({ store, now, doFetch, sendMail, allowLocal = false
       Object.assign(job, { start, end, rev: (job.rev || 0) + 1, updated: T(), changes: [...(job.changes || []), { from: from.start, to: start, at: T() }] });
       job.sent = { ...(job.sent || {}) };
       delete job.sent.remind;
+      delete job.sent["sms:remind"];
       await store.setJSON("n/chg/" + job.id, { id: job.id, from, to: { start, end }, at: T(), cal: cal.ok ? { etag: cal.etag || "" } : null });
       // Mise à jour de la liste des plages occupées.
       const bb = await getJSON("n/busy");
@@ -695,6 +805,7 @@ export function createNotify({ store, now, doFetch, sendMail, allowLocal = false
           continue;
         }
         if (remindDue(job, cfg)) job.q = [...new Set([...(job.q || []), "remind"])];
+        if (smsRemindDue(job, cfg)) job.q = [...new Set([...(job.q || []), "sms:remind"])];
         if ((job.q || []).length) {
           const before = Object.keys(job.sent || {}).length;
           await flush(job, cfg, sec, deadline);

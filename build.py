@@ -608,7 +608,7 @@ def about_panel(root):
                     for h, ic, t, d in items)
     return f"""<div class="submenu mega ec-about" role="group" aria-label="À propos">
     <div class="mega-intro">
-      <img src="{root}assets/img/paola-portrait.webp" alt="" loading="lazy" style="object-position:50% 22%">
+      <img src="{root}assets/img/paola-cabinet.webp" alt="" loading="lazy" style="object-position:50% 30%">
       <span class="eyebrow">Paola Orlando</span>
       <p>Homéopathe diplômée fédérale, coach parentale et thérapeute certifiée TCC-i, je vous reçois à Pully/Lausanne, à Fribourg ou en visio.</p>
       <a class="btn btn-primary btn-sm" href="{root}qui-suis-je/">Qui suis-je&nbsp;?</a>

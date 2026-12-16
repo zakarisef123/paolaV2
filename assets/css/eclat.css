@@ -2527,3 +2527,7 @@ body.u-insomnie.t-insomnie main .ijourney li.is-bonus .ij-tag { display: block; 
 /* Logos partenaires : liens vers les sites officiels */
 a.lglink { display: inline-flex; align-items: center; justify-content: center; max-width: 100%; border-radius: 10px; }
 a.lglink:focus-visible { outline: 2px solid var(--e-teal, #1C75BB); outline-offset: 4px; }
+
+/* Accueil : 5 questions → la dernière occupe toute la largeur */
+#questions .faq details:last-child:nth-child(odd) { grid-column: 1 / -1; }
+#questions .faq .answer p + p { margin-top: .7em; }

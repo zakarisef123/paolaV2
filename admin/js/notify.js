@@ -112,43 +112,47 @@ export function scheduleNotify(ms = 2500) {
 
 export function runNotify({ force = false } = {}) {
   if (state.running) { state.again = true; return state.running; }
-  state.running = (async () => {
-    try {
-      if (!app.vault || !navigator.onLine) return;
-      const st = getSettings(app.vault);
-      const m = mailSettings(st);
-      if (!m.on) {
-        // Désactivé : on efface une seule fois ce que le serveur garde encore.
-        if (st.mail && st.mail.off && st.mail.off !== state.hash) {
-          await call("notify/sync", { config: notifyConfig(st), jobs: [], full: true, from: "2000-01-01", busy: { items: [] } });
-          state.hash = st.mail.off;
-        }
-        return;
-      }
-      const from = addDays(today(), -1);
-      const jobs = app.vault.all("appt").filter((a) => a.start >= from + "T00:00").map((a) => jobFor(a, st, m)).filter(Boolean);
-      const config = notifyConfig(st);
-      const items = await busyItems(st, m);
-      const h = hashOf(JSON.stringify([config, jobs, items]));
-      if (force || h !== state.hash || Date.now() - state.last > 30 * 60000) {
-        const r = await call("notify/sync", { config, jobs, full: true, from, busy: { items } });
-        state.result = r;
-        state.error = "";
-        // Beaucoup de fiches nouvelles d'un coup : le serveur traite par lots, on renvoie.
-        if (r.partial) { state.again = true; return; }
-        state.hash = h;
-        state.last = Date.now();
-      }
-      // Changements faits par les patients : vérifiés toutes les 3 minutes au plus.
-      if (force || Date.now() - state.pulled > 170000) { state.pulled = Date.now(); await applyChanges(); }
-    } catch (e) {
-      state.error = (e && e.code) || (e && e.message) || "erreur";
-    } finally {
-      state.running = null;
-      if (state.again) { state.again = false; scheduleNotify(500); }
-    }
-  })();
+  // « finally » passe toujours après cette affectation, même quand il n'y a rien à
+  // attendre : sinon « running » resterait posé et plus rien ne partirait.
+  state.running = notifyOnce(force).finally(() => {
+    state.running = null;
+    if (state.again) { state.again = false; scheduleNotify(500); }
+  });
   return state.running;
+}
+
+async function notifyOnce(force) {
+  try {
+    if (!app.vault || !navigator.onLine) return;
+    const st = getSettings(app.vault);
+    const m = mailSettings(st);
+    if (!m.on) {
+      // Désactivé : on efface une seule fois ce que le serveur garde encore.
+      if (st.mail && st.mail.off && st.mail.off !== state.hash) {
+        await call("notify/sync", { config: notifyConfig(st), jobs: [], full: true, from: "2000-01-01", busy: { items: [] } });
+        state.hash = st.mail.off;
+      }
+      return;
+    }
+    const from = addDays(today(), -1);
+    const jobs = app.vault.all("appt").filter((a) => a.start >= from + "T00:00").map((a) => jobFor(a, st, m)).filter(Boolean);
+    const config = notifyConfig(st);
+    const items = await busyItems(st, m);
+    const h = hashOf(JSON.stringify([config, jobs, items]));
+    if (force || h !== state.hash || Date.now() - state.last > 30 * 60000) {
+      const r = await call("notify/sync", { config, jobs, full: true, from, busy: { items } });
+      state.result = r;
+      state.error = "";
+      // Beaucoup de fiches nouvelles d'un coup : le serveur traite par lots, on renvoie.
+      if (r.partial) { state.again = true; return; }
+      state.hash = h;
+      state.last = Date.now();
+    }
+    // Changements faits par les patients : vérifiés toutes les 3 minutes au plus.
+    if (force || Date.now() - state.pulled > 170000) { state.pulled = Date.now(); await applyChanges(); }
+  } catch (e) {
+    state.error = (e && e.code) || (e && e.message) || "erreur";
+  }
 }
 
 // Changements faits par les patients sur la page « Mon rendez-vous ».

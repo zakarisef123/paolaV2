@@ -103,37 +103,39 @@ let running = null, again = false;
 // Envoie au calendrier tout ce qui n'y est pas encore à jour.
 export function reconcile() {
   if (running) { again = true; return running; }
-  running = (async () => {
-    try {
-      const conn = getConn();
-      if (!connReady(conn) || !navigator.onLine || !app.vault) return;
-      const dav = new CalDAV(conn);
-      const from = addDays(today(), -45);
-      const now = Date.now();
-      const todo = app.vault.all("appt").filter((a) => {
-        if (a.start.slice(0, 10) < from && !a.repeat) return false;
-        const s = calState(a);
-        if (s === "error" && a.cal && a.cal.hash === sigOf(apptEvent(a, conn)) && now - (a.cal.at || 0) < 10 * 60000) return false;
-        return s === "pending" || s === "error";
-      });
-      for (const a of todo) {
-        if (!app.vault) return;
-        try { await pushOne(app.vault.get(a.id) || a, conn, dav); }
-        catch (e) { console.warn("calendrier", e); if (e && e.code === "auth") break; if (e && e.code === "network") break; }
-      }
-      for (const d of app.vault.all("caldel")) {
-        try {
-          const r = await dav.del(d.href);
-          if ([200, 204, 404, 410, 412].includes(r.status)) await app.vault.remove(d.id);
-        } catch { break; }
-      }
-    } finally {
-      running = null;
-      emit();
-      if (again) { again = false; setTimeout(reconcile, 200); }
-    }
-  })();
+  // « finally » passe toujours après cette affectation, même quand il n'y a rien à
+  // faire : sinon « running » resterait posé et le calendrier ne serait plus mis à jour.
+  running = reconcileOnce().finally(() => {
+    running = null;
+    emit();
+    if (again) { again = false; setTimeout(reconcile, 200); }
+  });
   return running;
+}
+
+async function reconcileOnce() {
+  const conn = getConn();
+  if (!connReady(conn) || !navigator.onLine || !app.vault) return;
+  const dav = new CalDAV(conn);
+  const from = addDays(today(), -45);
+  const now = Date.now();
+  const todo = app.vault.all("appt").filter((a) => {
+    if (a.start.slice(0, 10) < from && !a.repeat) return false;
+    const s = calState(a);
+    if (s === "error" && a.cal && a.cal.hash === sigOf(apptEvent(a, conn)) && now - (a.cal.at || 0) < 10 * 60000) return false;
+    return s === "pending" || s === "error";
+  });
+  for (const a of todo) {
+    if (!app.vault) return;
+    try { await pushOne(app.vault.get(a.id) || a, conn, dav); }
+    catch (e) { console.warn("calendrier", e); if (e && e.code === "auth") break; if (e && e.code === "network") break; }
+  }
+  for (const d of app.vault.all("caldel")) {
+    try {
+      const r = await dav.del(d.href);
+      if ([200, 204, 404, 410, 412].includes(r.status)) await app.vault.remove(d.id);
+    } catch { break; }
+  }
 }
 
 // Suppression définitive d'un rendez-vous : on retire aussi l'événement du calendrier.

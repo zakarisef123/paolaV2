@@ -24,7 +24,8 @@ const SECTIONS = [
   { id: "facturation", label: "Facturation", icon: "invoice" },
   { id: "calendrier", label: "Calendrier du Mac", icon: "cal" },
   { id: "emails", label: "E-mails automatiques", icon: "mail" },
-  { id: "sms", label: "SMS automatiques", icon: "sms" },
+  // SMS automatiques (ASPSMS) : prêts mais non utilisés, les e-mails suffisent.
+  // Pour les proposer : { id: "sms", label: "SMS automatiques", icon: "sms" },
   { id: "equipe", label: "Équipe", icon: "users", owner: true },
   { id: "securite", label: "Sécurité", icon: "key" },
   { id: "sauvegarde", label: "Sauvegarde", icon: "download", owner: true },
@@ -95,7 +96,7 @@ export default {
     </div>`;
   },
   mount(root, args) {
-    const id = args[0] || "";
+    const id = SECTIONS.some((s) => s.id === args[0]) ? args[0] : "";
     if ((id === "emails" || id === "sms") && !L.status) load("status", notifyApi.status);
     if (id === "sms" && !L.credits && app.isOwner()) load("credits", notifyApi.smsCredits);
     if (id === "equipe" && !L.users && app.isOwner()) load("users", api.usersList);

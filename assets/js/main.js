@@ -560,7 +560,9 @@
   });
   f.querySelector("[data-back]").addEventListener("click", function () { go(1, true); });
 
-  // 3. Créneaux : les 6 prochains lundis, mardis et jeudis, de 12 h à 13 h (appels de 15 min)
+  // 3. Créneaux : les 6 prochains lundis, mardis et jeudis, de 12 h à 13 h (appels de 15 min),
+  // jamais avant OUVERTURE (vacances de Paola : premiers rendez-vous le lundi 11 janvier 2027).
+  var OUVERTURE = new Date(2027, 0, 11, 12, 0, 0, 0);
   var slot = f.querySelector("[data-slot]"), manual = slot.closest(".rdvt-manual");
   var daysBox = f.querySelector("[data-days]"), timesBox = f.querySelector("[data-times]"), chosen = f.querySelector("[data-chosen]");
   var loc = en ? "en-GB" : "fr-CH", day = null, time = null;
@@ -569,8 +571,10 @@
   manual.hidden = true;
   slot.required = false;
   var d = new Date(); d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() + 1);
+  if (d < OUVERTURE) d = OUVERTURE;
   var dates = [];
-  for (var k = 1; dates.length < 6 && k < 30; k++) {
+  for (var k = 0; dates.length < 6 && k < 30; k++) {
     var x = new Date(d); x.setDate(d.getDate() + k);
     if ([1, 2, 4].indexOf(x.getDay()) > -1) dates.push(x);
   }

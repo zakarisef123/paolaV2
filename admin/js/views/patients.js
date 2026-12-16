@@ -334,7 +334,7 @@ function tabDocs(p) {
 }
 const fmtSize = (n) => (n > 1048576 ? (n / 1048576).toFixed(1) + " Mo" : Math.max(1, Math.round((n || 0) / 1024)) + " Ko");
 
-async function shrinkImage(file) {
+export async function shrinkImage(file) {
   if (!/^image\/(jpeg|png|webp|heic)/.test(file.type) || file.size < 2_500_000) return file;
   try {
     const bmp = await createImageBitmap(file);
@@ -376,10 +376,9 @@ async function openDoc(id, download) {
   const d = app.vault.get(id);
   if (!d) return;
   toast("Déchiffrement…", "info", 1200);
-  const bytes = await app.vault.getFile(d.fileId);
-  const blob = new Blob([bytes], { type: d.mime || "application/octet-stream" });
-  if (download) await shareFile(blob, d.nom);
-  else openBlob(blob, d.nom);
+  const blob = app.vault.getFile(d.fileId).then((bytes) => new Blob([bytes], { type: d.mime || "application/octet-stream" }));
+  if (download) await shareFile(await blob, d.nom);
+  else await openBlob(blob, d.nom);
 }
 
 async function deleteDoc(id) {

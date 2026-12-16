@@ -1,6 +1,6 @@
 // Dossier médical : anamnèse, consultations et prescriptions, programmes (Barkley, TCC-I),
 // agenda du sommeil et questionnaire ISI. Visible seulement avec l'accès « médical ».
-import { html, icon, toast, formModal, confirmBox, chk, sel, emptyState, shareFile } from "../ui.js";
+import { html, icon, toast, formModal, confirmBox, chk, sel, emptyState, openBlob } from "../ui.js";
 import { app } from "../state.js";
 import {
   fullName, getSettings, UNIVERS, uni, PROGRAMMES, ISI_ITEMS, isiBand, sleepCalc, sleepWindowAdvice, apptsOf, serviceOf, norm,
@@ -185,7 +185,7 @@ async function consPdf(id) {
   const p = c && app.vault.get(c.patientId);
   if (!c || !p) return;
   const blob = prescriptionPdf(c, p, getSettings(app.vault));
-  await shareFile(blob, `prescription-${norm(p.nom).replace(/\s+/g, "-")}-${c.date.slice(0, 10)}.pdf`);
+  await openBlob(blob, `prescription-${norm(p.nom).replace(/\s+/g, "-")}-${c.date.slice(0, 10)}.pdf`);
 }
 
 // ---------------------------------------------------------------- Programmes

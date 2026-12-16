@@ -11,6 +11,7 @@
 //   n/secrets       serveur d'envoi (SMTP) et accès au calendrier (praticienne seule)
 //   n/busy          plages occupées envoyées par l'espace admin (sans noms)
 //   n/job/<id>      rendez-vous à venir (données ci-dessus + jeton du lien patient)
+//   n/at/<…>~<id>~… index : horaire, empreinte et état de chaque fiche, dans le nom de la clé
 //   n/tok/<jeton>   lien patient → rendez-vous
 //   n/chg/<id>      changement fait par un patient, à reporter dans l'agenda
 //   n/slot/<date>   verrou anti double réservation
@@ -73,6 +74,27 @@ function parseHours(s) {
     const m = /^(\d{1,2}):(\d\d)\s*-\s*(\d{1,2}):(\d\d)$/.exec(r);
     return m ? [+m[1] * 60 + +m[2], +m[3] * 60 + +m[4]] : null;
   }).filter((x) => x && x[1] > x[0]);
+}
+
+// Jours fériés (Vaud et Fribourg) : pas de changement d'horaire en ligne ces jours-là.
+function easter(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+  return `${y}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+const HOLIDAYS = new Map();
+export function holidays(y) {
+  if (HOLIDAYS.has(y)) return HOLIDAYS.get(y);
+  const e = easter(y);
+  let sun = `${y}-09-01`;
+  while (dow(sun) !== 0) sun = addDays(sun, 1);
+  const set = new Set([
+    `${y}-01-01`, `${y}-01-02`, addDays(e, -2), addDays(e, 1), addDays(e, 39), addDays(e, 50), addDays(e, 60),
+    `${y}-08-01`, `${y}-08-15`, addDays(sun, 15), `${y}-11-01`, `${y}-12-08`, `${y}-12-25`, `${y}-12-26`,
+  ]);
+  HOLIDAYS.set(y, set);
+  return set;
 }
 
 // Réglages envoyés par l'espace admin : tout est filtré et borné.
@@ -146,6 +168,52 @@ export function createNotify({ store, now, doFetch, sendMail, allowLocal = false
   const log = async (kind, id, err) => {
     try { await store.setJSON(`n/log/${String(T()).padStart(13, "0")}-${randomBytes(3).toString("hex")}`, { t: T(), kind, id, err: String(err && err.message || err).slice(0, 300) }); } catch { /* ignore */ }
   };
+
+  // ---------- Index des fiches ----------
+  // Une petite clé vide par rendez-vous : « n/at/<début>-<fin>~<id>~<empreinte>~<drapeaux> ».
+  // Lister ces clés (un seul appel) suffit pour savoir quelles fiches relire, sans fichier
+  // d'index partagé que deux appareils pourraient écraser en même temps.
+  //   drapeaux : q = e-mail en attente d'un nouvel essai, r = rappel envoyé,
+  //              c = annulé ou absent (ne bloque pas l'agenda), x = pas de rappel à prévoir
+  const flagsOf = (job) => {
+    let f = "";
+    if ((job.q || []).length) f += "q";
+    if ((job.sent || {}).remind) f += "r";
+    if (CANCELLED.has(job.statut) || job.statut === "absent") f += "c";
+    if (CANCELLED.has(job.statut) || job.statut === "termine" || job.statut === "absent" || job.mail === false || !job.email) f += "x";
+    return f || "0";
+  };
+  const compact = (dt) => dt.replace(/[-:]/g, "");
+  const expand = (c) => `${c.slice(0, 4)}-${c.slice(4, 6)}-${c.slice(6, 8)}T${c.slice(9, 11)}:${c.slice(11, 13)}`;
+  const atKey = (job) => `n/at/${compact(job.start)}-${compact(job.end)}~${job.id}~${job.h || "0"}~${flagsOf(job)}`;
+  const AT_RE = /^n\/at\/(\d{8}T\d{4})-(\d{8}T\d{4})~(appt-[A-Za-z0-9_-]{4,80})~([a-z0-9]+)~([a-z0-9]+)$/;
+  async function atIndex() {
+    const out = new Map();
+    const { blobs } = await store.list({ prefix: "n/at/" });
+    for (const b of blobs) {
+      const m = AT_RE.exec(b.key);
+      if (!m) { await store.delete(b.key).catch(() => {}); continue; }
+      const prev = out.get(m[3]);
+      if (prev) { prev.keys.push(b.key); prev.dup = true; continue; }
+      out.set(m[3], { keys: [b.key], start: expand(m[1]), end: expand(m[2]), h: m[4], f: m[5] });
+    }
+    return out;
+  }
+  // Enregistre une fiche et met sa clé d'index à jour (idx : index déjà lu, sinon relu).
+  async function saveJob(job, idx) {
+    await store.setJSON("n/job/" + job.id, job);
+    const key = atKey(job);
+    const old = idx && idx.has(job.id) ? idx.get(job.id).keys : idx ? [] : (await store.list({ prefix: "n/at/" })).blobs.map((b) => b.key).filter((k) => k.includes(`~${job.id}~`));
+    if (!old.includes(key)) await store.set(key, "1");
+    for (const k of old) if (k !== key) await store.delete(k).catch(() => {});
+    if (idx) idx.set(job.id, { keys: [key], start: job.start, end: job.end, h: job.h || "0", f: flagsOf(job) });
+  }
+  async function dropJob(id, token, keys = []) {
+    await store.delete("n/job/" + id).catch(() => {});
+    if (token) await store.delete("n/tok/" + token).catch(() => {});
+    for (const k of keys) await store.delete(k).catch(() => {});
+  }
+  const hashJob = (j) => sha(JSON.stringify(j)).slice(0, 12);
 
   // ---------- Calendrier (iCloud) côté serveur ----------
   async function dav(cd, method, url, { depth, body, headers = {} } = {}) {
@@ -326,9 +394,7 @@ export function createNotify({ store, now, doFetch, sendMail, allowLocal = false
     const items = [];
     const b = await getJSON("n/busy");
     for (const it of (b && b.items) || []) if (Array.isArray(it) && it[0] < to + "T00:00" && it[1] > from + "T00:00") items.push(it);
-    const { blobs } = await store.list({ prefix: "n/job/" });
-    const jobs = (await Promise.all(blobs.map((x) => getJSON(x.key)))).filter(Boolean);
-    for (const j of jobs) if (!CANCELLED.has(j.statut) && j.statut !== "absent" && j.start < to + "T00:00" && j.end > from + "T00:00") items.push([j.start, j.end, j.id]);
+    for (const [id, e] of await atIndex()) if (!e.f.includes("c") && e.start < to + "T00:00" && e.end > from + "T00:00") items.push([e.start, e.end, id]);
     let calOk = null;
     const cd = sec.caldav;
     if (live && cd && cd.user && cd.pass && (cd.calendars || cd.target)) {
@@ -347,6 +413,7 @@ export function createNotify({ store, now, doFetch, sendMail, allowLocal = false
     const out = [];
     for (let i = 0; i <= cfg.fenetre; i++) {
       const d = addDays(nowW.slice(0, 10), i);
+      if (holidays(+d.slice(0, 4)).has(d)) continue;
       const wd = dow(d);
       const lj = cfg.lieuxJour[wd] || [];
       if (physical && job.lieu && lj.length && !lj.includes(job.lieu)) continue;
@@ -408,20 +475,24 @@ export function createNotify({ store, now, doFetch, sendMail, allowLocal = false
           await store.setJSON("n/busy", { at: t0, by: user.id, items });
         }
         const sec = await loadSecrets();
+        const idx = await atIndex();
         const incoming = (Array.isArray(body.jobs) ? body.jobs : []).slice(0, 1500).map(cleanJob).filter(Boolean);
+        for (const j of incoming) j.h = hashJob(j);
         const seen = new Set(incoming.map((j) => j.id));
+        // Seules les fiches qui ont changé depuis le dernier envoi sont relues.
+        const todo = incoming.filter((j) => { const e = idx.get(j.id); return !e || e.dup || e.h !== j.h; });
         const deadline = t0 + 6500;
-        const report = { saved: 0, sent: 0, removed: 0, errors: [] };
-        for (const j of incoming) {
-          const key = "n/job/" + j.id;
-          const prev = await getJSON(key);
-          const chg = await getJSON("n/chg/" + j.id);
+        const report = { saved: 0, sent: 0, removed: 0, errors: [], partial: false };
+        const one = async (j) => {
+          const prev = await getJSON("n/job/" + j.id);
+          const chg = prev ? await getJSON("n/chg/" + j.id) : null;
           const job = prev ? { ...prev } : { id: j.id, token: randomBytes(24).toString("base64url"), sent: {}, created: t0, q: [] };
           const keepTime = chg && j.start === chg.from.start && j.end === chg.from.end;
           const timeChanged = prev && !keepTime && (prev.start !== j.start || prev.end !== j.end || prev.lieu !== j.lieu);
           const nowCancelled = CANCELLED.has(j.statut) && (!prev || !CANCELLED.has(prev.statut));
           const same = prev && !timeChanged && !nowCancelled && ["email", "prenom", "nom", "service", "lieuNom", "lieuAdresse", "statut", "calHref", "mail", "resched"].every((k) => prev[k] === j[k]);
-          if (same && !(prev.q || []).length) continue;
+          job.h = j.h;
+          if (same && !(prev.q || []).length) { await saveJob(job, idx); return; }
           Object.assign(job, { email: j.email, prenom: j.prenom, nom: j.nom, service: j.service, lieuNom: j.lieuNom, lieuAdresse: j.lieuAdresse, statut: j.statut, calHref: j.calHref, mail: j.mail, resched: j.resched, updated: t0 });
           if (!keepTime) Object.assign(job, { start: j.start, end: j.end, lieu: j.lieu });
           const sent = job.sent || {};
@@ -441,19 +512,21 @@ export function createNotify({ store, now, doFetch, sendMail, allowLocal = false
             report.sent += Math.max(0, Object.keys(job.sent).length - before);
             if (job.err) report.errors.push(job.err);
           }
-          await store.setJSON(key, job);
+          await saveJob(job, idx);
           report.saved++;
+        };
+        for (let i = 0; i < todo.length; i += 6) {
+          if (T() > t0 + 7000) { report.partial = true; break; }
+          await Promise.all(todo.slice(i, i + 6).map(one));
         }
-        // Rendez-vous supprimés : la liste envoyée est complète pour la période indiquée.
-        if (body.full && D_RE.test(String(body.from || ""))) {
-          const { blobs } = await store.list({ prefix: "n/job/" });
-          for (const b of blobs) {
-            const id = b.key.slice(6);
-            if (seen.has(id)) continue;
-            const job = await getJSON(b.key);
-            if (!job || job.start < body.from + "T00:00" || (job.updated || job.created || 0) > t0 - 120_000) continue;
-            await store.delete(b.key);
-            if (job.token) await store.delete("n/tok/" + job.token).catch(() => {});
+        // Rendez-vous supprimés : la liste envoyée est complète à partir de la date indiquée.
+        if (body.full && !report.partial && D_RE.test(String(body.from || ""))) {
+          for (const [id, e] of [...idx]) {
+            if (seen.has(id) || e.start < body.from + "T00:00") continue;
+            const job = await getJSON("n/job/" + id);
+            if (job && (job.updated || job.created || 0) > t0 - 120_000) continue;
+            await dropJob(id, job && job.token, e.keys);
+            idx.delete(id);
             report.removed++;
           }
         }
@@ -462,7 +535,7 @@ export function createNotify({ store, now, doFetch, sendMail, allowLocal = false
       if (path === "notify/status") {
         const cfg = await loadConfig();
         const sec = await loadSecrets();
-        const { blobs } = await store.list({ prefix: "n/job/" });
+        const idx = await atIndex();
         const { blobs: logs } = await store.list({ prefix: "n/log/" });
         const recent = (await Promise.all(logs.slice(-8).map((x) => getJSON(x.key)))).filter(Boolean).reverse();
         const st = await getJSON("n/state");
@@ -470,7 +543,7 @@ export function createNotify({ store, now, doFetch, sendMail, allowLocal = false
         return {
           smtp: sec.smtp ? { host: sec.smtp.host, port: sec.smtp.port, user: sec.smtp.user, from: sec.smtp.from || sec.smtp.user } : null,
           caldav: sec.caldav ? { user: sec.caldav.user, calendars: (sec.caldav.calendars || []).length } : null,
-          jobs: blobs.length, lastCron: (st && st.at) || 0, busyAt: (busy && busy.at) || 0, errors: recent, configured: !!(cfg.cabinet && cfg.cabinet.nom),
+          jobs: idx.size, upcoming: [...idx.values()].filter((e) => e.start > W() && !e.f.includes("x")).length, lastCron: (st && st.at) || 0, busyAt: (busy && busy.at) || 0, errors: recent, configured: !!(cfg.cabinet && cfg.cabinet.nom),
         };
       }
       if (path === "notify/secrets") {
@@ -522,7 +595,8 @@ export function createNotify({ store, now, doFetch, sendMail, allowLocal = false
         const start = addDays(W().slice(0, 10), 3) + "T14:00";
         const kind = KINDS.includes(body.kind) ? body.kind : "confirm";
         const job = { id: "appt-demo", token: "EXEMPLE", prenom: "Marie", nom: "Exemple", start, end: addMinutes(start, 60), service: "Homéopathie – consultation de suivi", lieuNom: (cfg.lieux[0] || {}).nom || "Cabinet", lieuAdresse: (cfg.lieux[0] || {}).adresse || "" };
-        return compose(kind, job, cfg, { ancien: fmtDate(addDays(start, -1), { dow: true }) + " à 10:00", calendrier: "Le rendez-vous a déjà été déplacé dans votre calendrier." });
+        const raw = { ...DEFAULT_TEMPLATES[kind], ...((cfg.templates || {})[kind] || {}) };
+        return { ...compose(kind, job, cfg, { ancien: fmtDate(addDays(start, -1), { dow: true }) + " à 10:00", calendrier: "Le rendez-vous a déjà été déplacé dans votre calendrier." }), raw };
       }
       throw new NotifyError(404, "not_found");
     },
@@ -585,7 +659,7 @@ export function createNotify({ store, now, doFetch, sendMail, allowLocal = false
         await deliver("notify", job, cfg, sec, { ancien, calendrier: cal.ok ? "Le changement est déjà reporté dans votre calendrier." : "Le changement sera reporté dans l'agenda à la prochaine ouverture de l'espace admin." });
         out.praticienne = true;
       } catch (e) { await log("notify", job.id, e); }
-      await store.setJSON("n/job/" + job.id, job);
+      await saveJob(job, null);
       return { ok: true, appt: pubAppt(job), mail: out };
     },
 
@@ -596,24 +670,37 @@ export function createNotify({ store, now, doFetch, sendMail, allowLocal = false
       const cfg = await loadConfig();
       const sec = await loadSecrets();
       const nowW = W();
-      const { blobs } = await store.list({ prefix: "n/job/" });
+      const idx = await atIndex();
+      const { blobs: jobBlobs } = await store.list({ prefix: "n/job/" });
+      const ids = new Set(jobBlobs.map((x) => x.key.slice(6)));
+      const purgeBefore = addDays(nowW.slice(0, 10), -2) + "T00:00";
+      const remindUntil = addMinutes(nowW, 25 * 60);
+      // Clés d'index sans fiche : on les retire.
+      for (const [id, e] of [...idx]) if (!ids.has(id)) { for (const k of e.keys) await store.delete(k).catch(() => {}); idx.delete(id); }
+      // Fiches à relire : sans index (écriture interrompue), à effacer, e-mail en attente, rappel à envoyer.
+      const work = [...ids].filter((id) => {
+        const e = idx.get(id);
+        if (!e || e.dup || e.end < purgeBefore || e.f.includes("q")) return true;
+        return !e.f.includes("r") && !e.f.includes("x") && e.start > nowW && e.start <= remindUntil;
+      });
       let sent = 0, purged = 0;
-      for (const b of blobs) {
+      for (const id of work) {
         if (T() > deadline) break;
-        const job = await getJSON(b.key);
+        const job = await getJSON("n/job/" + id);
         if (!job) continue;
-        if (job.end < addDays(nowW.slice(0, 10), -2) + "T00:00") {
-          await store.delete(b.key);
-          if (job.token) await store.delete("n/tok/" + job.token).catch(() => {});
+        if (job.end < purgeBefore) {
+          await dropJob(id, job.token, (idx.get(id) || {}).keys || []);
+          idx.delete(id);
           purged++;
           continue;
         }
-        if (remindDue(job, cfg)) job.q = [...(job.q || []), "remind"];
-        if (!(job.q || []).length) continue;
-        const before = Object.keys(job.sent || {}).length;
-        await flush(job, cfg, sec, deadline);
-        sent += Math.max(0, Object.keys(job.sent || {}).length - before);
-        await store.setJSON(b.key, job);
+        if (remindDue(job, cfg)) job.q = [...new Set([...(job.q || []), "remind"])];
+        if ((job.q || []).length) {
+          const before = Object.keys(job.sent || {}).length;
+          await flush(job, cfg, sec, deadline);
+          sent += Math.max(0, Object.keys(job.sent || {}).length - before);
+        }
+        await saveJob(job, idx);
       }
       // Ménage : verrous, limites, journal.
       for (const [prefix, age] of [["n/slot/", 2 * 86400_000], ["n/rl/", 86400_000], ["n/log/", 30 * 86400_000], ["n/chg/", 45 * 86400_000]]) {

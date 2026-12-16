@@ -71,10 +71,12 @@ export const icon = (name, cls = "") => raw(`<svg class="ic ${cls}" viewBox="0 0
 // ---------- Formats suisses ----------
 const nf2 = new Intl.NumberFormat("de-CH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const nf0 = new Intl.NumberFormat("de-CH", { maximumFractionDigits: 0 });
-export const round2 = (n) => Math.round((Number(n) || 0) * 100 + Number.EPSILON * 100) / 100;
+// Arrondi commercial symétrique (0.5 → 1, -0.5 → -1), sans « -0 ».
+const half = (x) => Math.sign(x) * Math.round(Math.abs(x)) + 0;
+export const round2 = (n) => { const x = Number(n) || 0; return Math.sign(x) * Math.round(Math.abs(x) * 100 + Number.EPSILON * 100) / 100 + 0; };
 export const money = (n) => nf2.format(round2(n));
 export const chf = (n) => "CHF " + money(n);
-export const chf0 = (n) => "CHF " + nf0.format(Math.round(Number(n) || 0));
+export const chf0 = (n) => "CHF " + nf0.format(half(Number(n) || 0));
 export const num = (n) => nf0.format(Number(n) || 0);
 export const pct = (n) => (Number.isFinite(n) ? Math.round(n) + " %" : "–");
 
@@ -199,22 +201,32 @@ export function downloadBlob(blob, name) {
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
-export function openBlob(blob, name) {
+// Ouvre un PDF (ou une image) : nouvel onglet sur ordinateur, feuille de partage
+// (aperçu, impression, enregistrement) sur téléphone. « src » peut être une promesse :
+// la fenêtre est ouverte tout de suite, pendant le clic, pour ne pas être bloquée.
+export async function openBlob(src, name) {
+  const mobile = matchMedia("(pointer: coarse)").matches && !!navigator.canShare;
+  const w = mobile ? null : window.open("", "_blank");
+  let blob;
+  try { blob = await src; } catch (e) { if (w) w.close(); throw e; }
+  if (mobile) return shareFile(blob, name);
+  if (!w) { downloadBlob(blob, name); return "downloaded"; }
   const url = URL.createObjectURL(blob);
-  const w = window.open(url, "_blank", "noopener");
-  if (!w) downloadBlob(blob, name);
-  setTimeout(() => URL.revokeObjectURL(url), 120000);
+  w.location.href = url;
+  setTimeout(() => URL.revokeObjectURL(url), 300000);
+  return "opened";
 }
 
-// Partage (iPhone / Android : WhatsApp, Mail…) avec repli sur le téléchargement.
+// Partage (iPhone / Android / Mac : Mail, WhatsApp…) avec repli sur le téléchargement.
+// Renvoie "shared", "cancelled" ou "downloaded".
 export async function shareFile(blob, name, text) {
   const file = new File([blob], name, { type: blob.type });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
-    try { await navigator.share({ files: [file], title: name, text }); return true; }
-    catch (e) { if (e && e.name === "AbortError") return false; }
+    try { await navigator.share({ files: [file], title: name, text }); return "shared"; }
+    catch (e) { if (e && e.name === "AbortError") return "cancelled"; }
   }
   downloadBlob(blob, name);
-  return false;
+  return "downloaded";
 }
 
 export async function copyText(text) {

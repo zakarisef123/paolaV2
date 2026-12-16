@@ -5,6 +5,9 @@ import { Vault, getAccount, listAccounts, saveAccount, wipeDevice } from "./db.j
 import { html, raw, icon, toast, modal, formModal, closeAllModals, initials, esc, confirmBox, debounce } from "./ui.js";
 import { app } from "./state.js";
 import { VIEWS, NAV, quickAdd, globalSearch } from "./views/index.js";
+import { reconcile } from "./calsync.js";
+import { scheduleNotify, resetNotify } from "./notify.js";
+import { mountCharts } from "./lib/charts.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const root = $("#app");
@@ -294,8 +297,15 @@ async function startSession(res) {
   app.vault = vault;
   vault.onAuthLost = (e) => lock(e && e.status === 429 ? "Compte temporairement bloqué." : "Votre accès a changé ou a expiré. Reconnectez-vous.");
   vault.on((ev) => {
-    if (ev.kind === "status") renderSync();
-    else scheduleRender(ev.types);
+    if (ev.kind === "status") {
+      renderSync();
+      if (ev.status.state === "ok") { calSoon(); scheduleNotify(4000); }
+    } else {
+      scheduleRender(ev.types);
+      const t = ev.types || new Set();
+      if (["appt", "settings", "calconn", "calpriv", "patient"].some((x) => t.has(x))) calSoon();
+      if (["appt", "patient", "settings"].some((x) => t.has(x))) scheduleNotify(3000);
+    }
   });
   renderShell();
   window.addEventListener("hashchange", onRoute);
@@ -308,6 +318,7 @@ export function lock(msg = "") {
   const uid = app.user && app.user.id;
   for (const t of timers) clearInterval(t);
   timers = [];
+  resetNotify();
   window.removeEventListener("hashchange", onRoute);
   closeAllModals();
   if (app.vault) app.vault.close();
@@ -327,6 +338,7 @@ function startTimers() {
     if (Date.now() - lastActive > lim) lock("Verrouillée après une période d'inactivité.");
   }, 15000));
   timers.push(setInterval(() => { if (app.vault && !document.hidden && navigator.onLine) app.vault.sync(); }, 45000));
+  timers.push(setInterval(() => { if (app.vault && navigator.onLine) scheduleNotify(0); }, 180000));
   document.addEventListener("visibilitychange", () => {
     if (!app.vault) return;
     if (document.hidden) { hiddenAt = Date.now(); return; }
@@ -336,6 +348,9 @@ function startTimers() {
   });
 }
 const lockMinutes = () => Number(app.prefs().lockMinutes) || 10;
+// Envoi au calendrier du Mac, regroupé quand plusieurs changements arrivent d'un coup.
+let calTimer = 0;
+function calSoon() { clearTimeout(calTimer); calTimer = setTimeout(() => { if (app.vault) reconcile(); }, 700); }
 
 // ---------------------------------------------------------------- Coque
 function renderShell() {
@@ -403,10 +418,15 @@ function bindGlobal() {
     const el = e.target.closest("[data-input]");
     if (el && app.vault) onInput(el, e);
   });
+  document.addEventListener("input", (e) => {
+    const f = e.target.closest && e.target.closest("#view form[data-guard]");
+    if (f) f.dataset.dirty = "1";
+  });
   document.addEventListener("submit", (e) => {
     const form = e.target.closest("form[data-submit]");
     if (!form || !app.vault) return;
     e.preventDefault();
+    delete form.dataset.dirty;
     const view = currentView();
     const fn = view && view.actions && view.actions[form.dataset.submit];
     if (fn) Promise.resolve(fn(form, e)).catch((err) => toast(errorText(err), "err"));
@@ -506,6 +526,8 @@ function scheduleRender(types) {
       a.addEventListener("blur", () => scheduleRender(), { once: true });
       return;
     }
+    // Formulaire en cours de saisie : l'écran sera redessiné après l'enregistrement.
+    if (main.querySelector("form[data-guard][data-dirty]")) return;
     render(false);
   });
 }
@@ -520,6 +542,7 @@ function render(scrollTop) {
   catch (e) { console.error(e); out = html`<div class="card"><p>Erreur d'affichage : ${e.message}</p></div>`; }
   main.innerHTML = String(out);
   if (v.mount) try { v.mount(main, route.args, route.q); } catch (e) { console.error(e); }
+  try { mountCharts(main); } catch (e) { console.error(e); }
   const title = typeof v.title === "function" ? v.title(route.args) : v.title;
   $("#top-title").textContent = title || "";
   document.title = `${title} – HOMEOMED admin`;

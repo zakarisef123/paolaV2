@@ -35,6 +35,7 @@ WHATSAPP = "https://wa.me/41767076648"
 ONEDOC = "https://onedoc.ch/fr/widget/2bf549600bbfd938215e1c9f4103cc3351c24342abb15eabe0229ff39ecb2835"
 GOOGLE_REVIEWS = "https://search.google.com/local/reviews?placeid=ChIJa587Df0vjEcR69Y_1lnVHkU"
 GOOGLE_WRITE_REVIEW = "https://search.google.com/local/writereview?placeid=ChIJa587Df0vjEcR69Y_1lnVHkU"
+LOCALCH = "https://www.local.ch/fr/d/pully/1009/cabinet-homeomed-_5VQGv3RVnFuxaev55dr2g"  # fiche local.ch (Pully)
 MAP_PULLY = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2745.8486027979893!2d6.657421112157884!3d46.51110716286125!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478c2ffd0d3b9f6b%3A0x451ed559d63fd6eb!2sCabinet%20HOMEOMED%20-%20Paola%20ORLANDO!5e0!3m2!1sfr!2sch!4v1752832729991!5m2!1sfr!2sch"
 MAP_FRIBOURG = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10924.077428576657!2d7.1357336871582016!3d46.8039246!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478e6934385efac9%3A0xbee923e2c28ae666!2sCabinet%20HOMEOMED%20Paola%20Orlando%20Hom%C3%A9opathe%20Fribourg!5e0!3m2!1sfr!2sch!4v1781771720679!5m2!1sfr!2sch"
 GMAPS_PULLY = "https://maps.google.com/?cid=4980652819741660907"  # fiche Google Business Pully
@@ -1533,6 +1534,11 @@ def gcabinets(root, en=False):
     </div>
     <div class="gcabs-cards">
 {chr(10).join(cards)}
+      <a class="gcab-local" href="{LOCALCH}" target="_blank" rel="noopener">
+        <img src="{root}assets/img/local-ch.webp" alt="local.ch" width="56" height="56" loading="lazy">
+        <span class="gcab-local-t">{T('Retrouvez-moi aussi sur local.ch', 'Also find me on local.ch')}</span>
+        <span class="btn btn-primary btn-sm">{T('Voir sur local.ch', 'View on local.ch')}</span>
+      </a>
     </div>
   </div>
 </section>"""

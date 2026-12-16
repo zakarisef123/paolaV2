@@ -1,0 +1,633 @@
+// E-mails automatiques aux patients (confirmation, rappel 24 h avant, modification,
+// annulation) et changement d'horaire en ligne par le patient.
+//
+// Exception voulue au chiffrement de bout en bout : pour écrire aux patients même quand
+// l'espace admin est fermé, le serveur garde, pour chaque rendez-vous À VENIR, le prénom,
+// le nom, l'e-mail, l'horaire, le lieu et la prestation. Jamais le dossier médical, les
+// notes ou les factures. Ces fiches sont effacées 2 jours après le rendez-vous.
+//
+// Clés (magasin « homeomed-admin ») :
+//   n/config        réglages : textes des e-mails, horaires, lieux, options
+//   n/secrets       serveur d'envoi (SMTP) et accès au calendrier (praticienne seule)
+//   n/busy          plages occupées envoyées par l'espace admin (sans noms)
+//   n/job/<id>      rendez-vous à venir (données ci-dessus + jeton du lien patient)
+//   n/tok/<jeton>   lien patient → rendez-vous
+//   n/chg/<id>      changement fait par un patient, à reporter dans l'agenda
+//   n/slot/<date>   verrou anti double réservation
+//   n/log/<ms>      erreurs d'envoi (sans contenu des messages)
+//   n/rl/<ip>       limite de requêtes de la page publique
+//   n/state         dernier passage de la tâche planifiée
+
+import { createHash, randomBytes } from "node:crypto";
+import { parseICS, expandAll, buildICS } from "../../admin/js/lib/ics.js";
+import { utcToLocal, zonedToUtc, addDays, addMinutes, fmtDate, dow, hm, daysBetween, minutesBetween, timeOf } from "../../admin/js/dates.js";
+
+const DT_RE = /^\d{4}-\d\d-\d\dT\d\d:\d\d$/;
+const D_RE = /^\d{4}-\d\d-\d\d$/;
+const ID_RE = /^appt-[A-Za-z0-9_-]{4,80}$/;
+const TOKEN_RE = /^[A-Za-z0-9_-]{32}$/;
+const EMAIL_RE = /^[^\s@<>()[\]",;:\\]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$/;
+const CANCELLED = new Set(["annule", "tardif"]);
+const STATUTS = new Set(["prevu", "confirme", "termine", "absent", "annule", "tardif"]);
+const KINDS = ["confirm", "remind", "change", "cancel", "resched", "notify"];
+const sha = (s) => createHash("sha256").update(String(s)).digest("hex");
+const str = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").slice(0, n);
+const line = (v, n) => str(v, n).replace(/[\r\n]+/g, " ").trim();
+const email = (v) => { const e = line(v, 254); return EMAIL_RE.test(e) ? e : ""; };
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+export class NotifyError extends Error {
+  constructor(status, code, detail) { super(code); this.status = status; this.code = code; this.detail = detail; }
+}
+
+// ---------------------------------------------------------------- Textes par défaut
+export const DEFAULT_TEMPLATES = {
+  confirm: {
+    sujet: "Confirmation de votre rendez-vous du {date}",
+    texte: "Bonjour {prenom},\n\nVotre rendez-vous est confirmé :\n\n{details}\n\n{changer}\n\nAu plaisir de vous voir,\n{signature}",
+  },
+  remind: {
+    sujet: "Rappel : votre rendez-vous {jour} à {heure}",
+    texte: "Bonjour {prenom},\n\nJe vous rappelle votre rendez-vous {jour} à {heure} :\n\n{details}\n\nEn cas d'empêchement, merci de me prévenir au plus vite au {telephone}.\n\n{signature}",
+  },
+  change: {
+    sujet: "Nouvel horaire pour votre rendez-vous",
+    texte: "Bonjour {prenom},\n\nVotre rendez-vous a été déplacé. Voici le nouvel horaire :\n\n{details}\n\n{changer}\n\n{signature}",
+  },
+  cancel: {
+    sujet: "Annulation de votre rendez-vous du {date}",
+    texte: "Bonjour {prenom},\n\nVotre rendez-vous du {date} à {heure} est annulé.\nPour convenir d'un nouveau rendez-vous, vous pouvez me joindre au {telephone}.\n\n{signature}",
+  },
+  resched: {
+    sujet: "Changement confirmé : {date} à {heure}",
+    texte: "Bonjour {prenom},\n\nLe changement d'horaire est bien enregistré. Votre rendez-vous :\n\n{details}\n\n{signature}",
+  },
+  notify: {
+    sujet: "{prenom} {nom} a déplacé son rendez-vous",
+    texte: "{prenom} {nom} a déplacé son rendez-vous en ligne.\n\nAncien horaire : {ancien}\nNouvel horaire : {date} à {heure}\nLieu : {lieu}\nPrestation : {prestation}\n\n{calendrier}",
+  },
+};
+
+function parseHours(s) {
+  return String(s || "").split(",").map((x) => x.trim()).filter(Boolean).map((r) => {
+    const m = /^(\d{1,2}):(\d\d)\s*-\s*(\d{1,2}):(\d\d)$/.exec(r);
+    return m ? [+m[1] * 60 + +m[2], +m[3] * 60 + +m[4]] : null;
+  }).filter((x) => x && x[1] > x[0]);
+}
+
+// Réglages envoyés par l'espace admin : tout est filtré et borné.
+export function cleanConfig(c = {}) {
+  const out = { enabled: {}, templates: {}, horaires: {}, lieuxJour: {}, lieux: [], cabinet: {} };
+  for (const k of KINDS) out.enabled[k] = !!(c.enabled && c.enabled[k]);
+  out.reschedOn = !!c.reschedOn;
+  for (const k of KINDS) {
+    const t = c.templates && c.templates[k];
+    if (t && (t.sujet || t.texte)) out.templates[k] = { sujet: line(t.sujet, 200), texte: str(t.texte, 4000) };
+  }
+  for (let d = 0; d < 7; d++) {
+    const h = c.horaires && c.horaires[d];
+    out.horaires[d] = typeof h === "string" && /^[\d:,\s-]*$/.test(h) ? h.slice(0, 100) : "";
+    const lj = c.lieuxJour && c.lieuxJour[d];
+    out.lieuxJour[d] = Array.isArray(lj) ? lj.map((x) => line(x, 40)).filter(Boolean).slice(0, 10) : [];
+  }
+  for (const l of (Array.isArray(c.lieux) ? c.lieux : []).slice(0, 12)) {
+    const id = line(l && l.id, 40);
+    if (id) out.lieux.push({ id, nom: line(l.nom, 120), adresse: line(l.adresse, 200), physique: l.physique !== false });
+  }
+  const cab = c.cabinet || {};
+  out.cabinet = { nom: line(cab.nom, 80), praticienne: line(cab.praticienne, 80), titre: line(cab.titre, 120), tel: line(cab.tel, 40), email: email(cab.email), site: line(cab.site, 120), adresse: line(cab.adresse, 200) };
+  out.pas = [15, 20, 30, 45, 60].includes(+c.pas) ? +c.pas : 30;
+  out.fenetre = Math.max(7, Math.min(90, Math.round(+c.fenetre || 28)));
+  out.delaiH = Math.max(2, Math.min(96, Math.round(+c.delaiH || 24)));
+  out.maxChanges = Math.max(1, Math.min(5, Math.round(+c.maxChanges || 2)));
+  out.notifyEmail = email(c.notifyEmail);
+  out.replyTo = email(c.replyTo);
+  out.fromName = line(c.fromName, 80);
+  try { const u = new URL(String(c.siteUrl || "")); out.siteUrl = u.protocol === "https:" || u.hostname === "127.0.0.1" || u.hostname === "localhost" ? u.origin : ""; } catch { out.siteUrl = ""; }
+  return out;
+}
+
+function cleanJob(j) {
+  if (!j || !ID_RE.test(String(j.id || ""))) return null;
+  if (!DT_RE.test(String(j.start || "")) || !DT_RE.test(String(j.end || "")) || j.end <= j.start) return null;
+  let calHref = "";
+  try { const u = new URL(String(j.calHref || "")); if (u.protocol === "https:" || u.hostname === "127.0.0.1") calHref = u.toString().slice(0, 600); } catch { /* aucun */ }
+  return {
+    id: j.id, email: email(j.email), prenom: line(j.prenom, 80), nom: line(j.nom, 80),
+    start: j.start, end: j.end, service: line(j.service, 140), lieu: line(j.lieu, 40), lieuNom: line(j.lieuNom, 120), lieuAdresse: line(j.lieuAdresse, 200),
+    statut: STATUTS.has(j.statut) ? j.statut : "prevu", calHref, mail: j.mail !== false, confirm: !!j.confirm, resched: j.resched !== false,
+  };
+}
+
+function checkHttps(raw, allowLocal) {
+  const u = new URL(String(raw));
+  if (u.username || u.password) throw new Error("bad_url");
+  if (allowLocal && u.protocol === "http:" && (u.hostname === "127.0.0.1" || u.hostname === "localhost")) return u;
+  if (u.protocol !== "https:") throw new Error("https_only");
+  const h = u.hostname.toLowerCase();
+  if (!h.includes(".") || /^[\d.]+$/.test(h) || h.includes(":") || /(^|\.)(localhost|local|internal|intranet|lan|home|corp)$/.test(h)) throw new Error("host_refused");
+  return u;
+}
+
+const decodeXml = (s) => String(s || "").trim().replace(/^<!\[CDATA\[([\s\S]*)\]\]>$/, "$1")
+  .replace(/&(lt|gt|amp|quot|apos|#\d+|#x[0-9a-f]+);/gi, (m, e) => {
+    const k = e.toLowerCase();
+    if (k === "lt") return "<"; if (k === "gt") return ">"; if (k === "amp") return "&"; if (k === "quot") return '"'; if (k === "apos") return "'";
+    return String.fromCodePoint(k[1] === "x" ? parseInt(k.slice(2), 16) : parseInt(k.slice(1), 10));
+  });
+
+// ---------------------------------------------------------------- Module
+export function createNotify({ store, now, doFetch, sendMail, allowLocal = false, timeout = 8000 }) {
+  const T = () => now();
+  const W = () => utcToLocal(T());
+  const getJSON = async (key) => { try { return await store.get(key, { type: "json", consistency: "strong" }); } catch { return null; } };
+  const loadConfig = async () => cleanConfig((await getJSON("n/config")) || {});
+  const loadSecrets = async () => (await getJSON("n/secrets")) || {};
+  const log = async (kind, id, err) => {
+    try { await store.setJSON(`n/log/${String(T()).padStart(13, "0")}-${randomBytes(3).toString("hex")}`, { t: T(), kind, id, err: String(err && err.message || err).slice(0, 300) }); } catch { /* ignore */ }
+  };
+
+  // ---------- Calendrier (iCloud) côté serveur ----------
+  async function dav(cd, method, url, { depth, body, headers = {} } = {}) {
+    let target = url;
+    for (let hop = 0; hop < 4; hop++) {
+      const u = checkHttps(target, allowLocal);
+      const h = { authorization: "Basic " + Buffer.from(`${cd.user}:${cd.pass}`).toString("base64"), "user-agent": "HOMEOMED-admin/1.0", ...headers };
+      if (depth != null) h.depth = String(depth);
+      if (body && !h["content-type"]) h["content-type"] = "application/xml; charset=utf-8";
+      const r = await doFetch(u.toString(), { method, headers: h, body, redirect: "manual", signal: AbortSignal.timeout(timeout) });
+      const loc = r.headers.get("location");
+      if ([301, 302, 303, 307, 308].includes(r.status) && loc) { target = new URL(loc, target).toString(); continue; }
+      return { status: r.status, etag: r.headers.get("etag") || "", text: await r.text(), url: target };
+    }
+    throw new Error("redirects");
+  }
+  async function calBusy(cd, from, to) {
+    const f = (ms) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const body = `<?xml version="1.0" encoding="utf-8"?><c:calendar-query xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav"><d:prop><d:getetag/><c:calendar-data/></d:prop><c:filter><c:comp-filter name="VCALENDAR"><c:comp-filter name="VEVENT"><c:time-range start="${f(zonedToUtc(from + "T00:00"))}" end="${f(zonedToUtc(to + "T00:00"))}"/></c:comp-filter></c:comp-filter></c:filter></c:calendar-query>`;
+    const out = [];
+    const urls = [...new Set([...(cd.calendars || []), cd.target].filter(Boolean))].slice(0, 10);
+    await Promise.all(urls.map(async (cal) => {
+      const r = await dav(cd, "REPORT", cal, { depth: 1, body });
+      if (r.status !== 207) throw new Error("calendar " + r.status);
+      for (const part of r.text.split(/<(?:[A-Za-z0-9_-]+:)?response[\s>]/i).slice(1)) {
+        const m = /<(?:[A-Za-z0-9_-]+:)?calendar-data[^>]*>([\s\S]*?)<\/(?:[A-Za-z0-9_-]+:)?calendar-data>/i.exec(part);
+        if (!m) continue;
+        for (const e of expandAll(parseICS(decodeXml(m[1])), from, to)) {
+          if (e.transp === "TRANSPARENT") continue;
+          const own = e.uid.endsWith("@homeomed-admin") ? e.uid.slice(0, -"@homeomed-admin".length) : "";
+          if (e.allDay) out.push([e.start.slice(0, 10) + "T00:00", (e.end || addDays(e.start, 1)).slice(0, 10) + "T00:00", own]);
+          else out.push([e.start, e.end, own]);
+        }
+      }
+    }));
+    return out;
+  }
+  const wall = (s) => s.replace(/[-:]/g, "") + "00";
+  async function moveCalEvent(cd, href, start, end) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const g = await dav(cd, "GET", href);
+      if (g.status !== 200) return { ok: false, status: g.status };
+      const text = g.text.replace(/\r?\n[ \t]/g, "");
+      const a = text.indexOf("BEGIN:VEVENT"), b = text.indexOf("END:VEVENT");
+      if (a < 0 || b < a) return { ok: false, status: 0 };
+      const stamp = new Date(T()).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+      const ev = text.slice(a, b)
+        .replace(/^DTSTART[^:\r\n]*:.*$/m, `DTSTART;TZID=Europe/Zurich:${wall(start)}`)
+        .replace(/^DTEND[^:\r\n]*:.*$/m, `DTEND;TZID=Europe/Zurich:${wall(end)}`)
+        .replace(/^DURATION:.*\r?\n?/m, "")
+        .replace(/^SEQUENCE:(\d+)/m, (m0, n) => "SEQUENCE:" + (+n + 1))
+        .replace(/^DTSTAMP:.*$/m, "DTSTAMP:" + stamp)
+        .replace(/^LAST-MODIFIED:.*$/m, "LAST-MODIFIED:" + stamp);
+      let ics = text.slice(0, a) + ev + text.slice(b);
+      if (!/DTEND/.test(ev)) ics = ics.replace("END:VEVENT", `DTEND;TZID=Europe/Zurich:${wall(end)}\r\nEND:VEVENT`);
+      if (!/BEGIN:VTIMEZONE[\s\S]*TZID:Europe\/Zurich/.test(ics)) {
+        // Fuseau absent (événement modifié ailleurs) : on écrit l'heure en UTC.
+        const u = (s) => new Date(zonedToUtc(s)).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+        ics = ics.replace(`DTSTART;TZID=Europe/Zurich:${wall(start)}`, `DTSTART:${u(start)}`).replace(`DTEND;TZID=Europe/Zurich:${wall(end)}`, `DTEND:${u(end)}`);
+      }
+      const p = await dav(cd, "PUT", href, { body: ics.replace(/\r?\n/g, "\r\n"), headers: { "content-type": "text/calendar; charset=utf-8", ...(g.etag ? { "if-match": g.etag } : {}) } });
+      if (p.status === 412) continue;
+      return { ok: p.status >= 200 && p.status < 300, status: p.status, etag: p.etag };
+    }
+    return { ok: false, status: 412 };
+  }
+
+  // ---------- E-mails ----------
+  function relDay(s, nowW) {
+    const n = daysBetween(nowW.slice(0, 10), s.slice(0, 10));
+    if (n === 0) return "aujourd'hui";
+    if (n === 1) return "demain";
+    return "le " + fmtDate(s, { dow: true, noYear: true });
+  }
+  function vars(job, cfg, extra = {}) {
+    const c = cfg.cabinet || {};
+    const link = cfg.siteUrl && job.token ? `${cfg.siteUrl}/mon-rendez-vous/#${job.token}` : "";
+    const canResched = cfg.reschedOn && link && job.resched !== false;
+    const date = fmtDate(job.start, { dow: true });
+    const lieu = [job.lieuNom, job.lieuAdresse].filter(Boolean).join(", ");
+    const signature = [c.praticienne, c.nom].filter(Boolean).join(" – ") + (c.tel ? `\n${c.tel}` : "");
+    const deadline = addMinutes(job.start, -(cfg.delaiH || 24) * 60);
+    return {
+      prenom: job.prenom || "", nom: job.nom || "", date, jour: relDay(job.start, W()), heure: timeOf(job.start), fin: timeOf(job.end),
+      lieu: job.lieuNom || "", adresse: job.lieuAdresse || "", prestation: job.service || "", telephone: c.tel || "", email: c.email || "",
+      site: c.site || "", cabinet: c.nom || "", praticienne: c.praticienne || "", signature, lien: canResched ? link : "",
+      details: [`${date[0].toUpperCase() + date.slice(1)}, ${timeOf(job.start)} – ${timeOf(job.end)}`, job.service, lieu].filter(Boolean).join("\n"),
+      changer: canResched
+        ? `Un empêchement ? Vous pouvez choisir un autre horaire en ligne jusqu'au ${fmtDate(deadline, { dow: true, noYear: true })} à ${timeOf(deadline)} :\n${link}`
+        : `En cas d'empêchement, merci de me prévenir au moins ${cfg.delaiH || 24} h à l'avance${c.tel ? " au " + c.tel : ""}.`,
+      ...extra,
+    };
+  }
+  const fill = (t, v) => String(t || "").replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? String(v[k]) : m));
+  function htmlMail(tpl, v, cfg) {
+    const c = cfg.cabinet || {};
+    const box = `<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:separate;background:#F2F7FC;border:1px solid #DCE8F4;border-radius:8px;margin:0 0 18px"><tr><td style="padding:14px 16px;font-size:15px;line-height:1.6;color:#24292e">${esc(v.details).split("\n").map((l, i) => (i === 0 ? `<b style="color:#114774">${l}</b>` : l)).join("<br>")}</td></tr></table>`;
+    const button = v.lien ? `<a href="${esc(v.lien)}" style="display:inline-block;background:#1C75BB;color:#ffffff;text-decoration:none;padding:11px 18px;border-radius:7px;font-weight:bold;font-size:15px">Choisir un autre horaire</a>` : "";
+    const changer = v.lien
+      ? `<p style="margin:0 0 10px">${esc(v.changer.split("\n")[0])}</p><p style="margin:0 0 18px">${button}</p>`
+      : `<p style="margin:0 0 14px">${esc(v.changer)}</p>`;
+    const special = { details: box, changer };
+    const body = String(tpl).split(/\n{2,}/).map((p) => {
+      const k = /^\s*\{(details|changer)\}\s*$/.exec(p);
+      if (k) return special[k[1]];
+      const h = esc(p).replace(/\{(\w+)\}/g, (m, key) => (key === "lien" && v.lien ? `<a href="${esc(v.lien)}" style="color:#1C75BB">${esc(v.lien)}</a>` : v[key] != null ? esc(v[key]) : m)).replace(/\n/g, "<br>");
+      return `<p style="margin:0 0 14px">${h}</p>`;
+    }).join("");
+    const foot = [c.nom, c.adresse, c.tel, c.site].filter(Boolean).map(esc).join(" · ");
+    return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>
+<body style="margin:0;padding:0;background:#F5F3EF"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F3EF"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #E3E6EA;border-radius:12px"><tr><td style="padding:26px 26px 10px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#24292e">
+<div style="font-size:18px;font-weight:bold;letter-spacing:.08em;color:#114774;margin-bottom:18px">${esc(c.nom || "HOMEOMED")}</div>${body}</td></tr>
+<tr><td style="padding:14px 26px 22px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#8a9096;border-top:1px solid #EEF0F2">${foot}<br>Message envoyé automatiquement.</td></tr></table>
+</td></tr></table></body></html>`;
+  }
+  function compose(kind, job, cfg, extra = {}) {
+    const t = { ...DEFAULT_TEMPLATES[kind], ...((cfg.templates || {})[kind] || {}) };
+    const v = vars(job, cfg, extra);
+    return { subject: fill(t.sujet, v).replace(/\s+/g, " ").trim().slice(0, 200), text: fill(t.texte, v).replace(/\n{3,}/g, "\n\n"), html: htmlMail(t.texte, v, cfg) };
+  }
+  async function deliver(kind, job, cfg, sec, extra = {}) {
+    if (!sendMail) throw new Error("envoi non disponible");
+    const smtp = sec.smtp;
+    if (!smtp || !smtp.host || !smtp.user || !smtp.pass) throw new Error("serveur d'envoi non configuré");
+    const to = kind === "notify" ? cfg.notifyEmail || (cfg.cabinet || {}).email : job.email;
+    if (!to) throw new Error("destinataire manquant");
+    const m = compose(kind, job, cfg, extra);
+    const from = smtp.from || smtp.user;
+    const msg = {
+      from: { name: cfg.fromName || (cfg.cabinet || {}).nom || "HOMEOMED", address: from }, to, subject: m.subject, text: m.text, html: m.html,
+      replyTo: kind === "notify" ? undefined : cfg.replyTo || (cfg.cabinet || {}).email || undefined,
+      headers: { "Auto-Submitted": "auto-generated" },
+    };
+    if (["confirm", "change", "resched"].includes(kind)) {
+      msg.attachments = [{
+        filename: "rendez-vous.ics", contentType: "text/calendar; charset=utf-8",
+        content: buildICS({ uid: job.id + "-patient@homeomed", start: job.start, end: job.end, summary: `Rendez-vous – ${(cfg.cabinet || {}).nom || "HOMEOMED"}${job.service ? " (" + job.service + ")" : ""}`, location: [job.lieuNom, job.lieuAdresse].filter(Boolean).join(", "), description: [cfg.cabinet && cfg.cabinet.praticienne, cfg.cabinet && cfg.cabinet.tel].filter(Boolean).join(" – "), seq: (job.rev || 0) }),
+      }];
+    }
+    await sendMail(smtp, msg);
+  }
+
+  // Traite les e-mails en attente d'une fiche (avec un budget de temps).
+  async function flush(job, cfg, sec, deadline) {
+    const q = job.q || [];
+    const keep = [];
+    const nowW = W();
+    for (const kind of q) {
+      if (T() > deadline) { keep.push(kind); continue; }
+      if (!cfg.enabled[kind] || job.mail === false || !job.email) continue;
+      if (kind !== "cancel" && job.start <= nowW) continue;
+      if (kind !== "cancel" && CANCELLED.has(job.statut)) continue;
+      try { await deliver(kind, job, cfg, sec); job.sent = { ...(job.sent || {}), [kind]: T() }; delete job.err; }
+      catch (e) {
+        job.tries = (job.tries || 0) + 1;
+        job.err = String(e && e.message || e).slice(0, 200);
+        await log(kind, job.id, e);
+        if (job.tries < 6) keep.push(kind);
+      }
+    }
+    job.q = keep;
+    if (!keep.length) delete job.tries;
+    return job;
+  }
+  function remindDue(job, cfg) {
+    if (!cfg.enabled.remind || job.mail === false || !job.email || (job.sent || {}).remind || (job.q || []).includes("remind")) return false;
+    if (CANCELLED.has(job.statut) || job.statut === "termine" || job.statut === "absent") return false;
+    const startMs = zonedToUtc(job.start);
+    const t = T();
+    if (t < startMs - 24 * 3600_000 || t > startMs - 30 * 60_000) return false;
+    const conf = (job.sent || {}).confirm || (job.sent || {}).change || (job.sent || {}).resched || 0;
+    return !(conf && conf > startMs - 25 * 3600_000);
+  }
+
+  // ---------- Plages occupées et créneaux libres ----------
+  async function busyFor(from, to, cfg, sec, { live = true } = {}) {
+    const items = [];
+    const b = await getJSON("n/busy");
+    for (const it of (b && b.items) || []) if (Array.isArray(it) && it[0] < to + "T00:00" && it[1] > from + "T00:00") items.push(it);
+    const { blobs } = await store.list({ prefix: "n/job/" });
+    const jobs = (await Promise.all(blobs.map((x) => getJSON(x.key)))).filter(Boolean);
+    for (const j of jobs) if (!CANCELLED.has(j.statut) && j.statut !== "absent" && j.start < to + "T00:00" && j.end > from + "T00:00") items.push([j.start, j.end, j.id]);
+    let calOk = null;
+    const cd = sec.caldav;
+    if (live && cd && cd.user && cd.pass && (cd.calendars || cd.target)) {
+      try { items.push(...await calBusy(cd, from, to)); calOk = true; }
+      catch (e) { calOk = false; await log("calendar", "", e); }
+    }
+    return { items, calOk };
+  }
+  function slots(job, cfg, items) {
+    const nowW = W();
+    const dur = Math.max(5, minutesBetween(job.start, job.end));
+    const pas = cfg.pas || 30;
+    const earliest = addMinutes(nowW, (cfg.delaiH || 24) * 60);
+    const lieu = (cfg.lieux || []).find((l) => l.id === job.lieu);
+    const physical = !lieu || lieu.physique !== false;
+    const out = [];
+    for (let i = 0; i <= cfg.fenetre; i++) {
+      const d = addDays(nowW.slice(0, 10), i);
+      const wd = dow(d);
+      const lj = cfg.lieuxJour[wd] || [];
+      if (physical && job.lieu && lj.length && !lj.includes(job.lieu)) continue;
+      const times = [];
+      for (const [a, b] of parseHours(cfg.horaires[wd])) {
+        for (let m = Math.ceil(a / pas) * pas; m + dur <= b; m += pas) {
+          const s = d + "T" + hm(m), f = addMinutes(s, dur);
+          if (s < earliest || s === job.start) continue;
+          if (items.some(([bs, bf, id]) => id !== job.id && bs < f && bf > s)) continue;
+          times.push(hm(m));
+        }
+      }
+      if (times.length) out.push({ d, t: times });
+    }
+    return out;
+  }
+  function changeState(job, cfg) {
+    if (!cfg.reschedOn || job.resched === false) return "disabled";
+    if (CANCELLED.has(job.statut)) return "cancelled";
+    if (job.statut === "termine" || job.statut === "absent") return "past";
+    const nowW = W();
+    if (job.start <= nowW) return "past";
+    if (addMinutes(job.start, -(cfg.delaiH || 24) * 60) <= nowW) return "deadline";
+    if ((job.changes || []).length >= cfg.maxChanges) return "limit";
+    return "";
+  }
+
+  // ---------- Limite de requêtes publiques ----------
+  async function rateLimit(ip, kind, max) {
+    const key = `n/rl/${sha("hm:" + (ip || "?")).slice(0, 20)}`;
+    const t = T();
+    const r = (await getJSON(key)) || { first: t, g: 0, p: 0 };
+    if (t - r.first > 10 * 60_000) { r.first = t; r.g = 0; r.p = 0; }
+    r[kind] = (r[kind] || 0) + 1;
+    await store.setJSON(key, r).catch(() => {});
+    if (r[kind] > max) throw new NotifyError(429, "too_many");
+  }
+
+  const pubAppt = (job) => ({ prenom: job.prenom, start: job.start, end: job.end, service: job.service, lieuNom: job.lieuNom, lieuAdresse: job.lieuAdresse, statut: job.statut });
+  const pubCabinet = (cfg) => { const c = cfg.cabinet || {}; return { nom: c.nom, praticienne: c.praticienne, tel: c.tel, email: c.email, site: c.site }; };
+  async function jobByToken(t) {
+    if (!TOKEN_RE.test(String(t || ""))) throw new NotifyError(404, "not_found");
+    const map = await getJSON("n/tok/" + t);
+    const job = map && (await getJSON("n/job/" + map.id));
+    if (!job || job.token !== t) throw new NotifyError(404, "not_found");
+    return job;
+  }
+
+  return {
+    // ---------------- Espace admin (utilisateur connecté) ----------------
+    async admin(path, body, user) {
+      const t0 = T();
+      if (path === "notify/sync") {
+        const cfg = body.config ? cleanConfig(body.config) : await loadConfig();
+        if (body.config) await store.setJSON("n/config", cfg);
+        if (body.busy && Array.isArray(body.busy.items)) {
+          const items = body.busy.items.filter((x) => Array.isArray(x) && DT_RE.test(x[0]) && DT_RE.test(x[1]) && x[1] > x[0]).slice(0, 4000)
+            .map((x) => [x[0], x[1], typeof x[2] === "string" && ID_RE.test(x[2]) ? x[2] : ""]);
+          await store.setJSON("n/busy", { at: t0, by: user.id, items });
+        }
+        const sec = await loadSecrets();
+        const incoming = (Array.isArray(body.jobs) ? body.jobs : []).slice(0, 1500).map(cleanJob).filter(Boolean);
+        const seen = new Set(incoming.map((j) => j.id));
+        const deadline = t0 + 6500;
+        const report = { saved: 0, sent: 0, removed: 0, errors: [] };
+        for (const j of incoming) {
+          const key = "n/job/" + j.id;
+          const prev = await getJSON(key);
+          const chg = await getJSON("n/chg/" + j.id);
+          const job = prev ? { ...prev } : { id: j.id, token: randomBytes(24).toString("base64url"), sent: {}, created: t0, q: [] };
+          const keepTime = chg && j.start === chg.from.start && j.end === chg.from.end;
+          const timeChanged = prev && !keepTime && (prev.start !== j.start || prev.end !== j.end || prev.lieu !== j.lieu);
+          const nowCancelled = CANCELLED.has(j.statut) && (!prev || !CANCELLED.has(prev.statut));
+          const same = prev && !timeChanged && !nowCancelled && ["email", "prenom", "nom", "service", "lieuNom", "lieuAdresse", "statut", "calHref", "mail", "resched"].every((k) => prev[k] === j[k]);
+          if (same && !(prev.q || []).length) continue;
+          Object.assign(job, { email: j.email, prenom: j.prenom, nom: j.nom, service: j.service, lieuNom: j.lieuNom, lieuAdresse: j.lieuAdresse, statut: j.statut, calHref: j.calHref, mail: j.mail, resched: j.resched, updated: t0 });
+          if (!keepTime) Object.assign(job, { start: j.start, end: j.end, lieu: j.lieu });
+          const sent = job.sent || {};
+          if (!prev && j.confirm && !CANCELLED.has(j.statut)) job.q = [...new Set([...(job.q || []), "confirm"])];
+          if (timeChanged) {
+            job.rev = (job.rev || 0) + 1;
+            delete sent.remind;
+            if (sent.confirm || sent.change || sent.resched) job.q = [...new Set([...(job.q || []).filter((k) => k !== "confirm"), "change"])];
+          }
+          if (nowCancelled && (sent.confirm || sent.change || sent.resched || sent.remind)) job.q = [...new Set([...(job.q || []).filter((k) => k !== "confirm" && k !== "change"), "cancel"])];
+          if (nowCancelled && !(sent.confirm || sent.change || sent.resched || sent.remind)) job.q = [];
+          job.sent = sent;
+          if (!prev) await store.setJSON("n/tok/" + job.token, { id: job.id });
+          if ((job.q || []).length && T() < deadline) {
+            const before = Object.keys(job.sent).length;
+            await flush(job, cfg, sec, deadline);
+            report.sent += Math.max(0, Object.keys(job.sent).length - before);
+            if (job.err) report.errors.push(job.err);
+          }
+          await store.setJSON(key, job);
+          report.saved++;
+        }
+        // Rendez-vous supprimés : la liste envoyée est complète pour la période indiquée.
+        if (body.full && D_RE.test(String(body.from || ""))) {
+          const { blobs } = await store.list({ prefix: "n/job/" });
+          for (const b of blobs) {
+            const id = b.key.slice(6);
+            if (seen.has(id)) continue;
+            const job = await getJSON(b.key);
+            if (!job || job.start < body.from + "T00:00" || (job.updated || job.created || 0) > t0 - 120_000) continue;
+            await store.delete(b.key);
+            if (job.token) await store.delete("n/tok/" + job.token).catch(() => {});
+            report.removed++;
+          }
+        }
+        return { ok: true, ...report };
+      }
+      if (path === "notify/status") {
+        const cfg = await loadConfig();
+        const sec = await loadSecrets();
+        const { blobs } = await store.list({ prefix: "n/job/" });
+        const { blobs: logs } = await store.list({ prefix: "n/log/" });
+        const recent = (await Promise.all(logs.slice(-8).map((x) => getJSON(x.key)))).filter(Boolean).reverse();
+        const st = await getJSON("n/state");
+        const busy = await getJSON("n/busy");
+        return {
+          smtp: sec.smtp ? { host: sec.smtp.host, port: sec.smtp.port, user: sec.smtp.user, from: sec.smtp.from || sec.smtp.user } : null,
+          caldav: sec.caldav ? { user: sec.caldav.user, calendars: (sec.caldav.calendars || []).length } : null,
+          jobs: blobs.length, lastCron: (st && st.at) || 0, busyAt: (busy && busy.at) || 0, errors: recent, configured: !!(cfg.cabinet && cfg.cabinet.nom),
+        };
+      }
+      if (path === "notify/secrets") {
+        if (user.role !== "owner") throw new NotifyError(403, "forbidden");
+        const sec = await loadSecrets();
+        if (body.smtp === null) delete sec.smtp;
+        else if (body.smtp) {
+          const s = body.smtp;
+          const host = line(s.host, 200).toLowerCase();
+          if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(host) && !(allowLocal && host === "127.0.0.1")) throw new NotifyError(400, "bad_host");
+          const port = [25, 465, 587, 2525].includes(+s.port) ? +s.port : 587;
+          const prev = sec.smtp || {};
+          sec.smtp = { host, port, user: line(s.user, 200), pass: s.pass ? str(s.pass, 300) : prev.pass || "", from: email(s.from) || email(s.user) };
+          if (!sec.smtp.user || !sec.smtp.pass) throw new NotifyError(400, "missing");
+        }
+        if (body.caldav === null) delete sec.caldav;
+        else if (body.caldav) {
+          const c = body.caldav;
+          const urls = (Array.isArray(c.calendars) ? c.calendars : []).map((u) => { try { return checkHttps(u, allowLocal).toString(); } catch { return null; } }).filter(Boolean).slice(0, 10);
+          let target = ""; try { target = checkHttps(c.target, allowLocal).toString(); } catch { /* aucun */ }
+          sec.caldav = { user: line(c.user, 200), pass: str(c.pass, 300), calendars: urls, target };
+          if (!sec.caldav.user || !sec.caldav.pass) throw new NotifyError(400, "missing");
+        }
+        await store.setJSON("n/secrets", sec);
+        return { ok: true };
+      }
+      if (path === "notify/test") {
+        if (user.role !== "owner") throw new NotifyError(403, "forbidden");
+        const cfg = await loadConfig();
+        const sec = await loadSecrets();
+        const to = email(body.to);
+        if (!to) throw new NotifyError(400, "bad_email");
+        const start = addDays(W().slice(0, 10), 3) + "T14:00";
+        const demo = { id: "appt-demo", token: "", email: to, prenom: "Exemple", nom: "", start, end: addMinutes(start, 60), service: "Consultation", lieuNom: (cfg.lieux[0] || {}).nom || "", lieuAdresse: (cfg.lieux[0] || {}).adresse || "" };
+        try { await deliver(body.kind && KINDS.includes(body.kind) && body.kind !== "notify" ? body.kind : "confirm", { ...demo }, { ...cfg, enabled: { ...cfg.enabled } }, sec); }
+        catch (e) { throw new NotifyError(502, "send_failed", String(e && e.message || e).slice(0, 300)); }
+        return { ok: true };
+      }
+      if (path === "notify/changes") {
+        const { blobs } = await store.list({ prefix: "n/chg/" });
+        return { changes: (await Promise.all(blobs.map((b) => getJSON(b.key)))).filter(Boolean) };
+      }
+      if (path === "notify/ack") {
+        for (const id of (Array.isArray(body.ids) ? body.ids : []).slice(0, 200)) if (ID_RE.test(String(id))) await store.delete("n/chg/" + id).catch(() => {});
+        return { ok: true };
+      }
+      if (path === "notify/preview") {
+        const cfg = body.config ? cleanConfig(body.config) : await loadConfig();
+        const start = addDays(W().slice(0, 10), 3) + "T14:00";
+        const kind = KINDS.includes(body.kind) ? body.kind : "confirm";
+        const job = { id: "appt-demo", token: "EXEMPLE", prenom: "Marie", nom: "Exemple", start, end: addMinutes(start, 60), service: "Homéopathie – consultation de suivi", lieuNom: (cfg.lieux[0] || {}).nom || "Cabinet", lieuAdresse: (cfg.lieux[0] || {}).adresse || "" };
+        return compose(kind, job, cfg, { ancien: fmtDate(addDays(start, -1), { dow: true }) + " à 10:00", calendrier: "Le rendez-vous a déjà été déplacé dans votre calendrier." });
+      }
+      throw new NotifyError(404, "not_found");
+    },
+
+    // ---------------- Page publique « Mon rendez-vous » ----------------
+    async publicRdv(body, ip) {
+      const action = body.action === "change" ? "change" : "view";
+      await rateLimit(ip, action === "change" ? "p" : "g", action === "change" ? 12 : 80);
+      const job = await jobByToken(body.t);
+      const cfg = await loadConfig();
+      const state = changeState(job, cfg);
+      if (action === "view") {
+        let free = [], calOk = null;
+        if (!state) {
+          const nowD = W().slice(0, 10);
+          const b = await busyFor(nowD, addDays(nowD, cfg.fenetre + 1), cfg, await loadSecrets());
+          free = slots(job, cfg, b.items);
+          calOk = b.calOk;
+        }
+        return { ok: true, appt: pubAppt(job), state, slots: free, cabinet: pubCabinet(cfg), deadline: addMinutes(job.start, -(cfg.delaiH || 24) * 60), delaiH: cfg.delaiH, calOk };
+      }
+      // Changement d'horaire
+      if (state) throw new NotifyError(409, state);
+      const start = String(body.start || "");
+      if (!DT_RE.test(start)) throw new NotifyError(400, "bad_start");
+      const dur = minutesBetween(job.start, job.end);
+      const end = addMinutes(start, dur);
+      const sec = await loadSecrets();
+      const nowD = W().slice(0, 10);
+      const b = await busyFor(nowD, addDays(nowD, cfg.fenetre + 1), cfg, sec);
+      const free = slots(job, cfg, b.items);
+      if (!free.some((x) => x.d === start.slice(0, 10) && x.t.includes(start.slice(11)))) throw new NotifyError(409, "taken");
+      // Verrou : deux patients ne peuvent pas prendre le même créneau en même temps.
+      const lockKey = "n/slot/" + start.replace(/[^0-9T]/g, "");
+      const lock = await store.setJSON(lockKey, { id: job.id, at: T() }, { onlyIfNew: true });
+      if (lock && lock.modified === false) {
+        const cur = await getJSON(lockKey);
+        if (cur && cur.id !== job.id && T() - cur.at < 10 * 60_000) throw new NotifyError(409, "taken");
+        await store.setJSON(lockKey, { id: job.id, at: T() });
+      }
+      const from = { start: job.start, end: job.end };
+      let cal = { ok: false, status: 0 };
+      if (sec.caldav && sec.caldav.user && job.calHref) {
+        try { cal = await moveCalEvent(sec.caldav, job.calHref, start, end); } catch (e) { await log("calendar", job.id, e); }
+      }
+      Object.assign(job, { start, end, rev: (job.rev || 0) + 1, updated: T(), changes: [...(job.changes || []), { from: from.start, to: start, at: T() }] });
+      job.sent = { ...(job.sent || {}) };
+      delete job.sent.remind;
+      await store.setJSON("n/chg/" + job.id, { id: job.id, from, to: { start, end }, at: T(), cal: cal.ok ? { etag: cal.etag || "" } : null });
+      // Mise à jour de la liste des plages occupées.
+      const bb = await getJSON("n/busy");
+      if (bb && Array.isArray(bb.items)) { bb.items = bb.items.filter((x) => x[2] !== job.id); bb.items.push([start, end, job.id]); await store.setJSON("n/busy", bb); }
+      const ancien = `${fmtDate(from.start, { dow: true })} à ${timeOf(from.start)}`;
+      job.q = [];
+      const out = { patient: false, praticienne: false };
+      if (job.email && job.mail !== false && cfg.enabled.resched) {
+        try { await deliver("resched", job, cfg, sec); job.sent.resched = T(); out.patient = true; } catch (e) { await log("resched", job.id, e); job.q.push("resched"); }
+      }
+      try {
+        await deliver("notify", job, cfg, sec, { ancien, calendrier: cal.ok ? "Le changement est déjà reporté dans votre calendrier." : "Le changement sera reporté dans l'agenda à la prochaine ouverture de l'espace admin." });
+        out.praticienne = true;
+      } catch (e) { await log("notify", job.id, e); }
+      await store.setJSON("n/job/" + job.id, job);
+      return { ok: true, appt: pubAppt(job), mail: out };
+    },
+
+    // ---------------- Tâche planifiée (toutes les 10 minutes) ----------------
+    async cron() {
+      const t0 = T();
+      const deadline = t0 + 20_000;
+      const cfg = await loadConfig();
+      const sec = await loadSecrets();
+      const nowW = W();
+      const { blobs } = await store.list({ prefix: "n/job/" });
+      let sent = 0, purged = 0;
+      for (const b of blobs) {
+        if (T() > deadline) break;
+        const job = await getJSON(b.key);
+        if (!job) continue;
+        if (job.end < addDays(nowW.slice(0, 10), -2) + "T00:00") {
+          await store.delete(b.key);
+          if (job.token) await store.delete("n/tok/" + job.token).catch(() => {});
+          purged++;
+          continue;
+        }
+        if (remindDue(job, cfg)) job.q = [...(job.q || []), "remind"];
+        if (!(job.q || []).length) continue;
+        const before = Object.keys(job.sent || {}).length;
+        await flush(job, cfg, sec, deadline);
+        sent += Math.max(0, Object.keys(job.sent || {}).length - before);
+        await store.setJSON(b.key, job);
+      }
+      // Ménage : verrous, limites, journal.
+      for (const [prefix, age] of [["n/slot/", 2 * 86400_000], ["n/rl/", 86400_000], ["n/log/", 30 * 86400_000], ["n/chg/", 45 * 86400_000]]) {
+        if (T() > deadline) break;
+        const { blobs: list } = await store.list({ prefix });
+        for (const x of list.slice(0, 200)) {
+          if (prefix === "n/log/") { if (+x.key.slice(6, 19) < t0 - age) await store.delete(x.key).catch(() => {}); continue; }
+          const v = await getJSON(x.key);
+          const at = v && (v.at || v.first || 0);
+          if (!at || at < t0 - age) await store.delete(x.key).catch(() => {});
+        }
+      }
+      await store.setJSON("n/state", { at: t0, sent, purged });
+      return { sent, purged };
+    },
+  };
+}

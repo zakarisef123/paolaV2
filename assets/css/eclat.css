@@ -2849,3 +2849,14 @@ body.t-homeo main .htopic > .bhelp p { max-width: none; }
 
 /* Carte Homéopathie de l'accueil : coches de la même couleur que sur la page Homéopathie */
 html body .ec-homeo:not(.ink) .checklist li::before { background: #69C3CB !important; box-shadow: 0 0 0 4px rgba(105, 195, 203, .16), 0 4px 10px rgba(105, 195, 203, .3) !important; }
+
+/* Horaires : chaque plage reste groupée, la 2e passe à la ligne si besoin, toujours alignée à droite */
+.hours li > span:last-child { text-align: right; }
+.hours-head { margin: 0 0 2px; }
+.hours.hours-mini { margin: 0 0 12px; }
+.hours.hours-mini li { padding: 5px 0; font-size: .92rem; }
+@media (max-width: 600px) {
+  .hours li > span:first-child small { display: block; }
+}
+.hours .nw { white-space: nowrap; }
+.hours.hours-mini li > span:first-child { white-space: nowrap; }

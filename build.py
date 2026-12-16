@@ -371,8 +371,9 @@ def rdv_btn(root, label="Je prends rendez-vous", cls="btn btn-primary"):
 
 
 def hours_list():
-    rows = [("Lundi", "8h – 18h"), ("Mardi", "8h – 18h"), ("Mercredi", "8h – 18h"),
-            ("Jeudi", "9h – 18h <small>(Fribourg, un jeudi par mois)</small>"), ("Vendredi", "8h – 13h"),
+    rows = [("Lundi", "<span class='nw'>9h – 12h</span> / <span class='nw'>13h30 – 16h30</span>"), ("Mardi", "<span class='nw'>8h – 12h</span> / <span class='nw'>13h30 – 19h</span>"),
+            ("Mercredi", "<span class='nw'>8h – 12h30</span> / <span class='nw'>13h30 – 19h</span>"), ("Jeudi", "<span class='nw'>8h – 12h</span> / <span class='nw'>13h30 – 19h</span>"),
+            ("Vendredi", "<span class='nw'>8h – 13h</span>"),
             ("Samedi", None), ("Dimanche", None)]
     out = []
     for d, h in rows:
@@ -429,7 +430,18 @@ def contact_block(root):
       <div class="contact-item reveal d3">
         <div class="icon-badge">{icon("clock")}</div>
         <h3>Horaires</h3>
-        <p>Pully&nbsp;: lun – mer 8h – 18h, ven 8h – 13h<br>Fribourg&nbsp;: un jeudi par mois, 9h – 18h<br><span class="muted">Sur rendez-vous uniquement</span></p>
+        <p class="hours-head"><strong>Pully</strong></p>
+        <ul class="hours hours-mini">
+          <li><span>lun</span><span><span class="nw">9h – 12h</span> / <span class="nw">13h30 – 16h30</span></span></li>
+          <li><span>mar, jeu</span><span><span class="nw">8h – 12h</span> / <span class="nw">13h30 – 19h</span></span></li>
+          <li><span>mer</span><span><span class="nw">8h – 12h30</span> / <span class="nw">13h30 – 19h</span></span></li>
+          <li><span>ven</span><span><span class="nw">8h – 13h</span></span></li>
+        </ul>
+        <p class="hours-head"><strong>Fribourg</strong> · 2e jeudi du mois</p>
+        <ul class="hours hours-mini">
+          <li><span>jeu</span><span><span class="nw">9h – 12h</span> / <span class="nw">13h30 – 18h</span></span></li>
+        </ul>
+        <p class="muted">Sur rendez-vous uniquement</p>
       </div>
     </div>
   </div>
@@ -600,8 +612,8 @@ def mega_panel(root, key):
 def about_panel(root):
     """Menu « À propos » : même présentation que les menus des univers (photo + texte, liens avec icônes)."""
     items = [("qui-suis-je/", "user", "Qui suis-je&nbsp;?", "Mon parcours et ma façon de travailler"),
-             ("cabinet-pully/", "pin", "Cabinet de Pully – Lausanne", "Place Neuve 1 · lun, mar, mer, ven"),
-             ("cabinet-fribourg/", "pin", "Cabinet de Fribourg", "Centre ITS · un jeudi par mois"),
+             ("cabinet-pully/", "pin", "Cabinet de Pully – Lausanne", "Place Neuve 1 · lun – ven"),
+             ("cabinet-fribourg/", "pin", "Cabinet de Fribourg", "Centre ITS · 2e jeudi du mois"),
              ("faq/", "message", "Questions fréquentes", "Remboursement, déroulé, durée…"),
              ("blog/", "book", "Blog", "Conseils et articles")]
     links = "".join(f'<li><a href="{root}{h}">{icon(ic)}<span><strong>{t}</strong><small>{d}</small></span></a></li>'
@@ -1187,15 +1199,16 @@ LOCATIONS = {
     "pully": dict(
         id="pully", name="Cabinet HOMEOMED Pully – Paola Orlando, Homéopathe", city="Pully", short="Pully – Lausanne",
         page="cabinet-pully/", street="Place Neuve 1", zip="1009", region="VD",
-        days="Lundi, mardi, mercredi, vendredi", detail="1er étage, bâtiment Visilab",
-        hours=[(["Monday", "Tuesday", "Wednesday"], "08:00", "18:00"), (["Friday"], "08:00", "13:00")],
+        days="Du lundi au vendredi", detail="1er étage, bâtiment Visilab",
+        hours=[(["Monday"], "09:00", "12:00"), (["Monday"], "13:30", "16:30"), (["Tuesday", "Thursday"], "08:00", "12:00"),
+               (["Wednesday"], "08:00", "12:30"), (["Tuesday", "Wednesday", "Thursday"], "13:30", "19:00"), (["Friday"], "08:00", "13:00")],
         area=["Pully", "Lausanne", "Lutry", "Paudex", "Belmont-sur-Lausanne", "Épalinges", "Lavaux", "Vevey", "Riviera"],
         maps=GMAPS_PULLY, img="pully-1.webp"),
     "fribourg": dict(
         id="fribourg", name="Cabinet HOMEOMED Fribourg – Paola Orlando, Homéopathe", city="Fribourg", short="Fribourg",
         page="cabinet-fribourg/", street="Rue de la Banque 4", zip="1700", region="FR",
-        days="Un jeudi par mois", detail="Centre ITS, 3e étage",
-        hours=[(["Thursday"], "09:00", "18:00")],
+        days="Le 2e jeudi du mois", detail="Centre ITS, 3e étage",
+        hours=[(["Thursday"], "09:00", "12:00"), (["Thursday"], "13:30", "18:00")],
         area=["Fribourg", "Villars-sur-Glâne", "Givisiez", "Marly", "Bulle", "Romont", "Morat", "Payerne", "Estavayer-le-Lac"],
         maps=GMAPS_FRIBOURG, img="fribourg-1.webp"),
 }
@@ -1542,8 +1555,8 @@ def hhead_slides(root, en=False):
 def gcabinets(root, en=False):
     """Accueil : note Google + citation, et les deux fiches Google Business (Pully, Fribourg)."""
     T = (lambda fr, e: e if en else fr)
-    days = {"pully": T("Lundi, mardi, mercredi, vendredi", "Monday, Tuesday, Wednesday, Friday"),
-            "fribourg": T("Un jeudi par mois", "One Thursday a month")}
+    days = {"pully": T("Du lundi au vendredi", "Monday to Friday"),
+            "fribourg": T("Le 2e jeudi du mois", "2nd Thursday of the month")}
     detail = {"pully": T("1er étage, bâtiment Visilab", "1st floor, Visilab building"),
               "fribourg": T("Centre ITS, 3e étage", "ITS Centre, 3rd floor")}
     cards = []
@@ -1641,7 +1654,7 @@ ABOUT_PILLS = {
     ],
     "pully": [
         ("pin", "Place Neuve 1, 1009 Pully", "Place Neuve 1, 1009 Pully"),
-        ("calendar", "Lundi, mardi, mercredi, vendredi", "Monday, Tuesday, Wednesday, Friday"),
+        ("calendar", "Du lundi au vendredi", "Monday to Friday"),
         ("elevator", "1er étage, bâtiment Visilab", "1st floor, Visilab building"),
         ("train", "Gare de Pully à 1 minute à pied", "Pully station, 1 minute on foot"),
         ("clock", "Sur rendez-vous uniquement", "By appointment only"),
@@ -1649,7 +1662,7 @@ ABOUT_PILLS = {
     ],
     "fribourg": [
         ("pin", "Rue de la Banque 4, 1700 Fribourg", "Rue de la Banque 4, 1700 Fribourg"),
-        ("calendar", "Un jeudi par mois", "One Thursday a month"),
+        ("calendar", "Le 2e jeudi du mois", "2nd Thursday of the month"),
         ("elevator", "Centre ITS, 3e étage", "Centre ITS, 3rd floor"),
         ("train", "Gare de Fribourg à 3 minutes à pied", "Fribourg station, 3 minutes on foot"),
         ("clock", "Sur rendez-vous uniquement", "By appointment only"),

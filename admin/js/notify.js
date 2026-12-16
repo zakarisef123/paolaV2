@@ -20,6 +20,16 @@ export const MAIL_KINDS = {
   notify: { nom: "Alerte à la praticienne quand un patient change son horaire", court: "Alerte praticienne" },
 };
 
+// Par défaut, un rendez-vous à Fribourg ne peut être déplacé que sur un jeudi ; les autres
+// cabinets, sur tous les jours ouverts (réglable dans Paramètres › E-mails automatiques).
+function defaultLieuxJour(st) {
+  const phys = (st.lieux || []).filter((l) => l.rue).map((l) => l.id);
+  if (!phys.includes("fribourg")) return {};
+  const out = {};
+  for (const d of [1, 2, 3, 4, 5]) out[d] = d === 4 ? phys : phys.filter((id) => id !== "fribourg");
+  return out;
+}
+
 export function mailSettings(st = getSettings(app.vault)) {
   const m = st.mail || {};
   return {
@@ -27,7 +37,7 @@ export function mailSettings(st = getSettings(app.vault)) {
     enabled: { confirm: true, remind: true, change: true, cancel: true, resched: true, notify: true, ...(m.enabled || {}) },
     reschedOn: m.reschedOn !== false, delaiH: m.delaiH || 24, maxChanges: m.maxChanges || 2, pas: m.pas || 30, fenetre: m.fenetre || 28,
     notifyEmail: m.notifyEmail || "", replyTo: m.replyTo || "", fromName: m.fromName || "",
-    templates: m.templates || {}, lieuxJour: m.lieuxJour || {}, siteUrl: m.siteUrl || "",
+    templates: m.templates || {}, lieuxJour: m.lieuxJour || defaultLieuxJour(st), siteUrl: m.siteUrl || "",
   };
 }
 

@@ -97,7 +97,7 @@ export default {
   },
   mount(root, args) {
     const id = SECTIONS.some((s) => s.id === args[0]) ? args[0] : "";
-    if ((id === "emails" || id === "sms") && !L.status) load("status", notifyApi.status);
+    if ((id === "emails" || id === "sms" || id === "calendrier") && !L.status) load("status", notifyApi.status);
     if (id === "sms" && !L.credits && app.isOwner()) load("credits", notifyApi.smsCredits);
     if (id === "equipe" && !L.users && app.isOwner()) load("users", api.usersList);
     if (id === "journal" && !L.audit && app.isOwner()) load("audit", api.audit);
@@ -349,13 +349,54 @@ SECTION_RENDER.calendrier = () => {
   </div>
   ${owner ? html`<div class="card">
     <header><h2>Calendriers abonnés</h2><button class="btn sm" data-act="feed-add">${icon("plus")} Ajouter</button></header>
-    <p class="hint">Adresses « webcal:// » ou « https://….ics » d'autres calendriers à afficher dans l'agenda (lecture seule).</p>
+    <p class="hint">Adresses « webcal:// » ou « https://….ics » d'autres calendriers à afficher dans l'agenda (lecture seule). Leurs événements comptent aussi comme occupés pour les créneaux proposés sur le site.</p>
     ${(conn.feeds || []).length ? html`<ul class="list">${conn.feeds.map((f, i) => html`<li class="li"><i class="dot" style="--c:${f.color || "#8a9096"}"></i><div class="grow"><div class="t">${f.name}</div><div class="s ellipsis">${f.url}</div></div><button class="ib" data-act="feed-del" data-i="${i}" aria-label="Retirer">${icon("trash")}</button></li>`)}</ul>` : ""}
-  </div>` : ""}`;
+  </div>` : ""}
+  ${srvCalCard(L.status)}`;
 };
+
+// ---------------------------------------------------------------- Accès du serveur au calendrier
+// Le serveur lit le calendrier même quand l'espace admin est fermé : créneaux libres pour
+// les patients qui changent d'horaire et pour les appels découverte du site, qu'il inscrit
+// aussitôt dans le calendrier des rendez-vous.
+const srvCalPayload = (c) => ({
+  user: c.user, pass: c.pass,
+  calendars: [...new Set([...(c.show || []).map((x) => x.url), c.target && c.target.url].filter(Boolean))],
+  target: c.target ? c.target.url : "", feeds: (c.feeds || []).map((f) => f.url), privacy: c.privacy || "full",
+});
+function srvCalCard(S) {
+  const c = getConn();
+  if (!app.isOwner() || !c) return "";
+  const on = !!(S && S.caldav);
+  const cd = on ? S.caldav : null;
+  const n = (k, one, many) => `${k} ${k > 1 ? many : one}`;
+  return html`<div class="card">
+    <header><h2>Réservations du site</h2>${S && !S.error ? (on ? html`<span class="pill" style="--c:var(--ok)">Activé</span>` : html`<span class="pill" style="--c:var(--warn)">À activer</span>`) : ""}</header>
+    <p class="small">Les appels découverte réservés sur le site (TDAH, TCC-I) s'inscrivent aussitôt dans le calendrier « ${c.target ? c.target.name : "–"} », et le site ne propose que des heures libres : rendez-vous de l'agenda, de OneDoc et autres engagements des calendriers affichés et abonnés. Les patients qui changent d'horaire en ligne voient aussi ces heures à jour.</p>
+    <p class="hint">Si vos rendez-vous OneDoc arrivent dans un calendrier iCloud, cochez-le dans « Calendriers affichés » (Modifier) ; sinon, ajoutez son lien d'abonnement dans « Calendriers abonnés ». Le serveur garde votre mot de passe pour app et ne garde que les heures occupées, sans les titres. Vous pouvez retirer cet accès à tout moment, ou supprimer le mot de passe pour app sur account.apple.com.</p>
+    ${cd ? html`<p class="small muted">Lus par le serveur : ${n(cd.calendars, "calendrier", "calendriers")}${cd.feeds ? ` et ${n(cd.feeds, "calendrier abonné", "calendriers abonnés")}` : ""}${S.calls ? ` · ${n(S.calls, "appel réservé", "appels réservés")} sur le site à venir` : ""}.</p>` : ""}
+    ${S && S.error ? html`<p class="small t-err">État du serveur illisible : ${S.error}</p>` : ""}
+    <div class="row">${!S ? html`<span class="muted small">Chargement…</span>` : on ? html`<button class="btn" data-act="srv-cal" data-on="1">${icon("sync")} Mettre à jour</button><span class="grow"></span><button class="btn ghost t-err" data-act="srv-cal" data-on="0">Retirer l'accès</button>` : html`<button class="btn primary" data-act="srv-cal" data-on="1">Autoriser le serveur</button>`}</div>
+  </div>`;
+}
+// Calendriers modifiés dans l'espace admin : la copie gardée par le serveur suit.
+async function syncSrvCal() {
+  if (!app.isOwner() || !navigator.onLine) return;
+  try {
+    const s = L.status && !L.status.error ? L.status : await notifyApi.status();
+    const c = getConn();
+    if (!s || !s.caldav || !c) return;
+    await notifyApi.secrets({ caldav: srvCalPayload(c) });
+    L.status = null;
+  } catch { /* renvoyé au prochain « Mettre à jour » */ }
+}
 A["cal-retry"] = () => { clearCalCache(); reconcile(); toast("Envoi en cours…", "info"); };
 A["cal-off"] = async () => {
   if (!(await confirmBox("Déconnecter le calendrier du Mac ? Les rendez-vous déjà envoyés y restent ; les prochains n'y seront plus ajoutés.", { danger: true, ok: "Déconnecter" }))) return;
+  if (app.isOwner()) {
+    try { const s = L.status || (await notifyApi.status()); if (s && s.caldav) await notifyApi.secrets({ caldav: null }); } catch { /* déjà retiré */ }
+    L.status = null;
+  }
   const v = app.vault;
   for (const p of v.all("calpriv")) await v.remove(p.id);
   if (v.get("calconn")) await v.remove("calconn");
@@ -416,6 +457,7 @@ function chooseCalendars(res, prev) {
       }
       clearCalCache();
       reconcile();
+      syncSrvCal();
       toast("Calendrier relié : les rendez-vous y sont envoyés.");
       return true;
     },
@@ -425,6 +467,7 @@ async function saveConn(patch) {
   const c = getConn();
   if (c) await app.vault.put({ ...c, ...patch });
   clearCalCache();
+  if (patch.feeds) syncSrvCal();
 }
 A["feed-add"] = () => formModal({
   title: "Ajouter un calendrier abonné",
@@ -528,12 +571,7 @@ SECTION_RENDER.emails = (st) => {
         <button class="btn xs" data-act="tpl-edit" data-k="${k}">${icon("edit")}<span class="hide-m">Modifier</span></button></li>`)}</ul>
     </div>
 
-    ${owner && getConn() ? html`<div class="card">
-      <header><h2>Créneaux libres quand l'espace admin est fermé</h2></header>
-      <p class="small">L'espace admin transmet vos plages occupées (sans aucun nom) à chaque ouverture. Pour que les événements ajoutés directement sur le Mac soient aussi pris en compte quand l'espace admin reste fermé plusieurs jours, le serveur peut lire lui-même votre calendrier.</p>
-      <p class="hint">Il garde alors votre mot de passe pour app (le serveur ne garde que les heures occupées, sans les titres). Vous pouvez retirer cet accès à tout moment, ou supprimer le mot de passe pour app sur account.apple.com.</p>
-      <div class="row">${S && S.caldav ? html`<span class="pill" style="--c:var(--ok)">Autorisé</span><button class="btn ghost t-err" data-act="srv-cal" data-on="0">Retirer l'accès</button>` : html`<button class="btn" data-act="srv-cal" data-on="1">Autoriser le serveur à lire le calendrier</button>`}</div>
-    </div>` : ""}`;
+    ${srvCalCard(S)}`;
 };
 
 const SMTP_PRESETS = [
@@ -683,10 +721,11 @@ A["srv-cal"] = async (el) => {
   } else {
     const c = getConn();
     if (!c) return;
-    if (!(await confirmBox("Autoriser le serveur à lire votre calendrier pour connaître vos plages occupées ? Il gardera votre mot de passe pour app.", { ok: "Autoriser" }))) return;
+    const already = !!(L.status && L.status.caldav);
+    if (!already && !(await confirmBox(`Autoriser le serveur à lire votre calendrier (heures occupées) et à inscrire dans « ${c.target ? c.target.name : "votre calendrier"} » les appels découverte réservés sur le site ? Il gardera votre mot de passe pour app.`, { ok: "Autoriser" }))) return;
     try {
-      await notifyApi.secrets({ caldav: { user: c.user, pass: c.pass, calendars: [...new Set([...(c.show || []).map((x) => x.url), c.target && c.target.url].filter(Boolean))], target: c.target ? c.target.url : "" } });
-      toast("Accès autorisé");
+      await notifyApi.secrets({ caldav: srvCalPayload(c) });
+      toast(already ? "Accès mis à jour" : "Accès autorisé : les réservations du site arrivent dans votre calendrier.");
     } catch (e) { toast(errorText(e), "err"); }
   }
   L.status = null;

@@ -285,13 +285,18 @@
       if (err) err.hidden = true;
       var btn = form.querySelector("[type=submit]");
       if (btn) btn.disabled = true;
-      fetch(form.getAttribute("action").split("?")[0], {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(new FormData(form)).toString()
-      }).then(function (r) {
-        if (!r.ok) throw new Error(r.status);
-        done();
+      // Appel découverte : le créneau est d'abord réservé (et inscrit dans le calendrier).
+      var before = typeof form.__beforeSend === "function" ? form.__beforeSend() : true;
+      Promise.resolve(before).then(function (go) {
+        if (go === false) { if (btn) btn.disabled = false; return; }
+        return fetch(form.getAttribute("action").split("?")[0], {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(new FormData(form)).toString()
+        }).then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          done();
+        });
       }).catch(function () {
         if (err) err.hidden = false;
         if (btn) btn.disabled = false;
@@ -521,7 +526,9 @@
   sel.addEventListener("click", function () { open(true); });
 
   // 2. Deux étapes : questionnaire + coordonnées, puis créneau
+  var refresh = null;
   function go(n, focus) {
+    if (n === 2 && refresh) refresh();
     steps.forEach(function (s) { s.hidden = +s.getAttribute("data-step") !== n; });
     f.setAttribute("data-on", n);
     f.querySelector("[data-step-n]").textContent = lab[n - 1][0];
@@ -560,28 +567,46 @@
   });
   f.querySelector("[data-back]").addEventListener("click", function () { go(1, true); });
 
-  // 3. Créneaux : les 6 prochains lundis, mardis et jeudis, de 12 h à 13 h (appels de 15 min),
-  // jamais avant OUVERTURE (vacances de Paola : premiers rendez-vous le lundi 11 janvier 2027).
+  // 3. Créneaux : lundi, mardi et jeudi, de 12 h à 13 h (appels de 15 min), jamais avant
+  // OUVERTURE (vacances de Paola : premiers rendez-vous le lundi 11 janvier 2027).
+  // Les créneaux libres viennent du serveur, qui lit le calendrier de Paola (agenda, OneDoc,
+  // autres engagements) ; le créneau choisi y est inscrit dès l'envoi du formulaire.
+  // Sans réponse du serveur : les 6 prochains jours, comme avant.
   var OUVERTURE = new Date(2027, 0, 11, 12, 0, 0, 0);
+  var API = "/api/admin/public/appels";
+  var KIND = (f.querySelector("[name=form-name]") || {}).value === "tcci-pretri" ? "tcci" : "tdah";
   var slot = f.querySelector("[data-slot]"), manual = slot.closest(".rdvt-manual");
   var daysBox = f.querySelector("[data-days]"), timesBox = f.querySelector("[data-times]"), chosen = f.querySelector("[data-chosen]");
   var loc = en ? "en-GB" : "fr-CH", day = null, time = null;
+  var plan = null, live = false, loadedAt = 0, loading = null, booked = "";
   var TIMES = ["12:00", "12:15", "12:30", "12:45"];
-  function tLabel(t) { return en ? t.replace(/^12/, "12") + " pm" : t.replace(":", " h ").replace(" h 00", " h"); }
+  function tLabel(t) { return en ? t + " pm" : t.replace(":", " h ").replace(" h 00", " h"); }
+  function iso(x) { return x.getFullYear() + "-" + ("0" + (x.getMonth() + 1)).slice(-2) + "-" + ("0" + x.getDate()).slice(-2); }
+  function dateOf(s) { return new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10), 12); }
+  function staticPlan() {
+    var d = new Date(); d.setHours(12, 0, 0, 0);
+    d.setDate(d.getDate() + 1);
+    if (d < OUVERTURE) d = OUVERTURE;
+    var out = [];
+    for (var k = 0; out.length < 6 && k < 30; k++) {
+      var x = new Date(d); x.setDate(d.getDate() + k);
+      if ([1, 2, 4].indexOf(x.getDay()) > -1) out.push({ d: iso(x), t: TIMES.slice() });
+    }
+    return out;
+  }
   manual.hidden = true;
   slot.required = false;
-  var d = new Date(); d.setHours(12, 0, 0, 0);
-  d.setDate(d.getDate() + 1);
-  if (d < OUVERTURE) d = OUVERTURE;
-  var dates = [];
-  for (var k = 0; dates.length < 6 && k < 30; k++) {
-    var x = new Date(d); x.setDate(d.getDate() + k);
-    if ([1, 2, 4].indexOf(x.getDay()) > -1) dates.push(x);
-  }
-  function btn(box, text, sub, onPick) {
+  var note = document.createElement("p");
+  note.className = "rdvt-note";
+  note.setAttribute("role", "status");
+  note.hidden = true;
+  daysBox.parentNode.insertBefore(note, daysBox);
+  function say(t) { note.textContent = t || ""; note.hidden = !t; }
+  function btn(box, text, sub, on, onPick, off) {
     var b = document.createElement("button");
-    b.type = "button"; b.className = "rdvt-pick"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false");
+    b.type = "button"; b.className = "rdvt-pick"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", on ? "true" : "false");
     b.innerHTML = sub ? "<small>" + sub + "</small><b>" + text + "</b>" : "<b>" + text + "</b>";
+    if (off) { b.disabled = true; b.title = en ? "Already booked" : "Déjà réservé"; }
     b.addEventListener("click", function () {
       box.querySelectorAll(".rdvt-pick").forEach(function (o) { o.setAttribute("aria-checked", "false"); });
       b.setAttribute("aria-checked", "true");
@@ -591,27 +616,102 @@
   }
   function update() {
     timesBox.hidden = !day;
+    if (!manual.hidden) { chosen.hidden = true; return; }
     if (day && time) {
-      var long = day.toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      var long = dateOf(day).toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
       slot.value = long + (en ? " at " : " à ") + tLabel(time);
       chosen.hidden = false;
       chosen.innerHTML = (en ? "Your time slot: " : "Votre créneau&nbsp;: ") + "<strong>" + slot.value + "</strong>";
       f.classList.remove("rdvt-missing");
     } else { slot.value = ""; chosen.hidden = true; }
   }
-  dates.forEach(function (x) {
-    btn(daysBox, x.toLocaleDateString(loc, { day: "numeric", month: "short" }), x.toLocaleDateString(loc, { weekday: "long" }), function () { day = x; update(); });
-  });
-  TIMES.forEach(function (t) { btn(timesBox, tLabel(t), "", function () { time = t; update(); }); });
-  update();
+  // Les heures déjà prises restent visibles, grisées : la grille garde la même forme.
+  function renderTimes() {
+    timesBox.innerHTML = "";
+    var p = (plan || []).filter(function (x) { return x.d === day; })[0];
+    if (!p) return;
+    if (time && p.t.indexOf(time) < 0) time = null;
+    TIMES.forEach(function (t) {
+      btn(timesBox, tLabel(t), "", t === time, function () { time = t; update(); }, p.t.indexOf(t) < 0);
+    });
+  }
+  function render() {
+    daysBox.innerHTML = "";
+    if (day && !(plan || []).some(function (x) { return x.d === day; })) { day = null; time = null; }
+    (plan || []).forEach(function (p) {
+      var x = dateOf(p.d);
+      btn(daysBox, x.toLocaleDateString(loc, { day: "numeric", month: "short" }), x.toLocaleDateString(loc, { weekday: "long" }), p.d === day, function () { day = p.d; renderTimes(); update(); });
+    });
+    renderTimes();
+    update();
+  }
+  function post(data, ms) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, ms) : 0;
+    return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data), credentials: "omit", signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        clearTimeout(timer);
+        return r.json().catch(function () { return {}; }).then(function (j) { j.status = r.status; return j; });
+      }, function (e) { clearTimeout(timer); throw e; });
+  }
+  function load() {
+    if (loading) return loading;
+    if (!plan) say(en ? "Looking for free time slots…" : "Recherche des créneaux libres…");
+    loading = post({ action: "view", kind: KIND }, 9000).then(function (r) {
+      if (r.status !== 200 || !r.ok || !Array.isArray(r.days)) throw new Error(r.status);
+      plan = r.days.filter(function (x) { return x && /^\d{4}-\d\d-\d\d$/.test(x.d) && Array.isArray(x.t); });
+      live = true;
+    }).catch(function () {
+      if (!live) plan = staticPlan();
+    }).then(function () {
+      loading = null;
+      loadedAt = Date.now();
+      if (plan.length) { say(""); manual.hidden = true; slot.required = false; }
+      else {
+        say(en ? "No free time slot in the coming weeks: please tell me below when would suit you." : "Aucun créneau libre dans les prochaines semaines : indiquez ci-dessous le moment qui vous convient.");
+        if (manual.hidden) slot.value = "";
+        manual.hidden = false; slot.required = true;
+      }
+      render();
+    });
+    return loading;
+  }
+  // Créneaux relus à l'ouverture du questionnaire et à l'étape 2 (après 90 s).
+  refresh = function () { if (!plan || !live || Date.now() - loadedAt > 90000) load(); };
+  sel.addEventListener("click", refresh);
+  if (!card.hidden) refresh();
+  // À l'envoi : réservation du créneau, inscrit aussitôt dans le calendrier de Paola.
+  // Créneau pris entre-temps : on le dit et on propose les créneaux encore libres.
+  // Serveur indisponible : la demande part quand même (Paola confirme le créneau).
+  f.__beforeSend = function () {
+    if (!live || !day || !time || !manual.hidden) return true;
+    var start = day + "T" + time;
+    if (booked === start) return true;
+    function v(n) { var i = f.querySelector('[name="' + n + '"]'); return i ? i.value : ""; }
+    return post({ action: "book", kind: KIND, start: start, nom: v("nom"), tel: v("telephone"), email: v("email"), langue: en ? "EN" : "FR", hp: v("bot-field") }, 15000).then(function (r) {
+      if (r.status === 409) {
+        time = null;
+        return load().then(function () {
+          chosen.hidden = false;
+          chosen.textContent = en ? "This time slot has just been booked. Please choose another one." : "Ce créneau vient d’être réservé. Merci d’en choisir un autre.";
+          f.classList.add("rdvt-missing");
+          goTo(day ? timesBox : daysBox);
+          return false;
+        });
+      }
+      if (r.status === 200 && r.ok) booked = start;
+      return true;
+    }, function () { return true; });
+  };
   // Pas d'envoi sans créneau choisi
   f.querySelector("[type=submit]").addEventListener("click", function (e) {
+    if (!manual.hidden) return;
     if (!slot.value) {
       e.preventDefault();
       f.classList.add("rdvt-missing");
       chosen.hidden = false;
       chosen.textContent = en ? "Please choose a day and a time." : "Merci de choisir un jour et une heure.";
-      goTo(daysBox);
+      goTo(day ? timesBox : daysBox);
     }
   });
 })();

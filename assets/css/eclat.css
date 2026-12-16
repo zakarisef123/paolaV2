@@ -2860,3 +2860,8 @@ html body .ec-homeo:not(.ink) .checklist li::before { background: #69C3CB !impor
 }
 .hours .nw { white-space: nowrap; }
 .hours.hours-mini li > span:first-child { white-space: nowrap; }
+
+/* Appels découverte : heures déjà réservées (grisées, la grille garde sa forme) et message de recherche */
+:is(body.t-rdvtdah, body.t-insomnie) main .rdvt-pick:disabled { background: #F4F6F9; border-color: #E3E9F1; color: #9AA7B6; cursor: not-allowed; transform: none; }
+:is(body.t-rdvtdah, body.t-insomnie) main .rdvt-pick:disabled b { font-weight: 500; text-decoration: line-through; }
+:is(body.t-rdvtdah, body.t-insomnie) main .rdvt-note { margin: 0 0 12px; color: #4D6584; font-size: .95rem; }

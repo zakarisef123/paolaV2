@@ -1047,20 +1047,20 @@ def header(root, nav, path=""):
       <ul>
         <li><a href="{root}"{cur("home")}>Accueil</a></li>
         <li class="has-sub has-mega{sub_cur("homeo")}">
-          <button class="nav-toggle-sub" type="button" aria-expanded="false">Homéopathie {icon("chevron")}</button>
+          <a class="nav-toggle-sub" href="{root}homeopathie/" aria-expanded="false">Homéopathie {icon("chevron")}</a>
           {mega_panel(root, "homeo")}
         </li>
         <li class="has-sub has-mega{sub_cur("parent")}">
-          <button class="nav-toggle-sub" type="button" aria-expanded="false">Coaching parental {icon("chevron")}</button>
+          <a class="nav-toggle-sub" href="{root}accompagnement-parental/" aria-expanded="false">Coaching parental {icon("chevron")}</a>
           {mega_panel(root, "parent")}
         </li>
         <li class="has-sub has-mega{sub_cur("insomnie")}">
-          <button class="nav-toggle-sub" type="button" aria-expanded="false">Insomnie – TCC-i {icon("chevron")}</button>
+          <a class="nav-toggle-sub" href="{root}insomnie-tcc-i/" aria-expanded="false">Insomnie – TCC-i {icon("chevron")}</a>
           {mega_panel(root, "insomnie")}
         </li>
         <li><a href="{root}tarifs-remboursements/"{cur("tarifs")}>Tarifs</a></li>
         <li class="has-sub has-mega{" is-current" if nav in ("about", "cabinet", "faq", "blog") else ""}">
-          <button class="nav-toggle-sub" type="button" aria-expanded="false">À propos {icon("chevron")}</button>
+          <a class="nav-toggle-sub" href="{root}qui-suis-je/" aria-expanded="false">À propos {icon("chevron")}</a>
           {about_panel(root)}
         </li>
       </ul>
@@ -1102,6 +1102,22 @@ def footer(root, nav="", fr_path=""):
         <h2 class="footer-h">Homéopathie</h2>
         <ul>{homeo}<li><a href="{root}homeopathie/">Toutes les spécialités</a></li></ul>
       </div>"""
+    # Pages d'un thème : seul ce thème dans le pied de page (pages générales : tous les thèmes)
+    parent_li = f'<li><a href="{root}accompagnement-parental/">Coaching parental</a></li>'
+    insomnie_li = "".join(f'<li><a href="{root}{p}">{t}</a></li>' for p, t, _, _ in NEW_SERVICES if p.startswith("insomnie"))
+    if uni == "homeo":
+        care_col = ""
+    elif uni in ("parent", "insomnie"):
+        care_title = "Coaching parental" if uni == "parent" else "Insomnie – TCC-i"
+        care_col = f"""<div>
+        <h2 class="footer-h">{care_title}</h2>
+        <ul>{parent_li if uni == "parent" else insomnie_li}</ul>
+      </div>"""
+    else:
+        care_col = f"""<div>
+        <h2 class="footer-h">Coaching parental &amp; sommeil</h2>
+        <ul>{parent_li}{other}</ul>
+      </div>"""
     if uni in ("parent", "insomnie", "homeo"):
         disc = DISCLAIMERS[uni]
     else:
@@ -1111,7 +1127,7 @@ def footer(root, nav="", fr_path=""):
                   if uni == "parent" else rdv_btn(root, "Prendre RDV"))
     return f"""<footer class="site-footer">
   <div class="container">
-    <div class="footer-grid{' four' if homeo_col == '' else ''}">
+    <div class="footer-grid{' four' if homeo_col == '' or care_col == '' else ''}">
       <div class="footer-brand">
         <div class="footer-logo"><img class="footer-emblem" src="{root}assets/img/emblem.webp" alt="HOMEOMED – Paola Orlando" width="164" height="240" loading="lazy"></div>
         <p>{FOOTER_INTRO[uni]}</p>
@@ -1122,10 +1138,7 @@ def footer(root, nav="", fr_path=""):
         </div>
       </div>
       {homeo_col}
-      <div>
-        <h2 class="footer-h">Coaching parental &amp; sommeil</h2>
-        <ul><li><a href="{root}accompagnement-parental/">Coaching parental</a></li>{other}</ul>
-      </div>
+      {care_col}
       <div>
         <h2 class="footer-h">Le cabinet</h2>
         <ul>
@@ -1323,17 +1336,29 @@ def page(meta, body):
     # Sélecteur de langue : lien vers la même page dans l'autre langue
     if en_path is not None and path != "404.html":
         fr_href, en_href = root + fr_path, root + en_path
-        sw = (f'<div class="lang-switch" role="group" aria-label="{"Language" if lang == "en" else "Langue"}">'
-              f'<a href="{fr_href or "./"}" hreflang="fr" lang="fr"{" aria-current=\"true\"" if lang == "fr" else ""}>FR</a>'
-              f'<a href="{en_href}" hreflang="en" lang="en"{" aria-current=\"true\"" if lang == "en" else ""}>EN</a></div>')
-        out = out.replace("<!--LANGSWITCH-->", sw)
-        other, other_href = ("fr", fr_href or "./") if lang == "en" else ("en", en_href)
-        out = out.replace("<!--LANGPILL-->",
-                          f'<a class="lang-pill" href="{other_href}" hreflang="{other}" lang="{other}" '
-                          f'aria-label="{"Version française" if other == "fr" else "English version"}">{other.upper()}</a>')
+        # Drapeaux : français / anglais, la langue de la page est marquée
+        out = out.replace("<!--LANGSWITCH-->", lang_flags(lang, fr_href or "./", en_href, "lang-flags lang-flags-menu"))
+        out = out.replace("<!--LANGPILL-->", lang_flags(lang, fr_href or "./", en_href))
     else:
         out = out.replace("<!--LANGSWITCH-->", "").replace("<!--LANGPILL-->", "")
     return out
+
+
+# Sélecteur de langue en drapeaux (SVG, identiques sur tous les systèmes, contrairement aux émojis)
+FLAG_FR = ('<svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'
+           '<path fill="#0055A4" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#EF4135" d="M2 0h1v2H2z"/></svg>')
+FLAG_GB = ('<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'
+           '<path fill="#012169" d="M0 0h60v30H0z"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/>'
+           '<path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/>'
+           '<path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>')
+
+
+def lang_flags(lang, fr_href, en_href, cls="lang-flags"):
+    def link(code, href, flag, name):
+        cur = ' aria-current="true"' if lang == code else ""
+        return f'<a href="{href}" hreflang="{code}" lang="{code}" title="{name}" aria-label="{name}"{cur}>{flag}</a>'
+    return (f'<div class="{cls}" role="group" aria-label="{"Language" if lang == "en" else "Langue"}">'
+            f'{link("fr", fr_href, FLAG_FR, "Français")}{link("en", en_href, FLAG_GB, "English")}</div>')
 
 
 _NORM = {k.replace("\u00a0", " "): v for k, v in EN.items()}
@@ -1484,16 +1509,33 @@ HHEAD_PART = {
 }
 
 
+_BRIGHT = {}
+
+
+def _bright(name):
+    """Photo claire derrière le texte ? (luminosité moyenne de la zone du texte, à gauche)"""
+    if name not in _BRIGHT:
+        from PIL import Image, ImageStat
+        with Image.open(ROOT / "assets" / "img" / name) as im:
+            g = im.convert("L")
+            w, h = g.size
+            _BRIGHT[name] = ImageStat.Stat(g.crop((0, int(h * .1), int(w * .55), int(h * .75)))).mean[0] >= 170
+    return _BRIGHT[name]
+
+
 def hhead_slides(root, en=False):
     imgs, tags = [], []
     for i, (f, pos, fr, eng, part) in enumerate(HHEAD):
         on = " is-on" if i == 0 else ""
         w, h = _img_size(f"hh-{f}.webp")
         load = ' fetchpriority="high"' if i == 0 else ' loading="lazy"'
-        imgs.append(f'<img class="slide{on}" src="{root}assets/img/hh-{f}.webp" alt="" width="{w}" height="{h}"{load} style="object-position:{pos}">')
+        bright = " data-bright" if _bright(f"hh-{f}.webp") else ""
+        imgs.append(f'<img class="slide{on}" src="{root}assets/img/hh-{f}.webp" alt="" width="{w}" height="{h}"{load}{bright} style="object-position:{pos}">')
         part_txt = HHEAD_PART[part][1 if en else 0]
         tags.append(f'<p class="slide-tag hh-tag ec-{part}{on}"><span class="hh-tag-name">{eng if en else fr}</span><span class="hh-tag-part">{part_txt}</span></p>')
-    return ('<div class="hhead-slides slide-stack" aria-hidden="true">\n  ' + "\n  ".join(imgs + tags) + "\n</div>")
+    # voile un peu plus marqué quand la photo affichée est claire (le diaporama le met à jour)
+    first = " is-bright" if _bright(f"hh-{HHEAD[0][0]}.webp") else ""
+    return (f'<div class="hhead-slides slide-stack{first}" aria-hidden="true">\n  ' + "\n  ".join(imgs + tags) + "\n</div>")
 
 
 def gcabinets(root, en=False):
@@ -1618,12 +1660,15 @@ ABOUT_PILLS = {
 def bstart_cta(root, img, alt="", title="Et si on commençait&nbsp;?",
                text="La première consultation permet de poser les bases d’un suivi structuré et individualisé. Je vous reçois à Pully/Lausanne et tous les jeudis à Fribourg.",
                pos="50% 50%"):
-    """Appel final en carte avec photo (même bloc que la fin des pages coaching / homéopathie)."""
-    w, h = _img_size(img)
+    """Appel final en carte, avec ou sans photo (même bloc que la fin des pages coaching / homéopathie)."""
+    if img:
+        w, h = _img_size(img)
+        photo = f'\n      <figure class="bstart-photo"><img src="{root}assets/img/{img}" alt="{alt}" width="{w}" height="{h}" loading="lazy" style="object-position:{pos}"></figure>'
+    else:
+        photo = ""
     return f"""<section class="section bstart-sec" id="rdv">
   <div class="container">
-    <div class="bstart has-photo reveal">
-      <figure class="bstart-photo"><img src="{root}assets/img/{img}" alt="{alt}" width="{w}" height="{h}" loading="lazy" style="object-position:{pos}"></figure>
+    <div class="bstart{' has-photo' if img else ''} reveal">{photo}
       <div class="bstart-txt">
       <h2>{title}</h2>
       <p>{text}</p>

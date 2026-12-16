@@ -45,6 +45,7 @@
         st.i = (st.i + 1) % st.imgs.length;
         next.classList.add("is-on");
         if (st.tags[st.i]) st.tags[st.i].classList.add("is-on");
+        st.box.classList.toggle("is-bright", next.hasAttribute("data-bright")); // voile plus marqué sur les photos claires
         st.last = Date.now();
         var after = st.imgs[(st.i + 1) % st.imgs.length]; // précharge la photo suivante
         if (after.loading === "lazy") after.loading = "eager";
@@ -82,11 +83,17 @@
     });
   }
 
-  /* Submenus (click / keyboard) */
+  /* Sous-menus. Sur ordinateur, le titre (Homéopathie, Coaching parental…) mène à sa page et le
+     sous-menu s'ouvre au survol ; dans le menu mobile et au toucher, un premier appui ouvre le sous-menu. */
+  var lastPointer = "mouse";
+  document.addEventListener("pointerdown", function (e) { lastPointer = e.pointerType || "mouse"; }, true);
+  function mobileNav() { return !!menuBtn && window.getComputedStyle(menuBtn).display !== "none"; }
   document.querySelectorAll(".nav-toggle-sub").forEach(function (btn) {
-    btn.addEventListener("click", function () {
+    btn.addEventListener("click", function (e) {
       var li = btn.closest(".has-sub");
       var open = !li.classList.contains("open");
+      if (btn.tagName === "A" && !mobileNav() && (lastPointer !== "touch" || !open)) return;
+      e.preventDefault();
       document.querySelectorAll(".has-sub.open").forEach(function (o) {
         if (o !== li) { o.classList.remove("open"); o.querySelector(".nav-toggle-sub").setAttribute("aria-expanded", "false"); }
       });

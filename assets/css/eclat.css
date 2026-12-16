@@ -144,6 +144,8 @@ body[class*="u-"] .site-header .header-call:hover { background: var(--acc-ink); 
   .main-nav > ul > li > a, .main-nav > ul > li > .nav-toggle-sub { font-size: .76rem; }
 }
 .main-nav > ul > li > .nav-toggle-sub svg { flex: 0 0 10px; width: 10px; height: 10px; margin-left: 2px; color: var(--e-teal-ink); }
+/* Titres de menu cliquables (liens) : un seul soulignement, celui des titres à sous-menu */
+.main-nav > ul > li > a.nav-toggle-sub::after { display: none; }
 .lang-pill, .lang-pill:hover { text-decoration: none; }
 
 /* ---------- Héro de l'accueil (photo plein cadre + voile) ---------- */
@@ -2331,26 +2333,27 @@ body.t-homeo main .hspec-tabs button:focus-visible { outline: 3px solid var(--bk
   body.t-homeo main .hspec-t { font-size: .9rem; }
 }
 body.t-homeo main .hspec-foot { flex: 1; }
-/* Homéopathie plus vivante : badges du héro, chiffres clés, bandeau de spécialité, engagements clairs */
-body.t-homeo main .hrate, body.t-homeo main .hpaola { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; border-radius: 18px; background: rgba(255, 255, 255, .96); box-shadow: 0 18px 40px rgba(10, 43, 40, .22); color: var(--bk-1); text-decoration: none; transition: translate .35s var(--ease), box-shadow .35s; animation: hFloat 6s ease-in-out infinite; }
-body.t-homeo main .hrate:hover, body.t-homeo main .hpaola:hover { translate: 0 -3px; box-shadow: 0 22px 46px rgba(10, 43, 40, .28); }
-body.t-homeo main .hrate { top: -18px; right: -18px; padding: 10px 16px 10px 12px; }
-body.t-homeo main .hrate-n { font: 800 1.7rem/1 var(--e-serif); color: var(--bk); }
-body.t-homeo main .hrate-m { display: grid; gap: 2px; font: 600 .74rem/1.2 var(--e-sans); color: var(--bk-mute); }
-body.t-homeo main .hrate-m .stars { color: #E2A93B; font-size: .82rem; letter-spacing: .06em; }
-body.t-homeo main .hpaola { left: -22px; bottom: -22px; padding: 8px 18px 8px 8px; animation-delay: -3s; }
-body.t-homeo main .hpaola img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--bk-pill); }
-body.t-homeo main .hpaola b { display: block; font: 700 .98rem/1.2 var(--e-serif); color: var(--bk-1); }
-body.t-homeo main .hpaola small { display: block; margin-top: 2px; font: 600 .74rem/1.25 var(--e-sans); color: var(--bk); }
+/* Homéopathie plus vivante : badges du héro (aussi sur Coaching parental et TCC-I), chiffres clés, bandeau de spécialité, engagements clairs */
+body.t-insomnie main :is(.hrate, .hpaola) { --bk: #5E4FA2; --bk-1: #2A2163; --bk-mute: #5F5A78; --bk-pill: #ECE8F8; }
+body:is(.t-homeo, .t-barkley, .t-insomnie) main .hrate, body:is(.t-homeo, .t-barkley, .t-insomnie) main .hpaola { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; border-radius: 18px; background: rgba(255, 255, 255, .96); box-shadow: 0 18px 40px rgba(10, 43, 40, .22); color: var(--bk-1); text-decoration: none; transition: translate .35s var(--ease), box-shadow .35s; animation: hFloat 6s ease-in-out infinite; }
+body:is(.t-homeo, .t-barkley, .t-insomnie) main .hrate:hover, body:is(.t-homeo, .t-barkley, .t-insomnie) main .hpaola:hover { translate: 0 -3px; box-shadow: 0 22px 46px rgba(10, 43, 40, .28); }
+body:is(.t-homeo, .t-barkley, .t-insomnie) main .hrate { top: -18px; right: -18px; padding: 10px 16px 10px 12px; }
+body:is(.t-homeo, .t-barkley, .t-insomnie) main .hrate-n { font: 800 1.7rem/1 var(--e-serif); color: var(--bk); }
+body:is(.t-homeo, .t-barkley, .t-insomnie) main .hrate-m { display: grid; gap: 2px; font: 600 .74rem/1.2 var(--e-sans); color: var(--bk-mute); }
+body:is(.t-homeo, .t-barkley, .t-insomnie) main .hrate-m .stars { color: #E2A93B; font-size: .82rem; letter-spacing: .06em; }
+body:is(.t-homeo, .t-barkley, .t-insomnie) main .hpaola { left: -22px; bottom: -22px; padding: 8px 18px 8px 8px; animation-delay: -3s; }
+body:is(.t-homeo, .t-barkley, .t-insomnie) main .hpaola img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--bk-pill); }
+body:is(.t-homeo, .t-barkley, .t-insomnie) main .hpaola b { display: block; font: 700 .98rem/1.2 var(--e-serif); color: var(--bk-1); }
+body:is(.t-homeo, .t-barkley, .t-insomnie) main .hpaola small { display: block; margin-top: 2px; font: 600 .74rem/1.25 var(--e-sans); color: var(--bk); }
 @keyframes hFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-@media (prefers-reduced-motion: reduce) { body.t-homeo main .hrate, body.t-homeo main .hpaola { animation: none; } }
+@media (prefers-reduced-motion: reduce) { body:is(.t-homeo, .t-barkley, .t-insomnie) main .hrate, body:is(.t-homeo, .t-barkley, .t-insomnie) main .hpaola { animation: none; } }
 @media (max-width: 1000px) {
-  body.t-homeo main .hrate { top: 12px; right: 12px; padding: 8px 12px 8px 10px; }
-  body.t-homeo main .hrate-n { font-size: 1.35rem; }
-  body.t-homeo main .hpaola { left: 12px; bottom: 12px; padding: 6px 14px 6px 6px; }
-  body.t-homeo main .hpaola img { width: 40px; height: 40px; }
-  body.t-homeo main .hpaola b { font-size: .86rem; }
-  body.t-homeo main .hpaola small { font-size: .68rem; }
+  body:is(.t-homeo, .t-barkley, .t-insomnie) main .hrate { top: 12px; right: 12px; padding: 8px 12px 8px 10px; }
+  body:is(.t-homeo, .t-barkley, .t-insomnie) main .hrate-n { font-size: 1.35rem; }
+  body:is(.t-homeo, .t-barkley, .t-insomnie) main .hpaola { left: 12px; bottom: 12px; padding: 6px 14px 6px 6px; }
+  body:is(.t-homeo, .t-barkley, .t-insomnie) main .hpaola img { width: 40px; height: 40px; }
+  body:is(.t-homeo, .t-barkley, .t-insomnie) main .hpaola b { font-size: .86rem; }
+  body:is(.t-homeo, .t-barkley, .t-insomnie) main .hpaola small { font-size: .68rem; }
 }
 /* Chiffres clés */
 body.t-homeo main .hfigs { padding-block: clamp(28px, 4vw, 48px); }
@@ -2368,6 +2371,10 @@ body.t-homeo main .hcommit-l h3 { color: var(--bk-1); }
 body.t-homeo main .hcommit-l > div > p { color: var(--bk-txt); }
 body.t-homeo main .hcommit-l .bkick { color: var(--bk); }
 body.t-homeo main .hcommit-l .bchecks li { color: var(--bk-txt); }
+/* « Comment je peux vous aider ? » : même panneau que « Mes engagements » */
+body.t-homeo main .bhelp { padding: clamp(24px, 2.6vw, 34px); border-radius: 24px; background: linear-gradient(135deg, var(--bk-s), #fff 70%); border: 1px solid var(--bk-line); border-left: 4px solid var(--bk); box-shadow: var(--soft); }
+body.t-homeo main .bhelp .bkick { color: var(--bk); }
+body.t-homeo main .bhelp p { color: var(--bk-txt); }
 
 /* En-tête : bouton « Urgence » → WhatsApp, même orange que l'encart Urgences homéopathiques */
 .site-header .header-urg { --u: #D9572B; --u-ink: #B8431C;
@@ -2568,3 +2575,244 @@ body.t-tarifs main .reveal, body.t-tarifs main .stg > *, body.t-tarifs main .tc-
 body.t-tarifs main .tc-head::after { animation: none !important; }
 body.t-tarifs main .tcard:hover .tc-ic { transform: none !important; }
 body.t-tarifs .phero-bg { animation: none !important; }
+
+/* Homéopathie : 6 onglets (4 spécialités + Urgences + Domaines complémentaires) */
+body.t-homeo main .hspec-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+body.t-homeo main .hspec-foot { align-content: start; }
+@media (min-width: 1101px) {
+  body.t-homeo main .hspec-foot { grid-template-columns: minmax(0, 1fr); padding: 12px 14px; }
+  body.t-homeo main .hspec-foot .hspec-ic, body.t-homeo main .hspec-go { display: none; }
+  body.t-homeo main .hspec-t { font-size: .95rem; }
+  body.t-homeo main .hspec-s { font-size: .76rem; }
+}
+@media (max-width: 1100px) {
+  body.t-homeo main .hspec-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  body.t-homeo main .hspec-tabs { grid-template-columns: 1fr 1fr; }
+  body.t-homeo main .hspec-img { aspect-ratio: 2 / 1; }
+}
+/* Onglet Urgences : la couleur corail des urgences (bouton Urgence, encart de l'accueil) */
+body.t-homeo main .hspec-tabs #tab-urgences { --bk: #D9572B; --bk-pill: #FCEDE6; }
+body.t-homeo main .hspec-tabs #tab-urgences:not([aria-selected="true"]) .hspec-t { color: #B8431C; }
+/* Volets Urgences et Domaines complémentaires */
+body.t-homeo main .hpane-urg .urg-wrap { padding: clamp(22px, 3vw, 36px) 0; }
+body.t-homeo main #complementaires .hcompl { margin-top: 0; }
+/* Sommaire de la page Homéopathie : une entrée de plus (Urgences), le tout tient sur une ligne */
+@media (min-width: 901px) {
+  body.t-homeo main .itoc ul { gap: clamp(12px, 1.3vw, 22px); }
+}
+/* Sélecteur de langue en drapeaux (français / anglais) */
+.lang-flags { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--e-line); border-radius: 999px; background: #fff; }
+.lang-flags a { display: grid; place-items: center; width: 38px; height: 30px; border-radius: 999px; text-decoration: none; transition: background .2s ease, box-shadow .2s ease, transform .2s ease; }
+.lang-flags svg { display: block; width: 24px; height: 16px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(16, 40, 70, .14), 0 2px 5px rgba(16, 40, 70, .14); }
+.lang-flags a:hover { transform: translateY(-1px); background: #F1F5F9; }
+.lang-flags a[aria-current="true"] { background: #EAF2FA; box-shadow: inset 0 0 0 1.5px #1C75BB; }
+.lang-flags a:focus-visible { outline: 3px solid #69C3CB; outline-offset: 2px; }
+@media (max-width: 1400px) { .header-actions .lang-flags { display: none; } }
+.mobile-nav-cta .lang-flags { justify-self: start; margin: 0 0 4px; }
+.mobile-nav-cta .lang-flags a { width: 52px; height: 40px; }
+.mobile-nav-cta .lang-flags svg { width: 30px; height: 20px; }
+/* Menu mobile : les drapeaux de langue sont visibles (les boutons restent dans la barre du bas) */
+@media (max-width: 1400px) {
+  body.menu-open .main-nav .mobile-nav-cta { display: grid !important; margin-top: 20px; }
+  body.menu-open .main-nav .mobile-nav-cta > :not(.lang-flags) { display: none !important; }
+}
+
+/* ==========================================================================
+   Homéopathie : le vert du site principal homeomed.ch, le turquoise #69C3CB du logo.
+   Fonds et accents en #69C3CB ; texte bleu nuit sur le turquoise (lisible) ;
+   petits textes colorés sur fond clair en turquoise foncé #22717A (même teinte).
+   ========================================================================== */
+body.t-homeo main {
+  --bk-0: #0B2F52; --bk-1: #114774; --bk-2: #1C75BB; --bk: #69C3CB; --bk-ink: #22717A; --hk: #0E3A5C;
+  --bk-2l: #8ED4DA; --bk-l: #C9ECEF; --bk-s: #F0F9FA; --bk-line: #D5EEF0; --bk-txt: #35454F;
+  --bk-rgb: 105, 195, 203; --bk1-rgb: 17, 71, 116; --bk0-rgb: 11, 47, 82; --bk2l-rgb: 142, 212, 218; --bkl-rgb: 201, 236, 239;
+  --bk-bd: #BFE4E8; --bk-pill: #E1F3F5; --bk-line2: #D5EEF0; --bk-mute: #55697A;
+  --soft: 0 8px 22px rgba(17, 71, 116, .07); --glow: 0 18px 40px rgba(17, 71, 116, .12);
+}
+/* petits textes et icônes colorés sur fond clair : turquoise foncé lisible */
+body.t-homeo main .bkick,
+body.t-homeo main .section-head .bkick,
+body.t-homeo main .btn-outline-blue,
+body.t-homeo main .itoc li:last-child a,
+body.t-homeo main .bhelp-lead,
+body.t-homeo main .bj-icon,
+body.t-homeo main .bbonus-tag,
+body.t-homeo main .bf-icon,
+body.t-homeo main :is(.binfo, .bc-item) .bi-icon,
+body.t-homeo main .bprice h3 svg,
+body.t-homeo main .bprice dd,
+body.t-homeo main .faq-gt,
+body.t-homeo main .bc-item a:hover,
+body.t-homeo main .bfig b,
+html.js-stg body.t-homeo main .bjourney li:first-child .bj-icon,
+body.t-homeo main .bpanel-soft svg,
+body.t-homeo main .bpanel .bfor li > svg,
+body.t-homeo main .bs-ic,
+body.t-homeo main .hsym .icon-badge,
+body.t-homeo main .hsym .who,
+body.t-homeo main .bpanel .bi-icon,
+body.t-homeo main .testimonial cite,
+body.t-homeo main .hmotto strong,
+body.t-homeo main .faq-title,
+body.t-homeo main .hspec-pick,
+body.t-homeo main .hspec-tabs button:hover,
+body.t-homeo main .hspec-ic,
+body.t-homeo main .hbrief-txt h3,
+body.t-homeo main .hsub-bar button:hover,
+body.t-homeo main .htable th,
+body.t-homeo main .hcar-nav button,
+body.t-homeo main .hsit-who,
+body.t-homeo main .hsit-go,
+body.t-homeo main .hspec-go,
+body.t-homeo main .hspec-tabs [aria-selected="true"] .hspec-go,
+body.t-homeo main .hrate-n,
+body.t-homeo main .hpaola small,
+body.t-homeo main .hcommit-l .bkick,
+body.t-homeo main .bhelp .bkick { color: var(--bk-ink); }
+/* Fonds turquoise : héro, bandeaux, appel final, panneau « Est-ce pour moi ? » */
+body.t-homeo main .bhero { color: var(--hk);
+  background: radial-gradient(ellipse 55% 70% at 88% 10%, rgba(255, 255, 255, .26) 0%, transparent 62%),
+              radial-gradient(ellipse 45% 60% at 0% 100%, rgba(28, 117, 187, .14) 0%, transparent 60%),
+              linear-gradient(165deg, #69C3CB 0%, #69C3CB 55%, #7ACBD2 100%); }
+body.t-homeo main .bband { color: var(--hk);
+  background: radial-gradient(ellipse 50% 80% at 100% 0%, rgba(255, 255, 255, .24), transparent 60%), linear-gradient(160deg, #69C3CB 0%, #69C3CB 60%, #7ACBD2 100%); }
+body.t-homeo main .bstart { color: var(--hk);
+  background: radial-gradient(ellipse 50% 80% at 100% 0%, rgba(255, 255, 255, .28), transparent 60%), linear-gradient(160deg, #69C3CB 0%, #7ACBD2 100%); }
+body.t-homeo main .bpanel-dark { color: var(--hk);
+  background: radial-gradient(ellipse at 100% 0%, rgba(255, 255, 255, .28), transparent 55%), linear-gradient(150deg, #69C3CB 0%, #7ACBD2 100%); }
+body.t-homeo main .bhero::before, body.t-homeo main .bhero::after, body.t-homeo main .bband::before, body.t-homeo main .bstart::before { background: rgba(255, 255, 255, .2); }
+body.t-homeo main :is(.bhero, .bband, .bstart, .bpanel-dark) :is(h1, h2, h3, .bkick, strong, .breadcrumbs, .breadcrumbs a) { color: var(--hk); }
+body.t-homeo main .bhero h1 em { color: #135C93; }
+body.t-homeo main :is(.bhero, .bband, .bstart, .bpanel-dark) :is(p, li, .bband-lead) { color: rgba(14, 58, 92, .92); }
+body.t-homeo main :is(.bhero, .bband, .bstart, .bpanel-dark) svg { color: var(--hk); }
+body.t-homeo main :is(.bhero, .bstart) .btn-outline-light { background: rgba(255, 255, 255, .22); color: var(--hk); border-color: rgba(14, 58, 92, .4); }
+body.t-homeo main :is(.bhero, .bstart) .btn-outline-light:hover { background: #fff; color: var(--hk); border-color: #fff; }
+body.t-homeo main .bband .bfig b, body.t-homeo main .bband .bfig span, body.t-homeo main .bband .bfig p { color: var(--hk); }
+/* États choisis et boutons sur turquoise : texte bleu nuit */
+body.t-homeo main .btn-primary { color: var(--hk); background: linear-gradient(135deg, #69C3CB 0%, #8ED4DA 100%); }
+body.t-homeo main .btn-primary:hover { color: var(--hk); background: linear-gradient(135deg, #5DBAC3 0%, #69C3CB 100%); }
+body.t-homeo main .btn-outline-blue { color: var(--hk); border-color: #69C3CB; }
+body.t-homeo main .btn-outline-blue:hover { color: var(--hk); }
+body.t-homeo main .itoc li:last-child a { color: var(--hk); }
+body.t-homeo main .itoc li:last-child a.is-on { color: var(--hk); }
+body.t-homeo main .hspec-tabs [aria-selected="true"]:not(#tab-urgences) :is(.hspec-t, .hspec-s) { color: var(--hk); }
+body.t-homeo main .hspec-tabs [aria-selected="true"]:not(#tab-urgences) .hspec-ic { background: rgba(255, 255, 255, .5); color: var(--hk); }
+body.t-homeo main .hsub-bar [aria-selected="true"] { color: var(--hk); }
+body.t-homeo main .bj-icon::after { color: var(--hk); }
+body.t-homeo main .bjourney li:first-child .bj-icon, html.js-stg body.t-homeo main .bjourney li.is-active .bj-icon { color: var(--hk); }
+body.t-homeo main :is(.bfor li, .binfo, .bc-item):hover :is(.bf-icon, .bi-icon) { color: var(--hk); }
+body.t-homeo main .hcar-nav button:hover:not(:disabled), body.t-homeo main .hsit a:hover .hsit-go, body.t-homeo main .hspec-tabs button:hover .hspec-go { color: var(--hk); }
+/* Le turquoise aussi pour l'homéopathie ailleurs sur le site (cartes de l'accueil, menu, tarifs) */
+.ec-homeo, body.u-homeo { --acc: #69C3CB; --acc-ink: #22717A; --acc-l: #C9ECEF; --acc-2: #8ED4DA; }
+:is(body.t-tarifs, body.t-about) main .tc-homeo { --c: #69C3CB; --c-ink: #22717A; --c-l: #E1F3F5; }
+body.t-tarifs main .itoc li:nth-child(1) a.is-on { border-color: #69C3CB; }
+/* Lisibilité sur le turquoise : bandeau défilant du héros, chiffres du bandeau */
+body.t-homeo main .itape .tp-pill { color: var(--hk); }
+body.t-homeo main .itape .tp-pill::after { background: rgba(14, 58, 92, .35); }
+body.t-homeo main .bband .bfig span:not(.bfig-icon) { color: var(--hk); }
+body.t-homeo main .bband .bfig + .bfig { border-left-color: rgba(14, 58, 92, .16); }
+body.t-homeo main .bband .bfig-icon { background: rgba(255, 255, 255, .45); }
+@media (max-width: 900px) { body.t-homeo main .bband .bfig:nth-child(n + 3) { border-top-color: rgba(14, 58, 92, .16); } }
+/* Panneau bleu des séances : texte blanc plein (contraste) */
+body.t-homeo main .bsessions li, body.t-homeo main .bsessions a.bs-t, body.t-homeo main .bsessions-note, body.t-homeo main .bs-t::before { color: #fff; }
+/* En-tête des pages Homéopathie : « Prendre rendez-vous » en turquoise, texte bleu nuit */
+body.u-homeo .site-header .header-actions .header-cta { background-color: #69C3CB; color: #0E3A5C; }
+body.u-homeo .site-header .header-actions .header-cta:hover,
+body.u-homeo .site-header .header-actions .header-cta:focus-visible { background-color: #5DBAC3; border-color: transparent; color: #0E3A5C; }
+/* Tarifs : le liseré du sommaire commence par le turquoise de l'homéopathie */
+:is(body.t-tarifs) main .itoc::after { background: linear-gradient(90deg, #69C3CB, #D9572B, #2C6CB5, #5E4FA2); }
+
+/* ==========================================================================
+   Homéopathie : sous-onglets (bébé / enfant / ado, cycles…, peau…, Paola, FAQ)
+   bien visibles : un cadre « Choisir un thème », de grands boutons de même taille,
+   une pastille ronde comme un choix à cocher, le thème choisi en turquoise avec une
+   pointe vers son contenu. Sur mobile tout reste visible (plus de défilement caché).
+   ========================================================================== */
+body.t-homeo main .hsub-bar { --n: 3; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 10px;
+  margin: 0 0 clamp(20px, 2.6vw, 30px); padding: 42px 12px 12px; overflow: visible;
+  border: 1px solid var(--bk-line); border-radius: 22px; background: #fff; box-shadow: 0 10px 28px rgba(17, 71, 116, .08); }
+body.t-homeo main .hsub-bar:has(> :nth-child(4)) { --n: 4; }
+body.t-homeo main .hsub-bar:has(> :nth-child(5)) { --n: 5; }
+body.t-homeo main .hsub-bar:has(> :nth-child(6)) { --n: 6; }
+body.t-homeo main .hsub-bar::before { content: attr(aria-label); position: absolute; top: 15px; left: 12px; right: 12px; text-align: center;
+  font: 700 .72rem/1.2 var(--e-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--bk-ink); }
+body.t-homeo main .hsub-bar button { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; margin: 0; padding: 10px 14px;
+  border: 1.5px solid #CFEBEE; border-radius: 14px; background: #F3FAFB; color: var(--hk); font: 700 1rem/1.25 var(--e-sans); text-align: center; cursor: pointer; }
+body.t-homeo main .hsub-bar button::before { content: ""; flex: none; box-sizing: border-box; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #8ED4DA; background: #fff; }
+body.t-homeo main .hsub-bar button:hover { border-color: #69C3CB; background: #fff; color: var(--hk); box-shadow: 0 8px 20px rgba(17, 71, 116, .1); }
+body.t-homeo main .hsub-bar button:hover::before { border-color: var(--bk-ink); }
+body.t-homeo main .hsub-bar button:focus-visible { outline: 3px solid #1C75BB; outline-offset: 2px; }
+body.t-homeo main .hsub-bar button[aria-selected="true"] { border-color: #69C3CB; background: #69C3CB; color: var(--hk); box-shadow: 0 10px 22px rgba(37, 120, 128, .28); }
+body.t-homeo main .hsub-bar button[aria-selected="true"]::before { border-color: var(--hk);
+  background: var(--hk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px no-repeat; }
+body.t-homeo main .hsub-bar button[aria-selected="true"]::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; margin-left: -7px; border-radius: 3px; background: #69C3CB; transform: rotate(45deg); }
+@media (max-width: 1000px) {
+  body.t-homeo main .hsub-bar:has(> :nth-child(5)) { --n: 3; }
+}
+@media (max-width: 640px) {
+  body.t-homeo main .hsub-bar { --n: 2; gap: 8px; margin-inline: 0; padding: 38px 8px 10px; border-radius: 18px; }
+  body.t-homeo main .hsub-bar:not(:has(> :nth-child(4))) { --n: 3; }
+  body.t-homeo main .hsub-bar::before { top: 13px; font-size: .68rem; }
+  body.t-homeo main .hsub-bar button { flex: initial; flex-direction: column; gap: 6px; min-height: 76px; padding: 10px 6px; font-size: .88rem; }
+}
+/* Pastilles du bandeau turquoise (liens vers les thèmes) : blanches, lisibles, flèche vers le bas */
+body.t-homeo main .hchips a { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px 9px 16px; border: 0; background: #fff; color: var(--hk); font-weight: 700; box-shadow: 0 4px 14px rgba(14, 58, 92, .12); }
+body.t-homeo main .hchips a::after { content: ""; flex: none; width: 12px; height: 12px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat; }
+body.t-homeo main .hchips a:hover { background: var(--hk); color: #fff; }
+@media (max-width: 640px) { body.t-homeo main .hchips a { padding: 8px 12px 8px 14px; } }
+
+/* Accueil : voile léger derrière le texte pour le lire même sur les photos claires.
+   Côté texte seulement (la photo reste naturelle à droite) ; un peu plus marqué quand la photo est très claire. */
+.hhead-slides::before, .hhead-slides::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.hhead-slides::before { background: linear-gradient(90deg, rgba(9, 32, 52, .48) 0%, rgba(9, 32, 52, .36) 36%, rgba(9, 32, 52, .12) 62%, rgba(9, 32, 52, 0) 80%); }
+.hhead-slides::after { opacity: 0; transition: opacity 1.6s ease; background: linear-gradient(90deg, rgba(9, 32, 52, .3) 0%, rgba(9, 32, 52, .26) 48%, rgba(9, 32, 52, .1) 70%, rgba(9, 32, 52, 0) 86%); }
+.hhead-slides.is-bright::after { opacity: 1; }
+@media (max-width: 900px) {
+  .hhead-slides::before { background: linear-gradient(180deg, rgba(9, 32, 52, .5) 0%, rgba(9, 32, 52, .38) 55%, rgba(9, 32, 52, .2) 100%); }
+  .hhead-slides::after { background: rgba(9, 32, 52, .28); }
+}
+/* Homéopathie ailleurs sur le site : prix lisibles (turquoise foncé), boutons au turquoise avec texte bleu nuit */
+:is(body.t-tarifs, body.t-about) main .tc-homeo .tc-rows dd { color: var(--c-ink); }
+.hc.ec-homeo .hc-btn, .main-nav .submenu.ec-homeo .btn-primary { background: #69C3CB; border-color: #69C3CB; color: #0E3A5C; }
+.hc.ec-homeo .hc-btn:hover, .main-nav .submenu.ec-homeo .btn-primary:hover { background: #5DBAC3; border-color: #5DBAC3; color: #0E3A5C; }
+
+/* ==========================================================================
+   Espacements verticaux resserrés sur tout le site (« le minimum syndical ») :
+   sections 64 px sur ordinateur et 40 px sur mobile (au lieu de 140 / 80),
+   titres plus proches de leur contenu, bandeaux et blocs moins hauts.
+   ========================================================================== */
+:root { --section: clamp(40px, 4.5vw, 64px); }
+.section-head, .ehead { margin-bottom: clamp(22px, 2.6vw, 34px); }
+.esection { padding: clamp(40px, 4.5vw, 64px) 0; }
+.equote { padding: clamp(40px, 4.5vw, 64px) 0; }
+.meetband { padding: clamp(40px, 4.5vw, 60px) 0; }
+.gcabs { padding: clamp(40px, 4.5vw, 64px) 0; }
+.elogos2 { padding: clamp(24px, 3vw, 36px) 0; }
+.phero-in { padding-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(32px, 4vw, 52px); }
+.article h2, .legal h2 { margin-top: 1.4em; }
+body.t-insomnie main .section { padding-block: clamp(36px, 4vw, 56px); }
+body.t-insomnie main .section.tight { padding-block: clamp(28px, 3.2vw, 44px); }
+body.t-insomnie main .iresearch { padding-block: clamp(36px, 4vw, 52px); }
+body.t-insomnie main .meetband { padding-block: clamp(36px, 4vw, 52px); }
+body.t-insomnie main .rdvt-sec { padding-top: clamp(36px, 4vw, 56px); }
+body.t-homeo main .section { padding-block: clamp(36px, 4vw, 56px); }
+body.t-homeo main .hsec, body.t-homeo main .hchap { padding-block: clamp(28px, 3.4vw, 44px); }
+body.t-homeo main .htopic + .htopic { margin-top: clamp(36px, 4.5vw, 56px); padding-top: clamp(36px, 4.5vw, 56px); }
+body.t-homeo main .hfigs { padding-block: clamp(24px, 3vw, 36px); }
+body:is(.t-barkley, .t-homeo, .t-about) main .bhero { padding-top: clamp(28px, 4vw, 56px); }
+body:is(.t-barkley, .t-homeo, .t-about) main .btrust { margin-top: clamp(28px, 3.4vw, 44px); }
+body:is(.t-barkley, .t-homeo, .t-about) main .bpanels { margin-top: clamp(24px, 3vw, 36px); }
+body:is(.t-barkley, .t-homeo, .t-about) main .bband { margin-block: clamp(8px, 1.4vw, 16px); padding-block: clamp(36px, 4.5vw, 56px); }
+body:is(.t-barkley, .t-homeo, .t-about) main .bstart:not(.has-photo) { padding-block: clamp(28px, 3.6vw, 44px); }
+body:is(.t-barkley, .t-homeo, .t-about) main .bstart-sec { padding-block: clamp(16px, 2.4vw, 28px); }
+:is(body.t-tarifs, body.t-about) main .tsec { padding-top: clamp(36px, 4vw, 56px); }
+body.t-about main .alang-sec { padding: clamp(28px, 3.6vw, 44px) 0; }
+body.t-homeo main .bband.hchap { padding-block: clamp(28px, 3.4vw, 44px); }
+body.t-homeo main .bband.hfigs { padding-block: clamp(24px, 3vw, 36px); }
+main .mt-3 { margin-top: 2rem; }
+/* Homéopathie, bandeaux des spécialités : une seule colonne sur tablette et mobile (le texte, puis « En bref ») */
+@media (max-width: 1000px) { body.t-homeo main .hchap-grid { grid-template-columns: 1fr; } }

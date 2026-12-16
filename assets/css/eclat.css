@@ -1664,8 +1664,8 @@ body:is(.t-barkley, .t-homeo, .t-about) main .bnote::before { content: "“"; po
 body:is(.t-barkley, .t-homeo, .t-about) main .hand-quote { position: relative; border-left: 0; }
 body:is(.t-barkley, .t-homeo, .t-about) main .hand-quote::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 3px; background: var(--bk); transform-origin: 50% 0; transform: scaleY(1); transition: transform 1s .4s var(--ease); }
 html.js body:is(.t-barkley, .t-homeo, .t-about) main .reveal:not(.in) .hand-quote::before { transform: scaleY(0); }
-body:is(.t-barkley, .t-homeo, .t-about) main .signature .sig { clip-path: inset(0 0 0 0); transition: clip-path 1.8s .9s cubic-bezier(.45, .05, .25, 1); }
-html.js body:is(.t-barkley, .t-homeo, .t-about) main .reveal:not(.in) .signature .sig { clip-path: inset(0 100% 0 0); }
+body:is(.t-barkley, .t-homeo, .t-about, .t-insomnie) main .signature .sig { clip-path: inset(0 0 0 0); transition: clip-path 1.8s .9s cubic-bezier(.45, .05, .25, 1); }
+html.js body:is(.t-barkley, .t-homeo, .t-about, .t-insomnie) main .reveal:not(.in) .signature .sig { clip-path: inset(0 100% 0 0); }
 
 /* Et si on commençait ? : fond qui respire doucement */
 body:is(.t-barkley, .t-homeo, .t-about) main .bstart { position: relative; overflow: hidden; isolation: isolate; }
@@ -1675,7 +1675,7 @@ body:is(.t-barkley, .t-homeo, .t-about) main .bstart::before { content: ""; posi
 @media (prefers-reduced-motion: reduce) {
   body:is(.t-barkley, .t-homeo, .t-about) main .bhero::before, body:is(.t-barkley, .t-homeo, .t-about) main .bhero::after, body:is(.t-barkley, .t-homeo, .t-about) main .bstart::before,
   body:is(.t-barkley, .t-homeo, .t-about) main .bhero-txt > *, body:is(.t-barkley, .t-homeo, .t-about) main .bhero-photo, body:is(.t-barkley, .t-homeo, .t-about) main .bhero-photo img, body:is(.t-barkley, .t-homeo, .t-about) main .bbonus.in .bbonus-icon svg { animation: none !important; }
-  body:is(.t-barkley, .t-homeo, .t-about) main .signature .sig { clip-path: none !important; }
+  body:is(.t-barkley, .t-homeo, .t-about, .t-insomnie) main .signature .sig { clip-path: none !important; }
   body:is(.t-barkley, .t-homeo, .t-about) main .hand-quote::before { transform: none !important; }
 }
 
@@ -2846,3 +2846,6 @@ main .mt-3 { margin-top: 2rem; }
 body.t-homeo main .htopic { row-gap: clamp(20px, 2.2vw, 30px); }
 body.t-homeo main .htopic > .bhelp { grid-column: 1 / -1; margin-top: 0; }
 body.t-homeo main .htopic > .bhelp p { max-width: none; }
+
+/* Carte Homéopathie de l'accueil : coches de la même couleur que sur la page Homéopathie */
+html body .ec-homeo:not(.ink) .checklist li::before { background: #69C3CB !important; box-shadow: 0 0 0 4px rgba(105, 195, 203, .16), 0 4px 10px rgba(105, 195, 203, .3) !important; }

@@ -372,7 +372,7 @@ def rdv_btn(root, label="Je prends rendez-vous", cls="btn btn-primary"):
 
 def hours_list():
     rows = [("Lundi", "8h – 18h"), ("Mardi", "8h – 18h"), ("Mercredi", "8h – 18h"),
-            ("Jeudi", "9h – 18h <small>(Fribourg)</small>"), ("Vendredi", "8h – 13h"),
+            ("Jeudi", "9h – 18h <small>(Fribourg, un jeudi par mois)</small>"), ("Vendredi", "8h – 13h"),
             ("Samedi", None), ("Dimanche", None)]
     out = []
     for d, h in rows:
@@ -388,7 +388,7 @@ def emblem_img(root, cls=""):
 
 
 def cta_band(root, title="Et si on commençait&nbsp;?",
-             text="La première consultation permet de poser les bases d’un suivi structuré et individualisé. Je vous reçois à Pully/Lausanne et tous les jeudis à Fribourg."):
+             text="La première consultation permet de poser les bases d’un suivi structuré et individualisé. Je vous reçois à Pully/Lausanne et un jeudi par mois à Fribourg."):
     # Même bandeau que « Et si on commençait ? » en bas de l'accueil.
     return f"""<section class="meetband">
   <div class="container narrow center">
@@ -429,7 +429,7 @@ def contact_block(root):
       <div class="contact-item reveal d3">
         <div class="icon-badge">{icon("clock")}</div>
         <h3>Horaires</h3>
-        <p>Pully&nbsp;: lun – mer 8h – 18h, ven 8h – 13h<br>Fribourg&nbsp;: jeudi 9h – 18h<br><span class="muted">Sur rendez-vous uniquement</span></p>
+        <p>Pully&nbsp;: lun – mer 8h – 18h, ven 8h – 13h<br>Fribourg&nbsp;: un jeudi par mois, 9h – 18h<br><span class="muted">Sur rendez-vous uniquement</span></p>
       </div>
     </div>
   </div>
@@ -601,14 +601,14 @@ def about_panel(root):
     """Menu « À propos » : même présentation que les menus des univers (photo + texte, liens avec icônes)."""
     items = [("qui-suis-je/", "user", "Qui suis-je&nbsp;?", "Mon parcours et ma façon de travailler"),
              ("cabinet-pully/", "pin", "Cabinet de Pully – Lausanne", "Place Neuve 1 · lun, mar, mer, ven"),
-             ("cabinet-fribourg/", "pin", "Cabinet de Fribourg", "Centre ITS · tous les jeudis"),
+             ("cabinet-fribourg/", "pin", "Cabinet de Fribourg", "Centre ITS · un jeudi par mois"),
              ("faq/", "message", "Questions fréquentes", "Remboursement, déroulé, durée…"),
              ("blog/", "book", "Blog", "Conseils et articles")]
     links = "".join(f'<li><a href="{root}{h}">{icon(ic)}<span><strong>{t}</strong><small>{d}</small></span></a></li>'
                     for h, ic, t, d in items)
     return f"""<div class="submenu mega ec-about" role="group" aria-label="À propos">
     <div class="mega-intro">
-      <img src="{root}assets/img/paola-cabinet.webp" alt="" loading="lazy" style="object-position:50% 30%">
+      <img src="{root}assets/img/paola-cabinet.webp" alt="" loading="lazy" style="object-position:50% 43%">
       <span class="eyebrow">Paola Orlando</span>
       <p>Homéopathe diplômée fédérale, coach parentale et thérapeute certifiée TCC-i, je vous reçois à Pully/Lausanne, à Fribourg ou en visio.</p>
       <a class="btn btn-primary btn-sm" href="{root}qui-suis-je/">Qui suis-je&nbsp;?</a>
@@ -1194,7 +1194,7 @@ LOCATIONS = {
     "fribourg": dict(
         id="fribourg", name="Cabinet HOMEOMED Fribourg – Paola Orlando, Homéopathe", city="Fribourg", short="Fribourg",
         page="cabinet-fribourg/", street="Rue de la Banque 4", zip="1700", region="FR",
-        days="Tous les jeudis", detail="Centre ITS, 3e étage",
+        days="Un jeudi par mois", detail="Centre ITS, 3e étage",
         hours=[(["Thursday"], "09:00", "18:00")],
         area=["Fribourg", "Villars-sur-Glâne", "Givisiez", "Marly", "Bulle", "Romont", "Morat", "Payerne", "Estavayer-le-Lac"],
         maps=GMAPS_FRIBOURG, img="fribourg-1.webp"),
@@ -1543,7 +1543,7 @@ def gcabinets(root, en=False):
     """Accueil : note Google + citation, et les deux fiches Google Business (Pully, Fribourg)."""
     T = (lambda fr, e: e if en else fr)
     days = {"pully": T("Lundi, mardi, mercredi, vendredi", "Monday, Tuesday, Wednesday, Friday"),
-            "fribourg": T("Tous les jeudis", "Every Thursday")}
+            "fribourg": T("Un jeudi par mois", "One Thursday a month")}
     detail = {"pully": T("1er étage, bâtiment Visilab", "1st floor, Visilab building"),
               "fribourg": T("Centre ITS, 3e étage", "ITS Centre, 3rd floor")}
     cards = []
@@ -1649,7 +1649,7 @@ ABOUT_PILLS = {
     ],
     "fribourg": [
         ("pin", "Rue de la Banque 4, 1700 Fribourg", "Rue de la Banque 4, 1700 Fribourg"),
-        ("calendar", "Tous les jeudis", "Every Thursday"),
+        ("calendar", "Un jeudi par mois", "One Thursday a month"),
         ("elevator", "Centre ITS, 3e étage", "Centre ITS, 3rd floor"),
         ("train", "Gare de Fribourg à 3 minutes à pied", "Fribourg station, 3 minutes on foot"),
         ("clock", "Sur rendez-vous uniquement", "By appointment only"),
@@ -1659,7 +1659,7 @@ ABOUT_PILLS = {
 
 
 def bstart_cta(root, img, alt="", title="Et si on commençait&nbsp;?",
-               text="La première consultation permet de poser les bases d’un suivi structuré et individualisé. Je vous reçois à Pully/Lausanne et tous les jeudis à Fribourg.",
+               text="La première consultation permet de poser les bases d’un suivi structuré et individualisé. Je vous reçois à Pully/Lausanne et un jeudi par mois à Fribourg.",
                pos="50% 50%"):
     """Appel final en carte, avec ou sans photo (même bloc que la fin des pages coaching / homéopathie)."""
     if img:

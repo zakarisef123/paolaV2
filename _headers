@@ -17,3 +17,16 @@
   X-Robots-Tag: noindex, nofollow
   Referrer-Policy: no-referrer
   Cache-Control: no-cache
+
+# Fichiers pour les moteurs et assistants IA : texte UTF-8 (accents corrects).
+# llms.txt et llms-full.txt restent lisibles par les IA mais n'apparaissent pas eux-mêmes dans les résultats Google (ce sont les pages du site qui y apparaissent).
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex

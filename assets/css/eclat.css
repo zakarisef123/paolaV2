@@ -2523,13 +2523,3 @@ body.u-insomnie.t-insomnie main .ijourney li.is-bonus.is-on .ij-icon svg { anima
 body.u-insomnie.t-insomnie main .ijourney li.is-bonus h3 { margin-top: 6px; color: var(--n-1); }
 body.u-insomnie.t-insomnie main .ijourney li.is-bonus .ij-tag { display: block; margin: -2px 0 6px; padding: 0; border-radius: 0; background: none; box-shadow: none; font: 700 .82rem var(--e-sans); letter-spacing: 0; text-transform: none; color: #B07A12; }
 @media (prefers-reduced-motion: reduce) { body.u-insomnie.t-insomnie main .ijourney li.is-bonus .ij-icon svg { animation: none; } }
-
-/* Tarifs : carte Urgence (maquette PDF) — coches « comprend » + encadré « Non compris » */
-:is(body.t-tarifs, body.t-about) main .tc-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-:is(body.t-tarifs, body.t-about) main .tc-checks li { position: relative; padding-left: 32px; color: var(--e-ink); line-height: 1.6; }
-:is(body.t-tarifs, body.t-about) main .tc-checks li::before { content: ""; position: absolute; left: 0; top: .2em; width: 20px; height: 20px; border-radius: 50%; background: #2E9B62 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 13px no-repeat; }
-:is(body.t-tarifs, body.t-about) main .tc-checks strong, :is(body.t-tarifs, body.t-about) main .tc-x strong { color: var(--e-deep); }
-:is(body.t-tarifs, body.t-about) main .tc-out { margin-top: 18px; padding: 4px 18px 16px; border-radius: 14px; background: #F2F3F4; }
-:is(body.t-tarifs, body.t-about) main .tc-out .tc-sub { margin-top: 12px; }
-:is(body.t-tarifs, body.t-about) main .tc-x { position: relative; margin: 0; padding-left: 32px; color: var(--e-ink); line-height: 1.6; }
-:is(body.t-tarifs, body.t-about) main .tc-x::before { content: ""; position: absolute; left: 0; top: .2em; width: 20px; height: 20px; border-radius: 50%; background: #9AA1A6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center / 11px no-repeat; }

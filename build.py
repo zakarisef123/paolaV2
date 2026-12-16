@@ -20,6 +20,7 @@ import re
 from datetime import date
 from pathlib import Path
 import posixpath
+from html.parser import HTMLParser
 
 from i18n import EN, PATHS, PATHS_EN2FR
 
@@ -352,7 +353,7 @@ def reviews_block():
   <div class="rev-marquee" aria-label="Avis de patients">
     <div class="rev-track">
 {cards}
-      <div class="rev-dup" aria-hidden="true">
+      <div class="rev-dup" aria-hidden="true" inert>
 {cards}
       </div>
     </div>
@@ -1246,7 +1247,8 @@ PERSON = {"@type": "Person", "@id": SITE_URL + "#paola", "name": "Paola Orlando"
 ORGANISATION = {"@type": "MedicalOrganization", "@id": SITE_URL + "#organisation", "name": "HOMEOMED – Paola Orlando",
                 "url": SITE_URL, "logo": SITE_URL + "assets/img/logo.png", "telephone": "+41215661815", "email": EMAIL,
                 "founder": {"@id": SITE_URL + "#paola"}, "sameAs": [FACEBOOK, INSTAGRAM, LINKEDIN],
-                "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "17"},
+                # Pas d'aggregateRating : Google refuse les notes reprises d'un autre site (avis Google)
+                # sur la fiche de l'entreprise elle-même. Le badge « 4,9 » reste affiché sur les pages.
                 "subOrganization": [{"@id": f"{SITE_URL}{l['page']}#cabinet"} for l in LOCATIONS.values()]}
 
 
@@ -1327,8 +1329,9 @@ def page(meta, body):
 <link rel="icon" type="image/png" sizes="32x32" href="{root}assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="{root}assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon.png">
-<link rel="preload" href="{root}assets/fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{root}assets/fonts/work-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{root}assets/fonts/work-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{root}assets/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/css/style.css">
 <link rel="stylesheet" href="{root}assets/css/themes.css">
 <link rel="stylesheet" href="{root}assets/css/univers.css">
@@ -1709,7 +1712,7 @@ def marquee(en=False):
 
 
 def urgences(root, en=False):
-    """Accueil : encart « Urgences homéopathiques » (appel direct)."""
+    """Encart « Urgences homéopathiques » (accueil et page Homéopathie) : contact direct par WhatsApp."""
     T = (lambda fr, e: e if en else fr)
     sy = T(["Fièvre", "Otite", "Grippe", "Refroidissement", "Maux de gorge", "Sinusite", "Toux", "Poussée dentaire", "Cystite", "Gastro"],
            ["Fever", "Ear infection", "Flu", "Cold", "Sore throat", "Sinusitis", "Cough", "Teething", "Cystitis", "Stomach bug"])
@@ -1726,8 +1729,7 @@ def urgences(root, en=False):
         <p class="urg-note">{T('Ces consultations ne remplacent pas votre médecin de famille ou votre pédiatre. En cas d’urgence vitale, appelez le <strong>144</strong>.', 'These consultations do not replace your GP or paediatrician. In a life-threatening emergency, call <strong>144</strong>.')}</p>
       </div>
       <div class="urg-cta">
-        <a class="btn urg-call" href="{PHONE_LINK}">{icon("phone")}{T('Appeler le cabinet', 'Call the practice')}</a>
-        <span class="urg-phone">{PHONE}</span>
+        <a class="btn urg-call" href="{WHATSAPP}" target="_blank" rel="noopener">{icon("whatsapp")}{T('Écrire sur WhatsApp', 'Message on WhatsApp')}</a>
         <a class="urg-link" href="{root}prendre-rdv/">{T('ou prendre rendez-vous en ligne', 'or book online')} {icon("arrow")}</a>
       </div>
     </div>
@@ -1815,7 +1817,7 @@ def expand(body, root):
         if key == "signature" or key.startswith("signature:"):
             role = key.split(":", 1)[1] if ":" in key else ""
             name = "Paola Orlando" + (f" · {role}" if role else "")
-            return (f'<div class="sig-wrap"><div class="signature"><span class="sig" aria-hidden="true">Paola Orlando</span>'
+            return (f'<div class="sig-wrap reveal"><div class="signature"><span class="sig" aria-hidden="true">Paola Orlando</span>'
                     f'<span class="sig-name">{name}</span></div>{emblem_img(root, "sig-emblem")}</div>')
         if key == "universes":
             return universe_cards(root)
@@ -1901,8 +1903,222 @@ if BARKLEY_LIVE:
     })
 
 
+# ---------------------------------------------------------------------------
+# Moteurs de recherche et assistants IA (ChatGPT, Google AI Overviews et Gemini, Copilot, Perplexity, Claude…)
+#  - robots.txt : leurs robots sont nommément autorisés à lire tout le site public ;
+#  - llms.txt : le plan du site pour les IA (format llmstxt.org) ; llms-full.txt : le texte intégral des pages.
+# Rien n'est rédigé ici : titres, descriptions et textes sont repris tels quels des pages publiées.
+# ---------------------------------------------------------------------------
+AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User",          # OpenAI (ChatGPT)
+           "Googlebot", "Google-Extended",                      # Google (recherche, AI Overviews, Gemini)
+           "Bingbot",                                           # Microsoft (Bing, Copilot)
+           "PerplexityBot", "Perplexity-User",                  # Perplexity
+           "ClaudeBot", "Claude-SearchBot", "Claude-User",      # Anthropic (Claude)
+           "Applebot", "Applebot-Extended",                     # Apple (Siri, Apple Intelligence)
+           "Amazonbot", "meta-externalagent", "DuckAssistBot", "MistralAI-User", "CCBot"]
+
+
+def robots_txt():
+    bots = "".join(f"User-agent: {b}\n" for b in AI_BOTS)
+    return ("# Moteurs de recherche et assistants IA : tout le site public peut être lu.\n"
+            "User-agent: *\nAllow: /\n\n"
+            f"{bots}Allow: /\n\n"
+            f"# Résumé du site pour les assistants IA : {SITE_URL}llms.txt (texte intégral : {SITE_URL}llms-full.txt)\n"
+            f"Sitemap: {SITE_URL}sitemap.xml\n")
+
+
+class _PageText(HTMLParser):
+    """Texte visible du <main> d'une page publiée, découpé en blocs (titres, paragraphes, listes)."""
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+    # Formulaires, boutons et liens-boutons, menus, images vectorielles et doublons décoratifs (aria-hidden, inert) : ignorés
+    SKIP = {"script", "style", "svg", "noscript", "template", "form", "button", "select", "textarea", "iframe", "nav", "dialog"}
+    BLOCK = {"h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "dt", "dd", "blockquote", "figcaption", "summary", "address", "tr", "caption"}
+    WRAP = {"main", "div", "section", "article", "header", "footer", "aside", "figure", "ul", "ol", "dl", "details", "table", "tbody", "thead"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.in_main = self.skipping = 0
+        self.stack, self.kinds, self.buf, self.blocks = [], [], [], []
+        self.after_end = False
+
+    def _space(self):
+        if self.buf and not self.buf[-1][-1:].isspace():
+            self.buf.append(" ")
+
+    def flush(self):
+        text = re.sub(r"\s+", " ", "".join(self.buf)).strip()
+        self.buf = []
+        if text:
+            kind = self.kinds[-1] if self.kinds else "p"
+            if kind == "p":  # paragraphe dans un élément de liste ou une citation
+                kind = next((k for k in reversed(self.kinds) if k in ("li", "dd", "blockquote")), "p")
+            self.blocks.append((kind, text))
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag in self.VOID:
+            if tag == "br" and self.in_main and not self.skipping:
+                self._space()
+            return
+        cls = (a.get("class") or "").split()
+        skip = (tag in self.SKIP or a.get("aria-hidden") == "true" or "hidden" in a or "inert" in a
+                or any(c == "btn" or c.startswith("btn-") for c in cls))
+        self.stack.append((tag, skip))
+        if tag == "main":
+            self.in_main += 1
+        if skip:
+            self.skipping += 1
+        elif self.in_main and not self.skipping:
+            if tag in self.BLOCK or tag in self.WRAP:
+                self.flush()
+                if tag in self.BLOCK:
+                    self.kinds.append(tag)
+            elif self.after_end or tag == "small":  # deux éléments accolés (<span>…</span><span>…</span>) : séparés
+                self._space()
+            if tag in ("td", "th") and self.buf:
+                self.buf.append("| ")
+        self.after_end = False
+
+    def handle_endtag(self, tag):
+        if tag in self.VOID or not any(t == tag for t, _ in self.stack):
+            return
+        while self.stack:
+            t, skip = self.stack.pop()
+            if skip:
+                self.skipping -= 1
+            elif self.in_main and not self.skipping and (t in self.BLOCK or t in self.WRAP):
+                self.flush()
+                if t in self.BLOCK:
+                    self.kinds.pop()
+            if t == "main":
+                self.in_main -= 1
+            if t == tag:
+                break
+        self.after_end = True
+
+    def handle_data(self, data):
+        if self.in_main and not self.skipping:
+            self.buf.append(data)
+            self.after_end = False
+
+
+def page_markdown(html_doc, seen):
+    """Contenu d'une page en Markdown simple. Les longs passages déjà repris d'une autre page
+    (avis, bandeaux d'appel, mentions répétées) ne sont pas répétés."""
+    p = _PageText()
+    p.feed(html_doc)
+    p.close()
+    lines = []
+    for kind, text in p.blocks:
+        if kind[0] == "h" and kind[1:].isdigit():
+            lines.append(("h", int(kind[1]), text))
+            continue
+        if len(text) >= 80:
+            if text in seen:
+                continue
+            seen.add(text)
+        if kind == "dd" and lines and lines[-1][0] == "dt":
+            lines[-1] = ("li", 0, f"{lines[-1][2]} – {text}")
+        else:
+            lines.append((kind, 0, text))
+    # Titres restés sans contenu (leur section n'était faite que de passages déjà repris) : retirés
+    keep = []
+    for i, (kind, level, text) in enumerate(lines):
+        if kind == "h":
+            nxt = next(((k, l) for k, l, _ in lines[i + 1:]), None)
+            if nxt is None or (nxt[0] == "h" and nxt[1] <= level):
+                continue
+        keep.append((kind, level, text))
+    out = []
+    for kind, level, text in keep:
+        if kind == "h":
+            out.append("\n" + "#" * min(level + 1, 6) + " " + text + "\n")
+        elif kind in ("li", "dt"):
+            out.append("- " + text)
+        elif kind == "summary":
+            out.append("\n**" + text + "**")
+        elif kind == "blockquote":
+            out.append("> " + text)
+        else:
+            out.append("\n" + text + "\n" if out and out[-1].startswith("- ") else text + "\n")
+    md = "\n".join(out)
+    return re.sub(r"\n{3,}", "\n\n", md).strip()
+
+
+def _short_title(title):
+    return re.sub(r"\s*[|–-]\s*HOMEOMED\b.*$", "", title).strip()
+
+
+def _cabinet_days(html_doc):
+    """Réponse de la FAQ du cabinet « Quels jours consultez-vous… » / « Which days do you see patients… »."""
+    for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', html_doc, re.S):
+        data = json.loads(m.group(1))
+        for item in (data.get("@graph", [data]) if isinstance(data, dict) else data):
+            if isinstance(item, dict) and item.get("@type") == "FAQPage":
+                for q in item.get("mainEntity", []):
+                    if re.search(r"jours? consultez-vous|days? do you see patients", q.get("name", ""), re.I):
+                        return q["acceptedAnswer"]["text"]
+    return ""
+
+
+def llms_files(built):
+    """llms.txt (plan du site pour les IA) et llms-full.txt (texte intégral), à partir des pages publiées."""
+    by_path = {meta["path"]: (meta, doc) for meta, doc in built}
+    groups_fr = [("Homéopathie", ["homeopathie/", "faq/"]),
+                 ("Coaching parental", ["accompagnement-parental/", "accompagnement-parental/appel-decouverte/"]),
+                 ("Insomnie – TCC-I", ["insomnie-tcc-i/"]),
+                 ("Le cabinet", ["", "qui-suis-je/", "cabinet-pully/", "cabinet-fribourg/", "tarifs-remboursements/"]),
+                 ("Blog", ["blog/"] + [m["path"] for m, _ in built if m.get("nav") == "blog" and m["path"] != "blog/" and not m["path"].startswith("en/")])]
+    legal = [m["path"] for m, _ in built if not m.get("nav")]
+    listed_fr = [p for _, paths in groups_fr for p in paths if p in by_path]
+    rest_fr = [m["path"] for m, _ in built if not m["path"].startswith("en/") and m["path"] not in listed_fr + legal]
+    order_en = []
+    for p in listed_fr + rest_fr:
+        en = PATHS.get(p)
+        if en in by_path and en not in order_en:
+            order_en.append(en)
+    order_en += [m["path"] for m, _ in built if m["path"].startswith("en/") and m["path"] not in order_en and m["path"] not in legal]
+
+    def link(p):
+        meta = by_path[p][0]
+        return f"- [{_short_title(meta['title'])}]({SITE_URL}{p}): {meta['description']}"
+
+    home_fr, home_en = by_path[""][0], by_path.get("en/", ({}, ""))[0]
+    rdv = by_path.get("prendre-rdv/", ({}, ""))[0]
+    out = [f"# {ORGANISATION['name']}", "", f"> {home_fr['description']}", ""]
+    if home_en:
+        out += [home_en["description"], ""]
+    out += ["## Contact", "",
+            f"- Téléphone : {PHONE}",
+            f"- E-mail : {EMAIL}",
+            f"- WhatsApp : {WHATSAPP}"]
+    if rdv:
+        out.append(f"- [{_short_title(rdv['title'])}]({SITE_URL}prendre-rdv/): {rdv['description']}")
+    for loc in LOCATIONS.values():
+        days = _cabinet_days(by_path[loc["page"]][1]) if loc["page"] in by_path else ""
+        out.append(f"- [{loc['name']}]({SITE_URL}{loc['page']}): {loc['street']}, {loc['zip']} {loc['city']} – {loc['detail']}. "
+                   + (days or loc["days"] + "."))
+    for title, paths in groups_fr:
+        out += ["", f"## {title}", ""] + [link(p) for p in paths if p in by_path]
+    out += ["", "## English", ""] + [link(p) for p in order_en]
+    out += ["", "## Optional", ""] + [link(p) for p in legal]
+    (ROOT / "llms.txt").write_text("\n".join(out) + "\n", encoding="utf-8")
+
+    seen = set()
+    full = [f"# {ORGANISATION['name']}", "", f"> {home_fr['description']}", "",
+            f"Plan du site : {SITE_URL}llms.txt", ""]
+    order = listed_fr + rest_fr + order_en + legal
+    for p in order:
+        meta, doc = by_path[p]
+        full += ["", "---", "", f"# {meta['title']}", "", f"Source : {SITE_URL}{p}", "", f"> {meta['description']}", "",
+                 page_markdown(doc, seen)]
+    (ROOT / "llms-full.txt").write_text(re.sub(r"\n{3,}", "\n\n", "\n".join(full)).strip() + "\n", encoding="utf-8")
+    return len(order)
+
+
 def main():
     pages = []
+    built = []  # pages publiques (méta, HTML) : llms.txt et llms-full.txt
     sources = [(f, "fr") for f in sorted(SRC.glob("*.html"))] + [(f, "en") for f in sorted(SRC_EN.glob("*.html"))]
     for f, lang in sources:
         raw = f.read_text(encoding="utf-8")
@@ -1920,6 +2136,7 @@ def main():
         dest.write_text(out, encoding="utf-8")
         if path != "404.html" and not meta.get("noindex"):
             pages.append(path)
+            built.append((meta, out))
         print("✓", dest.relative_to(ROOT))
 
     # Redirections des anciennes adresses WordPress
@@ -1956,8 +2173,9 @@ def main():
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}\n</urlset>\n',
         encoding="utf-8")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(robots_txt(), encoding="utf-8")
     print(f"✓ sitemap.xml ({len(pages)} pages)")
+    print(f"✓ robots.txt, llms.txt et llms-full.txt ({llms_files(built)} pages)")
 
 
 if __name__ == "__main__":

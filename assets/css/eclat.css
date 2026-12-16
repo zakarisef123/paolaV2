@@ -1664,8 +1664,11 @@ body:is(.t-barkley, .t-homeo, .t-about) main .bnote::before { content: "“"; po
 body:is(.t-barkley, .t-homeo, .t-about) main .hand-quote { position: relative; border-left: 0; }
 body:is(.t-barkley, .t-homeo, .t-about) main .hand-quote::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 3px; background: var(--bk); transform-origin: 50% 0; transform: scaleY(1); transition: transform 1s .4s var(--ease); }
 html.js body:is(.t-barkley, .t-homeo, .t-about) main .reveal:not(.in) .hand-quote::before { transform: scaleY(0); }
-body:is(.t-barkley, .t-homeo, .t-about, .t-insomnie) main .signature .sig { clip-path: inset(0 0 0 0); transition: clip-path 1.8s .9s cubic-bezier(.45, .05, .25, 1); }
-html.js body:is(.t-barkley, .t-homeo, .t-about, .t-insomnie) main .reveal:not(.in) .signature .sig { clip-path: inset(0 100% 0 0); }
+/* La signature a son propre déclencheur : elle s'écrit quand elle arrive à l'écran (même si le texte au-dessus est long), sans s'effacer d'abord */
+body:is(.t-barkley, .t-homeo, .t-about, .t-insomnie) main .signature .sig { clip-path: inset(0 0 0 0); }
+html.js body main .sig-wrap.reveal { opacity: 1 !important; transform: none !important; }
+html.js body:is(.t-barkley, .t-homeo, .t-about, .t-insomnie) main .sig-wrap.reveal.in .signature .sig { transition: clip-path 1.8s .3s cubic-bezier(.45, .05, .25, 1); }
+html.js body:is(.t-barkley, .t-homeo, .t-about, .t-insomnie) main .sig-wrap.reveal:not(.in) .signature .sig { clip-path: inset(0 100% 0 0); }
 
 /* Et si on commençait ? : fond qui respire doucement */
 body:is(.t-barkley, .t-homeo, .t-about) main .bstart { position: relative; overflow: hidden; isolation: isolate; }
@@ -2865,3 +2868,43 @@ html body .ec-homeo:not(.ink) .checklist li::before { background: #69C3CB !impor
 :is(body.t-rdvtdah, body.t-insomnie) main .rdvt-pick:disabled { background: #F4F6F9; border-color: #E3E9F1; color: #9AA7B6; cursor: not-allowed; transform: none; }
 :is(body.t-rdvtdah, body.t-insomnie) main .rdvt-pick:disabled b { font-weight: 500; text-decoration: line-through; }
 :is(body.t-rdvtdah, body.t-insomnie) main .rdvt-note { margin: 0 0 12px; color: #4D6584; font-size: .95rem; }
+
+/* Contrastes AA (WCAG 2.1) : petits textes à peine plus foncés pour rester lisibles par tous (teintes quasi identiques) */
+html body main .lieu-days,
+html body main :is(.reviews-head, .gcabs-intro) .eyebrow,
+html body main .gcabs-intro .btn-ghost:not(:hover):not(:focus-visible),
+html body:not(.t-homeo) main .reviews-loop .btn-ghost:not(:hover):not(:focus-visible),
+html body:is(.t-about, .t-tarifs) main .itoc li:last-child a:not(.is-on) { color: #1A6EB0; }
+html body main .gcabs-who, html body main .reviews-loop .muted { color: #686B6F; }
+html body main .meetband p { color: #fff; }
+html body.t-about main .ap-n { color: #4198D9; }
+html body.t-insomnie main :is(.ikicker, .eyebrow) { color: #7160BF !important; }
+html body.u-insomnie.t-insomnie main .isteps .ikicker { color: #968BD0 !important; }
+html body.u-insomnie.t-insomnie main #indications .ipanel-teal .ikicker { opacity: 1; }
+html body main li.is-bonus :is(.ij-tag, .bbonus-tag) { color: #97680F !important; }
+/* Blog : titres des articles en h2 (ordre des titres correct), même apparence qu'avant */
+html body main .bpost .body > h2 { font-family: var(--font-sans); font-size: 1.35rem; font-weight: 700; font-style: normal; line-height: 1.18; letter-spacing: -.01em; text-transform: none; text-wrap: wrap; max-width: none; margin: 0 0 .35em; padding: 0; color: var(--bk-1); }
+/* TCC-I : « Réserver mon appel découverte gratuit » et « Réserver ma première séance » toujours de la même taille */
+body.t-insomnie main .ibtns { display: grid; grid-template-columns: fit-content(100%); grid-auto-rows: 1fr; justify-content: start; }
+body.t-insomnie main .ibtns.center { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; width: fit-content; max-width: 100%; margin-inline: auto; justify-content: center; }
+body.t-insomnie main .ibtns > .btn { justify-content: center; text-align: center; }
+@media (max-width: 900px) { body.t-insomnie main .ibtns.center { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: fit-content(100%); } }
+@media (max-width: 600px) { body.t-insomnie main .ibtns, body.t-insomnie main .ibtns.center { grid-template-columns: 1fr; width: auto; } }
+/* Contrastes AA (suite) : petits textes sur fonds bleus ou violets, teintes à peine plus marquées */
+html body:is(.t-barkley, .t-about) main .bhero .breadcrumbs,
+html body:is(.t-barkley, .t-about) main .bhero .breadcrumbs a { color: rgba(255, 255, 255, .74); }
+html body.t-homeo main .bhero .breadcrumbs :is(li, a) { color: var(--hk); }
+html body main .phero .breadcrumbs, html body main .phero .breadcrumbs a { color: rgba(255, 255, 255, .86); }
+html body:is(.t-barkley, .t-about) main .bstart p { color: #fff; }
+html body.t-about main .bpanel-dark > p { color: rgba(255, 255, 255, .9); }
+html body.t-about main .itape .tp-pill { color: #CBE0F2; }
+html body.t-barkley main .itape .tp-pill { color: #BCD6F2; }
+html body.u-insomnie.t-insomnie main .iorgs small, html body main .itri-reassure { color: #6F6A8D; }
+html body main .urg-link { color: #5E6165; }
+html body main .review .who span { color: #686B6F; }
+html body.t-about main .bgrad .bkick { color: #1A6EB0; }
+html body:is(.t-tarifs, .t-about) main .tc-rows dd small { color: #64686C; }
+html body.t-insomnie main :is(.ipanel-teal, .irts) .ikicker { color: #D2CCEF !important; opacity: 1; }
+html body.t-insomnie main .ipanel-teal .iband span { opacity: 1; }
+/* Mobile : le bas du pied de page (copyright, liens légaux) ne passe plus sous les boutons flottants (WhatsApp, haut de page) */
+@media (max-width: 760px) { html body .site-footer .footer-bottom { padding-right: 64px; } }

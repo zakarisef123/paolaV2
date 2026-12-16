@@ -2908,3 +2908,7 @@ html body.t-insomnie main :is(.ipanel-teal, .irts) .ikicker { color: #D2CCEF !im
 html body.t-insomnie main .ipanel-teal .iband span { opacity: 1; }
 /* Mobile : le bas du pied de page (copyright, liens légaux) ne passe plus sous les boutons flottants (WhatsApp, haut de page) */
 @media (max-width: 760px) { html body .site-footer .footer-bottom { padding-right: 64px; } }
+/* Accueil : la ligne « Homéopathie, coaching parental & TCC-i · Pully/Lausanne et Fribourg » fait partie du titre principal (h1)
+   pour Google ; elle garde exactement son allure de petite ligne au-dessus du titre */
+html body .hhead h1 .eyebrow { line-height: 1.65; text-wrap: wrap; font-style: normal; }
+@media (min-width: 901px) { html body .hhead h1 .eyebrow { white-space: nowrap; } }

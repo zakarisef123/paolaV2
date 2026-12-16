@@ -2513,3 +2513,13 @@ body.t-about main .bpost:hover .img img { transform: scale(1.04); }
 body.t-about main .bpost .meta { color: var(--bk); font-weight: 600; }
 body.t-about main .bpost h3 { color: var(--bk-1); }
 body.t-about main .bpost .link-arrow { color: var(--bk); }
+
+/* TCC-I : séance de suivi offerte = même carte « bonus » que le coaching parental (doré, cadeau, « + ») */
+body.u-insomnie.t-insomnie main .ijourney li.is-bonus { position: relative; z-index: 1; margin: 6px 0 0 -16px; padding: 18px 18px 18px 16px; border-radius: 20px; background: #FFF8EC; border: 1px solid #F3E2BF; }
+body.u-insomnie.t-insomnie main .ijourney li.is-bonus .ij-icon { border-color: #EDB64B !important; color: #C98A12 !important; box-shadow: 0 0 0 6px #FFF1D6; }
+body.u-insomnie.t-insomnie main .ijourney li.is-bonus .ij-icon::after { content: "+"; background: #EDB64B; border-color: #EDB64B; color: #fff; }
+body.u-insomnie.t-insomnie main .ijourney li.is-bonus.is-on .ij-icon { background: #EDB64B; border-color: #EDB64B !important; color: #fff !important; box-shadow: 0 0 0 6px rgba(237, 182, 75, .2), 0 10px 22px rgba(201, 138, 18, .3); }
+body.u-insomnie.t-insomnie main .ijourney li.is-bonus.is-on .ij-icon svg { animation: bkGift 1.2s .2s ease-in-out both; }
+body.u-insomnie.t-insomnie main .ijourney li.is-bonus h3 { margin-top: 6px; color: var(--n-1); }
+body.u-insomnie.t-insomnie main .ijourney li.is-bonus .ij-tag { display: block; margin: -2px 0 6px; padding: 0; border-radius: 0; background: none; box-shadow: none; font: 700 .82rem var(--e-sans); letter-spacing: 0; text-transform: none; color: #B07A12; }
+@media (prefers-reduced-motion: reduce) { body.u-insomnie.t-insomnie main .ijourney li.is-bonus .ij-icon svg { animation: none; } }

@@ -2555,3 +2555,9 @@ body.u-insomnie.t-insomnie main .faq-groups summary { min-height: calc(2 * 1.45e
   body.u-insomnie.t-insomnie main #indications .ipanel .ikicker { grid-row: 1; align-self: end; }
   body.u-insomnie.t-insomnie main #indications .iband { grid-row: 8; margin: 16px 0 0; align-self: start; }
 }
+
+/* Page Tarifs : tout statique (pas de chiffres qui défilent, pas d'apparition animée, pas de mouvement) */
+body.t-tarifs main .reveal, body.t-tarifs main .stg > *, body.t-tarifs main .tc-dots li::before { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+body.t-tarifs main .tc-head::after { animation: none !important; }
+body.t-tarifs main .tcard:hover .tc-ic { transform: none !important; }
+body.t-tarifs .phero-bg { animation: none !important; }

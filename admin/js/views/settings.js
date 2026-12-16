@@ -706,7 +706,7 @@ SECTION_RENDER.sms = (st) => {
     <div class="card">
       <header><h2>SMS automatiques aux patients</h2>${s.on ? html`<span class="pill" style="--c:var(--ok)">Activés</span>` : html`<span class="pill">Désactivés</span>`}</header>
       <p>Chaque patient qui a un numéro de portable dans sa fiche reçoit un SMS de confirmation à la prise de rendez-vous et un SMS de rappel 24 h avant. Pour un enfant, le SMS part au portable du représentant. Un rendez-vous peut être exclu des SMS depuis sa fiche.</p>
-      <p class="hint">Les SMS partent par ASPSMS, un service suisse : environ 10 centimes par SMS, sur un crédit prépayé. Le serveur garde en plus le numéro de portable, avec les mêmes règles que pour les e-mails (effacé 2 jours après le rendez-vous). Le texte ne cite jamais la prestation, car un SMS s'affiche sur l'écran verrouillé. Les patients ne peuvent pas répondre à ces SMS.</p>
+      <p class="hint">Les SMS partent par ASPSMS, un service suisse, sur un crédit prépayé : de 9 à 16 centimes par SMS selon l'opérateur du patient. Le serveur garde en plus le numéro de portable, avec les mêmes règles que pour les e-mails (effacé 2 jours après le rendez-vous). Le texte ne cite jamais la prestation, car un SMS s'affiche sur l'écran verrouillé. Les patients ne peuvent pas répondre à ces SMS.</p>
       ${S && S.error ? html`<div class="note err">${icon("alert")}<span>État du serveur indisponible : ${S.error}</span></div>` : ""}
       <dl class="kv">
         <dt>Compte ASPSMS</dt><dd>${!S ? "…" : acc ? html`${icon("check")} Userkey ${S.sms.user}` : html`<span class="t-err">Pas encore réglé</span>`}</dd>

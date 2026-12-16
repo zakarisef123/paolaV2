@@ -2531,3 +2531,10 @@ a.lglink:focus-visible { outline: 2px solid var(--e-teal, #1C75BB); outline-offs
 /* Accueil : 5 questions → la dernière occupe toute la largeur */
 #questions .faq details:last-child:nth-child(odd) { grid-column: 1 / -1; }
 #questions .faq .answer p + p { margin-top: .7em; }
+
+/* FAQ en deux colonnes : cartes de même hauteur, espacement régulier, rangées alignées */
+.faq-col:not(:has(.faq-gt)) { gap: 0; }
+.faq-groups summary { align-items: center; }
+body:is(.t-barkley, .t-homeo, .t-about) main .faq-groups summary { min-height: calc(2 * 1.45em + 40px); box-sizing: border-box; }
+body.u-insomnie.t-insomnie main .faq-groups summary { min-height: calc(2 * 1.45em + 28px); box-sizing: border-box; }
+@media (max-width: 800px) { .faq-col:not(:has(.faq-gt)) + .faq-col:not(:has(.faq-gt)) { margin-top: 0; } }

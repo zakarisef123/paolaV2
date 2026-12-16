@@ -116,7 +116,7 @@ export function holidays(y) {
 
 // Réglages envoyés par l'espace admin : tout est filtré et borné.
 export function cleanConfig(c = {}) {
-  const out = { enabled: {}, templates: {}, horaires: {}, lieuxJour: {}, lieux: [], cabinet: {} };
+  const out = { enabled: {}, templates: {}, horaires: {}, lieuxJour: {}, lieuxMois: {}, lieuxHeures: {}, lieux: [], cabinet: {} };
   for (const k of KINDS) out.enabled[k] = !!(c.enabled && c.enabled[k]);
   out.reschedOn = !!c.reschedOn;
   for (const k of KINDS) {
@@ -128,6 +128,16 @@ export function cleanConfig(c = {}) {
     out.horaires[d] = typeof h === "string" && /^[\d:,\s-]*$/.test(h) ? h.slice(0, 100) : "";
     const lj = c.lieuxJour && c.lieuxJour[d];
     out.lieuxJour[d] = Array.isArray(lj) ? lj.map((x) => line(x, 40)).filter(Boolean).slice(0, 10) : [];
+  }
+  // Lieu tenu certaines semaines du mois seulement (ex. Fribourg : 2 = jours 8 à 14, donc le
+  // 2e jeudi) et ses horaires propres (sinon ceux du jour).
+  for (const [id, v] of Object.entries(c.lieuxMois && typeof c.lieuxMois === "object" ? c.lieuxMois : {}).slice(0, 12)) {
+    const k = line(id, 40), w = Array.isArray(v) ? [...new Set(v.map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 5))] : [];
+    if (k && w.length && w.length < 5) out.lieuxMois[k] = w;
+  }
+  for (const [id, h] of Object.entries(c.lieuxHeures && typeof c.lieuxHeures === "object" ? c.lieuxHeures : {}).slice(0, 12)) {
+    const k = line(id, 40);
+    if (k && typeof h === "string" && /^[\d:,\s-]*$/.test(h) && parseHours(h).length) out.lieuxHeures[k] = h.slice(0, 100);
   }
   for (const l of (Array.isArray(c.lieux) ? c.lieux : []).slice(0, 12)) {
     const id = line(l && l.id, 40);
@@ -578,6 +588,16 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
       summary: p === "service" ? what : `${who} – ${what}`, location: "Appel téléphonique", description: desc.filter(Boolean).join("\n"), alarm: 0,
     };
   }
+  // Lieux où Paola travaille ce jour-là. Un lieu tenu certaines semaines du mois seulement
+  // (Fribourg le 2e jeudi) prend la journée ces semaines-là et n'est pas proposé les autres.
+  const nthOf = (d) => Math.floor((+d.slice(8, 10) - 1) / 7) + 1;
+  function dayLieux(cfg, d) {
+    const lj = cfg.lieuxJour[dow(d)] || [];
+    const part = lj.filter((id) => (cfg.lieuxMois[id] || []).length);
+    if (!part.length) return lj;
+    const on = part.filter((id) => cfg.lieuxMois[id].includes(nthOf(d)));
+    return on.length ? on : lj.filter((id) => !part.includes(id));
+  }
   function slots(job, cfg, items) {
     const nowW = W();
     const dur = Math.max(5, minutesBetween(job.start, job.end));
@@ -590,10 +610,14 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
       const d = addDays(nowW.slice(0, 10), i);
       if (holidays(+d.slice(0, 4)).has(d)) continue;
       const wd = dow(d);
-      const lj = cfg.lieuxJour[wd] || [];
+      const lj = dayLieux(cfg, d);
       if (physical && job.lieu && lj.length && !lj.includes(job.lieu)) continue;
+      const mois = physical && job.lieu ? cfg.lieuxMois[job.lieu] || [] : [];
+      if (mois.length && !mois.includes(nthOf(d))) continue;
+      // Horaires propres au lieu, seulement un jour ouvert dans l'agenda.
+      const hours = cfg.horaires[wd] && physical && job.lieu && cfg.lieuxHeures[job.lieu] ? cfg.lieuxHeures[job.lieu] : cfg.horaires[wd];
       const times = [];
-      for (const [a, b] of parseHours(cfg.horaires[wd])) {
+      for (const [a, b] of parseHours(hours)) {
         for (let m = Math.ceil(a / pas) * pas; m + dur <= b; m += pas) {
           const s = d + "T" + hm(m), f = addMinutes(s, dur);
           if (s < earliest || s === job.start) continue;

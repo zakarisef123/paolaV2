@@ -548,7 +548,10 @@ SECTION_RENDER.emails = (st) => {
         </div>
         ${physical.length > 1 ? html`<p class="f" style="margin-bottom:4px">Lieu de travail selon le jour</p>
           <p class="hint">Un rendez-vous au cabinet ne peut être déplacé que sur un jour où vous y travaillez (rien de coché : tous les jours ouverts).</p>
-          <div class="lieux-jours">${WEEK.filter((d) => st.agenda.horaires[d]).map((d) => html`<div><b>${cap(DAYS[d])}</b>${physical.map((l) => html`<label class="check"><input type="checkbox" name="lj_${d}" value="${l.id}" data-type="list"${chk((m.lieuxJour[d] || []).includes(l.id))}> ${l.nom}</label>`)}</div>`)}</div>` : ""}
+          <div class="lieux-jours">${WEEK.filter((d) => st.agenda.horaires[d]).map((d) => html`<div><b>${cap(DAYS[d])}</b>${physical.map((l) => html`<label class="check"><input type="checkbox" name="lj_${d}" value="${l.id}" data-type="list"${chk((m.lieuxJour[d] || []).includes(l.id))}> ${l.nom}</label>`)}</div>`)}</div>
+          <p class="hint">Un lieu tenu une seule semaine du mois (Fribourg : le 2e jeudi, toujours entre le 8 et le 14) prend toute la journée cette semaine-là. Horaires propres au lieu : laissez vide pour ceux de l'agenda.</p>
+          <div class="fgrid">${physical.map((l) => html`<label class="f">${l.nom}<select name="lm_${l.id}"><option value="">Chaque semaine</option>${[[1, "1re semaine du mois (du 1er au 7)"], [2, "2e semaine du mois (du 8 au 14)"], [3, "3e semaine du mois (du 15 au 21)"], [4, "4e semaine du mois (du 22 au 28)"]].map(([n, t]) => html`<option value="${n}"${sel((m.lieuxMois[l.id] || []).join(), String(n))}>${t}</option>`)}</select></label>
+            <label class="f">Horaires à ${l.localite || l.nom}<input name="lh_${l.id}" value="${m.lieuxHeures[l.id] || ""}" placeholder="Ceux de l'agenda" spellcheck="false"></label>`)}</div>` : ""}
         <p class="hint">Les jours fériés vaudois et fribourgeois, vos absences dans l'agenda et les événements de votre calendrier ne sont jamais proposés.</p>
       </fieldset>
       <fieldset><legend>Adresses</legend>
@@ -655,9 +658,17 @@ A["save-mail"] = async (form) => {
   for (const k of Object.keys(MAIL_KINDS)) enabled[k] = !!d["k_" + k];
   const lieuxJour = {};
   for (const wd of WEEK) if (d["lj_" + wd]) lieuxJour[wd] = d["lj_" + wd];
+  const lieuxMois = {}, lieuxHeures = {};
+  for (const l of st.lieux.filter((x) => x.rue)) {
+    if (Number(d["lm_" + l.id])) lieuxMois[l.id] = [Number(d["lm_" + l.id])];
+    const h = String(d["lh_" + l.id] || "").trim();
+    if (!h) continue;
+    if (!/^\d{1,2}:\d\d\s*-\s*\d{1,2}:\d\d(\s*,\s*\d{1,2}:\d\d\s*-\s*\d{1,2}:\d\d)*$/.test(h)) { toast(`Horaires à ${l.localite || l.nom} : format 09:00-12:00, 13:30-18:00`, "err"); return; }
+    lieuxHeures[l.id] = h;
+  }
   let siteUrl = String(d.siteUrl || "").trim().replace(/\/+$/, "");
   if (siteUrl && !/^https:\/\/[a-z0-9.-]+$/i.test(siteUrl)) { toast("Adresse du site : https://… sans chemin (ex. https://homeomed.ch).", "err"); return; }
-  await saveSettings({ mail: { ...(st.mail || {}), enabled, reschedOn: !!d.reschedOn, delaiH: d.delaiH, maxChanges: d.maxChanges, pas: d.pas, fenetre: d.fenetre, lieuxJour, fromName: d.fromName, replyTo: d.replyTo, notifyEmail: d.notifyEmail, siteUrl } });
+  await saveSettings({ mail: { ...(st.mail || {}), enabled, reschedOn: !!d.reschedOn, delaiH: d.delaiH, maxChanges: d.maxChanges, pas: d.pas, fenetre: d.fenetre, lieuxJour, lieuxMois, lieuxHeures, fromName: d.fromName, replyTo: d.replyTo, notifyEmail: d.notifyEmail, siteUrl } });
 };
 A["tpl-edit"] = (el) => {
   const k = el.dataset.k;

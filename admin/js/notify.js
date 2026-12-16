@@ -30,6 +30,11 @@ function defaultLieuxJour(st) {
   return out;
 }
 
+// Fribourg : le 2e jeudi du mois (jours 8 à 14), de 9 h à 12 h et de 13 h 30 à 18 h.
+const hasFribourg = (st) => (st.lieux || []).some((l) => l.id === "fribourg" && l.rue);
+const defaultLieuxMois = (st) => (hasFribourg(st) ? { fribourg: [2] } : {});
+const defaultLieuxHeures = (st) => (hasFribourg(st) ? { fribourg: "09:00-12:00, 13:30-18:00" } : {});
+
 export function mailSettings(st = getSettings(app.vault)) {
   const m = st.mail || {};
   return {
@@ -38,6 +43,7 @@ export function mailSettings(st = getSettings(app.vault)) {
     reschedOn: m.reschedOn !== false, delaiH: m.delaiH || 24, maxChanges: m.maxChanges || 2, pas: m.pas || 30, fenetre: m.fenetre || 28,
     notifyEmail: m.notifyEmail || "", replyTo: m.replyTo || "", fromName: m.fromName || "",
     templates: m.templates || {}, lieuxJour: m.lieuxJour || defaultLieuxJour(st), siteUrl: m.siteUrl || "",
+    lieuxMois: m.lieuxMois || defaultLieuxMois(st), lieuxHeures: m.lieuxHeures || defaultLieuxHeures(st),
   };
 }
 
@@ -77,7 +83,7 @@ export function notifyConfig(st = getSettings(app.vault)) {
   const site = m.siteUrl || (/^https:/.test(location.origin) || /^http:\/\/(127\.0\.0\.1|localhost)/.test(location.origin) ? location.origin : "");
   return {
     enabled: m.on ? m.enabled : {}, reschedOn: m.on && m.reschedOn, templates: m.templates,
-    horaires: st.agenda.horaires, lieuxJour: m.lieuxJour,
+    horaires: st.agenda.horaires, lieuxJour: m.lieuxJour, lieuxMois: m.lieuxMois, lieuxHeures: m.lieuxHeures,
     lieux: st.lieux.map((l) => ({ id: l.id, nom: l.nom || "", adresse: lieuAdresse(l), physique: physical(l) })),
     cabinet: { nom: c.nom, praticienne: c.praticienne, titre: c.titre, tel: fmtPhone(c.tel), email: c.email, site: c.site, adresse: lieuAdresse(first) },
     pas: m.pas, fenetre: m.fenetre, delaiH: m.delaiH, maxChanges: m.maxChanges,

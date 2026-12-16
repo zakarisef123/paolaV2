@@ -2841,3 +2841,8 @@ body.t-homeo main .bband.hfigs { padding-block: clamp(24px, 3vw, 36px); }
 main .mt-3 { margin-top: 2rem; }
 /* Homéopathie, bandeaux des spécialités : une seule colonne sur tablette et mobile (le texte, puis « En bref ») */
 @media (max-width: 1000px) { body.t-homeo main .hchap-grid { grid-template-columns: 1fr; } }
+
+/* Homéopathie : « Comment je peux vous aider ? » sur toute la largeur, sous la photo et le texte */
+body.t-homeo main .htopic { row-gap: clamp(20px, 2.2vw, 30px); }
+body.t-homeo main .htopic > .bhelp { grid-column: 1 / -1; margin-top: 0; }
+body.t-homeo main .htopic > .bhelp p { max-width: none; }

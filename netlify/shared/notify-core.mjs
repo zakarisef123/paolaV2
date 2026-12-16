@@ -17,6 +17,11 @@
 //   n/tok/<jeton>   lien patient → rendez-vous
 //   n/chg/<id>      changement fait par un patient, à reporter dans l'agenda
 //   n/slot/<date>   verrou anti double réservation
+//   n/book/<début>-<fin>~<id>~<k|0>  appel découverte réservé sur le site : le créneau seul,
+//                   sans nom (k = inscrit dans le calendrier). Effacé 2 jours après.
+//   n/bookn/<jour>  nombre de réservations du jour (plafond contre les robots)
+//   n/calcache      heures occupées lues dans le calendrier (sans titres), gardées 1 minute
+//                   pour l'affichage des créneaux : iCloud n'est pas interrogé à chaque visite
 //   n/log/<ms>      erreurs d'envoi (sans contenu des messages)
 //   n/rl/<ip>       limite de requêtes de la page publique
 //   n/state         dernier passage de la tâche planifiée
@@ -36,6 +41,13 @@ const CANCELLED = new Set(["annule", "tardif"]);
 const STATUTS = new Set(["prevu", "confirme", "termine", "absent", "annule", "tardif"]);
 const KINDS = ["confirm", "remind", "change", "cancel", "resched", "notify"];
 const SMS_KINDS = ["confirm", "remind"];
+// Appels découverte réservés sur le site (TDAH, TCC-I) : lundi, mardi et jeudi, appels de
+// 15 minutes entre 12 h et 13 h, jamais avant la reprise du lundi 11 janvier 2027.
+// Indépendants des horaires de consultation.
+export const CALLS = { days: [1, 2, 4], times: ["12:00", "12:15", "12:30", "12:45"], dur: 15, open: "2027-01-11", count: 6, horizon: 70, perDay: 25 };
+const CALL_KINDS = { tdah: "Appel découverte TDAH", tcci: "Appel découverte TCC-I" };
+const BOOK_RE = /^n\/book\/(\d{8}T\d{4})-(\d{8}T\d{4})~(call-[A-Za-z0-9_-]{8,40})~([k0])$/;
+const PRIVACY = ["full", "short", "service"];
 const sha = (s) => createHash("sha256").update(String(s)).digest("hex");
 const str = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").slice(0, n);
 const line = (v, n) => str(v, n).replace(/[\r\n]+/g, " ").trim();
@@ -104,7 +116,7 @@ export function holidays(y) {
 
 // Réglages envoyés par l'espace admin : tout est filtré et borné.
 export function cleanConfig(c = {}) {
-  const out = { enabled: {}, templates: {}, horaires: {}, lieuxJour: {}, lieux: [], cabinet: {} };
+  const out = { enabled: {}, templates: {}, horaires: {}, lieuxJour: {}, lieuxMois: {}, lieuxHeures: {}, lieux: [], cabinet: {} };
   for (const k of KINDS) out.enabled[k] = !!(c.enabled && c.enabled[k]);
   out.reschedOn = !!c.reschedOn;
   for (const k of KINDS) {
@@ -116,6 +128,16 @@ export function cleanConfig(c = {}) {
     out.horaires[d] = typeof h === "string" && /^[\d:,\s-]*$/.test(h) ? h.slice(0, 100) : "";
     const lj = c.lieuxJour && c.lieuxJour[d];
     out.lieuxJour[d] = Array.isArray(lj) ? lj.map((x) => line(x, 40)).filter(Boolean).slice(0, 10) : [];
+  }
+  // Lieu tenu certaines semaines du mois seulement (ex. Fribourg : 2 = jours 8 à 14, donc le
+  // 2e jeudi) et ses horaires propres (sinon ceux du jour).
+  for (const [id, v] of Object.entries(c.lieuxMois && typeof c.lieuxMois === "object" ? c.lieuxMois : {}).slice(0, 12)) {
+    const k = line(id, 40), w = Array.isArray(v) ? [...new Set(v.map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 5))] : [];
+    if (k && w.length && w.length < 5) out.lieuxMois[k] = w;
+  }
+  for (const [id, h] of Object.entries(c.lieuxHeures && typeof c.lieuxHeures === "object" ? c.lieuxHeures : {}).slice(0, 12)) {
+    const k = line(id, 40);
+    if (k && typeof h === "string" && /^[\d:,\s-]*$/.test(h) && parseHours(h).length) out.lieuxHeures[k] = h.slice(0, 100);
   }
   for (const l of (Array.isArray(c.lieux) ? c.lieux : []).slice(0, 12)) {
     const id = line(l && l.id, 40);
@@ -176,8 +198,12 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
   const getJSON = async (key) => { try { return await store.get(key, { type: "json", consistency: "strong" }); } catch { return null; } };
   const loadConfig = async () => cleanConfig((await getJSON("n/config")) || {});
   const loadSecrets = async () => (await getJSON("n/secrets")) || {};
-  const log = async (kind, id, err) => {
-    try { await store.setJSON(`n/log/${String(T()).padStart(13, "0")}-${randomBytes(3).toString("hex")}`, { t: T(), kind, id, err: String(err && err.message || err).slice(0, 300) }); } catch { /* ignore */ }
+  // once : une seule ligne par tranche de 10 minutes pour ce type d'erreur (calendrier
+  // illisible lu à chaque visite de la page publique, par exemple).
+  const log = async (kind, id, err, once = false) => {
+    const t = T();
+    const key = once ? `n/log/${String(t - (t % 600_000)).padStart(13, "0")}-${kind}` : `n/log/${String(t).padStart(13, "0")}-${randomBytes(3).toString("hex")}`;
+    try { await store.setJSON(key, { t, kind, id, err: String(err && err.message || err).slice(0, 300) }); } catch { /* ignore */ }
   };
 
   // ---------- Index des fiches ----------
@@ -244,26 +270,57 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
     }
     throw new Error("redirects");
   }
+  // Calendrier abonné (.ics, webcal://), lu sans identifiants : par ex. le lien d'export de
+  // l'agenda OneDoc.
+  async function getFeed(raw) {
+    let target = String(raw).replace(/^webcal:/i, "https:");
+    for (let hop = 0; hop < 4; hop++) {
+      const u = checkHttps(target, allowLocal);
+      const r = await doFetch(u.toString(), { method: "GET", headers: { accept: "text/calendar, */*;q=0.5", "user-agent": "HOMEOMED-admin/1.0" }, redirect: "manual", signal: AbortSignal.timeout(timeout) });
+      const loc = r.headers.get("location");
+      if ([301, 302, 303, 307, 308].includes(r.status) && loc) { target = new URL(loc, target).toString().replace(/^webcal:/i, "https:"); continue; }
+      if (r.status !== 200) throw new Error("abonnement " + r.status);
+      if (+(r.headers.get("content-length") || 0) > 5_000_000) throw new Error("abonnement trop gros");
+      const text = await r.text();
+      if (text.length > 5_000_000) throw new Error("abonnement trop gros");
+      return text;
+    }
+    throw new Error("redirects");
+  }
+  // Plages occupées des calendriers iCloud choisis et des calendriers abonnés. Une source
+  // illisible n'empêche pas de lire les autres : ok = toutes lues, targetOk = le calendrier
+  // des rendez-vous (où s'inscrivent les appels réservés sur le site) a bien été lu.
   async function calBusy(cd, from, to) {
     const f = (ms) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
     const body = `<?xml version="1.0" encoding="utf-8"?><c:calendar-query xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav"><d:prop><d:getetag/><c:calendar-data/></d:prop><c:filter><c:comp-filter name="VCALENDAR"><c:comp-filter name="VEVENT"><c:time-range start="${f(zonedToUtc(from + "T00:00"))}" end="${f(zonedToUtc(to + "T00:00"))}"/></c:comp-filter></c:comp-filter></c:filter></c:calendar-query>`;
-    const out = [];
-    const urls = [...new Set([...(cd.calendars || []), cd.target].filter(Boolean))].slice(0, 10);
-    await Promise.all(urls.map(async (cal) => {
-      const r = await dav(cd, "REPORT", cal, { depth: 1, body });
-      if (r.status !== 207) throw new Error("calendar " + r.status);
-      for (const part of r.text.split(/<(?:[A-Za-z0-9_-]+:)?response[\s>]/i).slice(1)) {
-        const m = /<(?:[A-Za-z0-9_-]+:)?calendar-data[^>]*>([\s\S]*?)<\/(?:[A-Za-z0-9_-]+:)?calendar-data>/i.exec(part);
-        if (!m) continue;
-        for (const e of expandAll(parseICS(decodeXml(m[1])), from, to)) {
-          if (e.transp === "TRANSPARENT") continue;
-          const own = e.uid.endsWith("@homeomed-admin") ? e.uid.slice(0, -"@homeomed-admin".length) : "";
-          if (e.allDay) out.push([e.start.slice(0, 10) + "T00:00", (e.end || addDays(e.start, 1)).slice(0, 10) + "T00:00", own]);
-          else out.push([e.start, e.end, own]);
-        }
+    const items = [];
+    const add = (text) => {
+      for (const e of expandAll(parseICS(text), from, to)) {
+        if (e.transp === "TRANSPARENT") continue;
+        const own = e.uid.endsWith("@homeomed-admin") ? e.uid.slice(0, -"@homeomed-admin".length) : "";
+        if (e.allDay) items.push([e.start.slice(0, 10) + "T00:00", (e.end || addDays(e.start, 1)).slice(0, 10) + "T00:00", own]);
+        else items.push([e.start, e.end, own]);
       }
-    }));
-    return out;
+    };
+    const cals = cd.user && cd.pass ? [...new Set([...(cd.calendars || []), cd.target].filter(Boolean))].slice(0, 10) : [];
+    const res = await Promise.allSettled([
+      ...cals.map(async (cal) => {
+        const r = await dav(cd, "REPORT", cal, { depth: 1, body });
+        if (r.status !== 207) throw new Error("calendrier " + r.status);
+        for (const part of r.text.split(/<(?:[A-Za-z0-9_-]+:)?response[\s>]/i).slice(1)) {
+          const m = /<(?:[A-Za-z0-9_-]+:)?calendar-data[^>]*>([\s\S]*?)<\/(?:[A-Za-z0-9_-]+:)?calendar-data>/i.exec(part);
+          if (m) add(decodeXml(m[1]));
+        }
+        return cal;
+      }),
+      ...(cd.feeds || []).slice(0, 10).map(async (url) => { add(await getFeed(url)); return url; }),
+    ]);
+    let ok = true, targetOk = false;
+    for (const r of res) {
+      if (r.status === "fulfilled") { if (r.value === cd.target) targetOk = true; }
+      else { ok = false; await log("calendar", "", r.reason, true); }
+    }
+    return { items, ok, targetOk };
   }
   const wall = (s) => s.replace(/[-:]/g, "") + "00";
   async function moveCalEvent(cd, href, start, end) {
@@ -457,18 +514,89 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
   }
 
   // ---------- Plages occupées et créneaux libres ----------
-  async function busyFor(from, to, cfg, sec, { live = true } = {}) {
+  // Appels découverte réservés sur le site (index : une clé vide par appel, sans nom).
+  async function bookIndex() {
+    const out = [];
+    const { blobs } = await store.list({ prefix: "n/book/" });
+    for (const b of blobs) {
+      const m = BOOK_RE.exec(b.key);
+      if (m) out.push({ key: b.key, start: expand(m[1]), end: expand(m[2]), id: m[3], k: m[4] === "k" });
+      else await store.delete(b.key).catch(() => {});
+    }
+    return out;
+  }
+  // Plages occupées : celles envoyées par l'espace admin, les rendez-vous connus du serveur,
+  // les calendriers lus en direct et les appels réservés sur le site.
+  async function busyFor(from, to, cfg, sec, { live = true, cacheMs = 0 } = {}) {
     const items = [];
     const b = await getJSON("n/busy");
     for (const it of (b && b.items) || []) if (Array.isArray(it) && it[0] < to + "T00:00" && it[1] > from + "T00:00") items.push(it);
     for (const [id, e] of await atIndex()) if (!e.f.includes("c") && e.start < to + "T00:00" && e.end > from + "T00:00") items.push([e.start, e.end, id]);
-    let calOk = null;
+    let calOk = null, targetOk = false;
     const cd = sec.caldav;
-    if (live && cd && cd.user && cd.pass && (cd.calendars || cd.target)) {
-      try { items.push(...await calBusy(cd, from, to)); calOk = true; }
-      catch (e) { calOk = false; await log("calendar", "", e); }
+    if (live && cd && ((cd.user && cd.pass && ((cd.calendars || []).length || cd.target)) || (cd.feeds || []).length)) {
+      let r = null;
+      if (cacheMs) {
+        const c = await getJSON("n/calcache");
+        if (c && c.from === from && c.to === to && c.at <= T() && T() - c.at < cacheMs && Array.isArray(c.items)) r = c;
+      }
+      if (!r) {
+        r = await calBusy(cd, from, to);
+        if (cacheMs) await store.setJSON("n/calcache", { at: T(), from, to, items: r.items.map((x) => [x[0], x[1], ""]), ok: r.ok, targetOk: r.targetOk }).catch(() => {});
+      }
+      items.push(...r.items);
+      calOk = r.ok;
+      targetOk = r.targetOk;
     }
+    // Un appel déjà inscrit dans le calendrier y est lu (s'il en a été retiré, le créneau
+    // se libère) ; sinon, ou si le calendrier n'a pas pu être lu, la réservation compte.
+    for (const bk of await bookIndex()) if ((!bk.k || !targetOk) && bk.start < to + "T00:00" && bk.end > from + "T00:00") items.push([bk.start, bk.end, ""]);
     return { items, calOk };
+  }
+  // Prochains jours d'appel découverte avec au moins un créneau libre.
+  function callRange() {
+    let a = addDays(W().slice(0, 10), 1);
+    if (a < CALLS.open) a = CALLS.open;
+    return [a, addDays(a, CALLS.horizon + 1)];
+  }
+  function callSlots(items) {
+    const out = [];
+    let [d] = callRange();
+    for (let i = 0; i < CALLS.horizon && out.length < CALLS.count; i++, d = addDays(d, 1)) {
+      if (!CALLS.days.includes(dow(d)) || holidays(+d.slice(0, 4)).has(d)) continue;
+      const t = CALLS.times.filter((x) => {
+        const s = d + "T" + x, f = addMinutes(s, CALLS.dur);
+        return !items.some(([bs, bf]) => bs < f && bf > s);
+      });
+      if (t.length) out.push({ d, t });
+    }
+    return out;
+  }
+  // Événement inscrit dans le calendrier pour un appel réservé sur le site (même présentation
+  // que les rendez-vous envoyés par l'espace admin : « Nom – Prestation »).
+  function callEvent(id, kind, start, end, v, privacy) {
+    const what = CALL_KINDS[kind];
+    const p = PRIVACY.includes(privacy) ? privacy : "full";
+    const words = v.nom.split(/\s+/).filter(Boolean);
+    let who = v.nom;
+    if (p === "short") who = [words[0], ...words.slice(1).map((w) => w[0] + ".")].join(" ");
+    const desc = p === "full"
+      ? [what, v.tel ? "Tél. " + v.tel : "", v.mail ? "E-mail " + v.mail : "", v.en ? "Demande faite en anglais" : "", "Réservé sur le site HOMEOMED"]
+      : [what, "Réservé sur le site HOMEOMED"];
+    return {
+      uid: id + "@homeomed-site", start, end, allDay: false,
+      summary: p === "service" ? what : `${who} – ${what}`, location: "Appel téléphonique", description: desc.filter(Boolean).join("\n"), alarm: 0,
+    };
+  }
+  // Lieux où Paola travaille ce jour-là. Un lieu tenu certaines semaines du mois seulement
+  // (Fribourg le 2e jeudi) prend la journée ces semaines-là et n'est pas proposé les autres.
+  const nthOf = (d) => Math.floor((+d.slice(8, 10) - 1) / 7) + 1;
+  function dayLieux(cfg, d) {
+    const lj = cfg.lieuxJour[dow(d)] || [];
+    const part = lj.filter((id) => (cfg.lieuxMois[id] || []).length);
+    if (!part.length) return lj;
+    const on = part.filter((id) => cfg.lieuxMois[id].includes(nthOf(d)));
+    return on.length ? on : lj.filter((id) => !part.includes(id));
   }
   function slots(job, cfg, items) {
     const nowW = W();
@@ -482,10 +610,14 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
       const d = addDays(nowW.slice(0, 10), i);
       if (holidays(+d.slice(0, 4)).has(d)) continue;
       const wd = dow(d);
-      const lj = cfg.lieuxJour[wd] || [];
+      const lj = dayLieux(cfg, d);
       if (physical && job.lieu && lj.length && !lj.includes(job.lieu)) continue;
+      const mois = physical && job.lieu ? cfg.lieuxMois[job.lieu] || [] : [];
+      if (mois.length && !mois.includes(nthOf(d))) continue;
+      // Horaires propres au lieu, seulement un jour ouvert dans l'agenda.
+      const hours = cfg.horaires[wd] && physical && job.lieu && cfg.lieuxHeures[job.lieu] ? cfg.lieuxHeures[job.lieu] : cfg.horaires[wd];
       const times = [];
-      for (const [a, b] of parseHours(cfg.horaires[wd])) {
+      for (const [a, b] of parseHours(hours)) {
         for (let m = Math.ceil(a / pas) * pas; m + dur <= b; m += pas) {
           const s = d + "T" + hm(m), f = addMinutes(s, dur);
           if (s < earliest || s === job.start) continue;
@@ -613,7 +745,8 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
         return {
           smtp: sec.smtp ? { host: sec.smtp.host, port: sec.smtp.port, user: sec.smtp.user, from: sec.smtp.from || sec.smtp.user } : null,
           sms: sec.sms ? { user: sec.sms.user.slice(0, 4) + "…" } : null, smsMonth: ((await getJSON("n/smsn/" + W().slice(0, 7))) || {}).n || 0,
-          caldav: sec.caldav ? { user: sec.caldav.user, calendars: (sec.caldav.calendars || []).length } : null,
+          caldav: sec.caldav ? { user: sec.caldav.user, calendars: (sec.caldav.calendars || []).length, feeds: (sec.caldav.feeds || []).length, target: !!sec.caldav.target } : null,
+          calls: (await bookIndex()).filter((b) => b.start > W()).length,
           jobs: idx.size, upcoming: [...idx.values()].filter((e) => e.start > W() && !e.f.includes("x")).length, lastCron: (st && st.at) || 0, busyAt: (busy && busy.at) || 0, errors: recent, configured: !!(cfg.cabinet && cfg.cabinet.nom),
         };
       }
@@ -643,12 +776,14 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
           }
           sec.sms = cred;
         }
+        if (body.caldav !== undefined) await store.delete("n/calcache").catch(() => {});
         if (body.caldav === null) delete sec.caldav;
         else if (body.caldav) {
           const c = body.caldav;
           const urls = (Array.isArray(c.calendars) ? c.calendars : []).map((u) => { try { return checkHttps(u, allowLocal).toString(); } catch { return null; } }).filter(Boolean).slice(0, 10);
           let target = ""; try { target = checkHttps(c.target, allowLocal).toString(); } catch { /* aucun */ }
-          sec.caldav = { user: line(c.user, 200), pass: str(c.pass, 300), calendars: urls, target };
+          const feeds = (Array.isArray(c.feeds) ? c.feeds : []).map((u) => { try { return checkHttps(String(u).replace(/^webcal:/i, "https:"), allowLocal).toString(); } catch { return null; } }).filter(Boolean).slice(0, 10);
+          sec.caldav = { user: line(c.user, 200), pass: str(c.pass, 300), calendars: urls, target, feeds, privacy: PRIVACY.includes(c.privacy) ? c.privacy : "full" };
           if (!sec.caldav.user || !sec.caldav.pass) throw new NotifyError(400, "missing");
         }
         await store.setJSON("n/secrets", sec);
@@ -773,6 +908,61 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
       return { ok: true, appt: pubAppt(job), mail: out };
     },
 
+    // ---------------- Appels découverte réservés sur le site ----------------
+    // « view » : prochains créneaux libres. « book » : réserve le créneau et l'inscrit aussitôt
+    // dans le calendrier des rendez-vous (Mac, iPhone et tout agenda qui lit ce calendrier).
+    // Le serveur ne garde que l'horaire, sans nom ni coordonnées.
+    async publicCalls(body, ip) {
+      const kind = Object.prototype.hasOwnProperty.call(CALL_KINDS, body.kind) ? body.kind : "";
+      if (!kind) throw new NotifyError(400, "bad_kind");
+      const sec = await loadSecrets();
+      if (body.action !== "book") {
+        await rateLimit(ip, "cv", 60);
+        const [a, z] = callRange();
+        const b = await busyFor(a, z, null, sec, { cacheMs: 60_000 });
+        return { ok: true, days: callSlots(b.items), dur: CALLS.dur, calOk: b.calOk };
+      }
+      await rateLimit(ip, "cb", 8);
+      // Champ piège rempli : c'est un robot. Réponse normale, rien n'est réservé.
+      if (body.hp) return { ok: true, start: "", end: "", cal: false };
+      const start = String(body.start || "");
+      if (!DT_RE.test(start)) throw new NotifyError(400, "bad_start");
+      const tel = line(body.tel, 40);
+      const v = { nom: line(body.nom, 100), tel: /^\+?[\d\s().\/-]{6,24}$/.test(tel) ? tel : "", mail: email(body.email), en: body.langue === "EN" };
+      if (v.nom.length < 2 || (!v.tel && !v.mail)) throw new NotifyError(400, "missing");
+      // Plafond quotidien : un robot ne peut pas remplir tout l'agenda.
+      const dayKey = "n/bookn/" + W().slice(0, 10);
+      const cnt = (await getJSON(dayKey)) || { n: 0 };
+      if ((cnt.n || 0) >= CALLS.perDay) throw new NotifyError(429, "too_many");
+      const [a, z] = callRange();
+      const b = await busyFor(a, z, null, sec);
+      if (!callSlots(b.items).some((x) => x.d === start.slice(0, 10) && x.t.includes(start.slice(11)))) throw new NotifyError(409, "taken");
+      const id = "call-" + randomBytes(12).toString("base64url");
+      // Verrou : deux personnes ne peuvent pas prendre le même créneau en même temps.
+      const lockKey = "n/slot/" + start.replace(/[^0-9T]/g, "");
+      const lock = await store.setJSON(lockKey, { id, at: T() }, { onlyIfNew: true });
+      if (lock && lock.modified === false) {
+        const cur = await getJSON(lockKey);
+        if (cur && cur.id !== id && T() - cur.at < 10 * 60_000) throw new NotifyError(409, "taken");
+        await store.setJSON(lockKey, { id, at: T() });
+      }
+      await store.setJSON(dayKey, { n: (cnt.n || 0) + 1, at: T() }).catch(() => {});
+      const end = addMinutes(start, CALLS.dur);
+      let cal = false;
+      const cd = sec.caldav;
+      if (cd && cd.user && cd.pass && cd.target) {
+        const href = cd.target.replace(/\/?$/, "/") + id + ".ics";
+        try {
+          const r = await dav(cd, "PUT", href, { body: buildICS(callEvent(id, kind, start, end, v, cd.privacy)), headers: { "content-type": "text/calendar; charset=utf-8", "if-none-match": "*" } });
+          cal = r.status >= 200 && r.status < 300;
+          if (!cal) await log("calendar", id, new Error("écriture " + r.status));
+        } catch (e) { await log("calendar", id, e); }
+      }
+      await store.set(`n/book/${compact(start)}-${compact(end)}~${id}~${cal ? "k" : "0"}`, "1");
+      await store.delete("n/calcache").catch(() => {});
+      return { ok: true, start, end, cal };
+    },
+
     // ---------------- Tâche planifiée (toutes les 10 minutes) ----------------
     async cron() {
       const t0 = T();
@@ -813,8 +1003,10 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
         }
         await saveJob(job, idx);
       }
+      // Appels réservés sur le site : effacés 2 jours après.
+      for (const bk of await bookIndex()) if (bk.end < purgeBefore) await store.delete(bk.key).catch(() => {});
       // Ménage : verrous, limites, journal.
-      for (const [prefix, age] of [["n/slot/", 2 * 86400_000], ["n/rl/", 86400_000], ["n/log/", 30 * 86400_000], ["n/chg/", 45 * 86400_000]]) {
+      for (const [prefix, age] of [["n/slot/", 2 * 86400_000], ["n/rl/", 86400_000], ["n/log/", 30 * 86400_000], ["n/chg/", 45 * 86400_000], ["n/bookn/", 3 * 86400_000]]) {
         if (T() > deadline) break;
         const { blobs: list } = await store.list({ prefix });
         for (const x of list.slice(0, 200)) {

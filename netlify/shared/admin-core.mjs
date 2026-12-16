@@ -219,6 +219,8 @@ export function createApi(getStore, opts = {}) {
 
       // ---------------- Page publique « Mon rendez-vous » (lien reçu par e-mail) ----------------
       if (path === "public/rdv") return json(await notifyFor(store).publicRdv(body, ctx.ip || ""));
+      // ---------------- Site : créneaux libres et réservation des appels découverte ----------------
+      if (path === "public/appels") return json(await notifyFor(store).publicCalls(body, ctx.ip || ""));
       // ---------------- E-mails automatiques (espace admin) ----------------
       if (path.startsWith("notify/")) {
         const u = await authenticate();

@@ -8,6 +8,7 @@ import { getSettings, lieuOf, lieuAdresse, serviceOf, isCancelled, uni, BLOCS, f
 import { today, addDays, zonedToUtc } from "./dates.js";
 
 export const UID_SUFFIX = "@homeomed-admin";
+const SITE_SUFFIX = "@homeomed-site";
 const listeners = new Set();
 export const onCalChange = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
 const emit = () => listeners.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } });
@@ -174,7 +175,9 @@ export async function externalEvents(from, to, { force = false } = {}) {
           const evs = parseICS(it.data);
           const ours = evs.find((e) => e.uid.endsWith(UID_SUFFIX));
           if (ours) { imported += await importMacEdit(ours, it); continue; }
-          if (c.hidden) continue;
+          // Calendrier des rendez-vous non coché : on y montre quand même les appels
+          // découverte réservés sur le site.
+          if (c.hidden && !evs.some((e) => e.uid.endsWith(SITE_SUFFIX))) continue;
           for (const o of expandAll(evs, from, to)) {
             if (o.transp === "TRANSPARENT" && o.allDay) continue;
             events.push({ ...o, ext: true, calName: c.name, color: c.color });

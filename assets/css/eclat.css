@@ -2531,3 +2531,27 @@ a.lglink:focus-visible { outline: 2px solid var(--e-teal, #1C75BB); outline-offs
 /* Accueil : 5 questions → la dernière occupe toute la largeur */
 #questions .faq details:last-child:nth-child(odd) { grid-column: 1 / -1; }
 #questions .faq .answer p + p { margin-top: .7em; }
+
+/* FAQ en deux colonnes : cartes de même hauteur, espacement régulier, rangées alignées */
+.faq-col:not(:has(.faq-gt)) { gap: 0; }
+.faq-groups summary { align-items: center; }
+body:is(.t-barkley, .t-homeo, .t-about) main .faq-groups summary { min-height: calc(2 * 1.45em + 40px); box-sizing: border-box; }
+body.u-insomnie.t-insomnie main .faq-groups summary { min-height: calc(2 * 1.45em + 28px); box-sizing: border-box; }
+@media (max-width: 800px) { .faq-col:not(:has(.faq-gt)) + .faq-col:not(:has(.faq-gt)) { margin-top: 0; } }
+
+/* TCC-I « Pour qui ? / Votre sécurité d'abord » : deux colonnes alignées ligne à ligne (titres, listes, même hauteur de rangée) */
+@media (min-width: 961px) {
+  body.u-insomnie.t-insomnie main #indications .ipanels { grid-template-rows: auto auto auto repeat(4, 1fr) auto; row-gap: 0; align-items: stretch; }
+  body.u-insomnie.t-insomnie main #indications .ipanel { display: grid; grid-row: 1 / span 8; grid-template-rows: subgrid; align-content: start; }
+  body.u-insomnie.t-insomnie main #indications .ipanel > * { margin-top: 0; }
+  body.u-insomnie.t-insomnie main #indications .ipanel h3 { margin-bottom: 1rem; align-self: start; }
+  body.u-insomnie.t-insomnie main #indications .ipanel .small { margin: -.35rem 0 .9rem; font-size: .84rem; }
+  body.u-insomnie.t-insomnie main #indications :is(.ifor, .isafety) { display: contents; }
+  body.u-insomnie.t-insomnie main #indications .ifor li:nth-child(1) { grid-row: 4; }
+  body.u-insomnie.t-insomnie main #indications .ifor li:nth-child(2) { grid-row: 5; }
+  body.u-insomnie.t-insomnie main #indications .ifor li:nth-child(3) { grid-row: 6; }
+  body.u-insomnie.t-insomnie main #indications .ifor li:nth-child(4) { grid-row: 7; }
+  body.u-insomnie.t-insomnie main #indications .ipanel h3 { grid-row: 2; }
+  body.u-insomnie.t-insomnie main #indications .ipanel .ikicker { grid-row: 1; align-self: end; }
+  body.u-insomnie.t-insomnie main #indications .iband { grid-row: 8; margin: 16px 0 0; align-self: start; }
+}

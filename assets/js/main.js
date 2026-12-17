@@ -366,12 +366,12 @@
   lists.forEach(function (l) { io.observe(l); });
 })();
 
-/* Page TCC-I : interactions sobres (compteurs, parcours animé, étapes) */
+/* Pages des accompagnements : interactions sobres (compteurs, parcours animé, étapes) */
 (function () {
   if (!document.body.classList.contains("t-insomnie") && !document.body.classList.contains("t-barkley") && !document.body.classList.contains("t-homeo") && !document.body.classList.contains("t-tarifs") && !document.body.classList.contains("t-about")) return;
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var main = document.querySelector("main") || document;
-  // Compteurs (241 études, 30 000 adultes)
+  // Compteurs (chiffres clés)
   function countUp(el) {
     var m = el.textContent.match(/^(\D*)(\d+(?:[\s  ]\d{3})*)(.*)$/);
     if (!m) return;
@@ -596,7 +596,7 @@
   go(1, false);
 
   // Âge hors 6-12 ans : on le signale et on ne passe pas au créneau
-  // (TCC-I : même principe si l'insomnie dure depuis moins de 3 mois)
+  // (Coaching en sommeil : même principe si l'insomnie dure depuis moins de 3 mois)
   var ageBox = f.querySelector("[data-age]"), ageNote = f.querySelector("[data-age-note]"), stop = f.querySelector("[data-age-stop]");
   function ageOut() { return !!(ageBox && ageBox.querySelector("input[data-out]:checked")); }
   (ageBox ? ageBox.querySelectorAll("input[type=radio]") : []).forEach(function (r) {

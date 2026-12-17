@@ -41,11 +41,11 @@ const CANCELLED = new Set(["annule", "tardif"]);
 const STATUTS = new Set(["prevu", "confirme", "termine", "absent", "annule", "tardif"]);
 const KINDS = ["confirm", "remind", "change", "cancel", "resched", "notify"];
 const SMS_KINDS = ["confirm", "remind"];
-// Appels découverte réservés sur le site (TDAH, TCC-I) : lundi, mardi et jeudi, appels de
+// Appels découverte réservés sur le site (TDAH, coaching en sommeil) : lundi, mardi et jeudi, appels de
 // 15 minutes entre 12 h et 13 h, jamais avant la reprise du lundi 11 janvier 2027.
 // Indépendants des horaires de consultation.
 export const CALLS = { days: [1, 2, 4], times: ["12:00", "12:15", "12:30", "12:45"], dur: 15, open: "2027-01-11", count: 6, horizon: 70, perDay: 25 };
-const CALL_KINDS = { tdah: "Appel découverte TDAH", tcci: "Appel découverte TCC-I" };
+const CALL_KINDS = { tdah: "Appel découverte TDAH", tcci: "Appel découverte coaching en sommeil" };
 const BOOK_RE = /^n\/book\/(\d{8}T\d{4})-(\d{8}T\d{4})~(call-[A-Za-z0-9_-]{8,40})~([k0])$/;
 const PRIVACY = ["full", "short", "service"];
 const sha = (s) => createHash("sha256").update(String(s)).digest("hex");

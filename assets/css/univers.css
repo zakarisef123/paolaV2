@@ -21,7 +21,7 @@
 
 
 /* ==========================================================================
-   INSOMNIE – TCC-I — d'après la maquette de la cliente, version claire
+   COACHING EN SOMMEIL — d'après la maquette de la cliente, version claire
    ========================================================================== */
 body.t-insomnie main { --i-blue: #1C75BB; --i-blue-d: #1C75BB; --i-teal: #69C3CB; --i-teal-d: #1C75BB; --i-soft: #EEF8F9; }
 body.t-insomnie main h2 { color: var(--i-blue-d); }

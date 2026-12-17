@@ -79,12 +79,12 @@ Marque ombrelle **HOMEOMED · Paola Orlando** (logo sans « Homéopathe »), tro
 |---|---|---|
 | Homéopathie | `/homeopathie/` + `enfant-et-adolescent/`, `equilibre-feminin-et-hormonal/`, `orl-allergies-peau/`, `soins-support-oncologie/` | « Homéopathie » |
 | Accompagnement parental | `/accompagnement-parental/` (page pivot) + `tdah-methode-barkley/`, `sommeil-enfant-0-3-ans/`, `allaitement/` | « Accompagnement parental » (couleur d’accent chaude) |
-| Insomnie | `/insomnie-tcc-i/` | « Insomnie – TCC-i » |
+| Coaching en sommeil | `/coaching-sommeil/` | « Coaching en sommeil » |
 
-- Menu unique : Accueil · Qui suis-je ? · Homéopathie ▾ · Accompagnement parental ▾ · Insomnie – TCC-i · Tarifs · Le cabinet ▾ · Blog · [Prendre RDV].
+- Menu unique : Accueil · Qui suis-je ? · Homéopathie ▾ · Accompagnement parental ▾ · Coaching en sommeil · Tarifs · Le cabinet ▾ · Blog · [Prendre RDV].
 - Les pages parentales et insomnie n’affichent ni homéopathie, ni avis ; le pied de page et l’avertissement s’adaptent à l’univers (`"nav": "parent"` / `"insomnie"` / `"homeo"` dans le bloc meta).
 - Accueil : trois cartes d’entrée sous le titre principal (`{{universes}}`).
-- Redirections 301 (`REDIRECTS` dans `build.py`, fichier `_redirects` + pages de repli) : `/mes-specialites/…`, anciennes pages à la racine, `/tcc-sommeil/`, `/bebe-allaitement-sommeil/`, et leurs équivalents anglais.
+- Redirections 301 (`REDIRECTS` dans `build.py`, fichier `_redirects` + pages de repli) : `/mes-specialites/…`, anciennes pages à la racine, `/tcc-sommeil/`, `/insomnie-tcc-i/` (devenue `/coaching-sommeil/`), `/bebe-allaitement-sommeil/`, et leurs équivalents anglais.
 
 ### Style « Clinique » (refonte de novembre 2026)
 
@@ -138,7 +138,7 @@ Dans les pages : `{{slides:clé}}` pour un en-tête pleine largeur, `{{slides-in
 
 ## Maquettes de la cliente (décembre 2026)
 
-- **Accueil** et **Insomnie – TCC-I** refaits d’après ses maquettes (structure, textes, photos), en gardant les textes existants du site (premier rendez-vous, questions, blog, avis, logos, contact).
+- **Accueil** et **Insomnie – TCC-I** (devenue « Coaching en sommeil » en déc. 2026) refaits d’après ses maquettes (structure, textes, photos), en gardant les textes existants du site (premier rendez-vous, questions, blog, avis, logos, contact).
 - Tout le site est en **version claire** (y compris le pied de page) ; « Accompagnement parental » devient **« Coaching parental »** (les adresses restent les mêmes), appel découverte de **15 min**, TDAH : enfants de **6 à 12 ans**.
 - **Écriture manuscrite et signature** sur les textes où Paola parle (`.handwritten`, `.hand-quote`, gabarit `{{signature}}` ou `{{signature:Rôle}}`) ; polices Caveat et Mrs Saint Delafield auto-hébergées (licence OFL).
 - Lien de l’émission RTS : `RTS_URL` dans `build.py` (à remplacer par le lien exact de l’émission).

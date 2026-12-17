@@ -1,4 +1,4 @@
-// Dossier médical : anamnèse, consultations et prescriptions, programmes (Barkley, TCC-I),
+// Dossier médical : anamnèse, consultations et prescriptions, programmes (Barkley, coaching en sommeil),
 // agenda du sommeil et questionnaire ISI. Visible seulement avec l'accès « médical ».
 import { html, icon, toast, formModal, confirmBox, chk, sel, emptyState, openBlob } from "../ui.js";
 import { app } from "../state.js";
@@ -194,7 +194,7 @@ function tabProgramme(p) {
   const progs = v.all("programme").filter((x) => x.patientId === p.id).sort((a, b) => ((b.debut || "") < (a.debut || "") ? -1 : 1));
   const tcci = progs.find((x) => x.kind === "tcci" && x.statut !== "termine") || progs.find((x) => x.kind === "tcci");
   const sleep = sleepOf(p.id), isi = isiOf(p.id);
-  const starters = html`<button class="btn ${progs.length ? "xs" : "primary"}" data-act="prog-new" data-kind="barkley">${icon("plus")} Coaching parental TDAH</button><button class="btn ${progs.length ? "xs" : "primary"}" data-act="prog-new" data-kind="tcci">${icon("plus")} TCC-I</button>`;
+  const starters = html`<button class="btn ${progs.length ? "xs" : "primary"}" data-act="prog-new" data-kind="barkley">${icon("plus")} Coaching parental TDAH</button><button class="btn ${progs.length ? "xs" : "primary"}" data-act="prog-new" data-kind="tcci">${icon("plus")} Coaching en sommeil</button>`;
   return html`
     ${progs.length ? progs.map(progCard) : html`<div class="card"><header><h2>Programmes</h2></header>${emptyState("Aucun programme pour ce patient.", html`<div class="row" style="justify-content:center">${starters}</div>`)}</div>`}
     ${progs.length ? html`<div class="row small" style="margin:12px 0"><span class="muted">Démarrer un autre programme :</span>${starters}</div>` : ""}
@@ -324,7 +324,7 @@ async function bonusDone(id) {
   await app.vault.put({ ...x, bonus: b.done ? { ...b, done: false } : { ...b, done: true, date: b.date && b.date <= today() ? b.date : today() } });
 }
 
-// ---------------------------------------------------------------- Sommeil (TCC-I)
+// ---------------------------------------------------------------- Sommeil (coaching en sommeil)
 function sleepSection(prog, sleep, isi) {
   const adv = sleepWindowAdvice(sleep);
   const last7 = sleep.slice(-7).map(sleepCalc).filter(Boolean);

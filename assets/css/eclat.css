@@ -347,7 +347,7 @@ main :is(.ihero-card, .ihero-photo, .ihero-photo img, .ipanel, .istat, .itiles l
 
 /* ==========================================================================
    COULEURS DES TROIS UNIVERS
-   Homéopathie : vert d'eau #38A79F · Coaching parental : bleu #2C6CB5 · Insomnie – TCC-i : violet #6D5EAF
+   Homéopathie : vert d'eau #38A79F · Coaching parental : bleu #2C6CB5 · Coaching en sommeil : violet #6D5EAF
    --acc = couleur de la section · --acc-ink = version lisible pour le texte · --acc-l = version claire (sur fond sombre)
    ========================================================================== */
 .ec-homeo, body.u-homeo { --acc: #38A79F; --acc-ink: #1F7F77; --acc-l: #9EDDD7; --acc-2: #7FD0C8; }
@@ -722,7 +722,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: 700; }
 .urg-cta .urg-link, .urg-cta .urg-phone { align-self: center; }
 
 /* ==========================================================================
-   INSOMNIE – TCC-I : « de la nuit au réveil » — tout en violet
+   COACHING EN SOMMEIL : « de la nuit au réveil » — tout en violet
    Haut de page nuit étoilée → sections qui s'éclaircissent → cartes de verre.
    ========================================================================== */
 body.t-insomnie main {
@@ -788,7 +788,7 @@ body.t-insomnie main .iphoto img { border-radius: 28px; box-shadow: var(--glow);
 body.t-insomnie main .iknow { background: #fff; border: 0; border-left: 4px solid var(--v); border-radius: 0 20px 20px 0; box-shadow: var(--soft); }
 body.t-insomnie main .iknow strong { color: var(--v); }
 
-/* Méthode reconnue + ce que la TCC-I change */
+/* Méthode reconnue + ce que le coaching change */
 body.t-insomnie main .ipanel { box-shadow: var(--soft); background: #fff; }
 body.t-insomnie main .ipanel h3 { color: var(--n-1); }
 body.t-insomnie main .iorgs li { background: var(--v-s); border: 0; box-shadow: none; transition: transform .3s var(--ease), background .3s; }
@@ -922,7 +922,7 @@ body.t-insomnie main .lieux { background: var(--v-s) !important; }
 body.t-insomnie main .lieu-card { border-radius: 20px !important; border: 0 !important; box-shadow: var(--soft); }
 @media (max-width: 560px) { body.t-insomnie main .itrust .container { gap: 8px; } body.t-insomnie main .itrust .container > span { font-size: .78rem; padding: .45em .85em; } }
 
-/* ---------- TCC-I : interactions (soulèvement, lueur, parcours animé) ---------- */
+/* ---------- Coaching en sommeil : interactions (soulèvement, lueur, parcours animé) ---------- */
 body.t-insomnie main :is(.itiles li, .istat, .iinfo, .iprice-card, .iorgs li, .ifor li, .isafety li, .isteps li, .iretain li, .ipanel, .iretain, .irts, .faq details) {
   translate: 0 0; transform: none !important; transition: translate .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease, background .35s ease, color .35s ease !important; }
 @media (hover: hover) {
@@ -970,7 +970,7 @@ body.t-insomnie main .faq details[open]::details-content { height: auto; }
   html.js-steps body.t-insomnie main .isteps li { opacity: 1; translate: none; }
 }
 
-/* ---------- TCC-I : pastilles du héro qui défilent lentement (intégrées à la nuit) ---------- */
+/* ---------- Coaching en sommeil : pastilles du héro qui défilent lentement (intégrées à la nuit) ---------- */
 body.t-insomnie main .itrust { padding-top: 4px; }
 .itape-row { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .itape-track { display: flex; width: max-content; padding: 8px 0; animation: iTape 80s linear infinite; }
@@ -985,7 +985,7 @@ body.t-insomnie main .itrust { padding-top: 4px; }
 @media (max-width: 600px) { .tp-pill { font-size: .82rem; } }
 @media (prefers-reduced-motion: reduce) { .itape-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; } .itape-set[aria-hidden] { display: none; } .itape-set { flex-wrap: wrap; justify-content: center; } }
 
-/* ---------- TCC-I : encore plus d'éléments qui se soulèvent ---------- */
+/* ---------- Coaching en sommeil : encore plus d'éléments qui se soulèvent ---------- */
 body.t-insomnie main :is(.iphoto img, .icircle img, .itri-steps li, .lieu-card, .itri-card, .iknow, .checklist li, .ij-tag) { translate: 0 0; transition: translate .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease, background .3s ease !important; }
 @media (hover: hover) {
   body.t-insomnie main :is(.iphoto img, .icircle img):hover { translate: 0 -10px; box-shadow: 0 40px 70px rgba(42, 33, 99, .28); }
@@ -1001,7 +1001,7 @@ body.t-insomnie main .itrust { position: relative; z-index: 1; height: 120px; ma
 @media (prefers-reduced-motion: reduce) { .itape-rep { display: none; } }
 
 /* ==========================================================================
-   TCC-I : version plus professionnelle — rythme resserré, effets discrets
+   Coaching en sommeil : version plus professionnelle — rythme resserré, effets discrets
    ========================================================================== */
 body.t-insomnie main .section { padding-block: clamp(44px, 5.5vw, 76px); }
 body.t-insomnie main .section.tight { padding-block: clamp(36px, 4.5vw, 60px); }
@@ -1051,7 +1051,7 @@ body.t-insomnie main .ibtns.mt-3, body.t-insomnie main .ibtns.center.mt-3 { marg
 .emarquee .mq-item::after { content: ""; position: absolute; right: -2.5px; top: 50%; width: 5px; height: 5px; translate: 0 -50%; border-radius: 50%; background: var(--e-teal, #69C3CB); }
 .emarquee .mq-item:hover { color: var(--e-deep) !important; }
 
-/* ---------- TCC-I : parcours, version sobre (cercles fins, ligne derrière les icônes) ---------- */
+/* ---------- Coaching en sommeil : parcours, version sobre (cercles fins, ligne derrière les icônes) ---------- */
 body.t-insomnie main .ijourney::before { top: 32px; border-top: 1px solid #DCD5F5; border-image: none; z-index: 0; }
 body.t-insomnie main .ijourney::after { top: 31.5px; height: 2px; z-index: 0; background: var(--v); }
 body.t-insomnie main .ijourney li { z-index: 1; }
@@ -1074,7 +1074,7 @@ body.t-insomnie main .ijourney li.is-on::before { outline-color: transparent; bo
   margin: 0 !important; padding-right: 12px; border-right: 1px solid rgba(255, 255, 255, .25); white-space: nowrap; }
 @media (max-width: 700px) { .hh-tag { padding: 8px 14px 8px 12px !important; gap: 10px; } .hh-tag-name { font-size: .85rem !important; } }
 
-/* ===== TCC-I : carte d'appel découverte avec Paola (fin de « Des résultats qui durent ») ===== */
+/* ===== Coaching en sommeil : carte d'appel découverte avec Paola (fin de « Des résultats qui durent ») ===== */
 .icall-card { display: flex; align-items: center; gap: 18px; max-width: 720px; margin: 40px auto 0; padding: 12px 12px 12px 14px; border-radius: 999px;
   background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   text-decoration: none; transition: translate .25s ease, background .25s ease, border-color .25s ease; }
@@ -1092,12 +1092,12 @@ body.t-insomnie main .ijourney li.is-on::before { outline-color: transparent; bo
   .icall-card .icc-go { width: 100%; justify-content: center; }
 }
 
-/* ===== TCC-I : « Parlons de vos nuits » fusionné avec le formulaire d'appel ===== */
+/* ===== Coaching en sommeil : « Parlons de vos nuits » fusionné avec le formulaire d'appel ===== */
 .itri-first { margin: 0 0 .6rem; padding: 14px 18px; border-radius: 16px; background: #fff; border: 1px solid #E6E1F5; font-size: .95rem; }
 .itri-first a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--acc-ink, #5E4FA2); transition: gap .2s ease; }
 .itri-first a:hover { gap: 10px; }
 
-/* ===== TCC-I : « Qui vous accompagne » en texte lisible, citation en serif italique ===== */
+/* ===== Coaching en sommeil : « Qui vous accompagne » en texte lisible, citation en serif italique ===== */
 body.t-insomnie main .handwritten { font-family: var(--e-sans); font-size: 1.06rem; line-height: 1.75; color: #3F3A5C; letter-spacing: 0; }
 body.t-insomnie main .handwritten p { margin: 0 0 1em; }
 body.t-insomnie main .hand-quote { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.6rem; line-height: 1.35; color: var(--n-1, #2A2163); margin: 1.3em 0 1.2em; }
@@ -1108,7 +1108,7 @@ body.t-insomnie main .hand-quote { font-family: "Fraunces", Georgia, serif; font
 body.t-insomnie main .sig-emblem { display: none; }
 
 /* =====================================================================
-   TCC-I · version épurée (déc. 2026) : moins de cartes, sommaire collant,
+   Coaching en sommeil · version épurée (déc. 2026) : moins de cartes, sommaire collant,
    parcours unique, FAQ par thèmes, formulaire en 2 étapes
    ===================================================================== */
 /* Sommaire collant */
@@ -1157,6 +1157,9 @@ body.u-insomnie.t-insomnie main .itiles svg { flex: none; width: 36px; height: 3
 body.u-insomnie.t-insomnie main .itiles li.is-goal { color: #fff; }
 body.u-insomnie.t-insomnie main .itiles li.is-goal svg { background: #fff; color: var(--v); }
 body.u-insomnie.t-insomnie main #methode .iband { background: none; border: 0; border-top: 1px solid rgba(255, 255, 255, .14); border-radius: 0; padding: 16px 0 0; }
+/* Méthode : un seul panneau, pleine largeur, tuiles sur 3 colonnes */
+body.u-insomnie.t-insomnie main #methode .ipanels { grid-template-columns: 1fr; }
+@media (min-width: 961px) { body.u-insomnie.t-insomnie main #methode .itiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* « À retenir » : un seul encadré, sans cartes intérieures */
 body.u-insomnie.t-insomnie main .iretain { background: var(--v-s); box-shadow: none; }
@@ -1240,7 +1243,7 @@ body.u-insomnie.t-insomnie main .iprice-card + .iprice-card { border-left: 1px s
 body.u-insomnie.t-insomnie main .faq-groups details { margin-bottom: 8px; border-radius: 14px !important; box-shadow: none; border: 1px solid #ECE8F7; }
 body.u-insomnie.t-insomnie main #faq .mt-2 { max-width: 780px; margin-left: auto; margin-right: auto; margin-top: 36px; }
 @media (max-width: 800px) { .faq-groups { grid-template-columns: 1fr; } .faq-col + .faq-col { margin-top: 30px; } }
-/* Réponse rangée par thème (homéopathie, coaching, TCC-i) : le nom du thème reste collé à sa liste */
+/* Réponse rangée par thème (homéopathie, coaching, coaching en sommeil) : le nom du thème reste collé à sa liste */
 .faq .answer .qa-theme { margin: 1.1em 0 .3em; }
 .faq .answer .qa-theme:first-child { margin-top: 0; }
 .faq .answer .qa-theme + ul { margin-top: 0; }
@@ -1300,19 +1303,19 @@ body.u-insomnie.t-insomnie main #faq .mt-2 { max-width: 780px; margin-left: auto
 .reviews-loop .rev-track .review { align-self: stretch; position: relative; border-radius: 18px; }
 .reviews-loop .review > p:first-of-type::before { content: "“"; position: absolute; top: 10px; right: 22px; font: 400 4rem/1 Georgia, serif; color: var(--e-teal, #69C3CB); opacity: .35; pointer-events: none; }
 
-/* ===== TCC-I : bandeau du haut en petites capitales (comme l'accueil), sans pastilles ===== */
+/* ===== Coaching en sommeil : bandeau du haut en petites capitales (comme l'accueil), sans pastilles ===== */
 .itape .tp-pill { position: relative; gap: 0; margin: 0; padding: 0 26px; border: 0; border-radius: 0; background: none; font: 600 .74rem var(--e-sans); letter-spacing: .16em; text-transform: uppercase; color: #CABFF0; white-space: nowrap; }
 .itape .tp-pill b { display: none; }
 .itape .tp-pill::after { content: ""; position: absolute; right: -3px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #7B6CC4; }
 @media (hover: hover) { .itape .tp-pill:hover { translate: none; background: none; } }
 @media (max-width: 600px) { .itape .tp-pill { font-size: .7rem; padding: 0 20px; } }
 
-/* Signature manuscrite : couleur de l'univers de la page (homéopathie, coaching parental, TCC-I) */
+/* Signature manuscrite : couleur de l'univers de la page (homéopathie, coaching parental, coaching en sommeil) */
 body[class*="u-"] .signature .sig { color: var(--acc-ink, var(--e-deep)); }
 body[class*="u-"] .bg-ink .signature .sig { color: #fff; }
 
 /* ==========================================================================
-   Coaching parental TDAH/TOP – Méthode Barkley® : même esprit que la TCC-I,
+   Coaching parental TDAH/TOP – Méthode Barkley® : même esprit que le coaching en sommeil,
    couleurs du coaching parental (bleu #2C6CB5).
    ========================================================================== */
 body.t-barkley main {
@@ -1578,7 +1581,7 @@ body:is(.t-barkley, .t-homeo, .t-about) main .bc-info p { margin: 0; font-size: 
 }
 
 /* ==========================================================================
-   Coaching parental : expérience animée (niveau TCC-I)
+   Coaching parental : expérience animée (niveau coaching en sommeil)
    ========================================================================== */
 body:is(.t-barkley, .t-homeo, .t-about) main { --ease: cubic-bezier(.2, .8, .2, 1); }
 
@@ -1700,7 +1703,7 @@ body:is(.t-barkley, .t-homeo, .t-about) main .bstart::before { content: ""; posi
 @media (max-width: 420px) { body:is(.t-barkley, .t-homeo, .t-about) main .bfig { padding: 22px 12px; } }
 
 /* ==========================================================================
-   Coaching parental : même disposition que la page TCC-I
+   Coaching parental : même disposition que la page Coaching en sommeil
    ========================================================================== */
 body:is(.t-barkley, .t-homeo, .t-about) main .bgrad { background: linear-gradient(180deg, var(--bk-s) 0%, #fff 100%); }
 body:is(.t-barkley, .t-homeo, .t-about) main .bsoft { background: linear-gradient(180deg, #fff 0%, var(--bk-s) 16%, var(--bk-s) 84%, #fff 100%); }
@@ -1759,7 +1762,7 @@ body:is(.t-barkley, .t-homeo, .t-about) main .icall-card { margin-top: clamp(34p
 body:is(.t-barkley, .t-homeo, .t-about) main .icall-card small { color: var(--bk-l); }
 body:is(.t-barkley, .t-homeo, .t-about) main .icall-card .icc-go { color: var(--bk-1); }
 
-/* Paola : photo ronde, comme la TCC-I */
+/* Paola : photo ronde, comme le coaching en sommeil */
 body:is(.t-barkley, .t-homeo, .t-about) main .icircle-b { display: grid; place-items: center; }
 body:is(.t-barkley, .t-homeo, .t-about) main .icircle-b img { width: min(100%, 400px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 35%; box-shadow: 0 0 0 10px #fff, 0 0 0 12px var(--bk-l), 0 24px 50px rgba(var(--bk1-rgb), .16); }
 body:is(.t-barkley, .t-homeo, .t-about) main #paola .hand-quote { color: var(--bk-1); }
@@ -1830,7 +1833,7 @@ body:is(.t-barkley, .t-homeo, .t-about) main .bsessions li { z-index: 1; }
 body:is(.t-barkley, .t-homeo, .t-about) main .btrust { margin-top: clamp(44px, 5vw, 70px); padding: 0 0 30px; }
 
 
-/* Cabinets : même encart que la TCC-I, en bleu parental */
+/* Cabinets : même encart que le coaching en sommeil, en bleu parental */
 body:is(.t-barkley, .t-homeo, .t-about) main .lieux { background: var(--bk-s) !important; }
 body:is(.t-barkley, .t-homeo, .t-about) main .lieu-card { border-radius: 20px !important; border: 0 !important; box-shadow: var(--soft); translate: 0 0; transition: translate .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease !important; }
 @media (hover: hover) {
@@ -1894,7 +1897,7 @@ body:is(.t-barkley, .t-homeo, .t-about) main .lieu-card { border-radius: 20px !i
   :is(body.t-tarifs, body.t-about) main .tc-rows > div { gap: 12px; }
 }
 
-/* Tarifs : expérience animée (même esprit que la TCC-I et le coaching parental) */
+/* Tarifs : expérience animée (même esprit que le coaching en sommeil et le coaching parental) */
 :is(body.t-tarifs) main .itoc { border-bottom-color: var(--e-line); }
 :is(body.t-tarifs) main .itoc a { color: #5C6B80; }
 :is(body.t-tarifs) main .itoc a:hover, :is(body.t-tarifs) main .itoc a.is-on { color: var(--e-deep); }
@@ -1931,7 +1934,7 @@ body.t-tarifs main .itoc li:nth-child(4) a.is-on { border-color: #5E4FA2; }
 
 
 /* ==========================================================================
-   Page À propos (maquette Drive) — même grammaire que Tarifs, TCC-I et coaching parental
+   Page À propos (maquette Drive) — même grammaire que Tarifs, coaching en sommeil et coaching parental
    ========================================================================== */
 body.t-about main .tc-care { --c: #2F8F86; --c-ink: #1D5F5A; --c-l: #DDEFEC; }
 body.t-about main .akick { display: block; margin-bottom: 10px; font: 700 .72rem var(--e-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--e-teal-ink); }
@@ -1992,7 +1995,7 @@ body.t-about main .alang strong { color: var(--e-deep); }
 body.t-about main .section-head { max-width: 860px; }
 body.t-about main .section-head h2 { font-weight: 700; letter-spacing: -.01em; }
 
-/* TCC-I : parcours animé comme le coaching parental (ligne qui se remplit, étapes qui s'allument) */
+/* Coaching en sommeil : parcours animé comme le coaching parental (ligne qui se remplit, étapes qui s'allument) */
 body.u-insomnie.t-insomnie main .ijourney.is-scroll::after { display: block; content: ""; position: absolute; left: 31px; top: 32px; width: 2px; max-width: none; height: calc((100% - 72px) * var(--fill, 0)); border-radius: 2px; background: linear-gradient(var(--v), var(--v-2)); box-shadow: 0 0 10px rgba(94, 79, 162, .4); transition: none; z-index: 0; }
 body.u-insomnie.t-insomnie main .ijourney.is-scroll .ij-icon { transition: background .45s ease, border-color .45s ease, color .45s ease, transform .5s cubic-bezier(.34, 1.56, .64, 1), box-shadow .45s ease; }
 body.u-insomnie.t-insomnie main .ijourney.is-scroll li.is-on .ij-icon { transform: scale(1.06); box-shadow: 0 0 0 6px rgba(94, 79, 162, .14), 0 10px 22px rgba(94, 79, 162, .3); }
@@ -2032,7 +2035,7 @@ body:is(.t-barkley, .t-homeo, .t-about) main .bstart.has-photo .bbtns { justify-
 }
 .symptom-card { --card-pad: clamp(24px, 3vw, 36px); }
 
-/* ---------- Appel découverte TDAH/TOP et TCC-I (questionnaire + créneau) ---------- */
+/* ---------- Appel découverte TDAH/TOP et coaching en sommeil (questionnaire + créneau) ---------- */
 body.t-rdvtdah main { --pb: #2C6CB5; --pb-1: #123A6B; --pb-l: #D7E5F6; --pb-s: #EEF4FB; }
 body.t-insomnie main { --pb: #5E4FA2; --pb-1: #2A2163; --pb-l: #DCD5F5; --pb-s: #F3F1FB; }
 :is(body.t-rdvtdah, body.t-insomnie) main .rdvt-sec { padding-top: clamp(24px, 3vw, 40px); background: linear-gradient(180deg, #fff 0%, var(--pb-s) 100%); }
@@ -2123,7 +2126,7 @@ body.t-rdvtdah main .mrdv-contact a:hover { text-decoration: underline; }
 body.t-rdvtdah main .mrdv-contact svg { width: 18px; height: 18px; }
 .mrdv-noscript { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; text-align: center; }
 
-/* TCC-I : le formulaire d'appel découverte dans sa section (violet) */
+/* Coaching en sommeil : le formulaire d'appel découverte dans sa section (violet) */
 body.t-insomnie main .rdvt-sec { padding-top: clamp(48px, 6vw, 88px); }
 body.t-insomnie main .rdvt-info h2 { margin: 0 0 12px; font-size: clamp(1.7rem, 2.8vw, 2.3rem); line-height: 1.15; color: var(--pb-1); }
 body.t-insomnie main .rdvt-info h2 span { display: block; margin-top: 6px; font-size: .55em; font-weight: 600; color: var(--pb); }
@@ -2312,7 +2315,7 @@ body.t-homeo main .hfam .bphoto img { aspect-ratio: 16 / 8; }
   body.t-homeo main .testimonials.hcar .testimonial { flex-basis: 86%; }
   body.t-homeo main .htesti-head { align-items: center; }
 }
-/* Homéopathie alignée sur Coaching / TCC-I : déroulement, pour qui + et aussi, infos pratiques */
+/* Homéopathie alignée sur Coaching / Coaching en sommeil : déroulement, pour qui + et aussi, infos pratiques */
 body.t-homeo main .bsessions a.bs-t { color: inherit; text-decoration: none; transition: color .25s; }
 body.t-homeo main .bsessions a.bs-t:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 body.t-homeo main .hcompl { margin-top: clamp(36px, 4.5vw, 56px); }
@@ -2374,7 +2377,7 @@ body.t-homeo main .hspec-tabs button:focus-visible { outline: 3px solid var(--bk
   body.t-homeo main .hspec-t { font-size: .9rem; }
 }
 body.t-homeo main .hspec-foot { flex: 1; }
-/* Homéopathie plus vivante : badges du héro (aussi sur Coaching parental et TCC-I), chiffres clés, bandeau de spécialité, engagements clairs */
+/* Homéopathie plus vivante : badges du héro (aussi sur Coaching parental et coaching en sommeil), chiffres clés, bandeau de spécialité, engagements clairs */
 body.t-insomnie main :is(.hrate, .hpaola) { --bk: #5E4FA2; --bk-1: #2A2163; --bk-mute: #5F5A78; --bk-pill: #ECE8F8; }
 body:is(.t-homeo, .t-barkley, .t-insomnie) main .hrate, body:is(.t-homeo, .t-barkley, .t-insomnie) main .hpaola { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; border-radius: 18px; background: rgba(255, 255, 255, .96); box-shadow: 0 18px 40px rgba(10, 43, 40, .22); color: var(--bk-1); text-decoration: none; transition: translate .35s var(--ease), box-shadow .35s; animation: hFloat 6s ease-in-out infinite; }
 body:is(.t-homeo, .t-barkley, .t-insomnie) main .hrate:hover, body:is(.t-homeo, .t-barkley, .t-insomnie) main .hpaola:hover { translate: 0 -3px; box-shadow: 0 22px 46px rgba(10, 43, 40, .28); }
@@ -2448,6 +2451,20 @@ body.t-homeo main .bhelp p { color: var(--bk-txt); }
   .site-header .main-nav > ul > li > a, .site-header .main-nav > ul > li > .nav-toggle-sub { padding: .5em .32em; letter-spacing: .06em; }
 }
 @media (max-width: 1400px) { .site-header .header-actions .header-urg { margin-left: 0; } }
+/* Coaching en sommeil : le bouton « Appel découverte gratuit » est plus long que « Prendre rendez-vous » :
+   en-tête un peu resserré sur cette page pour que tout tienne sur une ligne */
+@media (min-width: 1721px) {
+  .site-header:has(.header-cta.is-appel) .header-actions .header-urg + .header-cta.is-appel { padding-inline: 18px; }
+}
+@media (min-width: 1401px) and (max-width: 1500px) {
+  .site-header:has(.header-cta.is-appel) .main-nav > ul { gap: 3px; }
+  .site-header:has(.header-cta.is-appel) .header-actions { gap: 10px; }
+  .site-header:has(.header-cta.is-appel) .header-actions .header-urg + .header-cta.is-appel { padding-inline: 12px; }
+}
+@media (min-width: 1501px) and (max-width: 1540px) {
+  .site-header .header-actions .header-urg + .header-cta.is-appel { white-space: normal; max-width: calc(11.6em + 32px); text-wrap: balance; line-height: 1.2; padding-block: 8px; text-align: center; }
+  html[lang="en"] .site-header .header-actions .header-urg + .header-cta.is-appel { max-width: calc(9.8em + 32px); }
+}
 /* Téléphone : logo, bouton « Urgence homéopathique » et menu toujours sur une ligne (jusqu'à 320 px) */
 @media (max-width: 480px) {
   .site-header .header-actions { gap: 8px; }
@@ -2592,7 +2609,7 @@ body.t-about main .bpost .meta { color: var(--bk); font-weight: 600; }
 body.t-about main .bpost h3 { color: var(--bk-1); }
 body.t-about main .bpost .link-arrow { color: var(--bk); }
 
-/* TCC-I : séance de suivi offerte = même carte « bonus » que le coaching parental (doré, cadeau, « + ») */
+/* Coaching en sommeil : séance de suivi offerte = même carte « bonus » que le coaching parental (doré, cadeau, « + ») */
 body.u-insomnie.t-insomnie main .ijourney li.is-bonus { position: relative; z-index: 1; margin: 6px 0 0 -16px; padding: 18px 18px 18px 16px; border-radius: 20px; background: #FFF8EC; border: 1px solid #F3E2BF; }
 body.u-insomnie.t-insomnie main .ijourney li.is-bonus .ij-icon { border-color: #EDB64B !important; color: #C98A12 !important; box-shadow: 0 0 0 6px #FFF1D6; }
 body.u-insomnie.t-insomnie main .ijourney li.is-bonus .ij-icon::after { content: "+"; background: #EDB64B; border-color: #EDB64B; color: #fff; }
@@ -2617,7 +2634,7 @@ body:is(.t-barkley, .t-homeo, .t-about) main .faq-groups summary { min-height: c
 body.u-insomnie.t-insomnie main .faq-groups summary { min-height: calc(2 * 1.45em + 28px); box-sizing: border-box; }
 @media (max-width: 800px) { .faq-col:not(:has(.faq-gt)) + .faq-col:not(:has(.faq-gt)) { margin-top: 0; } }
 
-/* TCC-I « Pour qui ? / Votre sécurité d'abord » : deux colonnes alignées ligne à ligne (titres, listes, même hauteur de rangée) */
+/* Coaching en sommeil « Pour qui ? / Votre sécurité d'abord » : deux colonnes alignées ligne à ligne (titres, listes, même hauteur de rangée) */
 @media (min-width: 961px) {
   body.u-insomnie.t-insomnie main #indications .ipanels { grid-template-rows: auto auto auto repeat(4, 1fr) auto; row-gap: 0; align-items: stretch; }
   body.u-insomnie.t-insomnie main #indications .ipanel { display: grid; grid-row: 1 / span 8; grid-template-rows: subgrid; align-content: start; }
@@ -2922,7 +2939,7 @@ html body.u-insomnie.t-insomnie main #indications .ipanel-teal .ikicker { opacit
 html body main li.is-bonus :is(.ij-tag, .bbonus-tag) { color: #97680F !important; }
 /* Blog : titres des articles en h2 (ordre des titres correct), même apparence qu'avant */
 html body main .bpost .body > h2 { font-family: var(--font-sans); font-size: 1.35rem; font-weight: 700; font-style: normal; line-height: 1.18; letter-spacing: -.01em; text-transform: none; text-wrap: wrap; max-width: none; margin: 0 0 .35em; padding: 0; color: var(--bk-1); }
-/* TCC-I : « Réserver mon appel découverte gratuit » et « Réserver ma première séance » toujours de la même taille */
+/* Coaching en sommeil : « Réserver mon appel découverte gratuit » et « Réserver ma première séance » toujours de la même taille */
 body.t-insomnie main .ibtns { display: grid; grid-template-columns: fit-content(100%); grid-auto-rows: 1fr; justify-content: start; }
 body.t-insomnie main .ibtns.center { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; width: fit-content; max-width: 100%; margin-inline: auto; justify-content: center; }
 body.t-insomnie main .ibtns > .btn { justify-content: center; text-align: center; }
@@ -2946,7 +2963,7 @@ html body.t-insomnie main :is(.ipanel-teal, .irts) .ikicker { color: #D2CCEF !im
 html body.t-insomnie main .ipanel-teal .iband span { opacity: 1; }
 /* Mobile : le bas du pied de page (copyright, liens légaux) ne passe plus sous les boutons flottants (WhatsApp, haut de page) */
 @media (max-width: 760px) { html body .site-footer .footer-bottom { padding-right: 64px; } }
-/* Accueil : la ligne « Homéopathie, coaching parental & TCC-i · Pully/Lausanne et Fribourg » fait partie du titre principal (h1)
+/* Accueil : la ligne « Homéopathie, coaching parental & coaching en sommeil · Pully/Lausanne et Fribourg » fait partie du titre principal (h1)
    pour Google ; elle garde exactement son allure de petite ligne au-dessus du titre */
 html body .hhead h1 .eyebrow { line-height: 1.65; text-wrap: wrap; font-style: normal; }
 @media (min-width: 901px) { html body .hhead h1 .eyebrow { white-space: nowrap; } }

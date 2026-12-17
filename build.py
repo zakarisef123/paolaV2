@@ -1358,7 +1358,7 @@ def page(meta, body):
         out = out.replace("<!--LANGPILL-->", lang_flags(lang, fr_href or "./", en_href))
     else:
         out = out.replace("<!--LANGSWITCH-->", "").replace("<!--LANGPILL-->", "")
-    return out
+    return fill_alts(out, lang)
 
 
 # Sélecteur de langue en drapeaux (SVG, identiques sur tous les systèmes, contrairement aux émojis)
@@ -1525,6 +1525,128 @@ HHEAD_PART = {
     "insomnie": ("Insomnie – TCC-i", "Insomnia – CBT-I"),
 }
 
+# Texte alternatif des photos du héros de l'accueil : ce que montre la photo, puis le thème de son étiquette
+HHEAD_ALT = {
+    "otite": ("Fillette qui se tient l’oreille, gênée par une otite – otites à répétition, homéopathie",
+              "Little girl holding her ear, bothered by an ear infection – recurrent ear infections, homeopathy"),
+    "insomnie-femme": ("Femme éveillée dans son lit en pleine nuit, à côté de son réveil – insomnie chronique, TCC-i",
+                       "Woman lying awake in bed at night, next to her alarm clock – chronic insomnia, CBT-I"),
+    "famille-sereine": ("Parents et enfants assis en tailleur, calmes, les yeux fermés – coaching parental TDAH / TOP",
+                        "Parents and children sitting cross-legged, calm, eyes closed – ADHD / ODD parent coaching"),
+    "spm": ("Femme, les mains sur les tempes, devant un tableau des symptômes du syndrome prémenstruel – homéopathie",
+            "Woman with her hands on her temples in front of a board of premenstrual syndrome symptoms – homeopathy"),
+    "bebe": ("Nouveau-né endormi, blotti dans les mains de ses parents – homéopathie pour bébé et nourrisson",
+             "Newborn asleep, nestled in his parents’ hands – homeopathy for babies and infants"),
+    "reveil-repose": ("Femme qui s’étire au réveil dans un lit blanc – retrouver le sommeil avec la TCC-I",
+                      "Woman stretching as she wakes up in a white bed – sleeping again with CBT-I"),
+    "pere-fille": ("Un père tape dans la main de sa fille pendant les devoirs – renforcement positif, coaching parental",
+                   "A father high-fives his daughter during homework – positive reinforcement, parent coaching"),
+    "rhume-foins": ("Femme qui éternue dans un champ de fleurs, rhume des foins – homéopathie",
+                    "Woman sneezing in a field of flowers, hay fever – homeopathy"),
+    "couple-sommeil": ("Couple qui dort paisiblement – nuits apaisées, insomnie, TCC-i",
+                       "Couple sleeping peacefully – peaceful nights, insomnia, CBT-I"),
+    "grossesse": ("Femme enceinte en robe légère – homéopathie pendant la grossesse",
+                  "Pregnant woman in a light dress – homeopathy during pregnancy"),
+    "parents-epuises": ("Parents épuisés sur le canapé pendant que les enfants courent autour – coaching parental",
+                        "Exhausted parents on the sofa while the children run around – parent coaching"),
+    "menopause": ("Femme fatiguée qui s’évente pendant une bouffée de chaleur – ménopause, homéopathie",
+                  "Tired woman fanning herself during a hot flush – menopause, homeopathy"),
+    "reveil-nocturne": ("Parent épuisé réveillé en pleine nuit, l’enfant endormi derrière lui – réveils nocturnes, insomnie",
+                        "Exhausted parent woken up in the night, the child asleep behind him – waking up at night, insomnia"),
+    "concentration": ("Garçon rêveur à son bureau d’école, la tête dans la main – attention et concentration, coaching parental TDAH",
+                      "Daydreaming boy at his school desk, head in his hand – attention and focus, ADHD parent coaching"),
+    "adolescence": ("Groupe d’adolescents souriants, classeurs d’école à la main – homéopathie pour adolescents",
+                    "Group of smiling teenagers holding school folders – homeopathy for teenagers"),
+    "dentition": ("Bébé qui mordille un anneau de dentition dans les bras de sa maman – poussées dentaires, homéopathie",
+                  "Baby chewing a teething ring in his mother’s arms – teething, homeopathy"),
+    "oncologie": ("Deux mains qui se tendent l’une vers l’autre – soins de support en oncologie",
+                  "Two hands reaching out to each other – supportive care in oncology"),
+    "eczema": ("Femme qui se gratte le cou à cause d’un eczéma – homéopathie",
+               "Woman scratching her neck because of eczema – homeopathy"),
+}
+
+# Texte alternatif des autres photos décoratives (menu, fonds de héros, diaporamas, vignettes) :
+# elles restent ignorées des lecteurs d'écran (aria-hidden), mais Google et les outils SEO lisent leur description.
+IMG_ALT = {
+    "hero-granules.webp": ("Granules homéopathiques et fleurs blanches – homéopathie classique",
+                           "Homeopathic pills and white flowers – classical homeopathy"),
+    "parental-hero.webp": ("Parents et enfants assis en tailleur, calmes, les yeux fermés – coaching parental",
+                           "Parents and children sitting cross-legged, calm, eyes closed – parent coaching"),
+    "insomnie.webp": ("Femme joyeuse, les bras ouverts au soleil – insomnie, TCC-i",
+                      "Joyful woman with open arms in the sunshine – insomnia, CBT-I"),
+    "paola-cabinet.webp": ("Paola Orlando, homéopathe, dans son cabinet devant ses diplômes",
+                           "Paola Orlando, homeopath, in her practice in front of her diplomas"),
+    "paola-tete.webp": ("Paola Orlando, homéopathe, coach parentale et thérapeute TCC-i",
+                        "Paola Orlando, homeopath, parent coach and CBT-I therapist"),
+    "paola-bleu.webp": ("Paola Orlando, homéopathe, coach parentale et thérapeute TCC-i",
+                        "Paola Orlando, homeopath, parent coach and CBT-I therapist"),
+    "emblem.webp": ("HOMEOMED – Paola Orlando", "HOMEOMED – Paola Orlando"),
+    "pully-1.webp": ("Salle de consultation lumineuse du cabinet HOMEOMED à Pully",
+                     "Bright consultation room at the HOMEOMED practice in Pully"),
+    "pully-2.webp": ("Espace de consultation du cabinet HOMEOMED à Pully", "Consultation area at the HOMEOMED practice in Pully"),
+    "pully-3.webp": ("Bureau de consultation du cabinet HOMEOMED à Pully", "Consultation desk at the HOMEOMED practice in Pully"),
+    "pully-4.webp": ("Salle d’attente du cabinet HOMEOMED à Pully", "Waiting room at the HOMEOMED practice in Pully"),
+    "fribourg-1.webp": ("Salle de consultation du cabinet HOMEOMED à Fribourg",
+                        "Consultation room at the HOMEOMED practice in Fribourg"),
+    "fribourg-2.webp": ("Cabinet HOMEOMED au Centre ITS, Fribourg", "HOMEOMED practice at Centre ITS, Fribourg"),
+    "fribourg-accueil-1.webp": ("Accueil du Centre ITS Centre-Ville, Fribourg", "Reception at Centre ITS City Centre, Fribourg"),
+    "fribourg-accueil-2.webp": ("Salle d’attente du Centre ITS, Fribourg", "Waiting room at Centre ITS, Fribourg"),
+    "famille.webp": ("Famille souriante allongée dans l’herbe", "Smiling family lying in the grass"),
+    "enfant-parents.webp": ("Parents qui tiennent tendrement leur nouveau-né", "Parents tenderly holding their newborn"),
+    "enfant-granules.webp": ("Enfant malade au lit, une main lui tend des tubes de granules",
+                             "A sick child in bed, a hand holding out tubes of granules"),
+    "granules-bleu.webp": ("Tube bleu et granules homéopathiques renversés", "Blue tube and spilled homeopathic granules"),
+    "orl-garcon.webp": ("Garçon qui se mouche dans un champ de fleurs – rhume des foins",
+                        "Boy blowing his nose in a field of flowers – hay fever"),
+    "onco-mains.webp": ("Mains qui se tiennent en signe de soutien", "Hands held together in support"),
+    "onco-main-enfant.webp": ("Deux mains qui se tendent l’une vers l’autre – soins de support en oncologie",
+                              "Two hands reaching out to each other – supportive care in oncology"),
+    "onco-plage.webp": ("Femme sereine, les bras ouverts face à la mer", "Serene woman with open arms facing the sea"),
+    "papa.webp": ("Paola Orlando et son papa, Cosimo", "Paola Orlando and her father, Cosimo"),
+    "tdah.webp": ("Tube bleu et granules homéopathiques renversés – TDAH et homéopathie",
+                  "Blue tube and spilled homeopathic granules – ADHD and homeopathy"),
+    "tdah-concentration.webp": ("Garçon devant des cubes en bois qui forment le mot TDAH",
+                                "Boy in front of wooden blocks spelling TDAH, the French for ADHD"),
+    "tdah-devoirs.webp": ("Maman qui aide sa fille à faire ses devoirs", "Mother helping her daughter with her homework"),
+    "tdah-accompagnement.webp": ("Famille accompagnant un enfant dans ses devoirs", "Family helping a child with homework"),
+    "tdah-feedback.webp": ("Un père tape dans la main de sa fille pendant les devoirs : le feed-back positif",
+                           "A father high-fives his daughter during homework: positive feedback"),
+    "hh-famille-sereine.webp": ("Parents et enfants assis en tailleur sur le tapis, calmes, les yeux fermés",
+                                "Parents and children sitting cross-legged on the mat, calm, eyes closed"),
+    "hh-concentration.webp": ("Garçon rêveur à son bureau d’école, la tête dans la main",
+                              "Daydreaming boy at his school desk, head in his hand"),
+    # logos du bandeau (copie du défilement en boucle)
+    "academy.webp": ("The Academy of Classical Homeopathy, Mumbai", "The Academy of Classical Homeopathy, Mumbai"),
+    "asca.webp": ("ASCA – Fondation suisse pour les médecines complémentaires", "ASCA – Swiss Foundation for Complementary Medicine"),
+    "rme.webp": ("RME – Registre de Médecine Empirique", "RME – Register of Empirical Medicine"),
+    "visana.webp": ("Visana", "Visana"),
+    "gustave-roussy.webp": ("Gustave Roussy – Cancer Campus Grand Paris", "Gustave Roussy – Cancer Campus Grand Paris"),
+    "shisso.webp": ("SHISSO – Société Homéopathique Internationale de Soins de Support en Oncologie",
+                    "SHISSO – International Homeopathic Society for Supportive Care in Oncology"),
+    "aspedah.webp": ("ASPEDAH – Association suisse romande du TDAH", "ASPEDAH – French-speaking Swiss ADHD association"),
+    "hug.webp": ("HUG – Hôpitaux universitaires de Genève", "HUG – Hôpitaux universitaires de Genève"),
+    "ortra.webp": ("OrTra MA – Organisation du monde du travail de la médecine alternative suisse",
+                   "OrTra MA – Swiss alternative medicine professional organisation"),
+}
+
+_IMG_EMPTY_ALT = re.compile(r'<img\b[^>]*\balt=""[^>]*>')
+
+
+def fill_alts(doc, lang):
+    """Donne une description aux images restées sans texte alternatif (alt=""), dans la langue de la page.
+    Elles étaient décoratives : aria-hidden les garde hors des lecteurs d'écran, comme avant."""
+    k = 1 if lang == "en" else 0
+
+    def fix(m):
+        tag = m.group(0)
+        src = re.search(r'\bsrc="([^"]+)"', tag)
+        alt = IMG_ALT.get(posixpath.basename(src.group(1))) if src else None
+        if not alt:
+            return tag
+        new = f'alt="{html.escape(alt[k])}"' + ("" if "aria-hidden=" in tag else ' aria-hidden="true"')
+        return tag.replace('alt=""', new, 1)
+    return _IMG_EMPTY_ALT.sub(fix, doc)
+
 
 _BRIGHT = {}
 
@@ -1547,7 +1669,8 @@ def hhead_slides(root, en=False):
         w, h = _img_size(f"hh-{f}.webp")
         load = ' fetchpriority="high"' if i == 0 else ' loading="lazy"'
         bright = " data-bright" if _bright(f"hh-{f}.webp") else ""
-        imgs.append(f'<img class="slide{on}" src="{root}assets/img/hh-{f}.webp" alt="" width="{w}" height="{h}"{load}{bright} style="object-position:{pos}">')
+        alt = html.escape(HHEAD_ALT[f][1 if en else 0])
+        imgs.append(f'<img class="slide{on}" src="{root}assets/img/hh-{f}.webp" alt="{alt}" width="{w}" height="{h}"{load}{bright} style="object-position:{pos}">')
         part_txt = HHEAD_PART[part][1 if en else 0]
         tags.append(f'<p class="slide-tag hh-tag ec-{part}{on}"><span class="hh-tag-name">{eng if en else fr}</span><span class="hh-tag-part">{part_txt}</span></p>')
     # voile un peu plus marqué quand la photo affichée est claire (le diaporama le met à jour)
@@ -1934,6 +2057,7 @@ class _PageText(HTMLParser):
     SKIP = {"script", "style", "svg", "noscript", "template", "form", "button", "select", "textarea", "iframe", "nav", "dialog"}
     BLOCK = {"h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "dt", "dd", "blockquote", "figcaption", "summary", "address", "tr", "caption"}
     WRAP = {"main", "div", "section", "article", "header", "footer", "aside", "figure", "ul", "ol", "dl", "details", "table", "tbody", "thead"}
+    HEADINGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -1963,16 +2087,18 @@ class _PageText(HTMLParser):
         cls = (a.get("class") or "").split()
         skip = (tag in self.SKIP or a.get("aria-hidden") == "true" or "hidden" in a or "inert" in a
                 or any(c == "btn" or c.startswith("btn-") for c in cls))
-        self.stack.append((tag, skip))
+        # petite ligne d'accroche placée dans un titre (accueil) : gardée comme ligne à part, avant le titre
+        kicker = tag == "span" and "eyebrow" in cls and bool(self.kinds) and self.kinds[-1] in self.HEADINGS
+        self.stack.append((tag, skip, kicker))
         if tag == "main":
             self.in_main += 1
         if skip:
             self.skipping += 1
         elif self.in_main and not self.skipping:
-            if tag in self.BLOCK or tag in self.WRAP:
+            if tag in self.BLOCK or tag in self.WRAP or kicker:
                 self.flush()
-                if tag in self.BLOCK:
-                    self.kinds.append(tag)
+                if tag in self.BLOCK or kicker:
+                    self.kinds.append("p" if kicker else tag)
             elif self.after_end or tag == "small":  # deux éléments accolés (<span>…</span><span>…</span>) : séparés
                 self._space()
             if tag in ("td", "th") and self.buf:
@@ -1980,15 +2106,15 @@ class _PageText(HTMLParser):
         self.after_end = False
 
     def handle_endtag(self, tag):
-        if tag in self.VOID or not any(t == tag for t, _ in self.stack):
+        if tag in self.VOID or not any(t == tag for t, _, _ in self.stack):
             return
         while self.stack:
-            t, skip = self.stack.pop()
+            t, skip, kicker = self.stack.pop()
             if skip:
                 self.skipping -= 1
-            elif self.in_main and not self.skipping and (t in self.BLOCK or t in self.WRAP):
+            elif self.in_main and not self.skipping and (t in self.BLOCK or t in self.WRAP or kicker):
                 self.flush()
-                if t in self.BLOCK:
+                if t in self.BLOCK or kicker:
                     self.kinds.pop()
             if t == "main":
                 self.in_main -= 1

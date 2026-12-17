@@ -1086,8 +1086,8 @@ def header(root, nav, path=""):
     </nav>
     <div class="btn-row header-actions">
       <!--LANGPILL-->
-      <a class="btn header-urg" href="{WHATSAPP}" target="_blank" rel="noopener" aria-label="Urgence : écrire sur WhatsApp">{icon("whatsapp")}<span>Urgence</span></a>
-      {f'<a class="btn btn-primary header-cta" href="{root}insomnie-tcc-i/#appel-decouverte">Appel découverte gratuit</a>' if nav == "insomnie" else f'<a class="btn btn-primary header-cta" href="{root}prendre-rdv/">Prendre rendez-vous</a>'}
+      <a class="btn header-urg" href="{WHATSAPP}" target="_blank" rel="noopener" aria-label="Urgence homéopathique : écrire sur WhatsApp">{icon("whatsapp")}<span>Urgence homéopathique</span></a>
+      {f'<a class="btn btn-primary header-cta is-appel" href="{root}insomnie-tcc-i/#appel-decouverte">Appel découverte gratuit</a>' if nav == "insomnie" else f'<a class="btn btn-primary header-cta" href="{root}prendre-rdv/">Prendre rendez-vous</a>'}
       <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><span></span></button>
     </div>
   </div>
@@ -1132,10 +1132,8 @@ def footer(root, nav="", fr_path=""):
         <h2 class="footer-h">Coaching parental &amp; sommeil</h2>
         <ul>{parent_li}{other}</ul>
       </div>"""
-    if uni in ("parent", "insomnie", "homeo"):
-        disc = DISCLAIMERS[uni]
-    else:
-        disc = DISCLAIMERS["all"]
+    # Même avertissement en bas de toutes les pages (texte validé par Paola, déc. 2026)
+    disc = DISCLAIMERS["all"]
     appel = APPEL_TDAH_URL if fr_path in ("accompagnement-parental/", APPEL_TDAH_URL) else APPEL_URL
     mobile_cta = (f'<a class="btn btn-primary" href="{root}{appel}">{icon("phone")}Appel découverte</a>'
                   if uni == "parent" else rdv_btn(root, "Prendre RDV"))
@@ -1283,6 +1281,7 @@ def page(meta, body):
         schema = f'<script type="application/ld+json">{json.dumps(schema_for(kind, title, path), ensure_ascii=False)}</script>'
     faq_schema = ""
     if meta.get("faq_schema"):
+        # Une question reprise d'une autre page (<details data-noschema>) n'est déclarée que sur sa page d'origine.
         qa = re.findall(r'<details>\s*<summary>(.*?)</summary>\s*<div class="answer">(.*?)</div>\s*</details>', body, re.S)
         if qa:
             data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -1611,6 +1610,8 @@ IMG_ALT = {
     "tdah-accompagnement.webp": ("Famille accompagnant un enfant dans ses devoirs", "Family helping a child with homework"),
     "tdah-feedback.webp": ("Un père tape dans la main de sa fille pendant les devoirs : le feed-back positif",
                            "A father high-fives his daughter during homework: positive feedback"),
+    "domaines-complementaires.webp": ("Couple de seniors souriants, tête contre tête, en plein air",
+                                      "Smiling older couple, heads together, outdoors"),
     "hh-famille-sereine.webp": ("Parents et enfants assis en tailleur sur le tapis, calmes, les yeux fermés",
                                 "Parents and children sitting cross-legged on the mat, calm, eyes closed"),
     "hh-concentration.webp": ("Garçon rêveur à son bureau d’école, la tête dans la main",
@@ -1799,20 +1800,22 @@ ABOUT_PILLS = {
 
 def bstart_cta(root, img, alt="", title="Et si on commençait&nbsp;?",
                text="La première consultation permet de poser les bases d’un suivi structuré et individualisé. Je vous reçois à Pully/Lausanne et un jeudi par mois à Fribourg.",
-               pos="50% 50%"):
-    """Appel final en carte, avec ou sans photo (même bloc que la fin des pages coaching / homéopathie)."""
+               pos="50% 50%", phone=True):
+    """Appel final en carte, avec ou sans photo (même bloc que la fin des pages coaching / homéopathie).
+    phone=False : seulement le bouton de rendez-vous, sans le numéro de téléphone."""
     if img:
         w, h = _img_size(img)
         photo = f'\n      <figure class="bstart-photo"><img src="{root}assets/img/{img}" alt="{alt}" width="{w}" height="{h}" loading="lazy" style="object-position:{pos}"></figure>'
     else:
         photo = ""
+    tel = f'<a class="btn btn-outline-light btn-lg" href="{PHONE_LINK}">{icon("phone")}{PHONE}</a>' if phone else ""
     return f"""<section class="section bstart-sec" id="rdv">
   <div class="container">
     <div class="bstart{' has-photo' if img else ''} reveal">{photo}
       <div class="bstart-txt">
       <h2>{title}</h2>
       <p>{text}</p>
-      <div class="bbtns center">{rdv_btn(root, "Prendre rendez-vous", "btn btn-light btn-lg")}<a class="btn btn-outline-light btn-lg" href="{PHONE_LINK}">{icon("phone")}{PHONE}</a></div>
+      <div class="bbtns center">{rdv_btn(root, "Prendre rendez-vous", "btn btn-light btn-lg")}{tel}</div>
       </div>
     </div>
   </div>
@@ -1880,12 +1883,13 @@ def expand(body, root):
             return tcci_tape(k.endswith("-en"), ABOUT_PILLS[k.removesuffix("-en")])
         if key.startswith("bstart:"):
             # {{bstart:image|alt|position}} ou {{bstart:image|alt|position|cab:pully}} (titre et texte du rendez-vous au cabinet)
+            # ou {{bstart:image|alt|position|sans-tel}} (sans le numéro de téléphone)
             parts = key[7:].split("|") + ["", "", ""]
             img, alt, pos, kind = parts[0], parts[1], parts[2] or "50% 50%", parts[3]
             if kind.startswith("cab:"):
                 return bstart_cta(root, img, alt, "Votre rendez-vous à " + LOCATIONS[kind[4:]]["short"],
                                   "Réservez en ligne 24h/24 sur OneDoc, ou appelez le secrétariat.", pos)
-            return bstart_cta(root, img, alt, pos=pos)
+            return bstart_cta(root, img, alt, pos=pos, phone=(kind != "sans-tel"))
         if key in ("barkley-tape", "barkley-tape-en"):
             return tcci_tape(key.endswith("-en"), BARKLEY_PILLS)
         if key in ("marquee", "marquee-en"):

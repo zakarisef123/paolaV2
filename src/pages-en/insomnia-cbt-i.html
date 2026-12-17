@@ -395,7 +395,20 @@
           </fieldset>
           <fieldset>
             <label class="itri-field">What you have already tried <small>(optional)</small><textarea name="deja-essaye" rows="2"></textarea></label>
-            <label class="itri-field">A few words about your situation <small>(optional)</small><textarea name="message" rows="3"></textarea></label>
+            <label class="itri-field">Can you tell me more about the situation that brings you to book this appointment? <small>(optional)</small><textarea name="message" rows="3"></textarea></label>
+            <div class="itri-q">
+              <span class="itri-label" id="q-connue">How did you hear about me? <small>(one answer only)</small> <span class="req" aria-hidden="true">*</span></span>
+              <div class="itri-chips" role="radiogroup" aria-labelledby="q-connue">
+                <label><input type="radio" name="connue" value="Recherche sur internet" required><span>Internet search</span></label>
+                <label><input type="radio" name="connue" value="Réseaux sociaux (LinkedIn, Instagram, Facebook…)"><span>Social media (LinkedIn, Instagram, Facebook…)</span></label>
+                <label><input type="radio" name="connue" value="Bouche-à-oreille (famille, amis)"><span>Word of mouth (family, friends)</span></label>
+                <label><input type="radio" name="connue" value="Recommandation d’un professionnel (médecin, pédiatre, école, psychologue…)"><span>Recommendation from a professional (doctor, paediatrician, school, psychologist…)</span></label>
+                <label><input type="radio" name="connue" value="OneDoc"><span>OneDoc</span></label>
+                <label><input type="radio" name="connue" value="Je suis déjà patient(e) de HOMEOMED"><span>I am already a HOMEOMED patient</span></label>
+                <label><input type="radio" name="connue" value="Autre" data-other><span>Other</span></label>
+              </div>
+              <label class="itri-field rdvt-other" data-other-field>Other:<input type="text" name="connue-autre"></label>
+            </div>
           </fieldset>
           <label class="itri-consent"><input type="checkbox" name="consentement" value="Oui" required><span>I am 18 or older and I agree that this information will be used only to prepare our discovery call (<a href="{{root}}mentions-legales/">privacy</a>). <span class="req" aria-hidden="true">*</span></span></label>
           <div class="itri-send"><button class="itri-back" type="button" data-back><span aria-hidden="true">←</span>Back</button><button class="btn btn-primary btn-lg" type="submit">{{icon:phone}}Confirm my time slot</button></div>

@@ -385,6 +385,15 @@
     }
     window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(mark); } }, { passive: true });
     window.addEventListener("resize", mark);
+    // Sommaire plus large que l'écran (tablette) : fondu à droite, comme sur téléphone
+    var tul = toc.querySelector("ul");
+    function fit() {
+      tul.classList.remove("is-over");
+      tul.classList.toggle("is-over", tul.scrollWidth > tul.clientWidth + 1);
+    }
+    window.addEventListener("resize", fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    fit();
     mark();
   }
   // Formulaire d'appel en 2 étapes
@@ -551,11 +560,12 @@
     });
   });
   // « Autre » : champ libre affiché seulement s'il est coché (un champ par groupe de réponses)
+  // (on écoute tout le groupe : un bouton radio « Autre » se décoche sans déclencher son propre événement)
   f.querySelectorAll("[data-other]").forEach(function (other) {
-    var otherField = other.closest(".itri-chips").nextElementSibling;
+    var chips = other.closest(".itri-chips"), otherField = chips.nextElementSibling;
     if (!otherField || !otherField.hasAttribute("data-other-field")) return;
     function syncOther() { otherField.hidden = !other.checked; }
-    other.addEventListener("change", function () { syncOther(); if (other.checked) otherField.querySelector("input").focus(); });
+    chips.addEventListener("change", function (e) { syncOther(); if (e.target === other && other.checked) otherField.querySelector("input").focus(); });
     syncOther();
   });
 

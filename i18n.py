@@ -310,6 +310,8 @@ EN = {
     "Urgence homéo": "Acute care",
     "Urgence": "Urgent",
     "Urgence : écrire sur WhatsApp": "Urgent: message on WhatsApp",
+    "Urgence homéopathique": "Homeopathic acute\u00a0care",
+    "Urgence homéopathique : écrire sur WhatsApp": "Homeopathic acute care: message on WhatsApp",
     "Reconnue ASCA · RME · Visana — remboursé par la plupart des assurances médecines complémentaires.":
         "Recognised by ASCA · RME · Visana — covered by most Swiss complementary medicine insurers.",
     "Retour": "Back",

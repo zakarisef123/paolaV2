@@ -1127,6 +1127,11 @@ body.t-insomnie main .sig-emblem { display: none; }
   .itoc a { height: 48px; font-size: .82rem; }
   .itoc li:last-child { margin-left: 0; padding-right: 40px; }
 }
+/* Au-delà de 900 px, sommaire plus large que l'écran (tablette) : même fondu à droite (classe posée par main.js) */
+@media (min-width: 901px) {
+  .itoc ul.is-over { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
+  .itoc ul.is-over li:last-child { margin-left: 0; padding-right: 56px; }
+}
 body.t-insomnie main section[id] { scroll-margin-top: calc(var(--header-h) + 64px); }
 
 /* Pas de soulèvement au survol sur les éléments devenus « à plat » */
@@ -1235,6 +1240,10 @@ body.u-insomnie.t-insomnie main .iprice-card + .iprice-card { border-left: 1px s
 body.u-insomnie.t-insomnie main .faq-groups details { margin-bottom: 8px; border-radius: 14px !important; box-shadow: none; border: 1px solid #ECE8F7; }
 body.u-insomnie.t-insomnie main #faq .mt-2 { max-width: 780px; margin-left: auto; margin-right: auto; margin-top: 36px; }
 @media (max-width: 800px) { .faq-groups { grid-template-columns: 1fr; } .faq-col + .faq-col { margin-top: 30px; } }
+/* Réponse rangée par thème (homéopathie, coaching, TCC-i) : le nom du thème reste collé à sa liste */
+.faq .answer .qa-theme { margin: 1.1em 0 .3em; }
+.faq .answer .qa-theme:first-child { margin-top: 0; }
+.faq .answer .qa-theme + ul { margin-top: 0; }
 
 /* Formulaire en 2 étapes */
 .itri-prog { display: none; margin: 0 0 24px; }
@@ -1665,10 +1674,11 @@ body:is(.t-barkley, .t-homeo, .t-about) main .hand-quote { position: relative; b
 body:is(.t-barkley, .t-homeo, .t-about) main .hand-quote::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 3px; background: var(--bk); transform-origin: 50% 0; transform: scaleY(1); transition: transform 1s .4s var(--ease); }
 html.js body:is(.t-barkley, .t-homeo, .t-about) main .reveal:not(.in) .hand-quote::before { transform: scaleY(0); }
 /* La signature a son propre déclencheur : elle s'écrit quand elle arrive à l'écran (même si le texte au-dessus est long), sans s'effacer d'abord */
-body:is(.t-barkley, .t-homeo, .t-about, .t-insomnie) main .signature .sig { clip-path: inset(0 0 0 0); }
+/* Zone de découpe plus grande que la boîte du texte : les boucles hautes et basses de l’écriture ne sont jamais coupées */
+body:is(.t-barkley, .t-homeo, .t-about, .t-insomnie) main .signature .sig { clip-path: polygon(-15% -70%, 115% -70%, 115% 170%, -15% 170%); }
 html.js body main .sig-wrap.reveal { opacity: 1 !important; transform: none !important; }
 html.js body:is(.t-barkley, .t-homeo, .t-about, .t-insomnie) main .sig-wrap.reveal.in .signature .sig { transition: clip-path 1.8s .3s cubic-bezier(.45, .05, .25, 1); }
-html.js body:is(.t-barkley, .t-homeo, .t-about, .t-insomnie) main .sig-wrap.reveal:not(.in) .signature .sig { clip-path: inset(0 100% 0 0); }
+html.js body:is(.t-barkley, .t-homeo, .t-about, .t-insomnie) main .sig-wrap.reveal:not(.in) .signature .sig { clip-path: polygon(-15% -70%, -15% -70%, -15% 170%, -15% 170%); }
 
 /* Et si on commençait ? : fond qui respire doucement */
 body:is(.t-barkley, .t-homeo, .t-about) main .bstart { position: relative; overflow: hidden; isolation: isolate; }
@@ -1949,11 +1959,12 @@ body.t-about main .tc-rows dt { font-weight: 600; }
 body.t-about main .tc-rows > div:last-child { border-bottom: 0; }
 body.t-about main .tc-note { margin-top: auto; }
 body.t-about main .tc-note a { font-weight: 700; color: var(--c-ink); }
-/* Affiliations */
-body.t-about main .alogos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+/* Affiliations : 9 logos → grille 3 × 3 bien carrée, centrée (cartes de même taille qu’avant) */
+body.t-about main .alogos { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); max-width: 880px; }
 body.t-about main .alogos li { display: grid; place-items: center; height: 120px; padding: 18px 22px; border-radius: 18px; background: #fff; box-shadow: 0 12px 30px -24px rgba(17, 71, 116, .4); transition: translate .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease; }
 body.t-about main .alogos img { max-width: 100%; max-height: 66px; width: auto; height: auto; object-fit: contain; }
 body.t-about main .alogos img[src*="academy"] { max-height: 80px; }
+body.t-about main .alogos img[src*="hug"] { max-height: 54px; } /* logo très plein : un peu plus petit pour le même poids visuel que les autres */
 /* Langues */
 body.t-about main .alang-sec { padding: clamp(36px, 5vw, 56px) 0; }
 body.t-about main .alang { display: flex; align-items: center; justify-content: center; gap: 12px; max-width: 980px; margin: 0 auto; padding: 18px 24px; border-radius: 16px; background: var(--e-cream); box-shadow: inset 0 0 0 1px var(--sand-2); color: var(--e-ink); text-align: center; }
@@ -1968,7 +1979,9 @@ body.t-about main .alang strong { color: var(--e-deep); }
 }
 @keyframes aFloat { 50% { transform: translateY(-8px); } }
 @keyframes aSpin { to { transform: rotate(360deg); } }
-@media (max-width: 1000px) { body.t-about main :is(.aphilo, .alogos) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1000px) { body.t-about main .aphilo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Téléphone : 2 colonnes, le dernier logo (nombre impair) sur toute la largeur → pas de trou */
+@media (max-width: 560px) { body.t-about main .alogos { grid-template-columns: repeat(2, minmax(0, 1fr)); } body.t-about main .alogos li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (max-width: 760px) {
 }
 @media (max-width: 520px) {
@@ -2404,26 +2417,47 @@ body.t-homeo main .bhelp { padding: clamp(24px, 2.6vw, 34px); border-radius: 24p
 body.t-homeo main .bhelp .bkick { color: var(--bk); }
 body.t-homeo main .bhelp p { color: var(--bk-txt); }
 
-/* En-tête : bouton « Urgence » → WhatsApp, même orange que l'encart Urgences homéopathiques */
+/* En-tête : bouton « Urgence homéopathique » → WhatsApp, même orange que l'encart Urgences homéopathiques.
+   Libellé toujours écrit en entier, sur deux lignes (« Urgence » / « homéopathique ») pour rester compact */
 .site-header .header-urg { --u: #D9572B; --u-ink: #B8431C;
-  display: inline-flex; align-items: center; gap: 8px; margin-left: 10px; padding: 14px 22px;
+  display: inline-flex; align-items: center; gap: 9px; margin-left: 10px; padding: 10px 18px 10px 12px; flex: none;
+  font-size: .72rem; letter-spacing: .1em; line-height: 1.2; text-align: left;
   background: var(--u); border: 1px solid var(--u); color: #fff; box-shadow: 0 8px 20px rgba(217, 87, 43, .28); }
+.site-header .header-urg > span { display: block; width: min-content; white-space: normal; }
 .site-header .header-urg svg { display: block; width: 17px; height: 17px; flex: none; }
 .site-header .header-urg:hover, .site-header .header-urg:focus-visible { background: var(--u-ink); border-color: var(--u-ink); color: #fff; }
+.site-header .header-actions .header-cta { flex: none; }
 .site-header .header-actions .header-urg + .header-cta { margin-left: 8px; }
-@media (max-width: 1100px) { .site-header .header-actions .header-urg { padding: 12px 16px; } }
-/* 1401–1600 px : barre chargée → boutons « Urgence » et RDV plus compacts (le libellé reste toujours écrit) */
-@media (min-width: 1401px) and (max-width: 1600px) {
-  .site-header .header-actions .header-urg { padding-inline: 13px; letter-spacing: .06em; gap: 6px; font-size: .84rem; }
+/* Grand écran : en-tête un peu plus large → logo, menu et boutons sur une ligne, bien centrés */
+.site-header .header-inner.container.wide { max-width: 1720px; }
+/* 1401–1720 px : menu et bouton RDV plus compacts */
+@media (min-width: 1401px) and (max-width: 1720px) {
+  .main-nav > ul { gap: 10px; }
+  .main-nav > ul > li > a, .main-nav > ul > li > .nav-toggle-sub { font-size: .76rem; }
   .site-header .header-actions .header-urg + .header-cta { letter-spacing: .06em; padding-inline: 16px; font-size: .84rem; }
   .site-header .header-inner.container { padding-inline: 24px; gap: 10px; }
 }
-@media (max-width: 1400px) { .site-header .header-actions .header-urg { margin-left: 0; } }
-@media (max-width: 380px) { .site-header .header-actions .header-urg { padding-inline: 14px; } }
-@media (min-width: 1401px) and (max-width: 1460px) {
-  .site-header .header-actions .header-cta { letter-spacing: .06em; padding-inline: 18px; }
-  .site-header .main-nav > ul > li > a, .site-header .main-nav > ul > li > .nav-toggle-sub { padding: .5em .32em; letter-spacing: .08em; }
+/* 1401–1500 px : bouton RDV aussi sur deux lignes, espacements resserrés */
+@media (min-width: 1401px) and (max-width: 1500px) {
+  .site-header .header-actions { gap: 12px; }
+  .site-header .header-actions .header-urg, .site-header .header-actions .header-urg + .header-cta { margin-left: 0; }
+  .site-header .header-actions .header-urg + .header-cta { white-space: normal; max-width: calc(8.4em + 32px); text-wrap: balance; line-height: 1.2; padding-block: 8px; text-align: center; }
+  .site-header .header-actions .header-urg + .header-cta.is-appel { max-width: calc(11.6em + 32px); }
+  html[lang="en"] .site-header .header-actions .header-urg + .header-cta.is-appel { max-width: calc(9.8em + 32px); }
+  .site-header .main-nav > ul { gap: 6px; }
+  .site-header .main-nav > ul > li > a, .site-header .main-nav > ul > li > .nav-toggle-sub { padding: .5em .32em; letter-spacing: .06em; }
 }
+@media (max-width: 1400px) { .site-header .header-actions .header-urg { margin-left: 0; } }
+/* Téléphone : logo, bouton « Urgence homéopathique » et menu toujours sur une ligne (jusqu'à 320 px) */
+@media (max-width: 480px) {
+  .site-header .header-actions { gap: 8px; }
+  .brand img.brand-logo { height: 28px; }
+  .site-header .menu-btn { width: 42px; height: 42px; }
+  .site-header .header-actions .header-urg { font-size: .66rem; letter-spacing: .06em; gap: 7px; padding: 9px 12px 9px 9px; }
+}
+@media (max-width: 380px) { .brand img.brand-logo { height: 24px; } }
+@media (max-width: 370px) { .site-header .header-actions .header-urg { padding-inline: 12px; } }
+@media (max-width: 340px) { .brand img.brand-logo { height: 22px; } .site-header .header-inner.container { gap: 8px; padding-inline: 12px; } }
 
 /* En-tête : boutons « Urgence » (corail) et RDV (bleu / couleur de l'univers) plus vivants —
    dégradé lumineux, reflet en haut, ombre colorée, reflet qui balaie au survol */
@@ -2446,6 +2480,8 @@ body .site-header .header-actions .header-urg:hover, body .site-header .header-a
 /* Icône WhatsApp dans une pastille blanche qui pulse doucement */
 body .site-header .header-actions .header-urg svg { box-sizing: content-box; width: 13px; height: 13px; padding: 5px; margin-block: -4px; border-radius: 50%; background: #fff; color: #E0603A; box-shadow: 0 0 0 0 rgba(255, 255, 255, .7); animation: urgDot 2.4s ease-out infinite; }
 @keyframes urgDot { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .7); } 70%, 100% { box-shadow: 0 0 0 7px rgba(255, 255, 255, 0); } }
+@media (max-width: 480px) { body .site-header .header-actions .header-urg svg { width: 12px; height: 12px; padding: 4px; } }
+@media (max-width: 370px) { body .site-header .header-actions .header-urg svg { display: none; } }
 
 /* Bleu (ou couleur de l'univers) : même teinte, avec relief et lumière */
 body .site-header .header-actions .header-cta { border-color: transparent;
@@ -2626,6 +2662,8 @@ body.t-homeo main .hspec-tabs #tab-urgences:not([aria-selected="true"]) .hspec-t
 /* Volets Urgences et Domaines complémentaires */
 body.t-homeo main .hpane-urg .urg-wrap { padding: clamp(22px, 3vw, 36px) 0; }
 body.t-homeo main #complementaires .hcompl { margin-top: 0; }
+/* Domaines complémentaires : deux cartes → deux colonnes de même largeur (une seule sur téléphone) */
+@media (min-width: 641px) { body.t-homeo main #complementaires .binfos { grid-template-columns: 1fr 1fr; } body.t-homeo main #complementaires .binfo:nth-child(2) { padding-left: 26px; border-left: 1px solid var(--bk-line); } }
 /* Sommaire de la page Homéopathie : une entrée de plus (Urgences), le tout tient sur une ligne */
 @media (min-width: 901px) {
   body.t-homeo main .itoc ul { gap: clamp(12px, 1.3vw, 22px); }

@@ -454,11 +454,11 @@ def contact_block(root):
 </section>"""
 
 
-def disclaimer(kind="homeo"):
+def disclaimer(kind="all"):
     text = {
-        "homeo": "L’homéopathie est une médecine complémentaire. Elle ne remplace en aucun cas les traitements médicaux prescrits, ni la consultation d’un médecin ou d’un spécialiste. En cas de doute ou d’urgence, veuillez contacter votre professionnel de santé.",
+        "all": "L’homéopathie est une médecine complémentaire&nbsp;: elle ne remplace pas les traitements médicaux prescrits. Le coaching parental est un accompagnement éducatif destiné aux parents&nbsp;; il ne pose pas de diagnostic. Le coaching en sommeil est un accompagnement structuré de l’insomnie&nbsp;; il ne remplace pas un avis médical. En cas de doute ou d’urgence, contactez votre médecin ou votre pédiatre.",
         "parent": "Cet accompagnement est éducatif et destiné aux parents. Il ne pose aucun diagnostic, ne relève pas de la psychothérapie et ne remplace pas le suivi par votre pédiatre, votre sage-femme, un pédopsychiatre ou un psychologue. En cas de doute ou d’urgence, contactez votre professionnel de santé.",
-        "insomnie": "La TCC-I ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. Toute modification d’un traitement se décide avec lui. En cas de doute ou d’urgence, contactez votre médecin.",
+        "insomnie": "Le coaching en sommeil ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. Toute modification d’un traitement se décide avec lui. En cas de doute ou d’urgence, contactez votre médecin.",
     }[kind]
     return f"""<div class="disclaimer">{icon("info")}<div><strong>Informations importantes.</strong> {text}</div></div>"""
 
@@ -1102,8 +1102,8 @@ def header(root, nav, path=""):
 DISCLAIMERS = {
     "homeo": "l’homéopathie est une médecine complémentaire. Elle ne remplace en aucun cas les traitements médicaux prescrits, ni la consultation d’un médecin ou d’un spécialiste. En cas de doute ou d’urgence, veuillez contacter votre professionnel de santé.",
     "parent": "le coaching parental est un accompagnement éducatif destiné aux parents. Il ne pose aucun diagnostic, ne relève pas de la psychothérapie et ne remplace pas le suivi par votre pédiatre, un pédopsychiatre ou un psychologue.",
-    "insomnie": "la TCC-I ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. En cas de doute ou d’urgence, contactez votre médecin.",
-    "all": "l’homéopathie est une médecine complémentaire&nbsp;: elle ne remplace pas les traitements médicaux prescrits. Le coaching parental est un accompagnement éducatif destiné aux parents&nbsp;; il ne pose pas de diagnostic. La TCC-i est un accompagnement structuré de l’insomnie&nbsp;; elle ne remplace pas un avis médical. En cas de doute ou d’urgence, contactez votre médecin ou votre pédiatre.",
+    "insomnie": "le coaching en sommeil ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. En cas de doute ou d’urgence, contactez votre médecin.",
+    "all": "l’homéopathie est une médecine complémentaire&nbsp;: elle ne remplace pas les traitements médicaux prescrits. Le coaching parental est un accompagnement éducatif destiné aux parents&nbsp;; il ne pose pas de diagnostic. Le coaching en sommeil est un accompagnement structuré de l’insomnie&nbsp;; il ne remplace pas un avis médical. En cas de doute ou d’urgence, contactez votre médecin ou votre pédiatre.",
 }
 FOOTER_INTRO = {
     "homeo": "Paola Orlando, homéopathe diplômée fédérale. Homéopathie classique pour enfants, femmes et adultes à Pully/Lausanne et Fribourg.",
@@ -1468,12 +1468,12 @@ SLIDES = {
     "barkley": [("tdah-hero.webp", "50% 40%"), ("tdah-feedback.webp", "50% 40%"), ("tdah-accompagnement.webp", "50% 40%"), ("parental-hero.webp", "50% 45%")],
     "tdah-homeo": [("tdah-accompagnement.webp", "50% 40%"), ("hh-concentration.webp", "50% 35%"), ("tdah-devoirs.webp", "50% 40%"), ("tdah-concentration.webp", "50% 40%"), ("granules-bleu.webp", "50% 50%")],
     "about": [("paola-portrait.webp", "50% 24%"), ("paola-gaikwad.webp", "50% 30%"), ("paola-cabinet.webp", "50% 30%"), ("paola-parental.webp", "50% 25%")],
-    "pully": [("pully-1.webp", "50% 50%"), ("pully-2.webp", "50% 50%"), ("pully-3.webp", "50% 50%"), ("pully-4.webp", "50% 50%")],
+    "pully": [("pully-1.webp", "50% 50%"), ("pully-2.webp", "50% 50%"), ("pully-3.webp", "50% 50%")],
     "fribourg": [("fribourg-1.webp", "50% 50%"), ("fribourg-2.webp", "50% 50%"), ("fribourg-accueil-1.webp", "50% 50%"), ("fribourg-accueil-2.webp", "50% 50%")],
     "tarifs": [("pully-1.webp", "50% 50%"), ("hero-granules.webp", "50% 55%"), ("tdah-feedback.webp", "50% 40%")],
-    "faq": [("pully-4.webp", "50% 50%"), ("famille.webp", "50% 40%"), ("hero-granules.webp", "50% 55%")],
-    "legal": [("pully-1.webp", "50% 50%"), ("pully-4.webp", "50% 50%"), ("hero-granules.webp", "50% 55%")],
-    "rdv": [("pully-1.webp", "50% 50%"), ("paola-cabinet.webp", "50% 30%"), ("fribourg-1.webp", "50% 50%"), ("pully-4.webp", "50% 50%")],
+    "faq": [("famille.webp", "50% 40%"), ("hero-granules.webp", "50% 55%")],
+    "legal": [("pully-1.webp", "50% 50%"), ("hero-granules.webp", "50% 55%")],
+    "rdv": [("pully-1.webp", "50% 50%"), ("fribourg-1.webp", "50% 50%")],  # seulement les deux cabinets
     "papa": [("onco-mains.webp", "50% 50%"), ("onco-main-enfant.webp", "50% 50%"), ("onco-plage.webp", "50% 50%")],
     "tdah-article": [("tdah-concentration.webp", "50% 40%"), ("hh-concentration.webp", "50% 35%"), ("tdah-devoirs.webp", "50% 40%"), ("tdah-accompagnement.webp", "50% 40%"), ("granules-bleu.webp", "50% 50%")],
     "blog": [("tdah.webp", "50% 50%"), ("papa.webp", "50% 35%"), ("hero-granules.webp", "50% 55%")],
@@ -1974,7 +1974,7 @@ def expand(body, root):
         if key == "svc-catalog":
             return svc_catalog(root)
         if key == "disclaimer" or key.startswith("disclaimer:"):
-            return disclaimer(key.split(":", 1)[1] if ":" in key else "homeo")
+            return disclaimer(key.split(":", 1)[1] if ":" in key else "all")
         if key == "hours":
             return hours_list()
         consts = {"phone": PHONE, "phone-link": PHONE_LINK, "email": EMAIL, "whatsapp": WHATSAPP,

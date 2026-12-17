@@ -1102,7 +1102,7 @@ Ce n’est pas une méthode copiée-collée, ni une approche « bien-être ». J
 **Pourquoi avoir choisi ce métier ?**
 Parce que ça a du sens. C’est mon choix de vie ! Parce que c’est beau d’aider quelqu’un à se relever, à reprendre confiance, à mieux se comprendre. Parce que je sais ce que ça coûte d’aller mal, et ce que ça change quand on est enfin bien accompagné·e. Ce n’est pas toujours facile. Mais c’est là que je me sens à ma place. Et si je peux être une balise dans un moment difficile… alors c’est gagné !
 
-Informations importantes. L’homéopathie est une médecine complémentaire. Elle ne remplace en aucun cas les traitements médicaux prescrits, ni la consultation d’un médecin ou d’un spécialiste. En cas de doute ou d’urgence, veuillez contacter votre professionnel de santé.
+Informations importantes. L’homéopathie est une médecine complémentaire : elle ne remplace pas les traitements médicaux prescrits. Le coaching parental est un accompagnement éducatif destiné aux parents ; il ne pose pas de diagnostic. Le coaching en sommeil est un accompagnement structuré de l’insomnie ; il ne remplace pas un avis médical. En cas de doute ou d’urgence, contactez votre médecin ou votre pédiatre.
 
 ### Et si on commençait ?
 
@@ -1594,7 +1594,7 @@ Chaque séance dure une heure et coûte CHF 130. L’appel découverte et la sé
 **Les séances sont-elles remboursées ?**
 Non, elles ne sont pas prises en charge par l’assurance de base ni par les assurances médecines complémentaires.
 
-Informations importantes. La TCC-I ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. Toute modification d’un traitement se décide avec lui. En cas de doute ou d’urgence, contactez votre médecin.
+Informations importantes. Le coaching en sommeil ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. Toute modification d’un traitement se décide avec lui. En cas de doute ou d’urgence, contactez votre médecin.
 
 ### Appel découverte (Insomnie – TCC-i)
 
@@ -2511,8 +2511,6 @@ En visio Selon les circonstances Règlement à l’avance pour les séances en l
 ### Calendrier de réservation
 
 Le calendrier OneDoc se charge ici. S’il ne s’affiche pas, ouvrez-le dans un nouvel onglet.
-
-Vous préférez téléphoner ? Appelez le secrétariat au +41 (0)21 566 18 15 ou écrivez à secretariat@homeomed.ch.
 
 ---
 
@@ -3588,7 +3586,7 @@ It isn’t a copy-and-paste method, nor a “wellness” approach. I have built 
 **Why did I choose this profession?**
 Because it has meaning. It is my life choice! Because it is beautiful to help someone get back on their feet, regain confidence and understand themselves better. Because I know what it costs to feel unwell, and what a difference it makes to finally be well supported. It isn’t always easy. But that is where I feel I belong. And if I can be a beacon in a difficult moment… then it’s all worth it!
 
-Important information. Homeopathy is a complementary medicine. It never replaces prescribed medical treatment or a consultation with a doctor or specialist. If in doubt or in an emergency, please contact your healthcare professional.
+Important information. Homeopathy is a complementary medicine: it does not replace prescribed medical treatment. Parent coaching is an educational service for parents; it does not diagnose. Sleep coaching is structured support for insomnia; it does not replace medical advice. If in doubt or in an emergency, contact your doctor or paediatrician.
 
 ### Shall we get started?
 
@@ -4077,7 +4075,7 @@ Each session lasts one hour and costs CHF 130. The discovery call and the 3-mont
 **Are sessions reimbursed?**
 No, they are not covered by basic or complementary medicine insurance.
 
-Important information. CBT-I does not diagnose and does not replace care from your doctor. Any change to a treatment is decided with them. If in doubt or in an emergency, contact your doctor.
+Important information. Sleep coaching does not diagnose and does not replace care from your doctor. Any change to a treatment is decided with them. If in doubt or in an emergency, contact your doctor.
 
 ### Discovery call (Insomnia – CBT-I)
 
@@ -5003,8 +5001,6 @@ By video call Depending on circumstances Online sessions are paid in advance Fre
 ### Booking calendar
 
 The OneDoc calendar loads here (it may be displayed in French). If it doesn’t appear, open it in a new tab.
-
-Prefer to call? Phone my reception on +41 (0)21 566 18 15 or write to secretariat@homeomed.ch.
 
 ---
 

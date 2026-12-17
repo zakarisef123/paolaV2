@@ -246,8 +246,8 @@ EN = {
     "Informations importantes.": "Important information.",
     "Informations importantes :": "Important information:",
     "Informations importantes :": "Important information:",
-    "L’homéopathie est une médecine complémentaire. Elle ne remplace en aucun cas les traitements médicaux prescrits, ni la consultation d’un médecin ou d’un spécialiste. En cas de doute ou d’urgence, veuillez contacter votre professionnel de santé.":
-        "Homeopathy is a complementary medicine. It never replaces prescribed medical treatment or a consultation with a doctor or specialist. If in doubt or in an emergency, please contact your healthcare professional.",
+    "L’homéopathie est une médecine complémentaire : elle ne remplace pas les traitements médicaux prescrits. Le coaching parental est un accompagnement éducatif destiné aux parents ; il ne pose pas de diagnostic. Le coaching en sommeil est un accompagnement structuré de l’insomnie ; il ne remplace pas un avis médical. En cas de doute ou d’urgence, contactez votre médecin ou votre pédiatre.":
+        "Homeopathy is a complementary medicine: it does not replace prescribed medical treatment. Parent coaching is an educational service for parents; it does not diagnose. Sleep coaching is structured support for insomnia; it does not replace medical advice. If in doubt or in an emergency, contact your doctor or paediatrician.",
     "l’homéopathie est une médecine complémentaire. Elle ne remplace en aucun cas les traitements médicaux prescrits, ni la consultation d’un médecin ou d’un spécialiste. En cas de doute ou d’urgence, veuillez contacter votre professionnel de santé.":
         "homeopathy is a complementary medicine. It never replaces prescribed medical treatment or a consultation with a doctor or specialist. If in doubt or in an emergency, please contact your healthcare professional.",
     # Horaires
@@ -433,12 +433,12 @@ EN = {
         "CBT for insomnia does not replace a medical assessment. Any change to a treatment is decided with your doctor. If in doubt or in an emergency, contact your healthcare professional.",
     "Insomnie – TCC-i : vue d’ensemble": "Insomnia – CBT-I: overview",
     "Nombre de séances, somnifères, causes médicales": "Number of sessions, sleeping pills, medical causes",
-    "la TCC-I ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. En cas de doute ou d’urgence, contactez votre médecin.":
-        "CBT-I does not diagnose and does not replace care from your doctor. If in doubt or in an emergency, contact your doctor.",
-    "l’homéopathie est une médecine complémentaire : elle ne remplace pas les traitements médicaux prescrits. Le coaching parental est un accompagnement éducatif destiné aux parents ; il ne pose pas de diagnostic. La TCC-i est un accompagnement structuré de l’insomnie ; elle ne remplace pas un avis médical. En cas de doute ou d’urgence, contactez votre médecin ou votre pédiatre.":
-        "homeopathy is a complementary medicine: it does not replace prescribed medical treatment. Parent coaching is an educational service for parents; it does not diagnose. CBT-I is a structured treatment for insomnia; it does not replace medical advice. If in doubt or in an emergency, contact your doctor or paediatrician.",
-    "La TCC-I ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. Toute modification d’un traitement se décide avec lui. En cas de doute ou d’urgence, contactez votre médecin.":
-        "CBT-I does not diagnose and does not replace care from your doctor. Any change to a treatment is decided with them. If in doubt or in an emergency, contact your doctor.",
+    "le coaching en sommeil ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. En cas de doute ou d’urgence, contactez votre médecin.":
+        "sleep coaching does not diagnose and does not replace care from your doctor. If in doubt or in an emergency, contact your doctor.",
+    "l’homéopathie est une médecine complémentaire : elle ne remplace pas les traitements médicaux prescrits. Le coaching parental est un accompagnement éducatif destiné aux parents ; il ne pose pas de diagnostic. Le coaching en sommeil est un accompagnement structuré de l’insomnie ; il ne remplace pas un avis médical. En cas de doute ou d’urgence, contactez votre médecin ou votre pédiatre.":
+        "homeopathy is a complementary medicine: it does not replace prescribed medical treatment. Parent coaching is an educational service for parents; it does not diagnose. Sleep coaching is structured support for insomnia; it does not replace medical advice. If in doubt or in an emergency, contact your doctor or paediatrician.",
+    "Le coaching en sommeil ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. Toute modification d’un traitement se décide avec lui. En cas de doute ou d’urgence, contactez votre médecin.":
+        "Sleep coaching does not diagnose and does not replace care from your doctor. Any change to a treatment is decided with them. If in doubt or in an emergency, contact your doctor.",
     "Paola Orlando · Homéopathe diplômée fédérale": "Paola Orlando · Swiss federally certified homeopath",
     "Paola Orlando · Coach parentale": "Paola Orlando · Parent coach",
     "Paola Orlando · Coach parentale · Méthode Barkley®": "Paola Orlando · Parent coach · Barkley® method",

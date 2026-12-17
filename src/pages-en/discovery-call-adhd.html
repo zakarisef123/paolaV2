@@ -16,10 +16,13 @@
     </article>
 
     <div class="itri-card rdvt-card" id="questionnaire">
-      <form class="itri-form" name="tdah-appel" method="POST" action="/en/parent-coaching/discovery-call/?sent=1#questionnaire" data-netlify="true" netlify-honeypot="bot-field" data-tri-form data-appel-form>
-        <input type="hidden" name="form-name" value="tdah-appel">
+      <form class="itri-form" name="tdah-appel" method="POST" action="{{formsubmit}}" data-tri-form data-appel-form>
+        <input type="hidden" name="_subject" value="Discovery call (ADHD and/or ODD parent coaching)">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="{{site}}en/parent-coaching/discovery-call/?sent=1#questionnaire">
         <input type="hidden" name="langue" value="EN">
-        <p class="itri-hp" hidden><label>Do not fill in: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <p class="itri-hp" hidden><label>Do not fill in: <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
 
         <div class="itri-prog" aria-live="polite"><div class="itri-prog-top"><span><b data-step-n>Step 1 of 2</b> · <span data-step-t>Questionnaire</span></span><span data-step-d>about 2 minutes</span></div><div class="itri-prog-bar"><i></i></div></div>
 

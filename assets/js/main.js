@@ -270,11 +270,53 @@
 
 (function () {
   "use strict";
-  /* Questionnaire de pré-tri TCC-I : envoi sans quitter la page (Netlify Forms) */
+  /* Questionnaires d'appel découverte : envoi par e-mail via FormSubmit, sans quitter la page */
+  // Texte d'un intitulé, sans le champ, l'astérisque ni la précision entre parenthèses
+  function text(el) {
+    var c = el.cloneNode(true);
+    [].forEach.call(c.querySelectorAll("input, textarea, select, small, .req"), function (x) { x.remove(); });
+    return c.textContent.replace(/\s+/g, " ").trim();
+  }
+  // Question d'un groupe de réponses (« Langue » et « Lieu » prennent le numéro de leur question)
+  function question(chips) {
+    var el = chips.previousElementSibling;
+    while (el && !el.matches(".itri-label, .rdvt-sublabel")) el = el.previousElementSibling;
+    if (!el) return "";
+    var t = text(el), q = chips.closest(".itri-q"), n;
+    if (el.classList.contains("rdvt-sublabel") && q && q.querySelector(".itri-label")) {
+      n = /^\d+\./.exec(text(q.querySelector(".itri-label")));
+      if (n) t = n[0] + " " + t;
+    }
+    return t;
+  }
+  // Contenu de l'e-mail : chaque réponse sous la question telle que la personne l'a vue,
+  // « Autre » complété par le texte saisi, réponses multiples sur une ligne.
+  // Le champ « email » garde son nom : FormSubmit s'en sert pour « Répondre ».
+  function mail(form) {
+    var out = {}, nom = form.querySelector("[name=nom]");
+    [].forEach.call(form.elements, function (el) {
+      if (!el.name || el.disabled || el.name === "_next" || el.name === "langue" || el.closest("[data-other-field]")) return;
+      if ((el.type === "radio" || el.type === "checkbox") && !el.checked) return;
+      var v = el.value.trim(), chips = el.closest(".itri-chips"), key;
+      if (!v) return;
+      if (el.name.charAt(0) === "_" || el.name === "email") key = el.name;
+      else if (chips) key = question(chips);
+      else key = el.closest("label") ? text(el.closest("label")) : "";
+      if (!key) key = el.name.replace(/\[\]$/, "");
+      if (chips && el.hasAttribute("data-other")) {
+        var other = chips.nextElementSibling, o = other && other.hasAttribute("data-other-field") && !other.hidden && other.querySelector("input");
+        if (o && o.value.trim()) v = text(other) + " " + o.value.trim();
+      }
+      out[key] = key in out ? out[key] + ", " + v : v;
+    });
+    if (out._subject && nom && nom.value.trim()) out._subject += " – " + nom.value.trim();
+    return out;
+  }
   document.querySelectorAll("form[data-tri-form]").forEach(function (form) {
     var card = form.parentNode;
     var thanks = card.querySelector(".itri-thanks");
-    var err = form.querySelector(".itri-error");
+    // (pas le message « hors cible » de l'étape 1, qui porte aussi la classe itri-error)
+    var err = form.querySelector(".itri-error:not([data-age-stop])");
     function done() {
       form.hidden = true;
       if (thanks) { thanks.hidden = false; thanks.focus(); }
@@ -289,12 +331,17 @@
       var before = typeof form.__beforeSend === "function" ? form.__beforeSend() : true;
       Promise.resolve(before).then(function (go) {
         if (go === false) { if (btn) btn.disabled = false; return; }
-        return fetch(form.getAttribute("action").split("?")[0], {
+        return fetch(form.action.replace(/^https:\/\/formsubmit\.co\/(?!ajax\/)/, "https://formsubmit.co/ajax/"), {
           method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams(new FormData(form)).toString()
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(mail(form))
         }).then(function (r) {
           if (!r.ok) throw new Error(r.status);
+          return r.json().catch(function () { return {}; });
+        }).then(function (d) {
+          // FormSubmit peut répondre 200 avec {"success":"false"} (formulaire pas encore activé,
+          // anti-spam…) : l'e-mail n'est alors PAS parti, on affiche l'erreur.
+          if (!d || String(d.success) !== "true") throw new Error("formsubmit");
           done();
         });
       }).catch(function () {
@@ -584,7 +631,7 @@
   // Sans réponse du serveur : les 6 prochains jours, comme avant.
   var OUVERTURE = new Date(2027, 0, 11, 12, 0, 0, 0);
   var API = "/api/admin/public/appels";
-  var KIND = (f.querySelector("[name=form-name]") || {}).value === "tcci-pretri" ? "tcci" : "tdah";
+  var KIND = f.getAttribute("name") === "tcci-pretri" ? "tcci" : "tdah";
   var slot = f.querySelector("[data-slot]"), manual = slot.closest(".rdvt-manual");
   var daysBox = f.querySelector("[data-days]"), timesBox = f.querySelector("[data-times]"), chosen = f.querySelector("[data-chosen]");
   var loc = en ? "en-GB" : "fr-CH", day = null, time = null;
@@ -698,7 +745,7 @@
     var start = day + "T" + time;
     if (booked === start) return true;
     function v(n) { var i = f.querySelector('[name="' + n + '"]'); return i ? i.value : ""; }
-    return post({ action: "book", kind: KIND, start: start, nom: v("nom"), tel: v("telephone"), email: v("email"), langue: en ? "EN" : "FR", hp: v("bot-field") }, 15000).then(function (r) {
+    return post({ action: "book", kind: KIND, start: start, nom: v("nom"), tel: v("telephone"), email: v("email"), langue: en ? "EN" : "FR", hp: v("_honey") }, 15000).then(function (r) {
       if (r.status === 409) {
         time = null;
         return load().then(function () {

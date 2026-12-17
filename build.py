@@ -32,6 +32,11 @@ SITE_URL = "https://homeomed.ch/"
 PHONE = "+41 (0)21 566 18 15"
 PHONE_LINK = "tel:+41215661815"
 EMAIL = "secretariat@homeomed.ch"
+# Questionnaires d'appel découverte : chaque demande part par e-mail via FormSubmit (formsubmit.co).
+# /!\ Première utilisation : FormSubmit envoie à cette adresse un e-mail « Activate Form » ; il faut
+# cliquer une fois sur le lien pour que les demandes suivantes arrivent. FormSubmit donne ensuite un
+# identifiant aléatoire qui peut remplacer l'adresse ci-dessous (pour ne pas l'afficher dans le code).
+FORMSUBMIT = "https://formsubmit.co/" + EMAIL
 WHATSAPP = "https://wa.me/41767076648"
 ONEDOC = "https://onedoc.ch/fr/widget/2bf549600bbfd938215e1c9f4103cc3351c24342abb15eabe0229ff39ecb2835"
 GOOGLE_REVIEWS = "https://search.google.com/local/reviews?placeid=ChIJa587Df0vjEcR69Y_1lnVHkU"
@@ -1973,6 +1978,7 @@ def expand(body, root):
         if key == "hours":
             return hours_list()
         consts = {"phone": PHONE, "phone-link": PHONE_LINK, "email": EMAIL, "whatsapp": WHATSAPP,
+                  "formsubmit": FORMSUBMIT, "site": SITE_URL,
                   "onedoc": ONEDOC, "map-pully": MAP_PULLY, "map-fribourg": MAP_FRIBOURG,
                   "gmaps-pully": GMAPS_PULLY, "gmaps-fribourg": GMAPS_FRIBOURG,
                   "google-reviews": GOOGLE_REVIEWS, "google-write": GOOGLE_WRITE_REVIEW, "rts-url": RTS_URL}

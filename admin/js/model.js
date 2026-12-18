@@ -5,7 +5,7 @@ import { round2 } from "./ui.js";
 export const UNIVERS = {
   homeo: { nom: "Homéopathie", court: "Homéo", c: "#1F7F77", bg: "#E2F3F1" },
   coaching: { nom: "Coaching parental TDAH", court: "Coaching", c: "#2C6CB5", bg: "#E8F0FA" },
-  tcci: { nom: "TCC-I (insomnie)", court: "TCC-I", c: "#5E4FA2", bg: "#EFEBFA" },
+  tcci: { nom: "Coaching en sommeil", court: "Sommeil", c: "#5E4FA2", bg: "#EFEBFA" },
   urgence: { nom: "Urgence", court: "Urgence", c: "#B8431C", bg: "#FCEDE6" },
   autre: { nom: "Autre", court: "Autre", c: "#4B5563", bg: "#EEF0F2" },
 };
@@ -62,7 +62,7 @@ export const TCCI = [
 ];
 export const PROGRAMMES = {
   barkley: { nom: "Coaching parental TDAH (programme Barkley)", steps: BARKLEY, bonus: "Séance de suivi bonus à 6 mois", bonusMois: 6, univers: "coaching" },
-  tcci: { nom: "TCC-I – thérapie de l'insomnie", steps: TCCI, bonus: "Séance de suivi bonus à 3 mois", bonusMois: 3, univers: "tcci" },
+  tcci: { nom: "Coaching en sommeil (adultes)", steps: TCCI, bonus: "Séance de suivi bonus à 3 mois", bonusMois: 3, univers: "tcci" },
 };
 
 export const ISI_ITEMS = [
@@ -114,9 +114,9 @@ export const DEFAULT_SERVICES = [
   { id: "c-premiere", nom: "Coaching – 1re séance", univers: "coaching", duree: 75, prix: 160, code: "", libelle: "Coaching parental TDAH – première séance" },
   { id: "c-seance", nom: "Coaching – séance", univers: "coaching", duree: 60, prix: 130, code: "", libelle: "Coaching parental TDAH – séance" },
   { id: "c-bonus", nom: "Coaching – séance de suivi bonus à 6 mois", univers: "coaching", duree: 60, prix: 0, code: "", libelle: "Coaching parental – séance de suivi bonus à 6 mois" },
-  { id: "t-decouverte", nom: "TCC-I – appel découverte", univers: "tcci", duree: 15, prix: 0, code: "", libelle: "TCC-I – appel découverte" },
-  { id: "t-seance", nom: "TCC-I – séance", univers: "tcci", duree: 60, prix: 130, code: "", libelle: "TCC-I – séance" },
-  { id: "t-bonus", nom: "TCC-I – séance de suivi bonus à 3 mois", univers: "tcci", duree: 30, prix: 0, code: "", libelle: "TCC-I – séance de suivi bonus à 3 mois" },
+  { id: "t-decouverte", nom: "Coaching en sommeil – appel découverte", univers: "tcci", duree: 15, prix: 0, code: "", libelle: "Coaching en sommeil – appel découverte" },
+  { id: "t-seance", nom: "Coaching en sommeil – séance", univers: "tcci", duree: 60, prix: 130, code: "", libelle: "Coaching en sommeil – séance" },
+  { id: "t-bonus", nom: "Coaching en sommeil – séance de suivi bonus à 3 mois", univers: "tcci", duree: 30, prix: 0, code: "", libelle: "Coaching en sommeil – séance de suivi bonus à 3 mois" },
 ];
 
 export const DEFAULT_TEMPLATES = [
@@ -156,6 +156,15 @@ export function defaultSettings() {
   };
 }
 
+// Déc. 2026 : la « TCC-I » devient le « coaching en sommeil ». Les prestations déjà enregistrées
+// sous l'ancien nom par défaut suivent (un nom modifié à la main est gardé tel quel).
+const RENAMED = {
+  "TCC-I – appel découverte": "Coaching en sommeil – appel découverte",
+  "TCC-I – séance": "Coaching en sommeil – séance",
+  "TCC-I – séance de suivi bonus à 3 mois": "Coaching en sommeil – séance de suivi bonus à 3 mois",
+};
+const renamedService = (p) => (p && (RENAMED[p.nom] || RENAMED[p.libelle]) ? { ...p, nom: RENAMED[p.nom] || p.nom, libelle: RENAMED[p.libelle] || p.libelle } : p);
+
 export function getSettings(vault) {
   const d = defaultSettings();
   const s = vault.get("settings");
@@ -166,7 +175,7 @@ export function getSettings(vault) {
     facturation: { ...d.facturation, ...(s.facturation || {}) },
     agenda: { ...d.agenda, ...(s.agenda || {}), horaires: { ...d.agenda.horaires, ...((s.agenda || {}).horaires || {}) } },
     lieux: s.lieux && s.lieux.length ? s.lieux : d.lieux,
-    prestations: s.prestations && s.prestations.length ? s.prestations : d.prestations,
+    prestations: (s.prestations && s.prestations.length ? s.prestations : d.prestations).map(renamedService),
     modeles: s.modeles && s.modeles.length ? s.modeles : d.modeles,
   };
 }

@@ -16,10 +16,13 @@
     </article>
 
     <div class="itri-card rdvt-card" id="questionnaire">
-      <form class="itri-form" name="tdah-appel" method="POST" action="/accompagnement-parental/appel-decouverte/?envoye=1#questionnaire" data-netlify="true" netlify-honeypot="bot-field" data-tri-form data-appel-form>
-        <input type="hidden" name="form-name" value="tdah-appel">
+      <form class="itri-form" name="tdah-appel" method="POST" action="{{formsubmit}}" data-tri-form data-appel-form>
+        <input type="hidden" name="_subject" value="Appel découverte (Coaching parental TDAH et/ou TOP)">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="{{site}}accompagnement-parental/appel-decouverte/?envoye=1#questionnaire">
         <input type="hidden" name="langue" value="FR">
-        <p class="itri-hp" hidden><label>Ne pas remplir&nbsp;: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <p class="itri-hp" hidden><label>Ne pas remplir&nbsp;: <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
 
         <div class="itri-prog" aria-live="polite"><div class="itri-prog-top"><span><b data-step-n>Étape 1 sur 2</b> · <span data-step-t>Questionnaire</span></span><span data-step-d>environ 2 minutes</span></div><div class="itri-prog-bar"><i></i></div></div>
 
@@ -111,14 +114,14 @@
             <label class="itri-field">Ce que vous avez déjà essayé <small>(facultatif)</small><textarea name="deja-essaye" rows="2"></textarea></label>
             <label class="itri-field">Pouvez-vous m’en dire plus sur la situation qui vous amène à prendre ce RDV&nbsp;? <small>(âge des enfants, ce qui est le plus difficile à vivre, etc. · facultatif)</small><textarea name="message" rows="3"></textarea></label>
             <div class="itri-q">
-              <span class="itri-label" id="q-connue">Comment m’avez-vous connue&nbsp;? <small>(une seule réponse)</small> <span class="req" aria-hidden="true">*</span></span>
+              <span class="itri-label" id="q-connue">Comment m’avez-vous connue&nbsp;? <span class="req" aria-hidden="true">*</span></span>
               <div class="itri-chips" role="radiogroup" aria-labelledby="q-connue">
                 <label><input type="radio" name="connue" value="Recherche sur internet" required><span>Recherche sur internet</span></label>
-                <label><input type="radio" name="connue" value="Réseaux sociaux (LinkedIn, Instagram, Facebook…)"><span>Réseaux sociaux (LinkedIn, Instagram, Facebook…)</span></label>
-                <label><input type="radio" name="connue" value="Bouche-à-oreille (famille, amis)"><span>Bouche-à-oreille (famille, amis)</span></label>
-                <label><input type="radio" name="connue" value="Recommandation d’un professionnel (médecin, pédiatre, école, psychologue…)"><span>Recommandation d’un professionnel (médecin, pédiatre, école, psychologue…)</span></label>
+                <label><input type="radio" name="connue" value="Réseaux sociaux"><span>Réseaux sociaux</span></label>
+                <label><input type="radio" name="connue" value="Bouche-à-oreille"><span>Bouche-à-oreille</span></label>
+                <label><input type="radio" name="connue" value="Recommandation d’un professionnel"><span>Recommandation d’un professionnel</span></label>
                 <label><input type="radio" name="connue" value="OneDoc"><span>OneDoc</span></label>
-                <label><input type="radio" name="connue" value="Je suis déjà patient(e) de HOMEOMED"><span>Je suis déjà patient(e) de HOMEOMED</span></label>
+                <label><input type="radio" name="connue" value="Je suis déjà patient·e de HOMEOMED"><span>Je suis déjà patient·e de HOMEOMED</span></label>
                 <label><input type="radio" name="connue" value="Autre" data-other><span>Autre</span></label>
               </div>
               <label class="itri-field rdvt-other" data-other-field>Autre&nbsp;:<input type="text" name="connue-autre"></label>

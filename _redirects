@@ -4,6 +4,10 @@
 /package.json /404.html 404!
 /package-lock.json /404.html 404!
 /build.py /404.html 404!
+/i18n.py /404.html 404!
+/README.md /404.html 404!
+/__pycache__/* /404.html 404!
+/shots/* /404.html 404!
 /declaration-de-confidentialite/ /mentions-legales/ 301!
 /declaration-de-confidentialite /mentions-legales/ 301!
 /politique-de-cookies-ue/ /mentions-legales/ 301!
@@ -42,8 +46,10 @@
 /en/homeopathy/ent-allergies-skin /en/homeopathy/#orl 301!
 /en/homeopathy/supportive-cancer-care/ /en/homeopathy/#oncologie 301!
 /en/homeopathy/supportive-cancer-care /en/homeopathy/#oncologie 301!
-/tcc-sommeil/ /insomnie-tcc-i/ 301!
-/tcc-sommeil /insomnie-tcc-i/ 301!
+/tcc-sommeil/ /coaching-sommeil/ 301!
+/tcc-sommeil /coaching-sommeil/ 301!
+/insomnie-tcc-i/ /coaching-sommeil/ 301!
+/insomnie-tcc-i /coaching-sommeil/ 301!
 /bebe-allaitement-sommeil/ /accompagnement-parental/ 301!
 /bebe-allaitement-sommeil /accompagnement-parental/ 301!
 /cancer-et-homeopathie/ /soin-de-support-en-oncologie-histoire-personnelle/ 301!
@@ -58,8 +64,10 @@
 /en/ent-allergies-skin /en/homeopathy/#orl 301!
 /en/supportive-cancer-care/ /en/homeopathy/#oncologie 301!
 /en/supportive-cancer-care /en/homeopathy/#oncologie 301!
-/en/cbt-for-insomnia/ /en/insomnia-cbt-i/ 301!
-/en/cbt-for-insomnia /en/insomnia-cbt-i/ 301!
+/en/cbt-for-insomnia/ /en/sleep-coaching/ 301!
+/en/cbt-for-insomnia /en/sleep-coaching/ 301!
+/en/insomnia-cbt-i/ /en/sleep-coaching/ 301!
+/en/insomnia-cbt-i /en/sleep-coaching/ 301!
 /en/baby-breastfeeding-sleep/ /en/parent-coaching/ 301!
 /en/baby-breastfeeding-sleep /en/parent-coaching/ 301!
 /accompagnement-tdah/ /accompagnement-parental/ 301!

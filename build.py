@@ -32,6 +32,11 @@ SITE_URL = "https://homeomed.ch/"
 PHONE = "+41 (0)21 566 18 15"
 PHONE_LINK = "tel:+41215661815"
 EMAIL = "secretariat@homeomed.ch"
+# Questionnaires d'appel découverte : chaque demande part par e-mail via FormSubmit (formsubmit.co).
+# /!\ Première utilisation : FormSubmit envoie à cette adresse un e-mail « Activate Form » ; il faut
+# cliquer une fois sur le lien pour que les demandes suivantes arrivent. FormSubmit donne ensuite un
+# identifiant aléatoire qui peut remplacer l'adresse ci-dessous (pour ne pas l'afficher dans le code).
+FORMSUBMIT = "https://formsubmit.co/" + EMAIL
 WHATSAPP = "https://wa.me/41767076648"
 ONEDOC = "https://onedoc.ch/fr/widget/2bf549600bbfd938215e1c9f4103cc3351c24342abb15eabe0229ff39ecb2835"
 GOOGLE_REVIEWS = "https://search.google.com/local/reviews?placeid=ChIJa587Df0vjEcR69Y_1lnVHkU"
@@ -177,7 +182,7 @@ PAGE_THEMES = {
     "accompagnement-parental/appel-decouverte/": "rdvtdah",
     "mon-rendez-vous/": "rdvtdah",
     "homeopathie/": "homeo",
-    "insomnie-tcc-i/": "insomnie",
+    "coaching-sommeil/": "insomnie",
     "accompagnement-parental/": "barkley",
     "tarifs-remboursements/": "tarifs",
     "qui-suis-je/": "about",
@@ -449,11 +454,11 @@ def contact_block(root):
 </section>"""
 
 
-def disclaimer(kind="homeo"):
+def disclaimer(kind="all"):
     text = {
-        "homeo": "L’homéopathie est une médecine complémentaire. Elle ne remplace en aucun cas les traitements médicaux prescrits, ni la consultation d’un médecin ou d’un spécialiste. En cas de doute ou d’urgence, veuillez contacter votre professionnel de santé.",
+        "all": "L’homéopathie est une médecine complémentaire&nbsp;: elle ne remplace pas les traitements médicaux prescrits. Le coaching parental est un accompagnement éducatif destiné aux parents&nbsp;; il ne pose pas de diagnostic. Le coaching en sommeil est un accompagnement structuré de l’insomnie&nbsp;; il ne remplace pas un avis médical. En cas de doute ou d’urgence, contactez votre médecin ou votre pédiatre.",
         "parent": "Cet accompagnement est éducatif et destiné aux parents. Il ne pose aucun diagnostic, ne relève pas de la psychothérapie et ne remplace pas le suivi par votre pédiatre, votre sage-femme, un pédopsychiatre ou un psychologue. En cas de doute ou d’urgence, contactez votre professionnel de santé.",
-        "insomnie": "La TCC-I ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. Toute modification d’un traitement se décide avec lui. En cas de doute ou d’urgence, contactez votre médecin.",
+        "insomnie": "Le coaching sommeil est un accompagnement éducatif. Il ne pose pas de diagnostic, n’est pas une psychothérapie et ne remplace pas le suivi de votre médecin. En cas de doute ou d’urgence, contactez votre médecin.",
     }[kind]
     return f"""<div class="disclaimer">{icon("info")}<div><strong>Informations importantes.</strong> {text}</div></div>"""
 
@@ -474,11 +479,11 @@ UNIVERSES = {
                    desc=("Des outils concrets pour apaiser le quotidien avec votre enfant&nbsp;: TDAH et opposition, sommeil du tout-petit, allaitement." if PETITE_ENFANCE_LIVE else "Des outils concrets pour apaiser le quotidien avec votre enfant&nbsp;: TDAH et opposition, selon la méthode Barkley®."),
                    card="Des outils concrets pour apaiser le quotidien avec votre enfant.",
                    cta="Découvrir le coaching parental"),
-    "insomnie": dict(label="Insomnie – TCC-i", path="insomnie-tcc-i/", icon="moon", img="insomnie.webp", pos="40% 35%",
-                     tagline="Thérapie comportementale et cognitive de l’insomnie",
-                     desc="Une méthode brève et structurée, reconnue comme approche de référence de l’insomnie chronique.",
+    "insomnie": dict(label="Coaching en sommeil", path="coaching-sommeil/", icon="moon", img="insomnie.webp", pos="40% 35%",
+                     tagline="Pour les adultes",
+                     desc="Une méthode brève et structurée pour retrouver des nuits réparatrices.",
                      card="Une méthode brève et structurée pour retrouver des nuits réparatrices.",
-                     cta="Découvrir la TCC-i"),
+                     cta="Découvrir le coaching en sommeil"),
 }
 
 # Catalogue des services : source unique pour le menu, l'accueil et le pied de page.
@@ -550,8 +555,8 @@ _ALL_SERVICES = [
                ("Comment je vous accompagne", "#accompagnement", "Écoute, repères concrets, suivi"),
                ("Questions fréquentes", "#faq", "")],
          related=[("Sommeil de l’enfant 0–3 ans", "accompagnement-parental/sommeil-enfant-0-3-ans/")]),
-    dict(uni="insomnie", path="insomnie-tcc-i/", short="Insomnie – TCC-i", title="Insomnie – TCC-i", icon="moon", new=True,
-         img="insomnie.webp", pos="40% 35%", tagline="Thérapie comportementale et cognitive de l’insomnie",
+    dict(uni="insomnie", path="coaching-sommeil/", short="Coaching en sommeil", title="Coaching en sommeil", icon="moon", new=True,
+         img="insomnie.webp", pos="40% 35%", tagline="Programme pour les adultes · 6 à 8 séances",
          desc="Endormissement difficile, réveils nocturnes&nbsp;: retrouver des nuits réparatrices durablement.",
          subs=[("Pour qui ?", "#pour-qui", "Insomnie, réveils nocturnes, fatigue"),
                ("La méthode en 3 étapes", "#methode", "Évaluer, ajuster, apaiser le mental"),
@@ -623,7 +628,7 @@ def about_panel(root):
     <div class="mega-intro">
       <img src="{root}assets/img/paola-cabinet.webp" alt="" loading="lazy" style="object-position:50% 43%">
       <span class="eyebrow">Paola Orlando</span>
-      <p>Homéopathe diplômée fédérale, coach parentale et thérapeute certifiée TCC-i, je vous reçois à Pully/Lausanne, à Fribourg ou en visio.</p>
+      <p>Homéopathe diplômée fédérale, coach parentale et coach en sommeil pour adultes, je vous reçois à Pully/Lausanne, à Fribourg ou en visio.</p>
       <a class="btn btn-primary btn-sm" href="{root}qui-suis-je/">Qui suis-je&nbsp;?</a>
     </div>
     <ul class="mega-links">
@@ -669,7 +674,7 @@ SVC_PROFILES = {
     "accompagnement-parental/": "enfant famille",
     "accompagnement-parental/sommeil-enfant-0-3-ans/": "bebe famille",
     "accompagnement-parental/allaitement/": "bebe femme famille",
-    "insomnie-tcc-i/": "femme adulte cancer",
+    "coaching-sommeil/": "femme adulte cancer",
 }
 FILTERS = [("bebe", "child", "Mon bébé"), ("enfant", "users", "Mon enfant, mon ado"), ("femme", "flower", "Moi, femme"),
            ("adulte", "user", "Moi, adulte"), ("cancer", "ribbon", "Parcours cancer"), ("famille", "heart", "Toute la famille")]
@@ -734,9 +739,9 @@ def svc_tabs(root):
 PROFILES = [
     ("child", "Mon bébé", "0 – 2 ans", ["homeopathie/#bebe", "accompagnement-parental/sommeil-enfant-0-3-ans/", "accompagnement-parental/allaitement/"]),
     ("users", "Mon enfant, mon ado", "3 – 18 ans", ["homeopathie/#enfant-adolescent", "homeopathie/#orl"]),
-    ("flower", "Moi, en tant que femme", "Cycles, grossesse, ménopause", ["homeopathie/#feminin", "accompagnement-parental/allaitement/", "insomnie-tcc-i/"]),
-    ("user", "Moi, adulte", "Peau, allergies, sommeil, chronique", ["homeopathie/#orl", "insomnie-tcc-i/", "homeopathie/#complementaires"]),
-    ("ribbon", "Un parcours contre le cancer", "Pendant et après les traitements", ["homeopathie/#oncologie", "insomnie-tcc-i/"]),
+    ("flower", "Moi, en tant que femme", "Cycles, grossesse, ménopause", ["homeopathie/#feminin", "accompagnement-parental/allaitement/", "coaching-sommeil/"]),
+    ("user", "Moi, adulte", "Peau, allergies, sommeil, chronique", ["homeopathie/#orl", "coaching-sommeil/", "homeopathie/#complementaires"]),
+    ("ribbon", "Un parcours contre le cancer", "Pendant et après les traitements", ["homeopathie/#oncologie", "coaching-sommeil/"]),
     ("heart", "Toute la famille", "Parents, fratrie, quotidien", ["accompagnement-parental/", "homeopathie/#enfant-adolescent"]),
 ]
 
@@ -1069,7 +1074,7 @@ def header(root, nav, path=""):
           {mega_panel(root, "parent")}
         </li>
         <li class="has-sub has-mega{sub_cur("insomnie")}">
-          <a class="nav-toggle-sub" href="{root}insomnie-tcc-i/" aria-expanded="false">Insomnie – TCC-i {icon("chevron")}</a>
+          <a class="nav-toggle-sub" href="{root}coaching-sommeil/" aria-expanded="false">Coaching en sommeil {icon("chevron")}</a>
           {mega_panel(root, "insomnie")}
         </li>
         <li><a href="{root}tarifs-remboursements/"{cur("tarifs")}>Tarifs</a></li>
@@ -1087,7 +1092,7 @@ def header(root, nav, path=""):
     <div class="btn-row header-actions">
       <!--LANGPILL-->
       <a class="btn header-urg" href="{WHATSAPP}" target="_blank" rel="noopener" aria-label="Urgence homéopathique : écrire sur WhatsApp">{icon("whatsapp")}<span>Urgence homéopathique</span></a>
-      {f'<a class="btn btn-primary header-cta is-appel" href="{root}insomnie-tcc-i/#appel-decouverte">Appel découverte gratuit</a>' if nav == "insomnie" else f'<a class="btn btn-primary header-cta" href="{root}prendre-rdv/">Prendre rendez-vous</a>'}
+      {f'<a class="btn btn-primary header-cta is-appel" href="{root}coaching-sommeil/#appel-decouverte">Appel découverte gratuit</a>' if nav == "insomnie" else f'<a class="btn btn-primary header-cta" href="{root}prendre-rdv/">Prendre rendez-vous</a>'}
       <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><span></span></button>
     </div>
   </div>
@@ -1097,14 +1102,14 @@ def header(root, nav, path=""):
 DISCLAIMERS = {
     "homeo": "l’homéopathie est une médecine complémentaire. Elle ne remplace en aucun cas les traitements médicaux prescrits, ni la consultation d’un médecin ou d’un spécialiste. En cas de doute ou d’urgence, veuillez contacter votre professionnel de santé.",
     "parent": "le coaching parental est un accompagnement éducatif destiné aux parents. Il ne pose aucun diagnostic, ne relève pas de la psychothérapie et ne remplace pas le suivi par votre pédiatre, un pédopsychiatre ou un psychologue.",
-    "insomnie": "la TCC-I ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. En cas de doute ou d’urgence, contactez votre médecin.",
-    "all": "l’homéopathie est une médecine complémentaire&nbsp;: elle ne remplace pas les traitements médicaux prescrits. Le coaching parental est un accompagnement éducatif destiné aux parents&nbsp;; il ne pose pas de diagnostic. La TCC-i est un accompagnement structuré de l’insomnie&nbsp;; elle ne remplace pas un avis médical. En cas de doute ou d’urgence, contactez votre médecin ou votre pédiatre.",
+    "insomnie": "le coaching en sommeil ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. En cas de doute ou d’urgence, contactez votre médecin.",
+    "all": "l’homéopathie est une médecine complémentaire&nbsp;: elle ne remplace pas les traitements médicaux prescrits. Le coaching parental est un accompagnement éducatif destiné aux parents&nbsp;; il ne pose pas de diagnostic. Le coaching en sommeil est un accompagnement structuré de l’insomnie&nbsp;; il ne remplace pas un avis médical. En cas de doute ou d’urgence, contactez votre médecin ou votre pédiatre.",
 }
 FOOTER_INTRO = {
     "homeo": "Paola Orlando, homéopathe diplômée fédérale. Homéopathie classique pour enfants, femmes et adultes à Pully/Lausanne et Fribourg.",
     "parent": "Paola Orlando – coaching parental à Pully/Lausanne, à Fribourg et en visioconférence partout en Suisse.",
-    "insomnie": "Paola Orlando – thérapie comportementale et cognitive de l’insomnie (TCC-i) à Pully/Lausanne, à Fribourg et en visio.",
-    None: "Paola Orlando – homéopathie, coaching parental et TCC de l’insomnie à Pully/Lausanne, à Fribourg et en visio.",
+    "insomnie": "Paola Orlando – coaching en sommeil pour adultes à Pully/Lausanne, à Fribourg et en visio.",
+    None: "Paola Orlando – homéopathie, coaching parental et coaching en sommeil à Pully/Lausanne, à Fribourg et en visio.",
 }
 
 
@@ -1118,11 +1123,11 @@ def footer(root, nav="", fr_path=""):
       </div>"""
     # Pages d'un thème : seul ce thème dans le pied de page (pages générales : tous les thèmes)
     parent_li = f'<li><a href="{root}accompagnement-parental/">Coaching parental</a></li>'
-    insomnie_li = "".join(f'<li><a href="{root}{p}">{t}</a></li>' for p, t, _, _ in NEW_SERVICES if p.startswith("insomnie"))
+    insomnie_li = "".join(f'<li><a href="{root}{p}">{t}</a></li>' for p, t, _, _ in NEW_SERVICES if p.startswith("coaching-sommeil"))
     if uni == "homeo":
         care_col = ""
     elif uni in ("parent", "insomnie"):
-        care_title = "Coaching parental" if uni == "parent" else "Insomnie – TCC-i"
+        care_title = "Coaching parental" if uni == "parent" else "Coaching en sommeil"
         care_col = f"""<div>
         <h2 class="footer-h">{care_title}</h2>
         <ul>{parent_li if uni == "parent" else insomnie_li}</ul>
@@ -1463,12 +1468,12 @@ SLIDES = {
     "barkley": [("tdah-hero.webp", "50% 40%"), ("tdah-feedback.webp", "50% 40%"), ("tdah-accompagnement.webp", "50% 40%"), ("parental-hero.webp", "50% 45%")],
     "tdah-homeo": [("tdah-accompagnement.webp", "50% 40%"), ("hh-concentration.webp", "50% 35%"), ("tdah-devoirs.webp", "50% 40%"), ("tdah-concentration.webp", "50% 40%"), ("granules-bleu.webp", "50% 50%")],
     "about": [("paola-portrait.webp", "50% 24%"), ("paola-gaikwad.webp", "50% 30%"), ("paola-cabinet.webp", "50% 30%"), ("paola-parental.webp", "50% 25%")],
-    "pully": [("pully-1.webp", "50% 50%"), ("pully-2.webp", "50% 50%"), ("pully-3.webp", "50% 50%"), ("pully-4.webp", "50% 50%")],
+    "pully": [("pully-1.webp", "50% 50%"), ("pully-2.webp", "50% 50%"), ("pully-3.webp", "50% 50%")],
     "fribourg": [("fribourg-1.webp", "50% 50%"), ("fribourg-2.webp", "50% 50%"), ("fribourg-accueil-1.webp", "50% 50%"), ("fribourg-accueil-2.webp", "50% 50%")],
     "tarifs": [("pully-1.webp", "50% 50%"), ("hero-granules.webp", "50% 55%"), ("tdah-feedback.webp", "50% 40%")],
-    "faq": [("pully-4.webp", "50% 50%"), ("famille.webp", "50% 40%"), ("hero-granules.webp", "50% 55%")],
-    "legal": [("pully-1.webp", "50% 50%"), ("pully-4.webp", "50% 50%"), ("hero-granules.webp", "50% 55%")],
-    "rdv": [("pully-1.webp", "50% 50%"), ("paola-cabinet.webp", "50% 30%"), ("fribourg-1.webp", "50% 50%"), ("pully-4.webp", "50% 50%")],
+    "faq": [("famille.webp", "50% 40%"), ("hero-granules.webp", "50% 55%")],
+    "legal": [("pully-1.webp", "50% 50%"), ("hero-granules.webp", "50% 55%")],
+    "rdv": [("pully-1.webp", "50% 50%"), ("fribourg-1.webp", "50% 50%")],  # seulement les deux cabinets
     "papa": [("onco-mains.webp", "50% 50%"), ("onco-main-enfant.webp", "50% 50%"), ("onco-plage.webp", "50% 50%")],
     "tdah-article": [("tdah-concentration.webp", "50% 40%"), ("hh-concentration.webp", "50% 35%"), ("tdah-devoirs.webp", "50% 40%"), ("tdah-accompagnement.webp", "50% 40%"), ("granules-bleu.webp", "50% 50%")],
     "blog": [("tdah.webp", "50% 50%"), ("papa.webp", "50% 35%"), ("hero-granules.webp", "50% 55%")],
@@ -1521,29 +1526,29 @@ HHEAD = [
 HHEAD_PART = {
     "homeo": ("Homéopathie", "Homeopathy"),
     "parent": ("Coaching parental", "Parent coaching"),
-    "insomnie": ("Insomnie – TCC-i", "Insomnia – CBT-I"),
+    "insomnie": ("Coaching en sommeil", "Sleep coaching"),
 }
 
 # Texte alternatif des photos du héros de l'accueil : ce que montre la photo, puis le thème de son étiquette
 HHEAD_ALT = {
     "otite": ("Fillette qui se tient l’oreille, gênée par une otite – otites à répétition, homéopathie",
               "Little girl holding her ear, bothered by an ear infection – recurrent ear infections, homeopathy"),
-    "insomnie-femme": ("Femme éveillée dans son lit en pleine nuit, à côté de son réveil – insomnie chronique, TCC-i",
-                       "Woman lying awake in bed at night, next to her alarm clock – chronic insomnia, CBT-I"),
+    "insomnie-femme": ("Femme éveillée dans son lit en pleine nuit, à côté de son réveil – insomnie chronique, coaching en sommeil",
+                       "Woman lying awake in bed at night, next to her alarm clock – chronic insomnia, sleep coaching"),
     "famille-sereine": ("Parents et enfants assis en tailleur, calmes, les yeux fermés – coaching parental TDAH / TOP",
                         "Parents and children sitting cross-legged, calm, eyes closed – ADHD / ODD parent coaching"),
     "spm": ("Femme, les mains sur les tempes, devant un tableau des symptômes du syndrome prémenstruel – homéopathie",
             "Woman with her hands on her temples in front of a board of premenstrual syndrome symptoms – homeopathy"),
     "bebe": ("Nouveau-né endormi, blotti dans les mains de ses parents – homéopathie pour bébé et nourrisson",
              "Newborn asleep, nestled in his parents’ hands – homeopathy for babies and infants"),
-    "reveil-repose": ("Femme qui s’étire au réveil dans un lit blanc – retrouver le sommeil avec la TCC-I",
-                      "Woman stretching as she wakes up in a white bed – sleeping again with CBT-I"),
+    "reveil-repose": ("Femme qui s’étire au réveil dans un lit blanc – coaching en sommeil",
+                      "Woman stretching as she wakes up in a white bed – sleep coaching"),
     "pere-fille": ("Un père tape dans la main de sa fille pendant les devoirs – renforcement positif, coaching parental",
                    "A father high-fives his daughter during homework – positive reinforcement, parent coaching"),
     "rhume-foins": ("Femme qui éternue dans un champ de fleurs, rhume des foins – homéopathie",
                     "Woman sneezing in a field of flowers, hay fever – homeopathy"),
-    "couple-sommeil": ("Couple qui dort paisiblement – nuits apaisées, insomnie, TCC-i",
-                       "Couple sleeping peacefully – peaceful nights, insomnia, CBT-I"),
+    "couple-sommeil": ("Couple qui dort paisiblement – nuits apaisées, insomnie, coaching en sommeil",
+                       "Couple sleeping peacefully – peaceful nights, insomnia, sleep coaching"),
     "grossesse": ("Femme enceinte en robe légère – homéopathie pendant la grossesse",
                   "Pregnant woman in a light dress – homeopathy during pregnancy"),
     "parents-epuises": ("Parents épuisés sur le canapé pendant que les enfants courent autour – coaching parental",
@@ -1571,14 +1576,14 @@ IMG_ALT = {
                            "Homeopathic pills and white flowers – classical homeopathy"),
     "parental-hero.webp": ("Parents et enfants assis en tailleur, calmes, les yeux fermés – coaching parental",
                            "Parents and children sitting cross-legged, calm, eyes closed – parent coaching"),
-    "insomnie.webp": ("Femme joyeuse, les bras ouverts au soleil – insomnie, TCC-i",
-                      "Joyful woman with open arms in the sunshine – insomnia, CBT-I"),
+    "insomnie.webp": ("Femme joyeuse, les bras ouverts au soleil – insomnie, coaching en sommeil",
+                      "Joyful woman with open arms in the sunshine – insomnia, sleep coaching"),
     "paola-cabinet.webp": ("Paola Orlando, homéopathe, dans son cabinet devant ses diplômes",
                            "Paola Orlando, homeopath, in her practice in front of her diplomas"),
-    "paola-tete.webp": ("Paola Orlando, homéopathe, coach parentale et thérapeute TCC-i",
-                        "Paola Orlando, homeopath, parent coach and CBT-I therapist"),
-    "paola-bleu.webp": ("Paola Orlando, homéopathe, coach parentale et thérapeute TCC-i",
-                        "Paola Orlando, homeopath, parent coach and CBT-I therapist"),
+    "paola-tete.webp": ("Paola Orlando, homéopathe, coach parentale et coach en sommeil",
+                        "Paola Orlando, homeopath, parent coach and sleep coach"),
+    "paola-bleu.webp": ("Paola Orlando, homéopathe, coach parentale et coach en sommeil",
+                        "Paola Orlando, homeopath, parent coach and sleep coach"),
     "emblem.webp": ("HOMEOMED – Paola Orlando", "HOMEOMED – Paola Orlando"),
     "pully-1.webp": ("Salle de consultation lumineuse du cabinet HOMEOMED à Pully",
                      "Bright consultation room at the HOMEOMED practice in Pully"),
@@ -1731,7 +1736,7 @@ def gcabinets(root, en=False):
 MARQUEE = [
     ("shield", "homeo", "Homéopathe diplômée fédérale", "Swiss federally certified homeopath"),
     ("users", "parent", "Coaching parental · méthode Barkley®", "Parent coaching · Barkley® method"),
-    ("moon", "insomnie", "Thérapeute TCC-i certifiée", "Certified CBT-I therapist"),
+    ("moon", "insomnie", "Coach en sommeil pour adultes", "Sleep coach for adults"),
     ("google", "", "4,9 ★ sur Google", "4.9 ★ on Google"),
     ("child", "homeo", "Du nourrisson à l’adulte", "From newborns to adults"),
     ("heart", "parent", "TDAH / TOP : des outils concrets", "ADHD / ODD: practical tools"),
@@ -1742,7 +1747,7 @@ MARQUEE = [
 
 
 TCCI_PILLS = [  # textes exacts de la maquette de Paola
-    ("moon", "Thérapeute certifiée TCC-I", "Certified CBT-I therapist"),
+    ("moon", "Formée à l’Introduction à la TCC-I – HUG, département de psychiatrie", "Trained in the Introduction to CBT-I – HUG, Department of Psychiatry"),
     ("pin", "Pully/Lausanne · Fribourg", "Pully/Lausanne · Fribourg"),
     ("video", "Visio partout en Suisse", "Video calls anywhere in Switzerland"),
     ("message", "Français · Italiano · English", "Français · Italiano · English"),
@@ -1774,7 +1779,7 @@ ABOUT_PILLS = {
     "about": [
         ("shield", "Homéopathe diplômée fédérale", "Swiss federally certified homeopath"),
         ("family", "Coach parentale · méthode Barkley", "Parent coach · Barkley method"),
-        ("moon", "Thérapeute certifiée TCC-i", "Certified CBT-I therapist"),
+        ("moon", "Coach en sommeil pour adultes", "Sleep coach for adults"),
         ("card", "Reconnue ASCA · RME · Visana", "Recognised by ASCA · RME · Visana"),
         ("pin", "Pully/Lausanne · Fribourg", "Pully/Lausanne · Fribourg"),
         ("message", "Français · Italiano · English", "Français · Italiano · English"),
@@ -1822,7 +1827,7 @@ def bstart_cta(root, img, alt="", title="Et si on commençait&nbsp;?",
 </section>"""
 
 def tcci_tape(en=False, pills=None):
-    """Pages TCC-I et Barkley : mots-clés qui défilent lentement en bas du héro."""
+    """Pages Coaching en sommeil et Barkley : mots-clés qui défilent lentement en bas du héro."""
     pills = pills or TCCI_PILLS
     pill = lambda ic, t, role: f'<span class="tp-pill"{role}><b>{icon(ic)}</b>{t}</span>'
     one = "".join(pill(ic, e if en else fr, ' role="listitem"') for ic, fr, e in pills)
@@ -1969,10 +1974,11 @@ def expand(body, root):
         if key == "svc-catalog":
             return svc_catalog(root)
         if key == "disclaimer" or key.startswith("disclaimer:"):
-            return disclaimer(key.split(":", 1)[1] if ":" in key else "homeo")
+            return disclaimer(key.split(":", 1)[1] if ":" in key else "all")
         if key == "hours":
             return hours_list()
         consts = {"phone": PHONE, "phone-link": PHONE_LINK, "email": EMAIL, "whatsapp": WHATSAPP,
+                  "formsubmit": FORMSUBMIT, "site": SITE_URL,
                   "onedoc": ONEDOC, "map-pully": MAP_PULLY, "map-fribourg": MAP_FRIBOURG,
                   "gmaps-pully": GMAPS_PULLY, "gmaps-fribourg": GMAPS_FRIBOURG,
                   "google-reviews": GOOGLE_REVIEWS, "google-write": GOOGLE_WRITE_REVIEW, "rts-url": RTS_URL}
@@ -2009,7 +2015,8 @@ REDIRECTS = {
     "en/homeopathy/womens-hormonal-health/": "en/homeopathy/#feminin",
     "en/homeopathy/ent-allergies-skin/": "en/homeopathy/#orl",
     "en/homeopathy/supportive-cancer-care/": "en/homeopathy/#oncologie",
-    "tcc-sommeil/": "insomnie-tcc-i/",
+    "tcc-sommeil/": "coaching-sommeil/",
+    "insomnie-tcc-i/": "coaching-sommeil/",  # déc. 2026 : la TCC-I devient le coaching en sommeil
     "bebe-allaitement-sommeil/": "accompagnement-parental/",
     "cancer-et-homeopathie/": "soin-de-support-en-oncologie-histoire-personnelle/",
     # Version anglaise
@@ -2018,7 +2025,8 @@ REDIRECTS = {
     "en/womens-hormonal-health/": "en/homeopathy/#feminin",
     "en/ent-allergies-skin/": "en/homeopathy/#orl",
     "en/supportive-cancer-care/": "en/homeopathy/#oncologie",
-    "en/cbt-for-insomnia/": "en/insomnia-cbt-i/",
+    "en/cbt-for-insomnia/": "en/sleep-coaching/",
+    "en/insomnia-cbt-i/": "en/sleep-coaching/",
     "en/baby-breastfeeding-sleep/": "en/parent-coaching/",
 }
 if BARKLEY_LIVE:
@@ -2196,7 +2204,7 @@ def llms_files(built):
     by_path = {meta["path"]: (meta, doc) for meta, doc in built}
     groups_fr = [("Homéopathie", ["homeopathie/", "faq/"]),
                  ("Coaching parental", ["accompagnement-parental/", "accompagnement-parental/appel-decouverte/"]),
-                 ("Insomnie – TCC-I", ["insomnie-tcc-i/"]),
+                 ("Coaching en sommeil", ["coaching-sommeil/"]),
                  ("Le cabinet", ["", "qui-suis-je/", "cabinet-pully/", "cabinet-fribourg/", "tarifs-remboursements/"]),
                  ("Blog", ["blog/"] + [m["path"] for m, _ in built if m.get("nav") == "blog" and m["path"] != "blog/" and not m["path"].startswith("en/")])]
     legal = [m["path"] for m, _ in built if not m.get("nav")]
@@ -2281,7 +2289,8 @@ def main():
             f'<body><p><a href="{up}{new}">Cette page a été déplacée.</a></p></body></html>\n', encoding="utf-8")
     # « 301! » : force la redirection même si une page de repli existe à l'ancienne adresse (Netlify)
     # Code du serveur et sources du site : jamais servis tels quels.
-    hidden = ["/netlify/*", "/node_modules/*", "/src/*", "/package.json", "/package-lock.json", "/build.py"]
+    hidden = ["/netlify/*", "/node_modules/*", "/src/*", "/package.json", "/package-lock.json", "/build.py",
+              "/i18n.py", "/README.md", "/__pycache__/*", "/shots/*"]
     (ROOT / "_redirects").write_text(
         "".join(f"{h} /404.html 404!\n" for h in hidden) +
         "".join(f"/{o} /{n} 301!\n/{o.rstrip('/')} /{n} 301!\n" for o, n in REDIRECTS.items()), encoding="utf-8")

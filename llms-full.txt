@@ -1,6 +1,6 @@
 # HOMEOMED – Paola Orlando
 
-> Paola Orlando à Pully/Lausanne, Fribourg ou en visio : homéopathie pour enfants et adultes, coaching parental TDAH (méthode Barkley®) et TCC-i pour l’insomnie.
+> Paola Orlando à Pully/Lausanne, Fribourg ou en visio : homéopathie pour enfants et adultes, coaching parental TDAH (méthode Barkley®) et coaching en sommeil.
 
 Plan du site : https://homeomed.ch/llms.txt
 
@@ -902,11 +902,11 @@ Du lundi au vendredi Homéopathe à Pully – Lausanne Place Neuve 1, 1009 Pully
 
 ---
 
-# FAQ homéopathie, coaching TDAH et insomnie TCC-i | HOMEOMED
+# FAQ homéopathie, coaching TDAH et coaching en sommeil
 
 Source : https://homeomed.ch/faq/
 
-> Remboursement, tarifs, première séance, durée du suivi : les réponses sur l’homéopathie, le coaching parental TDAH/TOP et l’insomnie (TCC-i).
+> Remboursement, tarifs, première séance, durée du suivi : les réponses sur l’homéopathie, le coaching parental TDAH/TOP et le coaching en sommeil.
 
 Questions fréquentes
 
@@ -993,34 +993,34 @@ Ce programme est conçu pour les enfants. Pour un adolescent, contactez-moi : je
 
 04
 
-### Insomnie – TCC-i
+### Coaching en sommeil
 
-**Qu’est-ce que la TCC-I ?**
-La thérapie cognitivo-comportementale de l’insomnie est un accompagnement court et structuré. Elle agit sur les habitudes, les horaires et les pensées qui entretiennent l’insomnie. Elle associe des informations sur le sommeil, des ajustements concrets de vos horaires et un travail sur les pensées.
+**Qu’est-ce que le coaching en sommeil ?**
+Le coaching en sommeil est un accompagnement court et structuré. Il agit sur les habitudes, les horaires et les pensées qui entretiennent l’insomnie. Il associe des informations sur le sommeil, des ajustements concrets de vos horaires et un travail sur les pensées.
 
 **Qu’est-ce que l’insomnie chronique ?**
 On parle d’insomnie chronique lorsque les difficultés à s’endormir, à rester endormi ou un réveil trop précoce surviennent au moins trois nuits par semaine, depuis au moins trois mois, et retentissent sur la journée : fatigue, concentration, humeur.
 
-**La TCC-I est-elle efficace pour toutes les formes d’insomnie ?**
-Elle est conçue pour l’insomnie chronique, et c’est là qu’elle donne ses meilleurs résultats. Quand l’insomnie est liée à un autre trouble du sommeil non traité, par exemple une apnée du sommeil, celui-ci doit d’abord être pris en charge. La TCC-I peut venir ensuite.
+**Le coaching en sommeil convient-il à toutes les formes d’insomnie ?**
+Il est conçu pour l’insomnie chronique. Quand l’insomnie est liée à un autre trouble du sommeil non traité, par exemple une apnée du sommeil, celui-ci doit d’abord être pris en charge. Le coaching en sommeil peut venir ensuite.
 
-**La TCC-I remplace-t-elle un suivi médical ?**
-Non. Elle ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. Elle le complète.
+**Le coaching en sommeil remplace-t-il un suivi médical ?**
+Non. Il ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. Il le complète.
 
-**Puis-je commencer la TCC-I si je prends des somnifères ?**
+**Puis-je commencer le coaching en sommeil si je prends des somnifères ?**
 Oui. Toute modification de votre traitement se fait avec le médecin qui vous le prescrit.
 
 **Les premières semaines sont-elles difficiles ?**
 Elles demandent un effort. Une fatigue passagère est fréquente au début : elle montre que la pression de sommeil se reconstruit. Pendant cette période, soyez prudent·e au volant ou avec les machines si vous vous sentez somnolent·e.
 
-**Puis-je suivre la TCC-I en visioconférence ?**
+**Puis-je suivre le coaching en sommeil en visioconférence ?**
 Oui. Les séances en visio ont le même contenu qu’au cabinet.
 
 **Faut-il dormir 8 heures par nuit ?**
 Non. La plupart des adultes ont besoin de 7 à 9 heures, mais certains dorment bien avec moins, d’autres ont besoin de plus, et ce besoin évolue avec l’âge. Une partie du travail consiste à trouver le vôtre. À ne pas confondre avec le chronotype, qui désigne votre moment naturel de sommeil : plutôt du matin ou plutôt du soir.
 
 **Ma montre connectée suffit-elle à évaluer mon sommeil ?**
-Elle donne une idée correcte de la durée du sommeil, mais pas de sa qualité ni de ses phases. Pendant la TCC-I, nous travaillons avec un agenda du sommeil : votre ressenti compte davantage que les courbes.
+Elle donne une idée correcte de la durée du sommeil, mais pas de sa qualité ni de ses phases. Pendant le coaching, nous travaillons avec un agenda du sommeil : votre ressenti compte davantage que les courbes.
 
 05
 
@@ -1039,7 +1039,7 @@ Homéopathie : la première consultation dure entre 75 et 90 minutes. C’est un
 
 Coaching parental TDAH et/ou TOP : la première séance dure 1 h 15 et se fait entre parents, sans l’enfant. Nous faisons le point sur votre enfant, votre quotidien et vos priorités, et vous repartez avec vos premiers repères.
 
-TCC-i : le premier rendez-vous, d’une heure, est entièrement consacré à votre sommeil : entretien approfondi, questionnaires et mise en place de l’agenda du sommeil. Je vérifie aussi que la TCC-i est adaptée à votre situation.
+Coaching en sommeil : le premier rendez-vous, d’une heure, est entièrement consacré à votre sommeil : entretien approfondi, questionnaires et mise en place de l’agenda du sommeil. Je vérifie aussi que le coaching en sommeil est adapté à votre situation.
 
 **Quelles langues parlez-vous en consultation ?**
 Je consulte en français, anglais et italien. Je parle également espagnol, et j’apprends actuellement l’allemand — mais uniquement pour le plaisir d’échanger, pas encore pour les consultations :-)
@@ -1059,7 +1059,7 @@ Coaching parental TDAH et/ou TOP
 - Séances suivantes (1 h) : CHF 130.–
 - Séance bonus à 6 mois : offerte
 
-TCC-i
+Coaching en sommeil
 
 - Appel découverte (15 min) : gratuit
 - Séance (1 h) : CHF 130.–
@@ -1070,21 +1070,21 @@ Voir le détail des tarifs et conditions
 **Est-ce que les consultations sont remboursées ?**
 Homéopathie : oui. Je suis reconnue ASCA, RME et Visana. Les consultations sont remboursées par la plupart des assurances médecines complémentaires. Il suffit de vérifier auprès de votre caisse en donnant mon nom : Paola Orlando, homéopathe.
 
-Coaching parental pour les parents d’enfants avec un trouble du déficit de l’attention avec ou sans hyperactivité (TDAH) et/ou un trouble oppositionnel avec provocation (TOP), et thérapie cognitivo-comportementale de l’insomnie (TCC-i) : ces séances ne sont pas prises en charge, ni par l’assurance de base ni par les assurances médecines complémentaires.
+Coaching parental pour les parents d’enfants avec un trouble du déficit de l’attention avec ou sans hyperactivité (TDAH) et/ou un trouble oppositionnel avec provocation (TOP), et coaching en sommeil : ces séances ne sont pas prises en charge, ni par l’assurance de base ni par les assurances médecines complémentaires.
 
 **À quelle fréquence faut-il consulter ? Et pendant combien de temps ?**
 Homéopathie : cela dépend de votre situation, mais en général tous les 4 à 6 semaines au début du suivi, puis de manière plus espacée selon votre évolution. Le suivi s’arrête lorsque les résultats attendus sont atteints.
 
 Coaching parental TDAH et/ou TOP : 10 séances, une toutes les 3 à 4 semaines, puis une séance bonus offerte 6 mois après.
 
-TCC-i : 6 à 8 séances au total, toutes les 1 à 2 semaines, puis une séance de suivi offerte à 3 mois.
+Coaching en sommeil : 6 à 8 séances au total, toutes les 1 à 2 semaines, puis une séance de suivi offerte à 3 mois.
 
 **Combien de temps faudra-t-il pour aller mieux ?**
 Homéopathie : chaque personne réagit à son rythme. Un trouble aigu évolue souvent en quelques jours. Un trouble installé depuis longtemps demande en général plusieurs mois de suivi.
 
 Coaching parental TDAH et/ou TOP : les outils s’appliquent dès les premières séances. Les changements s’installent progressivement, au fil de la pratique à la maison.
 
-TCC-i : le sommeil s’améliore progressivement, au fil des semaines. Une fatigue passagère est fréquente au début : elle fait partie du processus, et je vous accompagne à chaque étape.
+Coaching en sommeil : le sommeil s’améliore progressivement, au fil des semaines. Une fatigue passagère est fréquente au début : elle fait partie du processus, et je vous accompagne à chaque étape.
 
 **Comment prendre rendez-vous ?**
 Le plus simple et rapide, 24h/24 : directement sur OneDoc, en sélectionnant le lieu de consultation (Pully ou Fribourg). Vous pouvez également me contacter au +41 (0)21 566 18 15. Si je suis en consultation, laissez un message : je vous rappellerai rapidement.
@@ -1102,7 +1102,7 @@ Ce n’est pas une méthode copiée-collée, ni une approche « bien-être ». J
 **Pourquoi avoir choisi ce métier ?**
 Parce que ça a du sens. C’est mon choix de vie ! Parce que c’est beau d’aider quelqu’un à se relever, à reprendre confiance, à mieux se comprendre. Parce que je sais ce que ça coûte d’aller mal, et ce que ça change quand on est enfin bien accompagné·e. Ce n’est pas toujours facile. Mais c’est là que je me sens à ma place. Et si je peux être une balise dans un moment difficile… alors c’est gagné !
 
-Informations importantes. L’homéopathie est une médecine complémentaire. Elle ne remplace en aucun cas les traitements médicaux prescrits, ni la consultation d’un médecin ou d’un spécialiste. En cas de doute ou d’urgence, veuillez contacter votre professionnel de santé.
+Informations importantes. L’homéopathie est une médecine complémentaire : elle ne remplace pas les traitements médicaux prescrits. Le coaching parental est un accompagnement éducatif destiné aux parents ; il ne pose pas de diagnostic. Le coaching en sommeil est un accompagnement structuré de l’insomnie ; il ne remplace pas un avis médical. En cas de doute ou d’urgence, contactez votre médecin ou votre pédiatre.
 
 ### Et si on commençait ?
 
@@ -1277,6 +1277,10 @@ Qui vous accompagne ?
 
 Depuis plusieurs années, je reçois au cabinet de nombreuses familles d’enfants qui vivent avec un TDAH, des difficultés de concentration ou de comportement. J’ai vu combien les parents s’épuisent, et combien un cadre clair peut changer l’ambiance d’une maison. C’est pour leur apporter des outils concrets et validés que je me suis formée au programme Barkley®.
 
+Coach parentale spécialisée dans l’accompagnement des familles concernées par le TDA/H (trouble du déficit de l’attention avec ou sans hyperactivité) et les TOP (trouble oppositionnel avec provocation).
+
+Soucieuse d’apporter de la bienveillance, du bien-être et de la paix dans les familles, je m’appuie sur mon expérience quotidienne avec les enfants ainsi que mon expertise pour accompagner les parents dans cette tâche délicate que peut être l’éducation. J’interviens dans l’accompagnement éducatif et parental, et non dans le diagnostic médical du TDAH.
+
 « Vous connaissez votre enfant mieux que personne. Je vous apporte une Méthode facile avec des outils concrets et pratiques, sans jugement. »
 
 Paola Orlando · Coach parentale
@@ -1337,105 +1341,50 @@ Créneaux : lundi, mardi et jeudi, de 12 h à 13 h.
 
 ---
 
-# Insomnie, troubles du sommeil : TCC-I à Lausanne & Fribourg
+# Insomnie : coaching en sommeil à Lausanne & Fribourg
 
-Source : https://homeomed.ch/insomnie-tcc-i/
+Source : https://homeomed.ch/coaching-sommeil/
 
-> Insomnie chronique, problèmes de sommeil, réveils nocturnes : la TCC-I, traitement de première intention. 6 à 8 séances à Pully/Lausanne, Fribourg ou en visio.
+> Insomnie chronique, problèmes de sommeil, réveils nocturnes : coaching en sommeil pour adultes, 6 à 8 séances à Pully/Lausanne, Fribourg ou en visio.
 
-TCC-I · Pully/Lausanne · Fribourg · Visio
+Coaching sommeil · Pully/Lausanne · Fribourg · Visio
 
-## Insomnie : retrouver le sommeil avec la TCC-I
+## Retrouver un sommeil serein
 
-Thérapeute certifiée TCC-I à Pully/Lausanne et Fribourg, j’accompagne les adultes qui souffrent d’insomnie chronique : difficultés d’endormissement, réveils nocturnes ou réveils trop précoces.
+Coach sommeil à Pully/Lausanne et Fribourg, j’accompagne les adultes dont les nuits sont devenues difficiles : endormissement qui tarde, réveils au milieu de la nuit ou trop tôt le matin, fatigue au réveil.
 
-Grâce à la TCC-I, le traitement recommandé en première intention, vous apprenez en 6 à 8 séances à retrouver un sommeil plus continu et confiance dans vos nuits.
+En 6 à 8 séances, vous apprenez des repères concrets pour apaiser vos nuits, retrouver de bonnes habitudes de sommeil et un mieux-être au quotidien.
 
 Au cabinet ou en visioconférence.
 
 Appel découverte : 15 minutes · gratuit · sans engagement
 
-4,9 sur 5, 17 avis Google Paola Orlando Thérapeute certifiée TCC-I
+4,9 sur 5, 17 avis Google Paola Orlando Coach sommeil
 
-Thérapeute certifiée TCC-I Pully/Lausanne · Fribourg Visio partout en Suisse Français · Italiano · English
+Formée à l’Introduction à la TCC-I – HUG, département de psychiatrie Pully/Lausanne · Fribourg Visio partout en Suisse Français · Italiano · English
 
 ### Quand la nuit devient une épreuve
 
 Vous vous couchez épuisé·e, et le sommeil ne vient pas. Ou il vient, puis vous vous réveillez à 1 h, 2 h, 3 h, et regardez les heures défiler. Le matin, vous faites le compte de ce que vous avez dormi, et la journée semble déjà jouée. Peu à peu, le lit devient un lieu de lutte plutôt que de repos.
 
-Voici ce qu’il faut savoir : dans la grande majorité des cas, votre capacité à dormir est intacte. Ce qui entretient l’insomnie, ce sont des habitudes et des pensées qui se sont installées pour compenser les mauvaises nuits. Cela se travaille.
+La bonne nouvelle : les nuits difficiles sont souvent entretenues par des habitudes et des pensées qui se sont installées pour compenser la fatigue. Elles peuvent changer, pas à pas.
 
-### La TCC-I, le traitement de référence de l’insomnie chronique
+### Un accompagnement complémentaire, en lien avec le suivi médical
 
-Près d’un adulte sur trois connaît des troubles de l’insomnie, et 6 à 10 % en souffrent de façon chronique. Les recommandations européennes sur l’insomnie (2023) placent la TCC-I en traitement de première intention chez l’adulte. Plusieurs centaines d’études confirment son efficacité, et ses bénéfices se maintiennent une fois l’accompagnement terminé.
+Pour l’insomnie chronique, les recommandations européennes sur l’insomnie (2023) placent la thérapie cognitivo-comportementale de l’insomnie (TCC-I) en traitement de première intention. Elle est proposée par des médecins, des psychiatres, des psychologues-psychothérapeutes et des centres du sommeil.
 
-La TCC-I s’est construite à partir des années 1970-1980, notamment grâce aux travaux d’Arthur Spielman, auteur du modèle dit « des 3P », et de Charles Morin, qui en a structuré les protocoles.
-
-Une méthode reconnue
-
-#### Recommandée en première intention par
-
-- ESRS Société européenne de recherche sur le sommeil Recommandations européennes 2023
-- AASM American Academy of Sleep Medicine États-Unis
-- HAS Haute Autorité de Santé France
-- NICE National Institute for Health and Care Excellence Royaume-Uni
-
-En Suisse, les centres universitaires du sommeil la proposent et forment les thérapeutes.
-
-Ce que la TCC-I change
-
-#### La TCC-I agit sur ce qui entretient votre insomnie
-
-- Les horaires irréguliers
-- Le temps passé éveillé au lit
-- Les pensées qui s’emballent au coucher
-- La peur de ne pas dormir
-- La surveillance de l’heure
-- Pour retrouver confiance dans vos nuits
-
-Bien plus que des conseils pour mieux dormir.TCC-I · HOMEOMED
+Mon coaching sommeil n’est ni une TCC-I ni une psychothérapie. C’est un accompagnement éducatif et complémentaire, qui s’appuie sur les connaissances actuelles du sommeil pour vous aider à mieux le comprendre et à retrouver de bonnes habitudes.
 
 ### Ce que nous allons travailler ensemble
 
-- Comprendre votre sommeil : votre besoin réel, la pression de sommeil, votre horloge interne
-- Ajuster votre temps au lit à votre sommeil réel, pour des nuits plus profondes et moins hachées
-- Réassocier le lit au sommeil, et non à l’éveil et à la frustration
-- Apaiser le mental : ruminations, anticipation, calculs d’heures
-- Relâcher les tensions du corps
+- Comprendre votre sommeil : votre besoin réel, vos rythmes, votre horloge interne
+- Tenir un agenda du sommeil, pour voir ce qui se passe vraiment dans vos nuits
+- Installer des horaires réguliers et un rituel du soir apaisant
+- Apaiser le mental au moment du coucher : ruminations, anticipation, calcul des heures
+- Relâcher les tensions du corps, avec des exercices simples de détente
+- Adapter vos journées : lumière, écrans, activité physique, caféine
 
-L’objectif n’est pas de dormir plus longtemps à tout prix. C’est de dormir mieux, d’un sommeil plus continu, et de retrouver confiance dans vos nuits.
-
-L’essentiel
-
-#### À retenir
-
-- Quand l’insomnie s’installe, son déclencheur a souvent disparu. Ce sont les habitudes et les pensées apparues depuis qui la font durer, et c’est sur elles que la TCC-I agit.
-- Le cœur du traitement est comportemental : ajuster le temps passé au lit et réassocier le lit au sommeil.
-- Le travail sur les pensées compte parmi les composantes les plus efficaces.
-
-Ce que dit la recherche
-
-### Des résultats qui durent
-
-241 études plus de 30 000 adultes
-
-La plus vaste analyse à ce jour (2024) a confirmé les composantes les plus efficaces de la TCC-I.
-
-En personne avec un thérapeute
-
-Selon cette même analyse, c’est le format qui donne les meilleurs résultats.
-
-Des acquis qui restent après le programme
-
-Ce que vous apprenez vous appartient : les améliorations se maintiennent une fois l’accompagnement terminé.
-
-Et si c’était votre tour ? 15 minutes · gratuit · sans engagement Appel découverte
-
-### La TCC-I à la RTS
-
-L’émission santé de la RTS a consacré une émission spéciale à la TCC-I.
-
-Vu à la télévision La TCC-I à la RTS 36,9° – Thérapie de l’insomnie : émission spéciale, un an après Voir l’émission sur rts.ch →
+L’objectif n’est pas de dormir plus longtemps à tout prix. C’est de dormir mieux, et de retrouver confiance dans vos nuits.
 
 Votre parcours
 
@@ -1444,65 +1393,48 @@ Votre parcours
 #### Un appel découverte
 
 - 15 min · gratuit
-- Vous me décrivez vos nuits, je réponds à vos questions, et nous voyons si la TCC-I vous convient.
+- Vous me parlez de vos nuits, je réponds à vos questions, et nous voyons si le coaching vous convient.
 
-#### Un premier rendez-vous dédié à votre sommeil
+#### Un premier rendez-vous
 
-- Entretien approfondi, questionnaires et agenda du sommeil. Je vérifie que la TCC-I est adaptée à votre situation.
+- 1 h
+- Nous faisons le point sur votre sommeil et vos habitudes. Je vérifie que le coaching est adapté, ou je vous oriente vers votre médecin.
 
-#### 6 à 8 séances individuelles
+#### Des séances individuelles
 
 - Toutes les 1 à 2 semaines
-- Au cabinet ou en visio. Chaque séance part de votre agenda du sommeil : nous ajustons votre programme semaine après semaine.
+- Au cabinet ou en visio. Chaque séance part de votre agenda du sommeil et apporte de nouveaux repères.
 
 #### De la pratique entre les séances
 
-- C’est là que tout se joue. Une fatigue passagère est fréquente au début : c’est le signe que le traitement agit. Je vous accompagne.
+- C’est là que les changements s’installent : vous appliquez les repères chez vous, et nous ajustons ensemble.
 
 #### Une séance de suivi à 3 mois
 
 - 30 min · offerte
-- Nous consolidons ce qui fonctionne et ajustons si besoin, pour que le sommeil retrouvé s’installe durablement.
+- Nous consolidons ce qui fonctionne, pour que le mieux-être s’installe dans la durée.
 
-Séance après séance
+#### Ce coaching est fait pour vous si…
 
-#### Les étapes de la TCC-I
+- vos nuits sont perturbées depuis plusieurs semaines ou plusieurs mois ;
+- vous voulez comprendre votre sommeil et agir concrètement ;
+- vous êtes prêt·e à appliquer des repères chez vous entre les séances ;
+- vous cherchez un accompagnement court, structuré et sans jugement.
 
-- Bilan : comprendre votre insomnie et ce qui l’entretient
-- Le fonctionnement du sommeil et votre fenêtre de sommeil
-- Ajuster la fenêtre et réassocier le lit au sommeil
-- Relâcher les tensions
-- Les pensées autour du sommeil et les ruminations
-- Ajustements et consolidation
-- Bilan et prévention des rechutes
+#### Consultez d’abord votre médecin si…
 
-Pour qui ?
+- vous ronflez fort ou on observe des pauses respiratoires pendant votre sommeil ;
+- vous ressentez des impatiences dans les jambes le soir ;
+- vous vous endormez au volant ou sans le vouloir dans la journée ;
+- votre moral est très bas, ou vos troubles du sommeil sont liés à une maladie ou à un traitement.
 
-#### Cet accompagnement est fait pour vous si…
-
-- vous dormez mal au moins trois nuits par semaine depuis plus de trois mois
-- l’insomnie pèse sur vos journées : fatigue, concentration, humeur
-- vous prenez des somnifères et souhaitez, à terme et avec votre médecin, vous en passer
-- vous êtes prêt·e à vous impliquer activement pendant quelques semaines
-
-Votre sécurité d’abord
-
-#### Quand je vous orienterai d’abord vers un médecin
-
-Certains troubles du sommeil demandent un bilan médical avant la TCC‑I :
-
-- Ronflements avec pauses respiratoires
-- Besoin irrépressible de bouger les jambes le soir
-- Horloge interne très décalée vous vous endormez facilement très tard et dormez bien si rien ne vous réveille
-- Troubles du sommeil liés à un traumatisme
-
-Nous en parlons dès l’appel découverte, et la TCC-I peut souvent venir ensuite.
+Selon les cas, votre médecin pourra vous orienter vers un centre du sommeil. Le coaching peut venir ensuite.
 
 ### Infos pratiques
 
 Pour qui
 
-Adultes souffrant d’insomnie chronique, avec ou sans somnifères.
+Adultes dont le sommeil est perturbé depuis plusieurs semaines ou plusieurs mois.
 
 Format
 
@@ -1514,7 +1446,7 @@ Au cabinet à Pully/Lausanne ou à Fribourg, ou en visio partout en Suisse.
 
 Durée
 
-Un premier rendez-vous, puis 6 à 8 séances d’1 h, toutes les 1 à 2 semaines, sur 2 à 3 mois.
+6 à 8 séances d’1 h au total, toutes les 1 à 2 semaines.
 
 Langues
 
@@ -1526,8 +1458,8 @@ Les séances ne sont pas prises en charge par l’assurance de base ni par les a
 
 #### Tarif
 
-- Premier rendez-vous (1 h) – CHF 130.–
-- Séances suivantes (1 h) – CHF 130.–
+- Appel découverte (15 min) – gratuit
+- Séance (1 h) – CHF 130.–
 - Séance de suivi à 3 mois (30 min) – offerte
 
 Paiement en fin de séance, en espèces ou par TWINT.
@@ -1535,55 +1467,60 @@ Paiement en fin de séance, en espèces ou par TWINT.
 #### Ce qui est inclus
 
 - Appel découverte de 15 min, gratuit
-- Un bilan complet de votre sommeil au premier rendez-vous
+- Un bilan de votre sommeil au premier rendez-vous
 - L’agenda du sommeil et son suivi à chaque séance
-- Des fiches pratiques pour chaque étape
+- Des outils pratiques à chaque étape
 - Une séance de suivi offerte à 3 mois (30 min)
 
 Qui vous accompagne
 
-### Je suis Paola Orlando, thérapeute certifiée TCC-I
+### Je suis Paola Orlando, coach sommeil
 
-L’insomnie, je la connais de l’intérieur. Pendant de nombreuses années, j’ai vécu ces nuits interminables : le sommeil qui ne vient pas, les réveils au milieu de la nuit, les heures qui défilent, et la fatigue qui s’installe dans les journées. À l’époque, personne ne m’avait parlé de la TCC-I. Je ne savais pas qu’il existait un traitement structuré, reconnu, et sans médicament.
+Les nuits difficiles, je les connais de l’intérieur. Pendant de nombreuses années, j’ai vécu ces nuits interminables : le sommeil qui ne vient pas, les réveils au milieu de la nuit, les heures qui défilent, et la fatigue qui s’installe dans les journées. À l’époque, personne ne m’avait parlé des approches structurées et sans médicament qui existent pour mieux dormir.
 
-Au cabinet, les nuits difficiles reviennent aussi sans cesse dans ce que me confient les personnes que je reçois. Quand j’ai découvert la TCC-I, j’ai su que c’était l’accompagnement que j’aurais aimé recevoir. C’est pour cela que je me suis formée : pour que vous n’ayez pas à chercher aussi longtemps que moi.
+Au cabinet, les nuits difficiles reviennent aussi sans cesse dans ce que me confient les personnes que je reçois. C’est pour cela que je me suis formée : pour que vous n’ayez pas à chercher aussi longtemps que moi.
 
 « Mon rôle est de vous donner les clés pour redevenir acteur de votre sommeil. »
 
-Paola Orlando · Thérapeute certifiée TCC-I
+Paola Orlando · Coach sommeil
 
-Formation : Thérapie cognitivo-comportementale de l’insomnie (TCC-I), Centre de médecine du sommeil des HUG, 2026. Certificat européen de praticien en TCC-I.
+Formation : Introduction à la Thérapie Cognitivo-Comportementale pour l’Insomnie (TCC-I) – HUG, département de psychiatrie.
 
 FAQ
 
 ### Questions fréquentes
 
-#### La TCC-I
+#### Le coaching sommeil
 
-**Qu’est-ce que la TCC-I ?**
+**Qu’est-ce que le coaching sommeil ?**
+Un accompagnement individuel, court et structuré, pour comprendre votre sommeil et changer, pas à pas, les habitudes et les pensées qui perturbent vos nuits. Il associe des informations sur le sommeil, un agenda du sommeil et des repères concrets à appliquer chez vous.
 
-**Qu’est-ce que l’insomnie chronique ?**
+**Est-ce une thérapie cognitivo-comportementale de l’insomnie (TCC-I) ?**
+Non. La TCC-I est le traitement de référence de l’insomnie chronique. Elle est proposée par des médecins, des psychiatres, des psychologues-psychothérapeutes et des centres du sommeil. Mon coaching est un accompagnement éducatif et complémentaire. Si une TCC-I vous semble plus adaptée, je vous oriente volontiers.
 
-**La TCC-I est-elle efficace pour toutes les formes d’insomnie ?**
-
-**La TCC-I remplace-t-elle un suivi médical ?**
+**Le coaching remplace-t-il un suivi médical ?**
+Non. Il ne pose pas de diagnostic et ne remplace ni le suivi de votre médecin, ni un bilan dans un centre du sommeil. Il le complète.
 
 #### Le sommeil au quotidien
 
+**Qu’est-ce que l’insomnie chronique ?**
+On parle d’insomnie chronique lorsque les difficultés à s’endormir, à rester endormi ou un réveil trop précoce surviennent au moins trois nuits par semaine, depuis au moins trois mois, et retentissent sur la journée : fatigue, concentration, humeur. Son diagnostic relève du médecin.
+
 **Faut-il dormir 8 heures par nuit ?**
+Non. La plupart des adultes ont besoin de 7 à 9 heures, mais ce besoin varie d’une personne à l’autre et évolue avec l’âge. Une partie du travail consiste à mieux connaître le vôtre.
 
 **Ma montre connectée suffit-elle à évaluer mon sommeil ?**
+Elle donne une idée de la durée du sommeil, mais pas de sa qualité. Pendant le coaching, nous travaillons avec un agenda du sommeil : votre ressenti compte davantage que les courbes.
 
 #### Le déroulement
 
 **Combien de séances faut-il ?**
-En général 6 à 8 séances, après un premier rendez-vous de bilan. Le nombre s’adapte à votre situation et à votre progression.
+En général 6 à 8 séances au total, premier rendez-vous compris. Le nombre s’adapte à votre situation et à votre progression.
 
-**Puis-je commencer la TCC-I si je prends des somnifères ?**
+**Je prends des somnifères : puis-je suivre le coaching ?**
+Oui. Toute modification de votre traitement se fait uniquement avec le médecin qui vous le prescrit.
 
-**Les premières semaines sont-elles difficiles ?**
-
-**Puis-je suivre la TCC-I en visioconférence ?**
+**Puis-je suivre le coaching en visioconférence ?**
 Oui. Les séances en visio ont le même contenu qu’au cabinet.
 
 #### Tarifs et remboursement
@@ -1594,13 +1531,13 @@ Chaque séance dure une heure et coûte CHF 130. L’appel découverte et la sé
 **Les séances sont-elles remboursées ?**
 Non, elles ne sont pas prises en charge par l’assurance de base ni par les assurances médecines complémentaires.
 
-Informations importantes. La TCC-I ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. Toute modification d’un traitement se décide avec lui. En cas de doute ou d’urgence, contactez votre médecin.
+Informations importantes. Le coaching sommeil est un accompagnement éducatif. Il ne pose pas de diagnostic, n’est pas une psychothérapie et ne remplace pas le suivi de votre médecin. En cas de doute ou d’urgence, contactez votre médecin.
 
-### Appel découverte (Insomnie – TCC-i)
+### Parlons de vos nuits
 
 CHF 0.00 / 15 min.
 
-Un premier échange par téléphone pour faire connaissance et voir comment le programme peut vous aider. Pour les adultes qui souffrent d’insomnie chronique : difficultés à s’endormir, réveils nocturnes, réveils trop tôt le matin, fatigue en journée. Programme de 6 à 8 séances de thérapie cognitivo-comportementale de l’insomnie (TCC-i). Sans engagement.
+Un appel de 15 minutes, gratuit et sans engagement, pour faire le point sur votre sommeil et voir si le coaching vous convient. Vous savez déjà que c’est pour vous ? Réservez directement votre première séance.
 
 Créneaux : lundi, mardi et jeudi, de 12 h à 13 h.
 
@@ -1608,17 +1545,17 @@ Deux cabinets
 
 ---
 
-# Homéopathie, coaching parental & TCC-i – Lausanne, Fribourg
+# Homéopathie, coaching parental, sommeil – Lausanne, Fribourg
 
 Source : https://homeomed.ch/
 
-> Paola Orlando à Pully/Lausanne, Fribourg ou en visio : homéopathie pour enfants et adultes, coaching parental TDAH (méthode Barkley®) et TCC-i pour l’insomnie.
+> Paola Orlando à Pully/Lausanne, Fribourg ou en visio : homéopathie pour enfants et adultes, coaching parental TDAH (méthode Barkley®) et coaching en sommeil.
 
-Homéopathie, coaching parental & TCC-i · Pully/Lausanne et Fribourg
+Homéopathie, coaching parental & coaching en sommeil · Pully/Lausanne et Fribourg
 
 ## Je vous accompagne, vous et votre famille, avec écoute et méthode
 
-Homéopathe diplômée fédérale, coach parentale et thérapeute certifiée TCC-i, je vous reçois à Pully/Lausanne, à Fribourg ou en visio.
+Homéopathe diplômée fédérale, coach parentale et coach en sommeil pour adultes, je vous reçois à Pully/Lausanne, à Fribourg ou en visio.
 
 Mes accompagnements à Pully/Lausanne et Fribourg
 
@@ -1648,16 +1585,16 @@ Pour les parents d’enfants de 6 à 12 ans, selon la méthode Barkley®.
 - Réservé aux parents, au cabinet ou en visio
 - Appel découverte gratuit de 15 minutes
 
-Insomnie – TCC-i
+Coaching en sommeil
 
 #### Retrouver un sommeil réparateur, durablement
 
 Pour les adultes qui souffrent d’insomnie chronique, une méthode structurée pour réapprendre à bien dormir.
 
-- L’approche de référence, recommandée en première intention contre l’insomnie chronique
 - Un programme structuré, en quelques séances
 - Agenda du sommeil et techniques concrètes à appliquer chez soi
 - Au cabinet ou en visio, à Pully/Lausanne et Fribourg
+- Appel découverte gratuit de 15 minutes
 
 Consultation rapide
 
@@ -1791,20 +1728,20 @@ Pour lever les doutes avant le premier rendez-vous.
 **Est-ce remboursé par mon assurance ?**
 L’homéopathie, oui, par la plupart des assurances médecines complémentaires : je suis reconnue ASCA, RME et Visana. N’hésitez pas à vous renseigner au préalable auprès de votre assurance.
 
-Le coaching parental et la thérapie cognitivo-comportementale de l’insomnie (TCC-i) ne sont pas pris en charge.
+Le coaching parental et le coaching en sommeil ne sont pas pris en charge.
 
 **Quel accompagnement est fait pour moi ?**
 L’homéopathie accompagne bébés dès la naissance, enfants et adultes dans leur santé au quotidien.
 
 Le coaching parental s’adresse aux parents d’enfants avec un trouble du déficit de l’attention avec ou sans hyperactivité (TDAH) et/ou un trouble oppositionnel avec provocation (TOP).
 
-La thérapie cognitivo-comportementale de l’insomnie (TCC-i) aide les adultes qui souffrent d’insomnie chronique. Pas sûr ? Appelez-moi, je vous oriente.
+Le coaching en sommeil aide les adultes qui souffrent d’insomnie chronique. Pas sûr ? Appelez-moi, je vous oriente.
 
 **Mon enfant a un TDAH et/ou un TOP : par où commencer ?**
 Par un appel découverte gratuit de 15 minutes. Le coaching s’adresse aux parents d’enfants de 6 à 12 ans : 10 séances selon la méthode Barkley, au cabinet ou en visioconférence.
 
-**Je dors mal depuis des mois : la TCC-i peut-elle m’aider ?**
-La TCC-i s’adresse aux adultes qui souffrent d’insomnie chronique. En 6 à 8 séances, vous apprenez avec des outils concrets à retrouver un sommeil plus stable. Un appel découverte gratuit de 15 minutes permet de voir si elle vous convient.
+**Je dors mal depuis des mois : le coaching en sommeil peut-il m’aider ?**
+Le coaching en sommeil s’adresse aux adultes qui souffrent d’insomnie chronique. En 6 à 8 séances, vous apprenez avec des outils concrets à retrouver un sommeil plus stable. Un appel découverte gratuit de 15 minutes permet de voir s’il vous convient.
 
 **Dois-je arrêter mes traitements médicaux ?**
 Non. Mes accompagnements sont complémentaires et ne remplacent pas votre traitement médical ou celui de votre enfant. Toute modification se décide avec votre médecin ou votre pédiatre.
@@ -1829,11 +1766,11 @@ Lire l’article
 
 ---
 
-# Paola Orlando, homéopathe, coach parentale, thérapeute TCC-i
+# Paola Orlando, homéopathe, coach parentale, coach en sommeil
 
 Source : https://homeomed.ch/qui-suis-je/
 
-> Paola Orlando : homéopathe diplômée fédérale, coach parentale (méthode Barkley) et thérapeute certifiée TCC-i à Pully/Lausanne, Fribourg et en visio.
+> Paola Orlando : homéopathe diplômée fédérale, coach parentale (méthode Barkley) et coach en sommeil pour adultes à Pully/Lausanne, Fribourg et en visio.
 
 À propos
 
@@ -1841,17 +1778,17 @@ Source : https://homeomed.ch/qui-suis-je/
 
 - Homéopathe diplômée fédérale
 - Coach parentale · méthode Barkley
-- Thérapeute certifiée TCC-i
+- Coach en sommeil pour adultes
 
 HOMEOMED · Pully/Lausanne et Fribourg · en visioconférence
 
-Homéopathe diplômée fédérale Coach parentale · méthode Barkley Thérapeute certifiée TCC-i Reconnue ASCA · RME · Visana Pully/Lausanne · Fribourg Français · Italiano · English
+Homéopathe diplômée fédérale Coach parentale · méthode Barkley Coach en sommeil pour adultes Reconnue ASCA · RME · Visana Pully/Lausanne · Fribourg Français · Italiano · English
 
 Mon parcours
 
 ### D’une carrière internationale au soin
 
-Très vite, j’ai compris que pour répondre pleinement aux besoins de mes patients, je devais élargir ma pratique. Je me suis formée à d’autres approches et outils, et mon chemin m’a menée naturellement vers le coaching parental et la thérapie cognitive et comportementale de l’insomnie (TCC-i).
+Très vite, j’ai compris que pour répondre pleinement aux besoins de mes patients, je devais élargir ma pratique. Je me suis formée à d’autres approches et outils, et mon chemin m’a menée naturellement vers le coaching parental et le coaching en sommeil.
 
 Ma philosophie
 
@@ -1893,9 +1830,9 @@ Découvrez pourquoi j’ai choisi l’homéopathie : l’histoire de mon papa, m
 
 - Programme d’entraînement aux habiletés parentales (PEHP) · méthode Barkley ASPEDAH
 
-#### Insomnie – TCC-i
+#### Coaching en sommeil
 
-- Certificat européen en TCC-i HUG, Centre de médecine du sommeil, Genève
+- Formation au Centre de médecine du sommeil HUG, Genève
 
 #### Santé & soins de support
 
@@ -2024,7 +1961,7 @@ Tous mes accompagnements sont proposés au cabinet de Pully.
 - Soins de support en oncologie à Pully – Lausanne
 - Autres accompagnements à Pully – Lausanne
 - TDAH/TOP – Méthode Barkley® à Pully – Lausanne
-- Insomnie – TCC-i à Pully – Lausanne
+- Coaching en sommeil à Pully – Lausanne
 
 Infos pratiques
 
@@ -2184,7 +2121,7 @@ Tous mes accompagnements sont proposés au cabinet de Fribourg.
 - Soins de support en oncologie à Fribourg
 - Autres accompagnements à Fribourg
 - TDAH/TOP – Méthode Barkley® à Fribourg
-- Insomnie – TCC-i à Fribourg
+- Coaching en sommeil à Fribourg
 
 Infos pratiques
 
@@ -2242,11 +2179,11 @@ Sur rendez-vous uniquement
 
 ---
 
-# Tarifs et remboursements – homéopathie, coaching, TCC-i
+# Tarifs et remboursements – homéopathie et coaching
 
 Source : https://homeomed.ch/tarifs-remboursements/
 
-> Homéopathie remboursée par les complémentaires (ASCA, RME, Visana) : 1re consultation CHF 230, suivi CHF 150, enfant CHF 100. Coaching et TCC-i dès CHF 130.
+> Homéopathie remboursée par les complémentaires (ASCA, RME, Visana) : 1re consultation CHF 230, suivi CHF 150, enfant CHF 100. Coaching dès CHF 130.
 
 ## Tarifs
 
@@ -2292,7 +2229,7 @@ Pour les parents d’enfant TDAH et/ou TOP · méthode Barkley · 10 séances
 
 Non remboursé par l’assurance de base ni par les complémentaires.
 
-### Insomnie – TCC-i
+### Coaching en sommeil
 
 Adultes · insomnie chronique · 6 à 8 séances
 
@@ -2511,8 +2448,6 @@ En visio Selon les circonstances Règlement à l’avance pour les séances en l
 ### Calendrier de réservation
 
 Le calendrier OneDoc se charge ici. S’il ne s’affiche pas, ouvrez-le dans un nouvel onglet.
-
-Vous préférez téléphoner ? Appelez le secrétariat au +41 (0)21 566 18 15 ou écrivez à secretariat@homeomed.ch.
 
 ---
 
@@ -3388,11 +3323,11 @@ Monday to Friday Homeopath in Pully – Lausanne Place Neuve 1, 1009 Pully · 1s
 
 ---
 
-# FAQ: homeopathy, ADHD parent coaching and insomnia CBT-I
+# FAQ: homeopathy, ADHD parent coaching and sleep coaching
 
 Source : https://homeomed.ch/en/faq/
 
-> Insurance, fees, first session, how long it takes: answers about homeopathy, ADHD/ODD parent coaching and insomnia (CBT-I).
+> Insurance, fees, first session, how long it takes: answers about homeopathy, ADHD/ODD parent coaching and sleep coaching.
 
 Frequently asked questions
 
@@ -3479,34 +3414,34 @@ This programme is designed for children. For a teenager, get in touch: I will te
 
 04
 
-### Insomnia – CBT-I
+### Sleep coaching
 
-**What is CBT-I?**
-Cognitive behavioural therapy for insomnia is a short, structured treatment. It works on the habits, schedules and thoughts that keep insomnia going. It combines information about sleep, practical adjustments to your schedule and work on your thoughts.
+**What is sleep coaching?**
+Sleep coaching is a short, structured programme. It works on the habits, schedules and thoughts that keep insomnia going. It combines information about sleep, practical adjustments to your schedule and work on your thoughts.
 
 **What is chronic insomnia?**
 Insomnia is called chronic when difficulty falling asleep, staying asleep or waking too early happens at least three nights a week, for at least three months, and affects your days: tiredness, concentration, mood.
 
-**Does CBT-I work for all forms of insomnia?**
-It is designed for chronic insomnia, and that is where it gives its best results. When insomnia is linked to another untreated sleep disorder, such as sleep apnoea, that disorder must be treated first. CBT-I can come afterwards.
+**Is sleep coaching suitable for all forms of insomnia?**
+It is designed for chronic insomnia. When insomnia is linked to another untreated sleep disorder, such as sleep apnoea, that disorder must be treated first. Sleep coaching can come afterwards.
 
-**Does CBT-I replace medical care?**
+**Does sleep coaching replace medical care?**
 No. It does not diagnose and does not replace care from your doctor. It complements it.
 
-**Can I start CBT-I if I take sleeping pills?**
+**Can I start sleep coaching if I take sleeping pills?**
 Yes. Any change to your treatment is made with the doctor who prescribes it.
 
 **Are the first weeks difficult?**
 They take effort. Temporary tiredness is common at first: it shows that sleep pressure is rebuilding. During this period, be careful when driving or using machines if you feel drowsy.
 
-**Can I do CBT-I by video call?**
+**Can I do sleep coaching by video call?**
 Yes. Video sessions have the same content as at the practice.
 
 **Do I need 8 hours of sleep a night?**
 No. Most adults need 7 to 9 hours, but some sleep well with less, others need more, and this need changes with age. Part of the work is finding yours. Not to be confused with your chronotype, which is your natural sleep timing: more of a morning or an evening person.
 
 **Is my smartwatch enough to assess my sleep?**
-It gives a fair idea of how long you sleep, but not of sleep quality or stages. During CBT-I we work with a sleep diary: how you feel counts more than the graphs.
+It gives a fair idea of how long you sleep, but not of sleep quality or stages. During the coaching we work with a sleep diary: how you feel counts more than the graphs.
 
 05
 
@@ -3525,7 +3460,7 @@ Homeopathy: the first consultation lasts 75 to 90 minutes. It is an essential ti
 
 ADHD and/or ODD parent coaching: the first session lasts 1 h 15 and is for parents only, without the child. We take stock of your child, your daily life and your priorities, and you leave with your first pointers.
 
-CBT-I: the first one-hour appointment is entirely devoted to your sleep: in-depth interview, questionnaires and setting up the sleep diary. I also check that CBT-I suits your situation.
+Sleep coaching: the first one-hour appointment is entirely devoted to your sleep: in-depth interview, questionnaires and setting up the sleep diary. I also check that sleep coaching suits your situation.
 
 **Which languages do you consult in?**
 I consult in English, French and Italian. I also speak Spanish, and I am currently learning German — but just for the pleasure of chatting, not yet for consultations :-)
@@ -3545,7 +3480,7 @@ ADHD and/or ODD parent coaching
 - Following sessions (1 h): CHF 130.–
 - Bonus session at 6 months: free
 
-CBT-I
+Sleep coaching
 
 - Discovery call (15 min): free
 - Session (1 h): CHF 130.–
@@ -3556,21 +3491,21 @@ See full fees and conditions
 **Are consultations reimbursed?**
 Homeopathy: yes. I am recognised by ASCA, RME and Visana. Consultations are reimbursed by most Swiss complementary medicine insurers. Simply check with your insurer, giving them my name: Paola Orlando, homeopath.
 
-Parent coaching for parents of children with attention deficit disorder with or without hyperactivity (ADHD) and/or oppositional defiant disorder (ODD), and cognitive behavioural therapy for insomnia (CBT-I): these sessions are not covered by basic insurance or by complementary medicine insurance.
+Parent coaching for parents of children with attention deficit disorder with or without hyperactivity (ADHD) and/or oppositional defiant disorder (ODD), and sleep coaching: these sessions are not covered by basic insurance or by complementary medicine insurance.
 
 **How often should I come, and for how long?**
 Homeopathy: it depends on your situation, but generally every 4 to 6 weeks at the start of follow-up, then further apart depending on your progress. Follow-up ends when the expected results are achieved.
 
 ADHD and/or ODD parent coaching: 10 sessions, one every 3 to 4 weeks, then a free bonus session 6 months later.
 
-CBT-I: 6 to 8 sessions in total, every 1 to 2 weeks, then a free follow-up session at 3 months.
+Sleep coaching: 6 to 8 sessions in total, every 1 to 2 weeks, then a free follow-up session at 3 months.
 
 **How long will it take to feel better?**
 Homeopathy: everyone responds at their own pace. An acute problem often improves within a few days. A long-standing problem usually requires several months of follow-up.
 
 ADHD and/or ODD parent coaching: the tools are put into practice from the very first sessions. Changes settle in gradually, as you practise at home.
 
-CBT-I: sleep improves gradually, over the weeks. Temporary tiredness is common at first: it is part of the process, and I support you at every step.
+Sleep coaching: sleep improves gradually, over the weeks. Temporary tiredness is common at first: it is part of the process, and I support you at every step.
 
 **How do I book an appointment?**
 The simplest and quickest way, 24/7: directly on OneDoc, selecting the location (Pully or Fribourg). You can also call me on +41 (0)21 566 18 15. If I’m with a patient, leave a message and I’ll call you back quickly.
@@ -3588,7 +3523,7 @@ It isn’t a copy-and-paste method, nor a “wellness” approach. I have built 
 **Why did I choose this profession?**
 Because it has meaning. It is my life choice! Because it is beautiful to help someone get back on their feet, regain confidence and understand themselves better. Because I know what it costs to feel unwell, and what a difference it makes to finally be well supported. It isn’t always easy. But that is where I feel I belong. And if I can be a beacon in a difficult moment… then it’s all worth it!
 
-Important information. Homeopathy is a complementary medicine. It never replaces prescribed medical treatment or a consultation with a doctor or specialist. If in doubt or in an emergency, please contact your healthcare professional.
+Important information. Homeopathy is a complementary medicine: it does not replace prescribed medical treatment. Parent coaching is an educational service for parents; it does not diagnose. Sleep coaching is structured support for insomnia; it does not replace medical advice. If in doubt or in an emergency, contact your doctor or paediatrician.
 
 ### Shall we get started?
 
@@ -3761,6 +3696,10 @@ Who will support you?
 
 For several years, I have been welcoming many families of children living with ADHD, concentration or behavioural difficulties. I have seen how exhausted parents become, and how much a clear framework can change the atmosphere at home. It is to give them practical, validated tools that I trained in the Barkley® programme.
 
+Parent coach specialising in supporting families affected by ADHD (attention deficit disorder with or without hyperactivity) and ODD (oppositional defiant disorder).
+
+Keen to bring kindness, well-being and peace to families, I draw on my daily experience with children and on my expertise to support parents in the delicate task that bringing up children can be. I work in educational and parental support, not in the medical diagnosis of ADHD.
+
 “You know your child better than anyone. I bring you an easy Method with practical, hands-on tools, without judgement.”
 
 Paola Orlando · Parent coach
@@ -3821,172 +3760,100 @@ Time slots: Monday, Tuesday and Thursday, 12 pm to 1 pm.
 
 ---
 
-# Insomnia & sleep problems: CBT-I in Lausanne & Fribourg
+# Insomnia: sleep coaching in Lausanne & Fribourg
 
-Source : https://homeomed.ch/en/insomnia-cbt-i/
+Source : https://homeomed.ch/en/sleep-coaching/
 
-> Chronic insomnia, sleep problems, waking up at night: CBT-I, the recommended first-line treatment. 6 to 8 sessions in Pully/Lausanne, Fribourg or by video call.
+> Chronic insomnia, sleep problems, waking up at night: sleep coaching for adults, 6 to 8 sessions in Pully/Lausanne, Fribourg or by video call.
 
-CBT-I · Pully/Lausanne · Fribourg · Video call
+Sleep coaching · Pully/Lausanne · Fribourg · Video call
 
-## Insomnia: sleep again with CBT-I
+## Find peaceful sleep again
 
-As a certified CBT-I therapist in Pully/Lausanne and Fribourg, I support adults with chronic insomnia: difficulty falling asleep, waking in the night or waking too early.
+As a sleep coach in Pully/Lausanne and Fribourg, I support adults whose nights have become difficult: sleep that is slow to come, waking in the middle of the night or too early in the morning, tiredness on waking.
 
-With CBT-I, the recommended first-line treatment, you learn in 6 to 8 sessions to get more continuous sleep back and to trust your nights again.
+In 6 to 8 sessions, you learn practical pointers to calm your nights, get back to good sleep habits and feel better day to day.
 
 At the practice or by video call.
 
 Discovery call: 15 minutes · free · no commitment
 
-4.9 out of 5, 17 Google reviews Paola Orlando Certified CBT-I therapist
+4.9 out of 5, 17 Google reviews Paola Orlando Sleep coach
 
-Certified CBT-I therapist Pully/Lausanne · Fribourg Video calls anywhere in Switzerland Français · Italiano · English
+Trained in the Introduction to CBT-I – HUG, Department of Psychiatry Pully/Lausanne · Fribourg Video calls anywhere in Switzerland Français · Italiano · English
 
 ### When night becomes an ordeal
 
 You go to bed exhausted, and sleep doesn’t come. Or it comes, then you wake at 1, 2, 3 a.m. and watch the hours go by. In the morning you count how much you slept, and the day already feels lost. Little by little, bed becomes a place of struggle rather than rest.
 
-Here is what you need to know: in the vast majority of cases, your ability to sleep is intact. What keeps insomnia going are habits and thoughts that set in to make up for bad nights. And that can be worked on.
+The good news: difficult nights are often kept going by habits and thoughts that set in to make up for tiredness. They can change, step by step.
 
-### CBT-I, the reference treatment for chronic insomnia
+### Complementary support, alongside your medical care
 
-Nearly one adult in three experiences insomnia, and 6 to 10% suffer from it chronically. The 2023 European insomnia guidelines recommend CBT-I as first-line treatment for adults. Several hundred studies confirm its effectiveness, and its benefits last once treatment has ended.
+For chronic insomnia, the European insomnia guidelines (2023) recommend cognitive behavioural therapy for insomnia (CBT-I) as the first-line treatment. It is offered by doctors, psychiatrists, psychologist-psychotherapists and sleep centres.
 
-CBT-I was developed from the 1970s and 1980s onwards, notably through the work of Arthur Spielman, author of the so-called “3P” model, and Charles Morin, who structured its protocols.
-
-A recognised method
-
-#### Recommended as first-line treatment by
-
-- ESRS European Sleep Research Society European guidelines 2023
-- AASM American Academy of Sleep Medicine United States
-- HAS Haute Autorité de Santé France
-- NICE National Institute for Health and Care Excellence United Kingdom
-
-In Switzerland, university sleep centres offer it and train therapists.
-
-What CBT-I changes
-
-#### CBT-I works on what keeps your insomnia going
-
-- Irregular schedules
-- Time spent awake in bed
-- Racing thoughts at bedtime
-- The fear of not sleeping
-- Clock-watching
-- To trust your nights again
-
-Much more than tips for better sleep.CBT-I · HOMEOMED
+My sleep coaching is neither CBT-I nor psychotherapy. It is educational, complementary support, drawing on current knowledge of sleep to help you understand it better and get back to good habits.
 
 ### What we will work on together
 
-- Understanding your sleep: your real need, sleep pressure, your body clock
-- Adjusting your time in bed to your real sleep, for deeper, less broken nights
-- Re-linking bed with sleep, not with being awake and frustrated
-- Calming the mind: rumination, anticipation, counting the hours
-- Releasing physical tension
+- Understanding your sleep: your real need, your rhythms, your body clock
+- Keeping a sleep diary, to see what really happens during your nights
+- Setting regular hours and a calming evening routine
+- Calming the mind at bedtime: rumination, anticipation, counting the hours
+- Releasing tension in the body, with simple relaxation exercises
+- Adapting your days: light, screens, physical activity, caffeine
 
-The goal is not to sleep longer at all costs. It is to sleep better, more continuously, and to trust your nights again.
-
-Key points
-
-#### To remember
-
-- Once insomnia sets in, what triggered it has often gone. It is the habits and thoughts that have appeared since that keep it going, and that is what CBT-I works on.
-- The core of the treatment is behavioural: adjusting time in bed and re-linking bed with sleep.
-- Working on thoughts is one of the most effective components.
-
-What the research says
-
-### Results that last
-
-241 studies over 30,000 adults
-
-The largest analysis to date (2024) confirmed the most effective components of CBT-I.
-
-In person with a therapist
-
-According to the same analysis, this is the format that gives the best results.
-
-Lasting gains that stay after the programme
-
-What you learn is yours: improvements last once treatment has ended.
-
-What if it were your turn? 15 minutes · free · no commitment Discovery call
-
-### CBT-I on Swiss TV (RTS)
-
-RTS’s health programme devoted a special episode to CBT-I (in French).
-
-Seen on TV CBT-I on RTS 36.9° – Insomnia therapy: special episode, one year on Watch on rts.ch →
+The goal is not to sleep longer at all costs. It is to sleep better, and to trust your nights again.
 
 Your journey
 
-### How the treatment works
+### How the coaching works
 
 #### A discovery call
 
 - 15 min · free
-- You describe your nights, I answer your questions, and we see whether CBT-I is right for you.
+- You tell me about your nights, I answer your questions, and we see whether the coaching is right for you.
 
-#### A first appointment devoted to your sleep
+#### A first appointment
 
-- In-depth interview, questionnaires and sleep diary. I check that CBT-I suits your situation.
+- 1 h
+- We take stock of your sleep and your habits. I check that the coaching is suitable, or I refer you to your doctor.
 
-#### 6 to 8 individual sessions
+#### Individual sessions
 
 - Every 1 to 2 weeks
-- At the practice or by video call. Each session starts from your sleep diary: we adjust your programme week by week.
+- At the practice or by video call. Each session starts from your sleep diary and brings new pointers.
 
 #### Practice between sessions
 
-- This is where it all happens. Temporary tiredness is common at first: it is a sign the treatment is working. I am with you.
+- This is where change takes hold: you apply the pointers at home, and we adjust together.
 
 #### A follow-up session after 3 months
 
 - 30 min · free
-- We consolidate what works and adjust if needed, so that your regained sleep lasts.
+- We consolidate what works, so that your well-being lasts.
 
-Session by session
+#### This coaching is for you if…
 
-#### The stages of CBT-I
+- your nights have been disrupted for several weeks or several months;
+- you want to understand your sleep and take practical action;
+- you are ready to apply pointers at home between sessions;
+- you are looking for short, structured support, without judgement.
 
-- Assessment: understanding your insomnia and what keeps it going
-- How sleep works and your sleep window
-- Adjusting the window and re-linking bed with sleep
-- Releasing tension
-- Thoughts about sleep and rumination
-- Adjustments and consolidation
-- Review and relapse prevention
+#### See your doctor first if…
 
-Who is it for?
+- you snore loudly or pauses in your breathing have been noticed while you sleep;
+- you feel restlessness in your legs in the evening;
+- you fall asleep at the wheel or without meaning to during the day;
+- your mood is very low, or your sleep problems are linked to an illness or a treatment.
 
-#### This treatment is for you if…
-
-- you sleep badly at least three nights a week for more than three months
-- insomnia weighs on your days: tiredness, concentration, mood
-- you take sleeping pills and would like, eventually and with your doctor, to stop
-- you are ready to take an active part for a few weeks
-
-Your safety first
-
-#### When I will refer you to a doctor first
-
-Some sleep disorders need a medical check-up before CBT-I:
-
-- Snoring with pauses in breathing
-- An irresistible urge to move your legs in the evening
-- A strongly shifted body clock you fall asleep easily very late and sleep well if nothing wakes you
-- Sleep problems linked to trauma
-
-We talk about this during the discovery call, and CBT-I can often come afterwards.
+Depending on the case, your doctor may refer you to a sleep centre. The coaching can come afterwards.
 
 ### Practical information
 
 Who it’s for
 
-Adults with chronic insomnia, with or without sleeping pills.
+Adults whose sleep has been disrupted for several weeks or several months.
 
 Format
 
@@ -3996,7 +3863,7 @@ Where
 
 Duration
 
-A first appointment, then 6 to 8 one-hour sessions, every 1 to 2 weeks, over 2 to 3 months.
+6 to 8 one-hour sessions in total, every 1 to 2 weeks.
 
 Languages
 
@@ -4008,8 +3875,8 @@ Sessions are not covered by basic or complementary medicine insurance.
 
 #### Fees
 
-- First appointment (1 h) – CHF 130.–
-- Following sessions (1 h) – CHF 130.–
+- Discovery call (15 min) – free
+- Session (1 h) – CHF 130.–
 - Follow-up after 3 months (30 min) – free
 
 Payable at the end of each session, in cash or by TWINT.
@@ -4017,56 +3884,60 @@ Payable at the end of each session, in cash or by TWINT.
 #### What’s included
 
 - 15-minute discovery call, free
-- A full assessment of your sleep at the first appointment
+- An assessment of your sleep at the first appointment
 - The sleep diary and its review at each session
-- Practical worksheets for each stage
+- Practical tools at each stage
 - A free follow-up session after 3 months (30 min)
 
 Who will support you
 
-### I’m Paola Orlando, certified CBT-I therapist
+### I’m Paola Orlando, sleep coach
 
-I know insomnia from the inside. For many years I lived through those endless nights: sleep that won’t come, waking in the middle of the night, the hours going by, and the tiredness creeping into my days. Back then, nobody had told me about CBT-I. I didn’t know there was a structured, recognised, drug-free treatment.
+I know difficult nights from the inside. For many years I lived through those endless nights: sleep that won’t come, waking in the middle of the night, the hours going by, and the tiredness creeping into my days. Back then, no one had told me about the structured, drug-free approaches that exist to help you sleep better.
 
-At my practice, difficult nights also come up again and again in what people tell me. When I discovered CBT-I, I knew it was the support I would have liked to receive. That is why I trained: so that you don’t have to search as long as I did.
+At my practice, difficult nights also come up again and again in what people tell me. That is why I trained: so that you don’t have to search as long as I did.
 
 “My role is to give you the keys to take charge of your sleep again.”
 
-Paola Orlando · Certified CBT-I therapist
+Paola Orlando · Sleep coach
 
-Training: Cognitive behavioural therapy for insomnia (CBT-I), Sleep Medicine Centre, Geneva University Hospitals (HUG), 2026. European certificate of CBT-I practitioner.
+Training: Introduction to Cognitive Behavioural Therapy for Insomnia (CBT-I) – Geneva University Hospitals (HUG), Department of Psychiatry.
 
 FAQ
 
 ### Frequently asked questions
 
-#### CBT-I
+#### Sleep coaching
 
-**What is CBT-I?**
+**What is sleep coaching?**
+Individual, short and structured support to understand your sleep and change, step by step, the habits and thoughts that disrupt your nights. It combines information about sleep, a sleep diary and practical pointers to apply at home.
 
-**What is chronic insomnia?**
+**Is it cognitive behavioural therapy for insomnia (CBT-I)?**
+No. CBT-I is the reference treatment for chronic insomnia. It is offered by doctors, psychiatrists, psychologist-psychotherapists and sleep centres. My coaching is educational, complementary support. If CBT-I seems better suited to you, I will gladly refer you.
 
-**Does CBT-I work for all forms of insomnia?**
-
-**Does CBT-I replace medical care?**
+**Does the coaching replace medical care?**
+No. It does not diagnose and does not replace either care from your doctor or an assessment at a sleep centre. It complements it.
 
 #### Sleep in everyday life
 
+**What is chronic insomnia?**
+Insomnia is called chronic when difficulty falling asleep, staying asleep or waking too early happens at least three nights a week, for at least three months, and affects your days: tiredness, concentration, mood. Its diagnosis is a matter for a doctor.
+
 **Do I need 8 hours of sleep a night?**
+No. Most adults need 7 to 9 hours, but this need varies from one person to another and changes with age. Part of the work is getting to know yours better.
 
 **Is my smartwatch enough to assess my sleep?**
+It gives an idea of how long you sleep, but not of sleep quality. During the coaching we work with a sleep diary: how you feel counts more than the graphs.
 
 #### How it works
 
 **How many sessions are needed?**
-Usually 6 to 8 sessions, after a first assessment appointment. The number adapts to your situation and progress.
+Usually 6 to 8 sessions in total, including the first appointment. The number adapts to your situation and progress.
 
-**Can I start CBT-I if I take sleeping pills?**
-Yes. Any change to your treatment is made with the doctor who prescribes it.
+**I take sleeping pills: can I do the coaching?**
+Yes. Any change to your treatment is made only with the doctor who prescribes it.
 
-**Are the first weeks difficult?**
-
-**Can I do CBT-I by video call?**
+**Can I do the coaching by video call?**
 Yes. Video sessions have the same content as at the practice.
 
 #### Fees and reimbursement
@@ -4077,13 +3948,13 @@ Each session lasts one hour and costs CHF 130. The discovery call and the 3-mont
 **Are sessions reimbursed?**
 No, they are not covered by basic or complementary medicine insurance.
 
-Important information. CBT-I does not diagnose and does not replace care from your doctor. Any change to a treatment is decided with them. If in doubt or in an emergency, contact your doctor.
+Important information. Sleep coaching is educational support. It does not diagnose, is not psychotherapy and does not replace care from your doctor. If in doubt or in an emergency, contact your doctor.
 
-### Discovery call (Insomnia – CBT-I)
+### Let’s talk about your nights
 
 CHF 0.00 / 15 min.
 
-A first phone conversation to get to know each other and see how the programme can help you. For adults with chronic insomnia: trouble falling asleep, waking up at night, waking too early in the morning, daytime fatigue. A programme of 6 to 8 sessions of cognitive behavioural therapy for insomnia (CBT-I). No commitment.
+A 15-minute call, free and with no commitment, to take stock of your sleep and see whether the coaching is right for you. Already know it’s for you? Book your first session directly.
 
 Time slots: Monday, Tuesday and Thursday, 12 pm to 1 pm.
 
@@ -4091,17 +3962,17 @@ Two practices
 
 ---
 
-# Homeopathy, parent coaching & CBT-I – Lausanne, Fribourg
+# Homeopathy, parent & sleep coaching – Lausanne, Fribourg
 
 Source : https://homeomed.ch/en/
 
-> Paola Orlando in Pully/Lausanne, Fribourg or by video call: homeopathy for children and adults, ADHD parent coaching (Barkley® method) and CBT-I for insomnia.
+> Paola Orlando in Pully/Lausanne, Fribourg or by video call: homeopathy for children and adults, ADHD parent coaching (Barkley® method) and sleep coaching.
 
-Homeopathy, parent coaching & CBT-I · Pully/Lausanne and Fribourg
+Homeopathy, parent coaching & sleep coaching · Pully/Lausanne and Fribourg
 
 ## I support you and your family, with care and method
 
-Swiss federally certified homeopath, parent coach and certified CBT-I therapist, I see you in Pully/Lausanne, in Fribourg or by video call.
+Swiss federally certified homeopath, parent coach and sleep coach for adults, I see you in Pully/Lausanne, in Fribourg or by video call.
 
 My services in Pully/Lausanne and Fribourg
 
@@ -4131,16 +4002,16 @@ For parents of children aged 6 to 12, using the Barkley® method.
 - For parents only, at the practice or by video call
 - Free 15-minute discovery call
 
-Insomnia – CBT-I
+Sleep coaching
 
 #### Restful sleep, for the long term
 
 For adults with chronic insomnia: a structured method to learn to sleep well again.
 
-- The reference approach, recommended as first-line treatment for chronic insomnia
 - A structured programme, in a few sessions
 - Sleep diary and practical techniques to use at home
 - At the practice or by video call, in Pully/Lausanne and Fribourg
+- Free 15-minute discovery call
 
 Quick appointment
 
@@ -4274,20 +4145,20 @@ To clear up any doubts before the first appointment.
 **Is it covered by my insurance?**
 Homeopathy, yes, by most complementary medicine insurance plans: I am recognised by ASCA, RME and Visana. Feel free to check with your insurer beforehand.
 
-Parent coaching and cognitive behavioural therapy for insomnia (CBT-I) are not covered.
+Parent coaching and sleep coaching are not covered.
 
 **Which support is right for me?**
 Homeopathy supports babies from birth, children and adults in their everyday health.
 
 Parent coaching is for parents of children with attention deficit disorder with or without hyperactivity (ADHD) and/or oppositional defiant disorder (ODD).
 
-Cognitive behavioural therapy for insomnia (CBT-I) helps adults who suffer from chronic insomnia. Not sure? Call me and I’ll point you in the right direction.
+Sleep coaching helps adults who suffer from chronic insomnia. Not sure? Call me and I’ll point you in the right direction.
 
 **My child has ADHD and/or ODD: where do I start?**
 With a free 15-minute discovery call. The coaching is for parents of children aged 6 to 12: 10 sessions following the Barkley method, at the practice or by video call.
 
-**I’ve been sleeping badly for months: can CBT-I help me?**
-CBT-I is for adults who suffer from chronic insomnia. Over 6 to 8 sessions, you learn concrete tools to regain more stable sleep. A free 15-minute discovery call lets us see whether it suits you.
+**I’ve been sleeping badly for months: can sleep coaching help me?**
+Sleep coaching is for adults who suffer from chronic insomnia. Over 6 to 8 sessions, you learn concrete tools to regain more stable sleep. A free 15-minute discovery call lets us see whether it suits you.
 
 **Do I need to stop my medical treatment?**
 No. My support is complementary and does not replace your medical treatment or your child’s. Any change is decided with your doctor or paediatrician.
@@ -4312,11 +4183,11 @@ Read the article
 
 ---
 
-# Paola Orlando, homeopath, parent coach, CBT-I therapist
+# Paola Orlando, homeopath, parent coach, sleep coach
 
 Source : https://homeomed.ch/en/about/
 
-> Paola Orlando: Swiss federally certified homeopath, parent coach (Barkley method) and certified CBT-I therapist in Pully/Lausanne, Fribourg and by video call.
+> Paola Orlando: Swiss federally certified homeopath, parent coach (Barkley method) and sleep coach for adults in Pully/Lausanne, Fribourg and by video call.
 
 About
 
@@ -4324,17 +4195,17 @@ About
 
 - Swiss federally certified homeopath
 - Parent coach · Barkley method
-- Certified CBT-I therapist
+- Sleep coach for adults
 
 HOMEOMED · Pully/Lausanne and Fribourg · by video call
 
-Swiss federally certified homeopath Parent coach · Barkley method Certified CBT-I therapist Recognised by ASCA · RME · Visana Pully/Lausanne · Fribourg Français · Italiano · English
+Swiss federally certified homeopath Parent coach · Barkley method Sleep coach for adults Recognised by ASCA · RME · Visana Pully/Lausanne · Fribourg Français · Italiano · English
 
 My background
 
 ### From an international career to care
 
-I quickly understood that to fully meet my patients’ needs, I had to broaden my practice. I trained in other approaches and tools, and my path led me naturally to parent coaching and cognitive behavioural therapy for insomnia (CBT-I).
+I quickly understood that to fully meet my patients’ needs, I had to broaden my practice. I trained in other approaches and tools, and my path led me naturally to parent coaching and sleep coaching.
 
 My philosophy
 
@@ -4376,9 +4247,9 @@ Find out why I chose homeopathy: the story of my dad, my hero. Read the article 
 
 - Parent skills training programme (PEHP) · Barkley method ASPEDAH
 
-#### Insomnia – CBT-I
+#### Sleep coaching
 
-- European certificate in CBT-I HUG, Sleep Medicine Centre, Geneva
+- Training at the Sleep Medicine Centre HUG, Geneva
 
 #### Health & supportive care
 
@@ -4507,7 +4378,7 @@ All my services are available at the Pully practice.
 - Supportive cancer care in Pully – Lausanne
 - Other support in Pully – Lausanne
 - ADHD/ODD – Barkley® method in Pully – Lausanne
-- Insomnia – CBT-I in Pully – Lausanne
+- Sleep coaching in Pully – Lausanne
 
 Practical information
 
@@ -4670,7 +4541,7 @@ All my services are available at the Fribourg practice.
 - Supportive cancer care in Fribourg
 - Other support in Fribourg
 - ADHD/ODD – Barkley® method in Fribourg
-- Insomnia – CBT-I in Fribourg
+- Sleep coaching in Fribourg
 
 Practical information
 
@@ -4728,11 +4599,11 @@ By appointment only
 
 ---
 
-# Fees and insurance – homeopathy, parent coaching, CBT-I
+# Fees and insurance – homeopathy, parent and sleep coaching
 
 Source : https://homeomed.ch/en/fees-and-insurance/
 
-> Homeopathy covered by complementary insurance (ASCA, RME, Visana): first visit CHF 230, follow-up CHF 150, child CHF 100. Coaching and CBT-I from CHF 130.
+> Homeopathy covered by complementary insurance (ASCA, RME, Visana): first visit CHF 230, follow-up CHF 150, child CHF 100. Coaching from CHF 130.
 
 ## Fees
 
@@ -4778,7 +4649,7 @@ For parents of a child with ADHD and/or ODD · Barkley method · 10 sessions
 
 Not reimbursed by basic or complementary insurance.
 
-### Insomnia – CBT-I
+### Sleep coaching
 
 Adults · chronic insomnia · 6 to 8 sessions
 
@@ -5003,8 +4874,6 @@ By video call Depending on circumstances Online sessions are paid in advance Fre
 ### Booking calendar
 
 The OneDoc calendar loads here (it may be displayed in French). If it doesn’t appear, open it in a new tab.
-
-Prefer to call? Phone my reception on +41 (0)21 566 18 15 or write to secretariat@homeomed.ch.
 
 ---
 

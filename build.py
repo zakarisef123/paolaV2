@@ -458,7 +458,7 @@ def disclaimer(kind="all"):
     text = {
         "all": "L’homéopathie est une médecine complémentaire&nbsp;: elle ne remplace pas les traitements médicaux prescrits. Le coaching parental est un accompagnement éducatif destiné aux parents&nbsp;; il ne pose pas de diagnostic. Le coaching en sommeil est un accompagnement structuré de l’insomnie&nbsp;; il ne remplace pas un avis médical. En cas de doute ou d’urgence, contactez votre médecin ou votre pédiatre.",
         "parent": "Cet accompagnement est éducatif et destiné aux parents. Il ne pose aucun diagnostic, ne relève pas de la psychothérapie et ne remplace pas le suivi par votre pédiatre, votre sage-femme, un pédopsychiatre ou un psychologue. En cas de doute ou d’urgence, contactez votre professionnel de santé.",
-        "insomnie": "Le coaching en sommeil ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. Toute modification d’un traitement se décide avec lui. En cas de doute ou d’urgence, contactez votre médecin.",
+        "insomnie": "Le coaching sommeil est un accompagnement éducatif. Il ne pose pas de diagnostic, n’est pas une psychothérapie et ne remplace pas le suivi de votre médecin. En cas de doute ou d’urgence, contactez votre médecin.",
     }[kind]
     return f"""<div class="disclaimer">{icon("info")}<div><strong>Informations importantes.</strong> {text}</div></div>"""
 
@@ -1747,7 +1747,7 @@ MARQUEE = [
 
 
 TCCI_PILLS = [  # textes exacts de la maquette de Paola
-    ("moon", "Coach en sommeil pour adultes", "Sleep coach for adults"),
+    ("moon", "Formée à l’Introduction à la TCC-I – HUG, département de psychiatrie", "Trained in the Introduction to CBT-I – HUG, Department of Psychiatry"),
     ("pin", "Pully/Lausanne · Fribourg", "Pully/Lausanne · Fribourg"),
     ("video", "Visio partout en Suisse", "Video calls anywhere in Switzerland"),
     ("message", "Français · Italiano · English", "Français · Italiano · English"),

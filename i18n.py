@@ -431,8 +431,8 @@ EN = {
         "sleep coaching does not diagnose and does not replace care from your doctor. If in doubt or in an emergency, contact your doctor.",
     "l’homéopathie est une médecine complémentaire : elle ne remplace pas les traitements médicaux prescrits. Le coaching parental est un accompagnement éducatif destiné aux parents ; il ne pose pas de diagnostic. Le coaching en sommeil est un accompagnement structuré de l’insomnie ; il ne remplace pas un avis médical. En cas de doute ou d’urgence, contactez votre médecin ou votre pédiatre.":
         "homeopathy is a complementary medicine: it does not replace prescribed medical treatment. Parent coaching is an educational service for parents; it does not diagnose. Sleep coaching is structured support for insomnia; it does not replace medical advice. If in doubt or in an emergency, contact your doctor or paediatrician.",
-    "Le coaching en sommeil ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. Toute modification d’un traitement se décide avec lui. En cas de doute ou d’urgence, contactez votre médecin.":
-        "Sleep coaching does not diagnose and does not replace care from your doctor. Any change to a treatment is decided with them. If in doubt or in an emergency, contact your doctor.",
+    "Le coaching sommeil est un accompagnement éducatif. Il ne pose pas de diagnostic, n’est pas une psychothérapie et ne remplace pas le suivi de votre médecin. En cas de doute ou d’urgence, contactez votre médecin.":
+        "Sleep coaching is educational support. It does not diagnose, is not psychotherapy and does not replace care from your doctor. If in doubt or in an emergency, contact your doctor.",
     "Paola Orlando · Homéopathe diplômée fédérale": "Paola Orlando · Swiss federally certified homeopath",
     "Paola Orlando · Coach parentale": "Paola Orlando · Parent coach",
     "Paola Orlando · Coach parentale · Méthode Barkley®": "Paola Orlando · Parent coach · Barkley® method",

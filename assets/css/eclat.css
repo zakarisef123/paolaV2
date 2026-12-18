@@ -1157,9 +1157,15 @@ body.u-insomnie.t-insomnie main .itiles svg { flex: none; width: 36px; height: 3
 body.u-insomnie.t-insomnie main .itiles li.is-goal { color: #fff; }
 body.u-insomnie.t-insomnie main .itiles li.is-goal svg { background: #fff; color: var(--v); }
 body.u-insomnie.t-insomnie main #methode .iband { background: none; border: 0; border-top: 1px solid rgba(255, 255, 255, .14); border-radius: 0; padding: 16px 0 0; }
-/* Méthode : un seul panneau, pleine largeur, tuiles sur 3 colonnes */
-body.u-insomnie.t-insomnie main #methode .ipanels { grid-template-columns: 1fr; }
-@media (min-width: 961px) { body.u-insomnie.t-insomnie main #methode .itiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Accompagnement complémentaire : titre et texte seuls, sans marge sous le texte */
+body.u-insomnie.t-insomnie main #methode .section-head { margin-bottom: 0; }
+/* Parcours : les 5 étapes seules, centrées sous le titre */
+body.u-insomnie.t-insomnie main #parcours .ijourney { max-width: 760px; margin-inline: auto; }
+/* Ce que nous allons travailler : la photo à droite, exactement de la hauteur du texte */
+@media (min-width: 901px) {
+  body.u-insomnie.t-insomnie main #travail .split > .sphoto { margin: 0; aspect-ratio: auto; height: 100%; }
+  body.u-insomnie.t-insomnie main #travail .split > .sphoto img { object-position: 70% 50%; }
+}
 
 /* « À retenir » : un seul encadré, sans cartes intérieures */
 body.u-insomnie.t-insomnie main .iretain { background: var(--v-s); box-shadow: none; }
@@ -2646,6 +2652,10 @@ body.u-insomnie.t-insomnie main .faq-groups summary { min-height: calc(2 * 1.45e
   body.u-insomnie.t-insomnie main #indications .ifor li:nth-child(2) { grid-row: 5; }
   body.u-insomnie.t-insomnie main #indications .ifor li:nth-child(3) { grid-row: 6; }
   body.u-insomnie.t-insomnie main #indications .ifor li:nth-child(4) { grid-row: 7; }
+  body.u-insomnie.t-insomnie main #indications .isafety li:nth-child(1) { grid-row: 4; }
+  body.u-insomnie.t-insomnie main #indications .isafety li:nth-child(2) { grid-row: 5; }
+  body.u-insomnie.t-insomnie main #indications .isafety li:nth-child(3) { grid-row: 6; }
+  body.u-insomnie.t-insomnie main #indications .isafety li:nth-child(4) { grid-row: 7; }
   body.u-insomnie.t-insomnie main #indications .ipanel h3 { grid-row: 2; }
   body.u-insomnie.t-insomnie main #indications .ipanel .ikicker { grid-row: 1; align-self: end; }
   body.u-insomnie.t-insomnie main #indications .iband { grid-row: 8; margin: 16px 0 0; align-self: start; }

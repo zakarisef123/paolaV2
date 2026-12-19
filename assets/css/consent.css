@@ -1,5 +1,5 @@
-/* Bandeau cookies et fenêtre de choix (assets/js/consent.js). Chargé seulement si des balises Google
-   sont réglées. « Tout refuser » et « Tout accepter » : même bouton, même taille, même couleur. */
+/* Bandeau cookies et fenêtre de choix (assets/js/consent.js), sur toutes les pages.
+   « Tout refuser » et « Tout accepter » : même bouton, même taille, même couleur. */
 .ck-banner {
   position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 1000; max-width: 1000px; margin: 0 auto;
   background: #fff; color: var(--e-ink, #2e3338); border: 1px solid rgba(17, 71, 116, .16); border-radius: 14px;

@@ -212,6 +212,14 @@
     if (btn) btn.addEventListener("click", function () { loadEmbed(box); });
     if (box.hasAttribute("data-autoload")) loadEmbed(box);
   });
+  /* Cartes Google Maps (data-consent-cat="x") : affichées d'office si elles sont acceptées dans le
+     bandeau cookies (consent.js : window.hmConsent, événement « hm:consent »), sinon au clic. */
+  function consentEmbeds(c) {
+    if (!c || !c.x) return;
+    document.querySelectorAll('[data-embed][data-consent-cat="x"]').forEach(loadEmbed);
+  }
+  consentEmbeds(window.hmConsent);
+  document.addEventListener("hm:consent", function (e) { consentEmbeds(e.detail); });
 
   /* Année courante */
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });

@@ -55,10 +55,9 @@ LINKEDIN = "https://www.linkedin.com/in/paola-orlando-560369a1/"
 
 # Google Analytics / Google Ads / Google Tag Manager : coller ici les identifiants, ex. ["G-AB12CD34EF", "AW-123456789"].
 #   G-… = Google Analytics 4 · AW-… = Google Ads · GTM-… = Google Tag Manager.
-# Liste vide = aucune balise Google, aucun cookie de mesure et pas de bandeau cookies.
-# Dès qu'un identifiant est réglé, chaque page reçoit le bandeau de consentement aux cookies avec le mode
-# Consentement v2 de Google (RGPD, directive ePrivacy, nLPD et art. 45c LTC) et le lien « Gérer les cookies »
-# en bas de page ; la section Cookies des mentions légales décrit alors les services réglés.
+# Liste vide = aucune balise Google et aucun cookie de mesure.
+# Dès qu'un identifiant est réglé, le bandeau cookies propose aussi la mesure d'audience et/ou la publicité,
+# avec le mode Consentement v2 de Google ; la section Cookies des mentions légales décrit alors ces services.
 GOOGLE_TAGS = []
 # Mode avancé du Consentement v2 : balises chargées avant le choix, sans cookie.
 # False = mode de base, le plus prudent : rien n'est envoyé à Google avant l'accord.
@@ -66,8 +65,13 @@ GOOGLE_ADVANCED = False
 # Annonces personnalisées (remarketing) : désactivées sur ce site de santé (règles de Google sur la santé,
 # données sensibles). Ne passer à True qu'après avis juridique.
 GOOGLE_REMARKETING = False
-# Pages sans balise Google ni bandeau : page privée du patient (lien personnel dans l'adresse).
+# Pages sans balise Google : page privée du patient (lien personnel dans l'adresse). Le bandeau y reste.
 GOOGLE_EXCLUDE = ("mon-rendez-vous/",)
+# Bandeau cookies (assets/js/consent.js) sur toutes les pages, même sans balise Google : accord pour les
+# cartes Google Maps (sinon affichées seulement au clic) et, si réglées, pour les balises Google.
+# « Tout refuser » aussi simple que « Tout accepter », choix par finalité, gardé 6 mois, lien « Gérer les
+# cookies » en bas de page (RGPD, directive ePrivacy, nLPD et art. 45c LTC).
+COOKIE_BANNER = True
 for _t in GOOGLE_TAGS:
     if not re.fullmatch(r"(G|AW|GTM)-[A-Z0-9]+", _t):
         raise SystemExit(f"GOOGLE_TAGS : « {_t} » n'est pas un identifiant Google (G-…, AW-… ou GTM-…)")
@@ -1166,9 +1170,9 @@ def footer(root, nav="", fr_path=""):
     appel = APPEL_TDAH_URL if fr_path in ("accompagnement-parental/", APPEL_TDAH_URL) else APPEL_URL
     mobile_cta = (f'<a class="btn btn-primary" href="{root}{appel}">{icon("phone")}Appel découverte</a>'
                   if uni == "parent" else rdv_btn(root, "Prendre RDV"))
-    # Choix des cookies modifiable à tout moment (seulement avec des balises Google)
+    # Choix des cookies modifiable à tout moment
     cookie_li = ('\n        <li><button type="button" class="ck-link" data-consent-open>Gérer les cookies</button></li>'
-                 if google_on(fr_path) else "")
+                 if consent_on() else "")
     return f"""<footer class="site-footer">
   <div class="container">
     <div class="footer-grid{' four' if homeo_col == '' or care_col == '' else ''}">
@@ -1210,6 +1214,7 @@ def footer(root, nav="", fr_path=""):
       <span>© <span data-year>{date.today().year}</span> HOMEOMED – Paola Orlando. Tous droits réservés.</span>
       <ul>
         <li><a href="{root}mentions-legales/">Mentions légales &amp; confidentialité</a></li>
+        <li><a href="{root}conditions-generales-de-vente/">Conditions générales de vente</a></li>
         <li><a href="{root}conditions-generales-dutilisation-du-site-homeomed-ch/">Conditions d’utilisation</a></li>{cookie_li}
         <li><a href="{AGENCY_URL}" target="_blank" rel="noopener">Créé par {AGENCY}</a></li>
       </ul>
@@ -1349,11 +1354,15 @@ def page(meta, body):
         body = add_separators(body, root, uni, theme)
         body = add_section_decor(body, uni, theme)
     body_cls = " ".join(c for c in (f"u-{uni}" if uni else "", f"t-{theme}" if theme else "") if c)
-    # Balises Google : bandeau de consentement (assets/js/consent.js), qui seul charge les balises
+    # Bandeau de consentement (assets/js/consent.js) : seul à charger les balises Google, et à autoriser
+    # l'affichage direct des cartes. data-gtag : finalités proposées (les mêmes sur toutes les pages, pour
+    # que le choix reste valable partout) ; data-gtag-skip : page où les balises ne sont pas chargées.
     html_attrs = consent_head = ""
-    if google_on(fr_path):
+    if GOOGLE_TAGS:
         html_attrs = (f' data-gtag="{",".join(GOOGLE_TAGS)}"' + (' data-consent="advanced"' if GOOGLE_ADVANCED else "")
-                      + (' data-remarketing="1"' if GOOGLE_REMARKETING else ""))
+                      + (' data-remarketing="1"' if GOOGLE_REMARKETING else "")
+                      + (' data-gtag-skip' if fr_path in GOOGLE_EXCLUDE else ""))
+    if consent_on():
         consent_head = (f'\n<link rel="stylesheet" href="{root}assets/css/consent.css">'
                         f'\n<script src="{root}assets/js/consent.js" defer></script>')
     out = f"""<!doctype html>
@@ -1481,9 +1490,9 @@ def translate_en(doc, page_path):
     return "".join(parts)
 
 
-def google_on(fr_path):
-    """Balises Google et bandeau cookies sur cette page ?"""
-    return bool(GOOGLE_TAGS) and fr_path not in GOOGLE_EXCLUDE
+def consent_on():
+    """Bandeau cookies et lien « Gérer les cookies » (toutes les pages) ?"""
+    return COOKIE_BANNER or bool(GOOGLE_TAGS)
 
 
 def conditionals(body):

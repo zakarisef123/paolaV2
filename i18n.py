@@ -31,6 +31,7 @@ PATHS = {
     "tdah-homeopathie-accompagnement-individualise/": "en/blog/adhd-and-homeopathy/",
     "mentions-legales/": "en/legal-notice-and-privacy/",
     "conditions-generales-dutilisation-du-site-homeomed-ch/": "en/terms-of-use/",
+    "conditions-generales-de-vente/": "en/general-terms-and-conditions/",
 }
 PATHS_EN2FR = {v: k for k, v in PATHS.items()}
 
@@ -264,6 +265,7 @@ EN = {
     "HOMEOMED – Paola Orlando. Tous droits réservés.": "HOMEOMED – Paola Orlando. All rights reserved.",
     "Créé par NextValue Digital": "Created by NextValue Digital",
     "Mentions légales & confidentialité": "Legal notice & privacy",
+    "Conditions générales de vente": "Terms and conditions",
     "Conditions d’utilisation": "Terms of use",
     "Gérer les cookies": "Cookie settings",
     "Écrire sur WhatsApp": "Message on WhatsApp",

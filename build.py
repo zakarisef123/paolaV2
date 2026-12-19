@@ -1888,13 +1888,13 @@ def expand(body, root):
             return tcci_tape(k.endswith("-en"), ABOUT_PILLS[k.removesuffix("-en")])
         if key.startswith("bstart:"):
             # {{bstart:image|alt|position}} ou {{bstart:image|alt|position|cab:pully}} (titre et texte du rendez-vous au cabinet)
-            # ou {{bstart:image|alt|position|sans-tel}} (sans le numéro de téléphone)
+            # Rendez-vous en ligne seulement (OneDoc) : plus de numéro de téléphone dans ce bloc (« sans-tel » reste accepté).
             parts = key[7:].split("|") + ["", "", ""]
             img, alt, pos, kind = parts[0], parts[1], parts[2] or "50% 50%", parts[3]
             if kind.startswith("cab:"):
                 return bstart_cta(root, img, alt, "Votre rendez-vous à " + LOCATIONS[kind[4:]]["short"],
-                                  "Réservez en ligne 24h/24 sur OneDoc, ou appelez le secrétariat.", pos)
-            return bstart_cta(root, img, alt, pos=pos, phone=(kind != "sans-tel"))
+                                  "Réservez en ligne 24h/24 sur OneDoc.", pos, phone=False)
+            return bstart_cta(root, img, alt, pos=pos, phone=False)
         if key in ("barkley-tape", "barkley-tape-en"):
             return tcci_tape(key.endswith("-en"), BARKLEY_PILLS)
         if key in ("marquee", "marquee-en"):
@@ -1929,7 +1929,7 @@ def expand(body, root):
             return (ROOT / "src" / "partials" / f"{key[8:]}.html").read_text(encoding="utf-8")
         if key.startswith("funnel-cab:"):
             return cta_band(root, "Votre rendez-vous à " + LOCATIONS[key[11:]]["short"],
-                            "Réservez en ligne 24h/24 sur OneDoc, ou appelez le secrétariat.")
+                            "Réservez en ligne 24h/24 sur OneDoc.")
         if key == "lieux" or key.startswith("lieux:"):
             return lieux_block(root, key.split(":", 1)[1] if ":" in key else "homeo")
         if key == "appel":

@@ -189,7 +189,7 @@ EN = {
     "· visio possible": "· video calls available",
     "Lun – ven · sur rendez-vous": "Mon – Fri · by appointment",
     "Secrétariat": "Reception",
-    "Réservez en ligne 24h/24 sur OneDoc, ou appelez le secrétariat.": "Book online 24/7 on OneDoc, or call my reception.",
+    "Réservez en ligne 24h/24 sur OneDoc.": "Book online 24/7 on OneDoc.",
     "Basé sur 17 avis Google": "Based on 17 Google reviews",
     "Filtrer les avis": "Filter reviews",
     "Tous": "All",

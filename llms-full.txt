@@ -1400,7 +1400,7 @@ Votre parcours
 
 #### Un premier rendez-vous
 
-- 1 h
+- 1 h 15
 - Nous faisons le point sur votre sommeil et vos habitudes. Je vérifie que le coaching est adapté, ou je vous oriente vers votre médecin.
 
 #### Des séances individuelles
@@ -3822,7 +3822,7 @@ Your journey
 
 #### A first appointment
 
-- 1 h
+- 1 h 15
 - We take stock of your sleep and your habits. I check that the coaching is suitable, or I refer you to your doctor.
 
 #### Individual sessions

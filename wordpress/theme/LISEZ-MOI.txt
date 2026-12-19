@@ -1,0 +1,92 @@
+HOMEOMED – thème WordPress
+Version {{VERSION}} (site au commit {{COMMIT}})
+====================================================================
+
+Ce thème affiche sur WordPress le site HOMEOMED tel qu'il est en ligne sur Netlify :
+toutes les pages en français et en anglais, aux mêmes adresses, avec le même design,
+les mêmes titres et descriptions pour Google, le même sitemap.xml et robots.txt,
+et la redirection des anciennes adresses du site Divi vers les nouvelles pages.
+
+
+1. AVANT DE COMMENCER
+---------------------
+- Faire une sauvegarde complète du site (fichiers + base de données), avec l'outil
+  de l'hébergeur ou une extension de sauvegarde.
+- Rien n'est effacé : le thème Divi, ses pages et ses articles restent dans WordPress.
+
+
+2. INSTALLER (5 minutes)
+------------------------
+1) Apparence › Thèmes › Ajouter › Téléverser un thème.
+2) Choisir le fichier homeomed-wordpress-….zip, puis « Installer maintenant ».
+3) Cliquer sur « Activer ».
+   Si WordPress refuse le fichier (« taille maximale dépassée ») : décompresser le .zip
+   sur l'ordinateur, copier le dossier « homeomed » dans wp-content/themes/ avec le
+   gestionnaire de fichiers de l'hébergeur (ou par FTP), puis Apparence › Thèmes ›
+   HOMEOMED › « Activer ».
+4) Réglages › Permaliens : choisir n'importe quel réglage sauf « Simple »
+   (par exemple « Titre de la publication »), puis « Enregistrer les modifications ».
+5) Vider les caches : extension de cache, cache de l'hébergeur, Cloudflare s'il y en a un.
+
+
+3. VÉRIFIER
+-----------
+Dans une fenêtre de navigation privée :
+- L'accueil, une page en anglais (drapeau en haut) et la page Tarifs s'affichent normalement.
+- Une ancienne adresse renvoie vers la nouvelle page, par exemple :
+  homeomed.ch/mes-specialites/  →  homeomed.ch/homeopathie/
+- Formulaire : envoyer un message de test (page « Prendre rendez-vous »). Il doit arriver
+  sur secretariat@homeomed.ch. Au premier envoi depuis homeomed.ch, FormSubmit peut
+  envoyer à cette adresse un e-mail « Activate Form » (regarder aussi les spams) :
+  cliquer sur le bouton d'activation, puis renvoyer le test.
+- Page « Appel découverte » (coaching parental ou coaching en sommeil) : les créneaux
+  libres s'affichent.
+
+
+4. EXTENSIONS DE L'ANCIEN SITE
+------------------------------
+Les pages du thème n'affichent pas les extensions de l'ancien site (bouton WhatsApp,
+fenêtre pop-up, avis Google, icônes des réseaux sociaux, bouton « haut de page »,
+statistiques) : le site a déjà tout ce qu'il faut. On peut les désactiver.
+Le menu, le pied de page et les textes font partie du thème : Apparence › Menus,
+Widgets et Personnaliser n'ont pas d'effet sur le site.
+
+Si une ancienne page s'affiche encore : vider tous les caches. Si un fichier
+robots.txt ou sitemap.xml existe à la racine de l'hébergement, le renommer
+(par exemple en robots-ancien.txt) pour que ceux du thème soient utilisés.
+
+
+5. EN CAS DE SOUCI : REVENIR EN ARRIÈRE
+---------------------------------------
+Apparence › Thèmes › Divi › « Activer ». L'ancien site revient tel quel, immédiatement.
+
+
+6. METTRE À JOUR LE SITE
+------------------------
+Chaque nouvelle version du site arrive sous forme d'un nouveau fichier .zip :
+Apparence › Thèmes › Ajouter › Téléverser un thème › choisir le fichier, puis
+« Remplacer la version installée par la version téléversée ». Vider les caches.
+
+
+7. PAGES MODIFIABLES DANS WORDPRESS (à mettre en place plus tard)
+-----------------------------------------------------------------
+Menu « Pages HOMEOMED › Réglages » › « Importer les pages dans WordPress ».
+- Chaque page du site devient une page modifiable dans l'éditeur de WordPress.
+  Chaque section de la page est un bloc « HTML personnalisé » : on modifie le texte
+  dans le bloc, on vérifie avec « Aperçu », puis « Mettre à jour ».
+- Le menu, le pied de page et les titres pour Google restent ceux du thème.
+- Retour à la version d'origine d'une page : Pages HOMEOMED, survoler la page,
+  « Revenir à la version du thème » (l'ancienne version reste dans les révisions).
+- Retour à la version d'origine de tout le site : Pages HOMEOMED › Réglages,
+  décocher « Afficher les pages modifiées dans WordPress ».
+- Après une mise à jour du thème, les pages modifiées gardent leurs modifications.
+
+
+8. CE QUI RESTE SUR NETLIFY
+---------------------------
+- L'espace admin du cabinet (agenda, patients, rappels) ne change pas : même adresse qu'aujourd'hui.
+- Les créneaux d'appel découverte et la page « Mon rendez-vous » viennent de ce serveur ;
+  le thème s'y connecte tout seul.
+- Dans l'espace admin › Paramètres › E-mails automatiques › Adresses,
+  « Adresse du site (liens) » : mettre https://homeomed.ch pour que les liens
+  « Mon rendez-vous » des rappels ouvrent homeomed.ch.

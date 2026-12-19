@@ -50,6 +50,10 @@ const BASE_HEADERS = {
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { ...BASE_HEADERS, "content-type": "application/json; charset=utf-8" } });
 
+// Routes publiques que le site peut appeler depuis son propre domaine (voir handle()).
+const PUBLIC_PATHS = new Set(["public/appels", "public/rdv"]);
+const DEFAULT_CORS_ORIGINS = "https://homeomed.ch,https://www.homeomed.ch";
+
 class HttpError extends Error {
   constructor(status, code, detail) { super(code); this.status = status; this.code = code; this.detail = detail; }
 }
@@ -125,7 +129,31 @@ export function createApi(getStore, opts = {}) {
 
   const notifyFor = (store) => createNotify({ store, now, doFetch, sendMail: opts.sendMail, sms: opts.sms, allowLocal: !!opts.allowLocalRelay, timeout: Number(opts.relayTimeout || 8000) });
 
+  // Site public servi par un autre domaine (thème WordPress sur homeomed.ch) : seules les deux routes
+  // publiques (créneaux d'appel découverte, page « Mon rendez-vous ») acceptent ses demandes.
+  // L'espace admin reste fermé à tout autre site. Liste modifiable par la variable PUBLIC_CORS_ORIGINS.
+  const corsOrigins = () => {
+    const raw = getEnv("PUBLIC_CORS_ORIGINS");
+    return String(raw == null || raw === "" ? DEFAULT_CORS_ORIGINS : raw).split(",").map((o) => o.trim().replace(/\/+$/, "")).filter(Boolean);
+  };
+
   async function handle(req, ctx = {}) {
+    const path = new URL(req.url).pathname.replace(/^\/api\/admin\/?/, "").replace(/\/+$/, "");
+    if (!PUBLIC_PATHS.has(path)) return inner(req, ctx);
+    const origin = req.headers.get("origin") || "";
+    const allowed = !!origin && corsOrigins().includes(origin);
+    if (req.method === "OPTIONS" && allowed) {
+      return new Response(null, { status: 204, headers: { ...BASE_HEADERS, vary: "Origin",
+        "access-control-allow-origin": origin, "access-control-allow-methods": "POST",
+        "access-control-allow-headers": "content-type", "access-control-max-age": "600" } });
+    }
+    const res = await inner(req, ctx);
+    res.headers.append("vary", "Origin");
+    if (allowed) res.headers.set("access-control-allow-origin", origin);
+    return res;
+  }
+
+  async function inner(req, ctx = {}) {
     const url = new URL(req.url);
     const path = url.pathname.replace(/^\/api\/admin\/?/, "").replace(/\/+$/, "");
     const store = getStore();

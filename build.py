@@ -32,6 +32,9 @@ SITE_URL = "https://homeomed.ch/"
 PHONE = "+41 (0)21 566 18 15"
 PHONE_LINK = "tel:+41215661815"
 EMAIL = "secretariat@homeomed.ch"
+# Agence qui a créé le site (mention en bas de chaque page)
+AGENCY = "NextValue Digital"
+AGENCY_URL = "https://nextvaluedigital.com/"
 # Questionnaires d'appel découverte : chaque demande part par e-mail via FormSubmit (formsubmit.co).
 # /!\ Première utilisation : FormSubmit envoie à cette adresse un e-mail « Activate Form » ; il faut
 # cliquer une fois sur le lien pour que les demandes suivantes arrivent. FormSubmit donne ensuite un
@@ -1184,6 +1187,7 @@ def footer(root, nav="", fr_path=""):
       <ul>
         <li><a href="{root}mentions-legales/">Mentions légales &amp; confidentialité</a></li>
         <li><a href="{root}conditions-generales-dutilisation-du-site-homeomed-ch/">Conditions d’utilisation</a></li>
+        <li><a href="{AGENCY_URL}" target="_blank" rel="noopener">Créé par {AGENCY}</a></li>
       </ul>
     </div>
   </div>
@@ -1267,6 +1271,12 @@ def schema_for(kind, title, path):
     return {"@context": "https://schema.org", "@graph": graph}
 
 
+# Balises de texte (exposant, gras, lien…) : retirées sans espace, pour que « 1<sup>re</sup> » donne « 1re » dans les données de la FAQ.
+INLINE_TAGS = re.compile(r"</?(?:sup|sub|strong|em|b|i|a|span|small|abbr|mark|u|s|time|code)\b[^>]*>")
+# Une question de FAQ : <details><summary>question</summary><div class="answer">réponse</div></details>, sans déborder sur le <details> voisin.
+FAQ_QA = re.compile(r'<details>\s*<summary>((?:(?!</summary>).)*?)</summary>\s*<div class="answer">((?:(?!</details>).)*?)</div>\s*</details>', re.S)
+
+
 def page(meta, body):
     path = meta["path"]
     lang = meta.get("lang", "fr")
@@ -1284,17 +1294,6 @@ def page(meta, body):
     if meta.get("schema"):
         kind = meta["schema"] if isinstance(meta["schema"], str) else "home"
         schema = f'<script type="application/ld+json">{json.dumps(schema_for(kind, title, path), ensure_ascii=False)}</script>'
-    faq_schema = ""
-    if meta.get("faq_schema"):
-        # Une question reprise d'une autre page (<details data-noschema>) n'est déclarée que sur sa page d'origine.
-        qa = re.findall(r'<details>\s*<summary>(.*?)</summary>\s*<div class="answer">(.*?)</div>\s*</details>', body, re.S)
-        if qa:
-            data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-                {"@type": "Question", "name": html.unescape(re.sub(r"<[^>]+>", "", q)).strip(),
-                 "acceptedAnswer": {"@type": "Answer",
-                                    "text": re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", a))).strip()}}
-                for q, a in qa]}
-            faq_schema = f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
 
     if meta.get("draft") == "barkley" and not BARKLEY_LIVE:
         meta["noindex"] = True  # page prête mais pas encore publiée
@@ -1307,6 +1306,19 @@ def page(meta, body):
                       f'\n<link rel="alternate" hreflang="en" href="{SITE_URL}{en_path}">'
                       f'\n<link rel="alternate" hreflang="x-default" href="{SITE_URL}{fr_path}">')
     body = expand(conditionals(body), root)
+    faq_schema = ""
+    if meta.get("faq_schema"):
+        # Après les gabarits ({{phone}}…), pour que les données contiennent le texte affiché.
+        # Une question reprise d'une autre page (<details data-noschema>) n'est déclarée que sur sa page d'origine ;
+        # un <details> sans réponse (avis « Lire la suite ») n'est pas une question.
+        qa = FAQ_QA.findall(body)
+        if qa:
+            data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": html.unescape(re.sub(r"<[^>]+>", "", q)).strip(),
+                 "acceptedAnswer": {"@type": "Answer",
+                                    "text": re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", INLINE_TAGS.sub("", a)))).strip()}}
+                for q, a in qa]}
+            faq_schema = f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
     uni = NAV_UNIVERSE.get(meta.get("nav", ""))
     theme = PAGE_THEMES.get(fr_path)
     if not ECLAT:
@@ -2290,7 +2302,7 @@ def main():
     # « 301! » : force la redirection même si une page de repli existe à l'ancienne adresse (Netlify)
     # Code du serveur et sources du site : jamais servis tels quels.
     hidden = ["/netlify/*", "/node_modules/*", "/src/*", "/package.json", "/package-lock.json", "/build.py",
-              "/i18n.py", "/README.md", "/__pycache__/*", "/shots/*"]
+              "/i18n.py", "/README.md", "/__pycache__/*", "/shots/*", "/wordpress/*"]
     (ROOT / "_redirects").write_text(
         "".join(f"{h} /404.html 404!\n" for h in hidden) +
         "".join(f"/{o} /{n} 301!\n/{o.rstrip('/')} /{n} 301!\n" for o, n in REDIRECTS.items()), encoding="utf-8")

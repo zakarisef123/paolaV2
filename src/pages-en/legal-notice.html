@@ -22,8 +22,15 @@
     <h3>1. Data processed</h3>
     <p>I process the data you send me when you contact me by phone, email, WhatsApp or post, as well as the data needed to provide consultations (booking, invoicing, receipts for your insurer). This data is not shared with third parties without your consent, except where required by law.</p>
 
-    <h3>2. Cookies and analytics</h3>
-    <p>This website uses neither advertising cookies nor analytics tools. Fonts are hosted on the website’s own server: no requests are made to Google Fonts.</p>
+    <h3 id="cookies">2. Cookies and analytics</h3>
+    <!--IFNOT:google--><p>This website uses neither advertising cookies nor analytics tools. Fonts are hosted on the website’s own server: no requests are made to Google Fonts.</p><!--ENDIFNOT:google--><!--IF:google--><p>Fonts are hosted on the website’s own server: no requests are made to Google Fonts. Only with your consent, this website uses the following Google services:</p>
+    <ul>
+      <!--IF:google-analytics--><li><strong>Google Analytics</strong> (analytics): visit statistics (pages viewed, where visits come from, type of device), to improve the website. <code>_ga</code> and <code>_ga_…</code> cookies, kept for up to 2 years. Google signals and ad personalisation are turned off.</li><!--ENDIF:google-analytics-->
+      <!--IF:google-ads--><li><strong>Google Ads</strong> (advertising): measures the enquiries made after clicking on a Google ad<!--IF:google-remarketing-->, and shows ads tailored to your interests<!--ENDIF:google-remarketing-->. <code>_gcl_au</code> cookie (3 months) and cookies on Google’s domains.</li><!--ENDIF:google-ads-->
+    </ul>
+    <p>None of these cookies is stored before you make your choice. “Reject all” is as easy as “Accept all”, and you can choose purpose by purpose. Your choice is kept for 6 months on your device, after which you are asked again. You can change it or withdraw your consent at any time: <button type="button" class="ck-link ck-inline" data-consent-open>Cookie settings</button> (link also at the bottom of every page). If you withdraw your consent, the Google cookies already stored by this website are deleted.</p>
+    <p>This website uses Google Consent Mode (version 2): until you accept, <!--IFNOT:google-advanced-->Google services are not loaded and receive no data<!--ENDIFNOT:google-advanced--><!--IF:google-advanced-->Google services are loaded without storing or reading any cookie and only receive technical signals without identifiers (for example the time of the visit, the browser type and your cookie choice)<!--ENDIF:google-advanced-->.</p>
+    <p>Provider: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Data may be transferred to Google LLC in the United States, which is certified under the EU–US and Swiss–US Data Privacy Framework. Legal basis: your consent (Art. 6(1)(a) GDPR; in Switzerland, FADP and Art. 45c TCA). Learn more: <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener">Google Privacy Policy</a>.</p><!--ENDIF:google-->
 
     <h3>3. Third-party services</h3>
     <ul>

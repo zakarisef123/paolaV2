@@ -4883,6 +4883,56 @@ The OneDoc calendar loads here (it may be displayed in French). If it doesn’t 
 
 ---
 
+# Conditions générales de vente – HOMEOMED
+
+Source : https://homeomed.ch/conditions-generales-de-vente/
+
+> Conditions générales de vente du Cabinet HOMEOMED – Paola Orlando, Pully et Fribourg : rendez-vous, tarifs, paiement, annulation, assurances.
+
+## Conditions générales de vente
+
+### Article 1 – Champ d’application
+
+Les présentes conditions générales de vente s’appliquent aux prestations du Cabinet HOMEOMED – Paola Orlando, entreprise individuelle inscrite au registre du commerce sous le numéro CHE-290.379.157, Place Neuve 1, CH-1009 Pully (VD), Suisse — e-mail : secretariat@homeomed.ch, téléphone : +41 (0)21 566 18 15.
+
+Prestations concernées : consultations d’homéopathie (dont l’urgence homéopathique), coaching parental (TDAH/TOP, méthode Barkley) et coaching en sommeil pour adultes. Les séances ont lieu au cabinet de Pully, au cabinet de Fribourg (un jeudi par mois) ou, selon la prestation, en visioconférence. La prise de rendez-vous vaut acceptation des conditions en vigueur à ce moment-là.
+
+### Article 2 – Rendez-vous
+
+Les rendez-vous se prennent en ligne, via l’agenda OneDoc de la page Prendre rendez-vous. Le coaching parental et le coaching en sommeil commencent par un appel découverte gratuit de 15 minutes, par téléphone, à réserver sur le site.
+
+### Article 3 – Tarifs
+
+Les tarifs sont indiqués en francs suisses (CHF) sur la page Tarifs & remboursements.
+
+Forfait urgence homéopathique : un nouveau symptôme, ou un tableau qui change par rapport au tableau de départ, fait l’objet d’une nouvelle consultation facturée séparément.
+
+### Article 4 – Paiement
+
+- Au cabinet : sur place uniquement, en espèces (montant exact) ou par TWINT. Pour le coaching, paiement en fin de séance.
+- En visioconférence : les séances en ligne se règlent à l’avance.
+- Facture et quittance envoyées par e-mail.
+
+### Article 5 – Annulation et rendez-vous manqué
+
+Tout rendez-vous oublié ou annulé moins de 24 h à l’avance est facturé au tarif de la consultation prévue. Pour annuler ou déplacer un rendez-vous, merci de prévenir le cabinet au moins 24 h à l’avance, par téléphone (+41 (0)21 566 18 15) ou par e-mail (secretariat@homeomed.ch).
+
+### Article 6 – Remboursement par les assurances
+
+Seule l’homéopathie est remboursée par les assurances médecines complémentaires (thérapeute reconnue ASCA · RME · Visana), selon les conditions de votre contrat. Le coaching parental et le coaching en sommeil ne sont pris en charge ni par l’assurance obligatoire (LAMal), ni par les assurances médecines complémentaires.
+
+### Article 9 – Protection des données
+
+Le traitement des données personnelles est décrit dans mes mentions légales et politique de confidentialité.
+
+### Article 10 – Droit applicable et for
+
+Les présentes conditions sont soumises au droit suisse. Sous réserve des fors impératifs prévus par la loi, notamment en faveur des consommateurs, tout litige relève de la compétence des tribunaux du siège du cabinet, à Pully.
+
+Dernière mise à jour : décembre 2026.
+
+---
+
 # Conditions générales d’utilisation du site homeomed.ch
 
 Source : https://homeomed.ch/conditions-generales-dutilisation-du-site-homeomed-ch/
@@ -4919,10 +4969,6 @@ Les textes, photographies, logos et autres contenus du site sont protégés par 
 
 Toute mise en place de liens vers le site doit faire l’objet d’une autorisation préalable de l’Éditeur, sollicitée à secretariat@homeomed.ch. Les informations accessibles via des liens vers d’autres sites ne sont pas sous le contrôle de l’Éditeur, qui décline toute responsabilité quant à leur contenu.
 
-### Article 7 – Protection des données personnelles
-
-Le traitement des données personnelles est décrit dans mes mentions légales et politique de confidentialité.
-
 ### Article 8 – Droit applicable et for
 
 Les présentes conditions sont soumises au droit suisse. Tout litige relève de la compétence des tribunaux du siège de l’Éditeur.
@@ -4945,29 +4991,61 @@ Cabinet HOMEOMED – Paola Orlando, entreprise individuelle inscrite au registre
 
 J’explique ici ce que je fais des données obtenues à votre sujet via homeomed.ch, conformément à la loi fédérale sur la protection des données (nLPD) et, le cas échéant, au RGPD. J’indique clairement les finalités pour lesquelles je traite les données personnelles, limite leur collecte aux données nécessaires à des fins légitimes, prends des mesures de sécurité appropriées et respecte votre droit d’accéder à vos données, de les faire rectifier ou supprimer.
 
+Responsable du traitement : Paola Orlando, Cabinet HOMEOMED (coordonnées ci-dessus).
+
 #### 1. Données traitées
 
 Je traite les données que vous me transmettez lorsque vous me contactez par téléphone, e-mail, WhatsApp ou courrier, ainsi que les données nécessaires à la prise en charge des consultations (prise de rendez-vous, facturation, justificatifs pour votre assurance). Ces données ne sont pas partagées avec des tiers sans votre consentement, sauf obligation légale.
+
+- Questionnaires d’appel découverte (coaching parental, coaching en sommeil) : vos réponses et vos coordonnées me sont envoyées par e-mail, via le service FormSubmit. Elles servent uniquement à préparer notre appel.
+- Réservation d’un appel découverte : votre nom, votre numéro de téléphone et/ou votre adresse e-mail et le créneau choisi sont transmis au serveur du site, qui inscrit l’appel dans mon agenda. Si vous avez donné votre adresse e-mail, vous pouvez recevoir une confirmation et un rappel : pour cela, le serveur garde votre nom, votre e-mail, l’horaire et le type d’appel, jamais votre numéro de téléphone ni vos réponses au questionnaire.
+- Rendez-vous de consultation : pour vous envoyer une confirmation et un rappel 24 h avant, par e-mail depuis la messagerie du cabinet et, si vous m’avez donné votre numéro de portable, par SMS, le serveur du site garde, pour chaque rendez-vous à venir, vos prénom, nom, adresse e-mail et numéro de portable, l’horaire, le lieu et la prestation. Jamais votre dossier, mes notes ou vos factures. Le lien personnel « Mon rendez-vous » reçu par e-mail vous permet de retrouver votre rendez-vous et, si cette possibilité vous est proposée, d’en changer l’horaire : ne le transmettez à personne.
+- Protection contre les abus : pour limiter les envois automatiques (robots), le serveur utilise une empreinte (hachage) de votre adresse IP, jamais l’adresse elle-même.
 
 #### 2. Cookies et mesure d’audience
 
 Ce site n’utilise ni cookies publicitaires, ni outil de mesure d’audience. Les polices de caractères sont hébergées sur le serveur du site : aucun appel n’est fait à Google Fonts.
 
-#### 3. Services tiers
+À votre première visite, un bandeau vous demande votre accord pour les cookies facultatifs. Les cookies et traceurs utilisés sont les suivants :
 
+- Strictement nécessaires (sans accord) : votre choix concernant les cookies, enregistré dans le stockage local de votre navigateur pendant 6 mois. Aucun suivi. Sur la page Prendre rendez-vous, l’agenda de réservation OneDoc s’affiche pour vous permettre de réserver en ligne (voir « Services tiers et prestataires »).
+- Cartes Google Maps (avec votre accord) : affichage direct des cartes des cabinets de Pully et de Fribourg. Sans accord, une carte ne s’affiche que si vous cliquez sur « Afficher la carte ». Une fois la carte affichée, Google reçoit des données de navigation (dont votre adresse IP) et peut déposer des cookies sur ses propres domaines.
+
+Aucun cookie facultatif n’est déposé avant votre choix. « Tout refuser » est aussi simple que « Tout accepter », et vous pouvez choisir finalité par finalité. Votre choix est gardé 6 mois sur votre appareil, puis vous est redemandé. Vous pouvez le modifier ou retirer votre accord à tout moment : (lien également en bas de chaque page). Les cookies que Google dépose sur ses propres domaines ne peuvent pas être effacés par ce site : vous pouvez les supprimer dans les réglages de votre navigateur.
+
+Fournisseur des services de Google : Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande. Des données peuvent être transférées à Google LLC aux États-Unis, certifiée selon le Data Privacy Framework UE–États-Unis et Suisse–États-Unis. Pour en savoir plus : règles de confidentialité de Google.
+
+Base légale : votre consentement pour les cookies facultatifs (art. 6, par. 1, let. a RGPD) ; pour le stockage strictement nécessaire, aucun accord n’est requis (art. 5, par. 3 de la directive ePrivacy) et il repose sur l’intérêt légitime à faire fonctionner le site et à respecter votre choix (art. 6, par. 1, let. f RGPD). En Suisse, cette page vous informe de ces traitements et de la possibilité de les refuser (nLPD et art. 45c LTC).
+
+#### 3. Services tiers et prestataires
+
+Pour faire fonctionner le site et le cabinet, je fais appel aux services suivants (prestataires agissant pour mon compte, ou services soumis à leurs propres règles lorsque c’est indiqué) :
+
+- Hébergement : le site est hébergé chez un prestataire d’hébergement web ; comme pour tout site, votre navigateur lui transmet des données techniques (adresse IP, pages demandées).
 - OneDoc : la prise de rendez-vous en ligne est assurée par la plateforme OneDoc, qui traite les données que vous y saisissez selon sa propre politique de confidentialité.
-- Google Maps : les cartes ne sont chargées que si vous cliquez sur « Afficher la carte ». Google reçoit alors des données de navigation.
+- FormSubmit (formsubmit.co) : transmet par e-mail les questionnaires d’appel découverte.
+- Netlify (Netlify, Inc., États-Unis) : héberge le serveur qui gère les créneaux d’appel découverte, les e-mails et SMS automatiques et la page « Mon rendez-vous ».
+- Apple iCloud : mon agenda, dans lequel sont inscrits les rendez-vous et les appels réservés.
+- ASPSMS (Suisse) : envoi des SMS de confirmation et de rappel.
+- Google Maps : les cartes ne s’affichent qu’avec votre accord (bandeau cookies) ou si vous cliquez sur « Afficher la carte ». Google reçoit alors des données de navigation.
 - Avis Google, local.ch, WhatsApp, Facebook, Instagram, LinkedIn : les liens vers ces services ouvrent leurs sites, soumis à leurs propres politiques.
 
-#### 4. Durée de conservation
+#### 4. Communication de données à l’étranger
+
+Certains de ces prestataires (notamment Google, Netlify et Apple) peuvent traiter des données hors de Suisse, dans l’Union européenne ou aux États-Unis. Pour les États-Unis, Google LLC est certifiée selon le Data Privacy Framework, reconnu par la Suisse et par l’Union européenne. Pour les autres prestataires, la communication repose sur les garanties qu’ils prévoient (par exemple des clauses contractuelles types) ou, à défaut, sur les exceptions prévues par la loi, notamment l’exécution du contrat conclu avec vous (art. 17 nLPD ; art. 49 RGPD).
+
+#### 5. Durée de conservation
 
 Les données sont conservées aussi longtemps que nécessaire aux finalités pour lesquelles elles ont été collectées, et conformément aux obligations légales de conservation (notamment comptables et relatives au dossier patient).
 
-#### 5. Sécurité
+- Données gardées par le serveur du site pour les e-mails et SMS automatiques (rendez-vous et appels découverte) : effacées 2 jours après le rendez-vous ou l’appel.
+- Votre choix concernant les cookies : 6 mois, sur votre appareil.
+
+#### 6. Sécurité
 
 Je prends des mesures techniques et organisationnelles appropriées pour protéger vos données personnelles contre tout accès ou usage non autorisé.
 
-#### 6. Vos droits
+#### 7. Vos droits
 
 - Droit d’accès : vous avez le droit d’accéder à vos données personnelles dont j’ai connaissance.
 - Droit de rectification : vous pouvez compléter, rectifier, faire supprimer ou bloquer vos données personnelles à tout moment.
@@ -4977,13 +5055,69 @@ Je prends des mesures techniques et organisationnelles appropriées pour protég
 
 Pour exercer ces droits, contactez-moi à secretariat@homeomed.ch en indiquant clairement qui vous êtes.
 
-#### 7. Réclamation
+#### 8. Réclamation
 
 Si vous n’êtes pas satisfait·e de la manière dont je traite vos données, vous avez le droit de déposer une plainte auprès du Préposé fédéral à la protection des données et à la transparence (PFPDT) ou de l’autorité de protection des données compétente.
 
 ### Avertissement médical
 
-Dernière mise à jour : novembre 2026.
+Dernière mise à jour : décembre 2026.
+
+---
+
+# General terms and conditions – HOMEOMED
+
+Source : https://homeomed.ch/en/general-terms-and-conditions/
+
+> General terms and conditions of the HOMEOMED practice – Paola Orlando, Pully and Fribourg: appointments, fees, payment, cancellation, insurance.
+
+## General terms and conditions
+
+This is a translation for information purposes; the French version is the reference text.
+
+### Article 1 – Scope
+
+These general terms and conditions apply to the services of the HOMEOMED practice – Paola Orlando, sole proprietorship registered in the commercial register under number CHE-290.379.157, Place Neuve 1, CH-1009 Pully (VD), Switzerland — email: secretariat@homeomed.ch, phone: +41 (0)21 566 18 15.
+
+Services concerned: homeopathy consultations (including homeopathic acute care), parent coaching (ADHD/ODD, Barkley method) and sleep coaching for adults. Sessions take place at the Pully practice, at the Fribourg practice (one Thursday a month) or, depending on the service, by video call. Booking an appointment means accepting the terms in force at that time.
+
+### Article 2 – Appointments
+
+Appointments are booked online, via the OneDoc calendar on the Book an appointment page. Parent coaching and sleep coaching start with a free 15-minute discovery call, by phone, to be booked on the website.
+
+### Article 3 – Fees
+
+Fees are shown in Swiss francs (CHF) on the Fees & insurance page.
+
+Homeopathic acute care flat rate: a new symptom, or a picture that changes from the initial one, requires a new consultation, billed separately.
+
+### Article 4 – Payment
+
+- At the practice: on site only, in cash (exact amount) or by TWINT. For coaching, payment at the end of the session.
+- By video call: online sessions are paid in advance.
+- Invoice and receipt sent by email.
+
+### Article 5 – Cancellation and missed appointments
+
+Any appointment missed or cancelled less than 24 h in advance is charged at the rate of the planned consultation. To cancel or move an appointment, please let the practice know at least 24 h in advance, by phone (+41 (0)21 566 18 15) or by email (secretariat@homeomed.ch).
+
+### Article 6 – Reimbursement by insurers
+
+Only homeopathy is reimbursed by complementary medicine insurance (recognised therapist ASCA · RME · Visana), according to the terms of your policy. Parent coaching and sleep coaching are not covered by compulsory health insurance (LAMal) or by complementary medicine insurance.
+
+### Article 7 – Renewal of treatment
+
+Homeopathic treatment advice is not renewed without a follow-up consultation.
+
+### Article 9 – Data protection
+
+The processing of personal data is described in my legal notice and privacy policy.
+
+### Article 10 – Governing law and jurisdiction
+
+These terms are governed by Swiss law. Subject to the mandatory places of jurisdiction provided by law, in particular in favour of consumers, any dispute falls within the jurisdiction of the courts at the seat of the practice, in Pully.
+
+Last updated: December 2026.
 
 ---
 
@@ -4995,8 +5129,6 @@ Source : https://homeomed.ch/en/legal-notice-and-privacy/
 
 ## Legal notice & privacy
 
-This is a translation for information purposes; the French version is the reference text.
-
 ### Website publisher
 
 HOMEOMED practice – Paola Orlando, sole proprietorship registered in the commercial register under number CHE-290.379.157. Place Neuve 1, CH-1009 Pully (VD), Switzerland Phone: +41 (0)21 566 18 15 · Email: secretariat@homeomed.ch
@@ -5005,29 +5137,61 @@ HOMEOMED practice – Paola Orlando, sole proprietorship registered in the comme
 
 Here I explain what I do with the data I obtain about you via homeomed.ch, in accordance with the Swiss Federal Act on Data Protection (FADP) and, where applicable, the GDPR. I clearly state the purposes for which I process personal data, limit its collection to what is necessary for legitimate purposes, take appropriate security measures and respect your right to access your data and have it corrected or deleted.
 
+Data controller: Paola Orlando, HOMEOMED practice (contact details above).
+
 #### 1. Data processed
 
 I process the data you send me when you contact me by phone, email, WhatsApp or post, as well as the data needed to provide consultations (booking, invoicing, receipts for your insurer). This data is not shared with third parties without your consent, except where required by law.
+
+- Discovery call questionnaires (parent coaching, sleep coaching): your answers and contact details are sent to me by email, via the FormSubmit service. They are only used to prepare our call.
+- Booking a discovery call: your name, your phone number and/or email address and the time slot you choose are sent to the website’s server, which adds the call to my calendar. If you gave your email address, you may receive a confirmation and a reminder: for this, the server keeps your name, your email, the time and the type of call, never your phone number or your answers to the questionnaire.
+- Consultation appointments: to send you a confirmation and a reminder 24 h before, by email from the practice’s mailbox and, if you gave me your mobile number, by text message, the website’s server keeps, for each upcoming appointment, your first name, last name, email address and mobile number, the time, the place and the service. Never your records, my notes or your invoices. The personal “My appointment” link you receive by email lets you find your appointment and, where this option is offered, change its time: do not share it with anyone.
+- Protection against abuse: to limit automated submissions (bots), the server uses a fingerprint (hash) of your IP address, never the address itself.
 
 #### 2. Cookies and analytics
 
 This website uses neither advertising cookies nor analytics tools. Fonts are hosted on the website’s own server: no requests are made to Google Fonts.
 
-#### 3. Third-party services
+On your first visit, a banner asks for your consent to optional cookies. The cookies and trackers used are the following:
 
+- Strictly necessary (no consent needed): your cookie choice, saved in your browser’s local storage for 6 months. No tracking. On the Book an appointment page, the OneDoc booking calendar is shown so that you can book online (see “Third-party services and providers”).
+- Google Maps (with your consent): the maps of the Pully and Fribourg practices are shown straight away. Without consent, a map is only shown if you click “Show the map”. Once a map is shown, Google receives browsing data (including your IP address) and may store cookies on its own domains.
+
+No optional cookies are stored before you make your choice. “Reject all” is as easy as “Accept all”, and you can choose purpose by purpose. Your choice is kept for 6 months on your device, after which you are asked again. You can change it or withdraw your consent at any time: (link also at the bottom of every page). Cookies that Google stores on its own domains cannot be deleted by this website: you can delete them in your browser settings.
+
+Provider of Google services: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Data may be transferred to Google LLC in the United States, which is certified under the EU–US and Swiss–US Data Privacy Framework. Learn more: Google Privacy Policy.
+
+Legal basis: your consent for optional cookies (Art. 6(1)(a) GDPR); strictly necessary storage requires no consent (Art. 5(3) of the ePrivacy Directive) and is based on the legitimate interest in running the website and respecting your choice (Art. 6(1)(f) GDPR). In Switzerland, this page informs you of this processing and of your right to refuse it (FADP and Art. 45c TCA).
+
+#### 3. Third-party services and providers
+
+To run the website and the practice, I use the following services (providers acting on my behalf, or services subject to their own rules where stated):
+
+- Hosting: the website is hosted by a web hosting provider; as with any website, your browser sends it technical data (IP address, pages requested).
 - OneDoc: online booking is provided by the OneDoc platform, which processes the data you enter there according to its own privacy policy.
-- Google Maps: maps are only loaded if you click “Show the map”. Google then receives browsing data.
+- FormSubmit (formsubmit.co): sends the discovery call questionnaires by email.
+- Netlify (Netlify, Inc., United States): hosts the server that manages discovery call slots, automatic emails and text messages, and the “My appointment” page.
+- Apple iCloud: my calendar, in which appointments and booked calls are recorded.
+- ASPSMS (Switzerland): sends the confirmation and reminder text messages.
+- Google Maps: maps are only shown with your consent (cookie banner) or if you click “Show the map”. Google then receives browsing data.
 - Google reviews, local.ch, WhatsApp, Facebook, Instagram, LinkedIn: links to these services open their websites, which are subject to their own policies.
 
-#### 4. Retention period
+#### 4. Disclosure of data abroad
+
+Some of these providers (in particular Google, Netlify and Apple) may process data outside Switzerland, in the European Union or in the United States. For the United States, Google LLC is certified under the Data Privacy Framework, recognised by Switzerland and the European Union. For the other providers, disclosure relies on the safeguards they provide (for example standard contractual clauses) or, failing that, on the exceptions provided by law, in particular the performance of the contract concluded with you (Art. 17 FADP; Art. 49 GDPR).
+
+#### 5. Retention period
 
 Data is kept for as long as necessary for the purposes for which it was collected, and in accordance with legal retention obligations (in particular accounting and patient-record obligations).
 
-#### 5. Security
+- Data kept by the website’s server for automatic emails and text messages (appointments and discovery calls): deleted 2 days after the appointment or call.
+- Your cookie choice: 6 months, on your device.
+
+#### 6. Security
 
 I take appropriate technical and organisational measures to protect your personal data against unauthorised access or use.
 
-#### 6. Your rights
+#### 7. Your rights
 
 - Right of access: you have the right to access the personal data I hold about you.
 - Right of rectification: you can complete, correct, delete or block your personal data at any time.
@@ -5037,13 +5201,13 @@ I take appropriate technical and organisational measures to protect your persona
 
 To exercise these rights, contact me at secretariat@homeomed.ch, clearly stating who you are.
 
-#### 7. Complaints
+#### 8. Complaints
 
 If you are not satisfied with how I process your data, you have the right to lodge a complaint with the Federal Data Protection and Information Commissioner (FDPIC) or the competent data protection authority.
 
 ### Medical disclaimer
 
-Last updated: November 2026.
+Last updated: December 2026.
 
 ---
 
@@ -5082,10 +5246,6 @@ The texts, photographs, logos and other content of the website are protected by 
 ### Article 6 – Hyperlinks
 
 Any link to the website requires prior authorisation from the Publisher, requested at secretariat@homeomed.ch. Information accessible via links to other websites is not under the Publisher’s control, and the Publisher accepts no responsibility for its content.
-
-### Article 7 – Personal data protection
-
-The processing of personal data is described in my legal notice and privacy policy.
 
 ### Article 8 – Applicable law and jurisdiction
 

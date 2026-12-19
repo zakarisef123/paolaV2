@@ -265,6 +265,7 @@ EN = {
     "Créé par NextValue Digital": "Created by NextValue Digital",
     "Mentions légales & confidentialité": "Legal notice & privacy",
     "Conditions d’utilisation": "Terms of use",
+    "Gérer les cookies": "Cookie settings",
     "Écrire sur WhatsApp": "Message on WhatsApp",
     "Appeler": "Call",
     # Tunnel « Rendez-vous express »

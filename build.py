@@ -53,6 +53,27 @@ FACEBOOK = "https://www.facebook.com/profile.php?id=61577642218751"
 INSTAGRAM = "https://www.instagram.com/paolaorlando_homeopathe/"
 LINKEDIN = "https://www.linkedin.com/in/paola-orlando-560369a1/"
 
+# Google Analytics / Google Ads / Google Tag Manager : coller ici les identifiants, ex. ["G-AB12CD34EF", "AW-123456789"].
+#   G-… = Google Analytics 4 · AW-… = Google Ads · GTM-… = Google Tag Manager.
+# Liste vide = aucune balise Google, aucun cookie de mesure et pas de bandeau cookies.
+# Dès qu'un identifiant est réglé, chaque page reçoit le bandeau de consentement aux cookies avec le mode
+# Consentement v2 de Google (RGPD, directive ePrivacy, nLPD et art. 45c LTC) et le lien « Gérer les cookies »
+# en bas de page ; la section Cookies des mentions légales décrit alors les services réglés.
+GOOGLE_TAGS = []
+# Mode avancé du Consentement v2 : balises chargées avant le choix, sans cookie.
+# False = mode de base, le plus prudent : rien n'est envoyé à Google avant l'accord.
+GOOGLE_ADVANCED = False
+# Annonces personnalisées (remarketing) : désactivées sur ce site de santé (règles de Google sur la santé,
+# données sensibles). Ne passer à True qu'après avis juridique.
+GOOGLE_REMARKETING = False
+# Pages sans balise Google ni bandeau : page privée du patient (lien personnel dans l'adresse).
+GOOGLE_EXCLUDE = ("mon-rendez-vous/",)
+for _t in GOOGLE_TAGS:
+    if not re.fullmatch(r"(G|AW|GTM)-[A-Z0-9]+", _t):
+        raise SystemExit(f"GOOGLE_TAGS : « {_t} » n'est pas un identifiant Google (G-…, AW-… ou GTM-…)")
+GOOGLE_ANALYTICS = any(t.startswith(("G-", "GTM-")) for t in GOOGLE_TAGS)  # mesure d'audience
+GOOGLE_ADS = any(t.startswith(("AW-", "GTM-")) for t in GOOGLE_TAGS)  # publicité
+
 # Programme Barkley® : passer à True une fois la formation ASPEDAH terminée.
 # → la page TDAH est alors indexée, ajoutée au menu, au pied de page, aux tarifs, et
 #   l'ancienne page /accompagnement-tdah/ est redirigée vers elle.
@@ -1145,6 +1166,9 @@ def footer(root, nav="", fr_path=""):
     appel = APPEL_TDAH_URL if fr_path in ("accompagnement-parental/", APPEL_TDAH_URL) else APPEL_URL
     mobile_cta = (f'<a class="btn btn-primary" href="{root}{appel}">{icon("phone")}Appel découverte</a>'
                   if uni == "parent" else rdv_btn(root, "Prendre RDV"))
+    # Choix des cookies modifiable à tout moment (seulement avec des balises Google)
+    cookie_li = ('\n        <li><button type="button" class="ck-link" data-consent-open>Gérer les cookies</button></li>'
+                 if google_on(fr_path) else "")
     return f"""<footer class="site-footer">
   <div class="container">
     <div class="footer-grid{' four' if homeo_col == '' or care_col == '' else ''}">
@@ -1186,7 +1210,7 @@ def footer(root, nav="", fr_path=""):
       <span>© <span data-year>{date.today().year}</span> HOMEOMED – Paola Orlando. Tous droits réservés.</span>
       <ul>
         <li><a href="{root}mentions-legales/">Mentions légales &amp; confidentialité</a></li>
-        <li><a href="{root}conditions-generales-dutilisation-du-site-homeomed-ch/">Conditions d’utilisation</a></li>
+        <li><a href="{root}conditions-generales-dutilisation-du-site-homeomed-ch/">Conditions d’utilisation</a></li>{cookie_li}
         <li><a href="{AGENCY_URL}" target="_blank" rel="noopener">Créé par {AGENCY}</a></li>
       </ul>
     </div>
@@ -1325,8 +1349,15 @@ def page(meta, body):
         body = add_separators(body, root, uni, theme)
         body = add_section_decor(body, uni, theme)
     body_cls = " ".join(c for c in (f"u-{uni}" if uni else "", f"t-{theme}" if theme else "") if c)
+    # Balises Google : bandeau de consentement (assets/js/consent.js), qui seul charge les balises
+    html_attrs = consent_head = ""
+    if google_on(fr_path):
+        html_attrs = (f' data-gtag="{",".join(GOOGLE_TAGS)}"' + (' data-consent="advanced"' if GOOGLE_ADVANCED else "")
+                      + (' data-remarketing="1"' if GOOGLE_REMARKETING else ""))
+        consent_head = (f'\n<link rel="stylesheet" href="{root}assets/css/consent.css">'
+                        f'\n<script src="{root}assets/js/consent.js" defer></script>')
     out = f"""<!doctype html>
-<html lang="{'en' if lang == 'en' else 'fr-CH'}">
+<html lang="{'en' if lang == 'en' else 'fr-CH'}"{html_attrs}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1351,7 +1382,7 @@ def page(meta, body):
 <link rel="stylesheet" href="{root}assets/css/style.css">
 <link rel="stylesheet" href="{root}assets/css/themes.css">
 <link rel="stylesheet" href="{root}assets/css/univers.css">
-<link rel="stylesheet" href="{root}assets/css/eclat.css">
+<link rel="stylesheet" href="{root}assets/css/eclat.css">{consent_head}
 {schema}{faq_schema}
 </head>
 <body{f' class="{body_cls}"' if body_cls else ''}>
@@ -1450,9 +1481,16 @@ def translate_en(doc, page_path):
     return "".join(parts)
 
 
+def google_on(fr_path):
+    """Balises Google et bandeau cookies sur cette page ?"""
+    return bool(GOOGLE_TAGS) and fr_path not in GOOGLE_EXCLUDE
+
+
 def conditionals(body):
     """Blocs conditionnels : <!--IF:barkley-->…<!--ENDIF:barkley--> et <!--IFNOT:barkley-->…<!--ENDIFNOT:barkley-->."""
-    flags = {"barkley": BARKLEY_LIVE, "petite-enfance": PETITE_ENFANCE_LIVE}
+    flags = {"barkley": BARKLEY_LIVE, "petite-enfance": PETITE_ENFANCE_LIVE,
+             "google": bool(GOOGLE_TAGS), "google-analytics": GOOGLE_ANALYTICS, "google-ads": GOOGLE_ADS,
+             "google-advanced": bool(GOOGLE_TAGS) and GOOGLE_ADVANCED, "google-remarketing": GOOGLE_ADS and GOOGLE_REMARKETING}
     for name, on in flags.items():
         body = re.sub(rf"<!--IF:{name}-->(.*?)<!--ENDIF:{name}-->", lambda m: m.group(1) if on else "", body, flags=re.S)
         body = re.sub(rf"<!--IFNOT:{name}-->(.*?)<!--ENDIFNOT:{name}-->", lambda m: "" if on else m.group(1), body, flags=re.S)

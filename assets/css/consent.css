@@ -1,0 +1,74 @@
+/* Bandeau cookies et fenêtre de choix (assets/js/consent.js). Chargé seulement si des balises Google
+   sont réglées. « Tout refuser » et « Tout accepter » : même bouton, même taille, même couleur. */
+.ck-banner {
+  position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 1000; max-width: 1000px; margin: 0 auto;
+  background: #fff; color: var(--e-ink, #2e3338); border: 1px solid rgba(17, 71, 116, .16); border-radius: 14px;
+  box-shadow: 0 22px 50px -18px rgba(17, 71, 116, .38); padding: 18px 22px;
+  font: 400 .9rem/1.55 var(--e-sans, "Work Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif);
+}
+.ck-in { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.ck-txt { flex: 1 1 430px; margin: 0; }
+.ck-t { color: var(--e-deep, #114774); font-weight: 600; margin-right: .2em; }
+.ck-txt a, .ck-more a { color: var(--e-blue, #1C75BB); text-decoration: underline; text-underline-offset: 2px; }
+.ck-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ck-btn {
+  min-height: 44px; padding: 12px 20px; border-radius: 999px; border: 1px solid var(--e-deep, #114774);
+  background: var(--e-deep, #114774); color: #fff; cursor: pointer;
+  font: 600 .74rem/1.2 var(--e-sans, "Work Sans", system-ui, sans-serif); letter-spacing: .1em; text-transform: uppercase;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.ck-btn:hover { background: var(--e-blue, #1C75BB); border-color: var(--e-blue, #1C75BB); color: #fff; }
+.ck-btn.ck-alt { background: transparent; color: var(--e-deep, #114774); }
+.ck-btn.ck-alt:hover { background: var(--e-tint, #E3F1F3); color: var(--e-deep, #114774); border-color: var(--e-deep, #114774); }
+.ck-btn:focus-visible, .ck-x:focus-visible, .ck-link:focus-visible, .ck-txt a:focus-visible, .ck-more a:focus-visible,
+.ck-row input:focus-visible + .ck-sw { outline: 3px solid var(--e-teal-ink, #257880); outline-offset: 2px; }
+
+.ck-dlg {
+  width: min(640px, calc(100vw - 24px)); max-height: calc(100vh - 32px); overflow: auto; box-sizing: border-box;
+  border: 0; border-radius: 16px; padding: 26px 24px 22px; background: #fff; color: var(--e-ink, #2e3338);
+  box-shadow: 0 30px 70px -20px rgba(17, 30, 50, .45);
+  font: 400 .92rem/1.55 var(--e-sans, "Work Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif);
+}
+.ck-dlg::backdrop { background: rgba(17, 30, 50, .45); }
+.ck-dt { margin: 0 44px 8px 0; font: 600 1.3rem/1.25 var(--e-serif, "Lato", system-ui, sans-serif); color: var(--e-deep, #114774); letter-spacing: 0; }
+.ck-di { margin: 0 0 12px; }
+.ck-x {
+  position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--e-deep, #114774); font-size: 1.7rem; line-height: 1; cursor: pointer;
+}
+.ck-x:hover { background: var(--e-tint, #E3F1F3); }
+.ck-cat { border-top: 1px solid rgba(17, 71, 116, .14); padding: 14px 0; }
+.ck-row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 18px; cursor: pointer; }
+.ck-name { font-weight: 600; color: var(--e-deep, #114774); }
+.ck-on { margin-left: 6px; font-weight: 400; font-size: .8rem; color: var(--e-teal-ink, #257880); }
+/* Interrupteur : la case reste la vraie commande (clavier, lecteurs d'écran), posée sur le dessin. */
+.ck-row input { position: absolute; z-index: 1; right: 0; top: 50%; width: 46px; height: 28px; margin: -14px 0 0; opacity: 0; cursor: pointer; }
+.ck-row input:disabled { cursor: default; }
+.ck-sw { position: relative; flex: none; width: 46px; height: 28px; border-radius: 999px; background: #737f8c; transition: background .2s ease; }
+.ck-sw::after { content: ""; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s ease; }
+.ck-row input:checked + .ck-sw { background: var(--e-blue, #1C75BB); }
+.ck-row input:checked + .ck-sw::after { transform: translateX(18px); }
+.ck-row input:disabled + .ck-sw { opacity: .6; }
+.ck-desc { margin: 6px 0 0; font-size: .86rem; color: #5d6166; }
+.ck-more { margin: 4px 0 0; font-size: .86rem; }
+.ck-dlg .ck-btns { margin-top: 16px; justify-content: flex-end; }
+.ck-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* « Gérer les cookies » : bouton présenté comme les liens voisins (pied de page, page légale). */
+.ck-link { background: none; border: 0; padding: 0; margin: 0; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; text-align: left; }
+.footer-bottom .ck-link:hover { color: var(--e-teal, #69C3CB); }
+.ck-link.ck-inline { color: var(--e-blue, #1C75BB); text-decoration: underline; text-underline-offset: 2px; }
+.ck-link.ck-inline:hover { text-decoration-thickness: 2px; }
+.legal #cookies { scroll-margin-top: calc(var(--header-h, 96px) + 24px); }
+@media (max-width: 760px) { .footer-bottom .ck-link { display: inline-block; padding-block: 8px; } }
+
+@media (max-width: 640px) {
+  .ck-banner { left: 8px; right: 8px; bottom: 8px; padding: 14px 14px calc(14px + env(safe-area-inset-bottom)); font-size: .86rem; }
+  .ck-banner .ck-btns { width: 100%; }
+  .ck-banner .ck-btn { flex: 1 1 0; padding: 12px 8px; }
+  .ck-banner .ck-btn.ck-alt { flex-basis: 100%; order: 3; }
+  .ck-dlg { padding: 22px 18px 18px; }
+  .ck-dlg .ck-btns .ck-btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .ck-btn, .ck-sw, .ck-sw::after { transition: none; } }
+@media print { .ck-banner, .ck-dlg, .ck-live { display: none !important; } }

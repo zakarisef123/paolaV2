@@ -1898,6 +1898,10 @@ body:is(.t-barkley, .t-homeo, .t-about) main .lieu-card { border-radius: 20px !i
 }
 @media (max-width: 1000px) { :is(body.t-tarifs, body.t-about) main .tknow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 820px) { :is(body.t-tarifs, body.t-about) main .tgrid { grid-template-columns: 1fr; } }
+/* Tarifs : les en-têtes d'une même rangée prennent la même hauteur, pour que les lignes des deux cartes s'alignent */
+@media (min-width: 821px) {
+  body.t-tarifs main .tgrid > .tcard { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+}
 @media (max-width: 520px) {
   :is(body.t-tarifs, body.t-about) main .tknow { grid-template-columns: 1fr; }
   :is(body.t-tarifs, body.t-about) main .tc-rows > div { gap: 12px; }

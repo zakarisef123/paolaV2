@@ -8,6 +8,7 @@
 /README.md /404.html 404!
 /__pycache__/* /404.html 404!
 /shots/* /404.html 404!
+/wordpress/* /404.html 404!
 /declaration-de-confidentialite/ /mentions-legales/ 301!
 /declaration-de-confidentialite /mentions-legales/ 301!
 /politique-de-cookies-ue/ /mentions-legales/ 301!

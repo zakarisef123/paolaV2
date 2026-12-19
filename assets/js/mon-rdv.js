@@ -5,7 +5,7 @@
   "use strict";
   var card = document.getElementById("mrdv");
   if (!card) return;
-  var API = "/api/admin/public/rdv";
+  var API = (document.documentElement.getAttribute("data-api") || "") + "/api/admin/public/rdv"; // data-api : serveur Netlify quand le site est servi par WordPress
   var DAYS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
   var MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
   var MSHORT = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];

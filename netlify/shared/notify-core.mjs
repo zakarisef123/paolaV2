@@ -7,18 +7,24 @@
 // le nom, l'e-mail, le numéro de portable, l'horaire, le lieu et la prestation. Jamais le
 // dossier médical, les notes ou les factures. Ces fiches sont effacées 2 jours après le
 // rendez-vous.
+// Même chose pour un appel découverte réservé sur le site avec une adresse e-mail, quand les
+// e-mails automatiques sont activés : le nom tel qu'il a été tapé, l'e-mail, l'horaire et le
+// type d'appel (jamais le téléphone ni les réponses au questionnaire), pour la confirmation
+// et le rappel. Effacé 2 jours après l'appel.
 //
 // Clés (magasin « homeomed-admin ») :
 //   n/config        réglages : textes des e-mails, horaires, lieux, options
 //   n/secrets       serveur d'envoi (SMTP), compte SMS et accès au calendrier (praticienne seule)
 //   n/busy          plages occupées envoyées par l'espace admin (sans noms)
-//   n/job/<id>      rendez-vous à venir (données ci-dessus + jeton du lien patient)
+//   n/job/<id>      rendez-vous à venir (données ci-dessus + jeton du lien patient), ou appel
+//                   réservé sur le site (id call-…, sans jeton ni lien patient)
 //   n/at/<…>~<id>~… index : horaire, empreinte et état de chaque fiche, dans le nom de la clé
 //   n/tok/<jeton>   lien patient → rendez-vous
 //   n/chg/<id>      changement fait par un patient, à reporter dans l'agenda
 //   n/slot/<date>   verrou anti double réservation
 //   n/book/<début>-<fin>~<id>~<k|0>  appel découverte réservé sur le site : le créneau seul,
-//                   sans nom (k = inscrit dans le calendrier). Effacé 2 jours après.
+//                   sans nom (k = inscrit dans le calendrier). Effacé 2 jours après. Les
+//                   e-mails de l'appel passent par sa fiche n/job/call-… (voir plus haut).
 //   n/bookn/<jour>  nombre de réservations du jour (plafond contre les robots)
 //   n/calcache      heures occupées lues dans le calendrier (sans titres), gardées 1 minute
 //                   pour l'affichage des créneaux : iCloud n'est pas interrogé à chaque visite
@@ -44,8 +50,19 @@ const SMS_KINDS = ["confirm", "remind"];
 // Appels découverte réservés sur le site (TDAH, coaching en sommeil) : lundi, mardi et jeudi, appels de
 // 15 minutes entre 12 h et 13 h, jamais avant la reprise du lundi 11 janvier 2027.
 // Indépendants des horaires de consultation.
-export const CALLS = { days: [1, 2, 4], times: ["12:00", "12:15", "12:30", "12:45"], dur: 15, open: "2027-01-11", count: 6, horizon: 70, perDay: 25 };
+// extra : créneaux ponctuels ouverts à la main pour un seul type d'appel, même hors des jours
+// habituels ou avant la reprise (heure prise parmi « times » : la grille du site n'affiche que
+// celles-là). Réservables jusqu'à extraCutoff minutes avant. Une journée entière bloquée dans
+// le calendrier (vacances) ne les cache pas ; un rendez-vous à la même heure, si. Un créneau
+// passé n'a plus d'effet.
+export const CALLS = {
+  days: [1, 2, 4], times: ["12:00", "12:15", "12:30", "12:45"], dur: 15, open: "2027-01-11", count: 6, horizon: 70, perDay: 25,
+  extra: [{ kind: "tcci", start: "2026-12-20T12:00" }], extraCutoff: 60,
+};
 const CALL_KINDS = { tdah: "Appel découverte TDAH", tcci: "Appel découverte coaching en sommeil" };
+// Nom tapé dans le formulaire, repris dans « Bonjour … » : des lettres, sans chiffres, liens ni
+// adresses (sinon pas d'e-mail : le formulaire ne doit pas servir à écrire à quelqu'un d'autre).
+const NAME_RE = /^(?![\s\S]*\p{L}\.\p{L}{2})[\p{L}\p{M}][\p{L}\p{M} '’.,&()-]{1,99}$/u;
 const BOOK_RE = /^n\/book\/(\d{8}T\d{4})-(\d{8}T\d{4})~(call-[A-Za-z0-9_-]{8,40})~([k0])$/;
 const PRIVACY = ["full", "short", "service"];
 const sha = (s) => createHash("sha256").update(String(s)).digest("hex");
@@ -226,7 +243,7 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
   const compact = (dt) => dt.replace(/[-:]/g, "");
   const expand = (c) => `${c.slice(0, 4)}-${c.slice(4, 6)}-${c.slice(6, 8)}T${c.slice(9, 11)}:${c.slice(11, 13)}`;
   const atKey = (job) => `n/at/${compact(job.start)}-${compact(job.end)}~${job.id}~${job.h || "0"}~${flagsOf(job)}`;
-  const AT_RE = /^n\/at\/(\d{8}T\d{4})-(\d{8}T\d{4})~(appt-[A-Za-z0-9_-]{4,80})~([a-z0-9]+)~([a-z0-9]+)$/;
+  const AT_RE = /^n\/at\/(\d{8}T\d{4})-(\d{8}T\d{4})~((?:appt|call)-[A-Za-z0-9_-]{4,80})~([a-z0-9]+)~([a-z0-9]+)$/;
   async function atIndex() {
     const out = new Map();
     const { blobs } = await store.list({ prefix: "n/at/" });
@@ -526,12 +543,13 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
     return out;
   }
   // Plages occupées : celles envoyées par l'espace admin, les rendez-vous connus du serveur,
-  // les calendriers lus en direct et les appels réservés sur le site.
+  // les calendriers lus en direct et les appels réservés sur le site (leurs fiches d'e-mails
+  // call-… ne comptent pas ici : c'est la réservation, plus bas, qui bloque le créneau).
   async function busyFor(from, to, cfg, sec, { live = true, cacheMs = 0 } = {}) {
     const items = [];
     const b = await getJSON("n/busy");
     for (const it of (b && b.items) || []) if (Array.isArray(it) && it[0] < to + "T00:00" && it[1] > from + "T00:00") items.push(it);
-    for (const [id, e] of await atIndex()) if (!e.f.includes("c") && e.start < to + "T00:00" && e.end > from + "T00:00") items.push([e.start, e.end, id]);
+    for (const [id, e] of await atIndex()) if (!id.startsWith("call-") && !e.f.includes("c") && e.start < to + "T00:00" && e.end > from + "T00:00") items.push([e.start, e.end, id]);
     let calOk = null, targetOk = false;
     const cd = sec.caldav;
     if (live && cd && ((cd.user && cd.pass && ((cd.calendars || []).length || cd.target)) || (cd.feeds || []).length)) {
@@ -554,23 +572,43 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
     return { items, calOk };
   }
   // Prochains jours d'appel découverte avec au moins un créneau libre.
+  const callStart = () => { const a = addDays(W().slice(0, 10), 1); return a < CALLS.open ? CALLS.open : a; };
+  // Créneaux ponctuels encore réservables (kind vide : tous les types d'appel).
+  const extraSlots = (kind) => {
+    const min = addMinutes(W(), CALLS.extraCutoff);
+    return (CALLS.extra || []).filter((x) => (!kind || x.kind === kind) && DT_RE.test(x.start) && CALLS.times.includes(x.start.slice(11)) && x.start > min);
+  };
+  // Période de calendrier à lire : la même pour tous les types d'appel (les heures occupées
+  // gardées une minute servent à tous), créneaux ponctuels compris.
   function callRange() {
-    let a = addDays(W().slice(0, 10), 1);
-    if (a < CALLS.open) a = CALLS.open;
-    return [a, addDays(a, CALLS.horizon + 1)];
-  }
-  function callSlots(items) {
-    const out = [];
-    let [d] = callRange();
-    for (let i = 0; i < CALLS.horizon && out.length < CALLS.count; i++, d = addDays(d, 1)) {
-      if (!CALLS.days.includes(dow(d)) || holidays(+d.slice(0, 4)).has(d)) continue;
-      const t = CALLS.times.filter((x) => {
-        const s = d + "T" + x, f = addMinutes(s, CALLS.dur);
-        return !items.some(([bs, bf]) => bs < f && bf > s);
-      });
-      if (t.length) out.push({ d, t });
+    const a = callStart();
+    let from = a, to = addDays(a, CALLS.horizon + 1);
+    for (const x of extraSlots("")) {
+      const d = x.start.slice(0, 10);
+      if (d < from) from = d;
+      if (d >= to) to = addDays(d, 1);
     }
-    return out;
+    return [from, to];
+  }
+  const allDay = ([bs, bf]) => bs.endsWith("T00:00") && bf.endsWith("T00:00") && bf.slice(0, 10) > bs.slice(0, 10);
+  function callSlots(items, kind) {
+    const free = (s, ponctuel) => {
+      const f = addMinutes(s, CALLS.dur);
+      return !items.some((it) => it[0] < f && it[1] > s && !(ponctuel && allDay(it)));
+    };
+    const days = new Map();
+    let d = callStart();
+    for (let i = 0; i < CALLS.horizon && days.size < CALLS.count; i++, d = addDays(d, 1)) {
+      if (!CALLS.days.includes(dow(d)) || holidays(+d.slice(0, 4)).has(d)) continue;
+      const t = CALLS.times.filter((x) => free(d + "T" + x, false));
+      if (t.length) days.set(d, t);
+    }
+    for (const x of extraSlots(kind)) {
+      if (!free(x.start, true)) continue;
+      const day = x.start.slice(0, 10);
+      days.set(day, CALLS.times.filter((t) => t === x.start.slice(11) || (days.get(day) || []).includes(t)));
+    }
+    return [...days.keys()].sort().slice(0, CALLS.count).map((day) => ({ d: day, t: days.get(day) }));
   }
   // Événement inscrit dans le calendrier pour un appel réservé sur le site (même présentation
   // que les rendez-vous envoyés par l'espace admin : « Nom – Prestation »).
@@ -587,6 +625,24 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
       uid: id + "@homeomed-site", start, end, allDay: false,
       summary: p === "service" ? what : `${who} – ${what}`, location: "Appel téléphonique", description: desc.filter(Boolean).join("\n"), alarm: 0,
     };
+  }
+  // Avant le rappel d'un appel réservé sur le site, son événement est relu dans le calendrier :
+  // supprimé ou annulé par Paola → pas de rappel ("gone") ; déplacé → nouvelle heure ;
+  // calendrier injoignable → le rappel part comme prévu (null).
+  async function callCheck(job, sec) {
+    const cd = sec.caldav;
+    if (!cd || !cd.user || !cd.pass) return null;
+    try {
+      const g = await dav(cd, "GET", job.calHref);
+      if (g.status === 404 || g.status === 410) return "gone";
+      if (g.status !== 200) return null;
+      const evs = parseICS(g.text);
+      const ev = evs.find((e) => e.uid === job.id + "@homeomed-site") || evs[0];
+      if (!ev) return null;
+      if (ev.status === "CANCELLED") return "gone";
+      if (!ev.allDay && DT_RE.test(ev.start) && DT_RE.test(ev.end) && ev.end > ev.start && (ev.start !== job.start || ev.end !== job.end)) return { start: ev.start, end: ev.end };
+      return null;
+    } catch (e) { await log("calendar", job.id, e); return null; }
   }
   // Lieux où Paola travaille ce jour-là. Un lieu tenu certaines semaines du mois seulement
   // (Fribourg le 2e jeudi) prend la journée ces semaines-là et n'est pas proposé les autres.
@@ -721,10 +777,11 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
           if (T() > t0 + 7000) { report.partial = true; break; }
           await Promise.all(todo.slice(i, i + 6).map(one));
         }
-        // Rendez-vous supprimés : la liste envoyée est complète à partir de la date indiquée.
+        // Rendez-vous supprimés : la liste envoyée est complète à partir de la date indiquée
+        // (les appels réservés sur le site n'y sont jamais : on n'y touche pas).
         if (body.full && !report.partial && D_RE.test(String(body.from || ""))) {
           for (const [id, e] of [...idx]) {
-            if (seen.has(id) || e.start < body.from + "T00:00") continue;
+            if (seen.has(id) || id.startsWith("call-") || e.start < body.from + "T00:00") continue;
             const job = await getJSON("n/job/" + id);
             if (job && (job.updated || job.created || 0) > t0 - 120_000) continue;
             await dropJob(id, job && job.token, e.keys);
@@ -911,8 +968,12 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
     // ---------------- Appels découverte réservés sur le site ----------------
     // « view » : prochains créneaux libres. « book » : réserve le créneau et l'inscrit aussitôt
     // dans le calendrier des rendez-vous (Mac, iPhone et tout agenda qui lit ce calendrier).
-    // Le serveur ne garde que l'horaire, sans nom ni coordonnées.
+    // Avec une adresse e-mail et les e-mails automatiques activés (mêmes réglages que pour les
+    // rendez-vous de l'espace admin) : confirmation tout de suite et rappel 24 h avant, grâce à
+    // une fiche call-… (voir en haut). Sinon le serveur ne garde que l'horaire, sans nom ni
+    // coordonnées. Jamais de SMS pour ces appels.
     async publicCalls(body, ip) {
+      const t0 = T();
       const kind = Object.prototype.hasOwnProperty.call(CALL_KINDS, body.kind) ? body.kind : "";
       if (!kind) throw new NotifyError(400, "bad_kind");
       const sec = await loadSecrets();
@@ -920,7 +981,7 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
         await rateLimit(ip, "cv", 60);
         const [a, z] = callRange();
         const b = await busyFor(a, z, null, sec, { cacheMs: 60_000 });
-        return { ok: true, days: callSlots(b.items), dur: CALLS.dur, calOk: b.calOk };
+        return { ok: true, days: callSlots(b.items, kind), dur: CALLS.dur, calOk: b.calOk };
       }
       await rateLimit(ip, "cb", 8);
       // Champ piège rempli : c'est un robot. Réponse normale, rien n'est réservé.
@@ -936,7 +997,7 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
       if ((cnt.n || 0) >= CALLS.perDay) throw new NotifyError(429, "too_many");
       const [a, z] = callRange();
       const b = await busyFor(a, z, null, sec);
-      if (!callSlots(b.items).some((x) => x.d === start.slice(0, 10) && x.t.includes(start.slice(11)))) throw new NotifyError(409, "taken");
+      if (!callSlots(b.items, kind).some((x) => x.d === start.slice(0, 10) && x.t.includes(start.slice(11)))) throw new NotifyError(409, "taken");
       const id = "call-" + randomBytes(12).toString("base64url");
       // Verrou : deux personnes ne peuvent pas prendre le même créneau en même temps.
       const lockKey = "n/slot/" + start.replace(/[^0-9T]/g, "");
@@ -948,10 +1009,10 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
       }
       await store.setJSON(dayKey, { n: (cnt.n || 0) + 1, at: T() }).catch(() => {});
       const end = addMinutes(start, CALLS.dur);
-      let cal = false;
+      let cal = false, href = "";
       const cd = sec.caldav;
       if (cd && cd.user && cd.pass && cd.target) {
-        const href = cd.target.replace(/\/?$/, "/") + id + ".ics";
+        href = cd.target.replace(/\/?$/, "/") + id + ".ics";
         try {
           const r = await dav(cd, "PUT", href, { body: buildICS(callEvent(id, kind, start, end, v, cd.privacy)), headers: { "content-type": "text/calendar; charset=utf-8", "if-none-match": "*" } });
           cal = r.status >= 200 && r.status < 300;
@@ -960,7 +1021,24 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
       }
       await store.set(`n/book/${compact(start)}-${compact(end)}~${id}~${cal ? "k" : "0"}`, "1");
       await store.delete("n/calcache").catch(() => {});
-      return { ok: true, start, end, cal };
+      // E-mails automatiques. La fiche est enregistrée avant l'envoi : si l'envoi échoue ou
+      // n'a pas le temps de partir, la tâche planifiée le refait dans les 10 minutes.
+      let mail = false;
+      const cfg = await loadConfig();
+      if (v.mail && NAME_RE.test(v.nom) && (cfg.enabled.confirm || cfg.enabled.remind)) {
+        const job = {
+          id, token: "", call: kind, email: v.mail, prenom: v.nom, nom: "", service: CALL_KINDS[kind], lieu: "", lieuNom: "Appel téléphonique", lieuAdresse: "",
+          start, end, statut: "prevu", calHref: cal ? href : "", mail: true, resched: false, tel: "", sms: false, sent: {}, created: T(), q: cfg.enabled.confirm ? ["confirm"] : [],
+        };
+        const idx = new Map();
+        await saveJob(job, idx);
+        if (job.q.length && T() < t0 + 5000) {
+          await flush(job, cfg, sec, t0 + 6500);
+          await saveJob(job, idx);
+        }
+        mail = !!job.sent.confirm;
+      }
+      return { ok: true, start, end, cal, mail };
     },
 
     // ---------------- Tâche planifiée (toutes les 10 minutes) ----------------
@@ -993,6 +1071,12 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
           idx.delete(id);
           purged++;
           continue;
+        }
+        // Appel réservé sur le site : relu dans le calendrier juste avant le rappel.
+        if (job.call && job.calHref && remindDue(job, cfg)) {
+          const c = await callCheck(job, sec);
+          if (c === "gone") Object.assign(job, { statut: "annule", updated: T() });
+          else if (c) Object.assign(job, { start: c.start, end: c.end, rev: (job.rev || 0) + 1, updated: T() });
         }
         if (remindDue(job, cfg)) job.q = [...new Set([...(job.q || []), "remind"])];
         if (smsRemindDue(job, cfg)) job.q = [...new Set([...(job.q || []), "sms:remind"])];

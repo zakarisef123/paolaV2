@@ -630,7 +630,7 @@
   // autres engagements) ; le créneau choisi y est inscrit dès l'envoi du formulaire.
   // Sans réponse du serveur : les 6 prochains jours, comme avant.
   var OUVERTURE = new Date(2027, 0, 11, 12, 0, 0, 0);
-  var API = "/api/admin/public/appels";
+  var API = (document.documentElement.getAttribute("data-api") || "") + "/api/admin/public/appels"; // data-api : serveur Netlify quand le site est servi par WordPress
   var KIND = f.getAttribute("name") === "tcci-pretri" ? "tcci" : "tdah";
   var slot = f.querySelector("[data-slot]"), manual = slot.closest(".rdvt-manual");
   var daysBox = f.querySelector("[data-days]"), timesBox = f.querySelector("[data-times]"), chosen = f.querySelector("[data-chosen]");

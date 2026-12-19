@@ -262,6 +262,7 @@ EN = {
     "Homéopathe Fribourg": "Homeopath Fribourg",
     "Blog Homeo’Conseils": "Homeo’Conseils blog",
     "HOMEOMED – Paola Orlando. Tous droits réservés.": "HOMEOMED – Paola Orlando. All rights reserved.",
+    "Créé par NextValue Digital": "Created by NextValue Digital",
     "Mentions légales & confidentialité": "Legal notice & privacy",
     "Conditions d’utilisation": "Terms of use",
     "Écrire sur WhatsApp": "Message on WhatsApp",

@@ -496,7 +496,7 @@ SECTION_RENDER.emails = (st) => {
   return html`
     <div class="card">
       <header><h2>E-mails automatiques aux patients</h2>${m.on ? html`<span class="pill" style="--c:var(--ok)">Activés</span>` : html`<span class="pill">Désactivés</span>`}</header>
-      <p>Chaque patient qui a une adresse e-mail reçoit une confirmation à la prise de rendez-vous, un rappel 24 h avant, un message si le rendez-vous est déplacé ou annulé, et un lien pour changer lui-même son horaire jusqu'à ${m.delaiH} h avant, si un créneau est libre. Vous êtes prévenue à chaque changement.</p>
+      <p>Chaque patient qui a une adresse e-mail reçoit une confirmation à la prise de rendez-vous, un rappel 24 h avant, un message si le rendez-vous est déplacé ou annulé, et un lien pour changer lui-même son horaire jusqu'à ${m.delaiH} h avant, si un créneau est libre. Vous êtes prévenue à chaque changement. Les personnes qui réservent un appel découverte sur le site reçoivent aussi la confirmation et le rappel.</p>
       <p class="hint">Pour ces envois, le serveur garde seulement, pour les rendez-vous à venir : prénom, nom, e-mail, horaire, lieu et prestation (jamais de données médicales). Elles sont effacées 2 jours après le rendez-vous. Un rendez-vous peut être exclu des e-mails depuis sa fiche.</p>
       ${S && S.error ? html`<div class="note err">${icon("alert")}<span>État du serveur indisponible : ${S.error}</span></div>` : ""}
       <dl class="kv">

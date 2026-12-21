@@ -20,6 +20,7 @@ PATHS = {
     "accompagnement-parental/allaitement/": "en/parent-coaching/breastfeeding/",
     "accompagnement-parental/appel-decouverte/": "en/parent-coaching/discovery-call/",
     "coaching-sommeil/": "en/sleep-coaching/",
+    "coaching-sommeil/appel-decouverte/": "en/sleep-coaching/discovery-call/",
     "accompagnement-tdah/": "en/adhd-support/",
     "tarifs-remboursements/": "en/fees-and-insurance/",
     "prendre-rdv/": "en/book-an-appointment/",

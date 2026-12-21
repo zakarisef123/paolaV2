@@ -379,11 +379,12 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
   function vars(job, cfg, extra = {}) {
     const c = cfg.cabinet || {};
     const link = cfg.siteUrl && job.token ? `${cfg.siteUrl}/mon-rendez-vous/#${job.token}` : "";
-    const canResched = cfg.reschedOn && link && job.resched !== false;
+    const deadline = addMinutes(job.start, -(cfg.delaiH || 24) * 60);
+    // Délai déjà passé (rendez-vous pris moins de 24 h avant) : pas de lien, on prévient par téléphone.
+    const canResched = cfg.reschedOn && link && job.resched !== false && deadline > W();
     const date = fmtDate(job.start, { dow: true });
     const lieu = [job.lieuNom, job.lieuAdresse].filter(Boolean).join(", ");
     const signature = [c.praticienne, c.nom].filter(Boolean).join(" – ") + (c.tel ? `\n${c.tel}` : "");
-    const deadline = addMinutes(job.start, -(cfg.delaiH || 24) * 60);
     return {
       prenom: job.prenom || "", nom: job.nom || "", date, jour: relDay(job.start, W()), heure: timeOf(job.start), fin: timeOf(job.end),
       lieu: job.lieuNom || "", adresse: job.lieuAdresse || "", prestation: job.service || "", telephone: c.tel || "", email: c.email || "",
@@ -717,6 +718,63 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
     return job;
   }
 
+  // « Mon rendez-vous » pour un appel découverte réservé sur le site : mêmes règles que les
+  // rendez-vous du cabinet (délai, nombre de changements), mais les créneaux proposés sont
+  // ceux des appels découverte. L'événement du calendrier et la réservation suivent.
+  async function callRdv(job, cfg, state, action, body) {
+    const sec = await loadSecrets();
+    const [a, z] = callRange();
+    if (action === "view") {
+      let free = [], calOk = null;
+      if (!state) {
+        const b = await busyFor(a, z, null, sec, { cacheMs: 60_000 });
+        free = callSlots(b.items, job.call);
+        calOk = b.calOk;
+      }
+      return { ok: true, appt: pubAppt(job), state, slots: free, cabinet: pubCabinet(cfg), deadline: addMinutes(job.start, -(cfg.delaiH || 24) * 60), delaiH: cfg.delaiH, calOk };
+    }
+    if (state) throw new NotifyError(409, state);
+    const start = String(body.start || "");
+    if (!DT_RE.test(start)) throw new NotifyError(400, "bad_start");
+    const b = await busyFor(a, z, null, sec);
+    if (!callSlots(b.items, job.call).some((x) => x.d === start.slice(0, 10) && x.t.includes(start.slice(11)))) throw new NotifyError(409, "taken");
+    const lockKey = "n/slot/" + start.replace(/[^0-9T]/g, "");
+    const lock = await store.setJSON(lockKey, { id: job.id, at: T() }, { onlyIfNew: true });
+    if (lock && lock.modified === false) {
+      const cur = await getJSON(lockKey);
+      if (cur && cur.id !== job.id && T() - cur.at < 10 * 60_000) throw new NotifyError(409, "taken");
+      await store.setJSON(lockKey, { id: job.id, at: T() });
+    }
+    const end = addMinutes(start, CALLS.dur);
+    const from = { start: job.start, end: job.end };
+    let cal = { ok: false, status: 0 };
+    if (sec.caldav && sec.caldav.user && job.calHref) {
+      try { cal = await moveCalEvent(sec.caldav, job.calHref, start, end); } catch (e) { await log("calendar", job.id, e); }
+    }
+    // La réservation (qui bloque le créneau sur le site) passe au nouvel horaire.
+    // Déplacement non reporté dans le calendrier : la fiche ne relit plus l'ancien événement
+    // (sinon le rappel reviendrait à l'ancienne heure).
+    if (job.calHref && !cal.ok) job.calHref = "";
+    for (const bk of await bookIndex()) if (bk.id === job.id) await store.delete(bk.key).catch(() => {});
+    await store.set(`n/book/${compact(start)}-${compact(end)}~${job.id}~${cal.ok ? "k" : "0"}`, "1");
+    await store.delete("n/calcache").catch(() => {});
+    Object.assign(job, { start, end, rev: (job.rev || 0) + 1, updated: T(), changes: [...(job.changes || []), { from: from.start, to: start, at: T() }] });
+    job.sent = { ...(job.sent || {}) };
+    delete job.sent.remind;
+    const ancien = `${fmtDate(from.start, { dow: true })} à ${timeOf(from.start)}`;
+    job.q = [];
+    const out = { patient: false, praticienne: false };
+    if (job.email && job.mail !== false && cfg.enabled.resched) {
+      try { await deliver("resched", job, cfg, sec); job.sent.resched = T(); out.patient = true; } catch (e) { await log("resched", job.id, e); job.q.push("resched"); }
+    }
+    try {
+      await deliver("notify", job, cfg, sec, { ancien, calendrier: cal.ok ? "Le changement est déjà reporté dans votre calendrier." : "Pensez à déplacer l'appel dans votre calendrier." });
+      out.praticienne = true;
+    } catch (e) { await log("notify", job.id, e); }
+    await saveJob(job, null);
+    return { ok: true, appt: pubAppt(job), mail: out };
+  }
+
   return {
     // ---------------- Espace admin (utilisateur connecté) ----------------
     async admin(path, body, user) {
@@ -909,6 +967,7 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
       const job = await jobByToken(body.t);
       const cfg = await loadConfig();
       const state = changeState(job, cfg);
+      if (job.call) return callRdv(job, cfg, state, action, body);
       if (action === "view") {
         let free = [], calOk = null;
         if (!state) {
@@ -1027,11 +1086,13 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
       const cfg = await loadConfig();
       if (v.mail && NAME_RE.test(v.nom) && (cfg.enabled.confirm || cfg.enabled.remind)) {
         const job = {
-          id, token: "", call: kind, email: v.mail, prenom: v.nom, nom: "", service: CALL_KINDS[kind], lieu: "", lieuNom: "Appel téléphonique", lieuAdresse: "",
-          start, end, statut: "prevu", calHref: cal ? href : "", mail: true, resched: false, tel: "", sms: false, sent: {}, created: T(), q: cfg.enabled.confirm ? ["confirm"] : [],
+          id, token: randomBytes(24).toString("base64url"), call: kind, email: v.mail, prenom: v.nom, nom: "", service: CALL_KINDS[kind], lieu: "", lieuNom: "Appel téléphonique", lieuAdresse: "",
+          start, end, statut: "prevu", calHref: cal ? href : "", mail: true, resched: true, tel: "", sms: false, sent: {}, created: T(), q: cfg.enabled.confirm ? ["confirm"] : [],
         };
         const idx = new Map();
         await saveJob(job, idx);
+        // Lien « Mon rendez-vous » de l'e-mail : la personne peut choisir un autre créneau d'appel.
+        await store.setJSON("n/tok/" + job.token, { id });
         if (job.q.length && T() < t0 + 5000) {
           await flush(job, cfg, sec, t0 + 6500);
           await saveJob(job, idx);

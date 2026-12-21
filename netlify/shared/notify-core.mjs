@@ -58,7 +58,13 @@ const SMS_KINDS = ["confirm", "remind"];
 // passé n'a plus d'effet.
 export const CALLS = {
   days: [1, 2, 4], times: ["12:00", "12:15", "12:30", "12:45"], dur: 15, open: "2027-01-11", count: 6, horizon: 70, perDay: 25,
-  extra: [{ kind: "tcci", start: "2026-12-20T12:00" }], extraCutoff: 60,
+  extra: [
+    // Créneaux de test (mercredi 23 décembre 2026, 12 h – 13 h, tous les types d'appel)
+    { start: "2026-12-23T12:00" }, { start: "2026-12-23T12:15" }, { start: "2026-12-23T12:30" }, { start: "2026-12-23T12:45" },
+  ], extraCutoff: 60,
+  // Une seule fois : les appels réservés sur le site avant cette date (tous des tests) sont
+  // retirés sans e-mail (réservation, fiche et événement du calendrier) : leurs créneaux se libèrent.
+  resetBefore: "2026-12-21T16:00:00Z",
 };
 const CALL_KINDS = { tdah: "Appel découverte TDAH", tcci: "Appel découverte coaching en sommeil" };
 // Nom tapé dans le formulaire, repris dans « Bonjour … » : des lettres, sans chiffres, liens ni
@@ -592,7 +598,7 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
   // Créneaux ponctuels encore réservables (kind vide : tous les types d'appel).
   const extraSlots = (kind) => {
     const min = addMinutes(W(), CALLS.extraCutoff);
-    return (CALLS.extra || []).filter((x) => (!kind || x.kind === kind) && DT_RE.test(x.start) && CALLS.times.includes(x.start.slice(11)) && x.start > min);
+    return (CALLS.extra || []).filter((x) => (!kind || !x.kind || x.kind === kind) && DT_RE.test(x.start) && CALLS.times.includes(x.start.slice(11)) && x.start > min);
   };
   // Période de calendrier à lire : la même pour tous les types d'appel (les heures occupées
   // gardées une minute servent à tous), créneaux ponctuels compris.
@@ -1269,6 +1275,32 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
         }
         kf = T() <= t0 + 8000;
       }
+      // Une seule fois : appels de test réservés avant CALLS.resetBefore retirés sans e-mail.
+      let rb = (st0 && st0.rb) || "";
+      if (CALLS.resetBefore && rb !== CALLS.resetBefore) {
+        const lim = Date.parse(CALLS.resetBefore);
+        const cd = sec.caldav;
+        let done = true;
+        for (const bk of await bookIndex()) {
+          if (T() > t0 + 10_000) { done = false; break; }
+          const job = await getJSON("n/job/" + bk.id);
+          if (job && !(job.created < lim)) continue;
+          const href = (job && job.calHref) || (bk.k && cd && cd.target ? cd.target.replace(/\/?$/, "/") + bk.id + ".ics" : "");
+          if (href && cd && cd.user && cd.pass) {
+            try { const r = await dav(cd, "DELETE", href); if (![200, 204, 404, 410].includes(r.status)) { await log("calendar", bk.id, new Error("suppression " + r.status)); done = false; continue; } }
+            catch (e) { await log("calendar", bk.id, e); done = false; continue; }
+          }
+          if (job) { await dropJob(bk.id, job.token, (idx.get(bk.id) || {}).keys || []); idx.delete(bk.id); ids.delete(bk.id); }
+          await store.delete(bk.key).catch(() => {});
+        }
+        for (const [id, e] of [...idx]) {
+          if (!id.startsWith("call-") || !done) continue;
+          const job = await getJSON("n/job/" + id);
+          if (job && job.created < lim) { await dropJob(id, job.token, e.keys); idx.delete(id); ids.delete(id); }
+        }
+        await store.delete("n/calcache").catch(() => {});
+        if (done) rb = CALLS.resetBefore;
+      }
       // Changements faits directement dans le calendrier (déplacement, suppression).
       let moved = 0;
       try { moved = await calWatch(cfg, sec, idx, t0 + 12_000); } catch (e) { await log("calendar", "", e, true); }
@@ -1317,7 +1349,7 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
           if (!at || at < t0 - age) await store.delete(x.key).catch(() => {});
         }
       }
-      await store.setJSON("n/state", { at: t0, sent, purged, moved, kf });
+      await store.setJSON("n/state", { at: t0, sent, purged, moved, kf, rb });
       return { sent, purged, moved };
     },
   };

@@ -102,7 +102,7 @@ export const DEFAULT_TEMPLATES = {
   },
   resched: {
     sujet: "Changement confirmé : {date} à {heure}",
-    texte: "Bonjour {prenom},\n\nLe changement d'horaire est bien enregistré. Votre rendez-vous :\n\n{details}\n\n{signature}",
+    texte: "Bonjour {prenom},\n\nLe changement d'horaire est bien enregistré. Votre rendez-vous :\n\n{details}\n\n{changer}\n\n{signature}",
   },
   // Avis au cabinet quand la personne annule elle-même en ligne (pas de réglage : toujours envoyé).
   notifycancel: {
@@ -395,6 +395,8 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
     const deadline = addMinutes(job.start, -(cfg.delaiH || 24) * 60);
     // Délai déjà passé (rendez-vous pris moins de 24 h avant) : pas de lien, on prévient par téléphone.
     const canResched = cfg.reschedOn && link && job.resched !== false && deadline > W();
+    // Plus de changement possible en ligne (nombre maximum atteint) : l'annulation reste possible.
+    const onlyCancel = canResched && (job.changes || []).length >= (cfg.maxChanges || 2);
     const date = fmtDate(job.start, { dow: true });
     const lieu = [job.lieuNom, job.lieuAdresse].filter(Boolean).join(", ");
     const signature = [c.praticienne, c.nom].filter(Boolean).join(" – ") + (c.tel ? `\n${c.tel}` : "");
@@ -404,8 +406,9 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
       site: c.site || "", cabinet: c.nom || "", praticienne: c.praticienne || "", signature, lien: canResched ? link : "",
       details: [`${date[0].toUpperCase() + date.slice(1)}, ${timeOf(job.start)} – ${timeOf(job.end)}`, job.service, lieu].filter(Boolean).join("\n"),
       changer: canResched
-        ? `Un empêchement ? Vous pouvez choisir un autre horaire ou annuler en ligne jusqu'au ${fmtDate(deadline, { dow: true, noYear: true })} à ${timeOf(deadline)} :\n${link}`
+        ? `Un empêchement ? Vous pouvez ${onlyCancel ? "annuler" : "choisir un autre horaire ou annuler"} en ligne jusqu'au ${fmtDate(deadline, { dow: true, noYear: true })} à ${timeOf(deadline)} :\n${link}`
         : `En cas d'empêchement, merci de me prévenir au moins ${cfg.delaiH || 24} h à l'avance${c.tel ? " au " + c.tel : ""}.`,
+      onlyCancel,
       ...extra,
     };
   }
@@ -413,7 +416,7 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
   function htmlMail(tpl, v, cfg) {
     const c = cfg.cabinet || {};
     const box = `<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:separate;background:#F2F7FC;border:1px solid #DCE8F4;border-radius:8px;margin:0 0 18px"><tr><td style="padding:14px 16px;font-size:15px;line-height:1.6;color:#24292e">${esc(v.details).split("\n").map((l, i) => (i === 0 ? `<b style="color:#114774">${l}</b>` : l)).join("<br>")}</td></tr></table>`;
-    const button = v.lien ? `<a href="${esc(v.lien)}" style="display:inline-block;background:#1C75BB;color:#ffffff;text-decoration:none;padding:11px 18px;border-radius:7px;font-weight:bold;font-size:15px">Changer ou annuler mon rendez-vous</a>` : "";
+    const button = v.lien ? `<a href="${esc(v.lien)}" style="display:inline-block;background:#1C75BB;color:#ffffff;text-decoration:none;padding:11px 18px;border-radius:7px;font-weight:bold;font-size:15px">${v.onlyCancel ? "Annuler mon rendez-vous" : "Changer ou annuler mon rendez-vous"}</a>` : "";
     const changer = v.lien
       ? `<p style="margin:0 0 10px">${esc(v.changer.split("\n")[0])}</p><p style="margin:0 0 18px">${button}</p>`
       : `<p style="margin:0 0 14px">${esc(v.changer)}</p>`;

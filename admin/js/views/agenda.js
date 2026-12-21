@@ -619,7 +619,7 @@ export function apptDetails(a, occ = "") {
         ${p && phone ? html`<dt>Téléphone</dt><dd><a href="tel:${phoneIntl(phone)}">${fmtPhone(phone)}</a></dd>` : ""}
         ${a.notes ? html`<dt>Remarque</dt><dd class="pre">${a.notes}</dd>` : ""}
         ${a.rappel ? html`<dt>Rappel</dt><dd class="small">Envoyé le ${fmtDate(a.rappel.date.slice(0, 10), { short: true })}${a.rappel.canal ? " (" + a.rappel.canal + ")" : ""}</dd>` : ""}
-        ${a.macEdit ? html`<dt>Calendrier</dt><dd class="small">Horaire modifié depuis le Mac</dd>` : ""}
+        ${a.macCancel ? html`<dt>Calendrier</dt><dd class="small">Annulé depuis le calendrier du Mac</dd>` : a.macEdit ? html`<dt>Calendrier</dt><dd class="small">Horaire modifié depuis le Mac</dd>` : ""}
         ${a.selfResched ? html`<dt>Changement</dt><dd class="small">Déplacé en ligne par le patient le ${fmtDate(new Date(a.selfResched.at).toISOString().slice(0, 10), { short: true })} (ancien horaire : ${fmtDate(a.selfResched.from.slice(0, 10), { short: true })} à ${timeOf(a.selfResched.from)})</dd>` : ""}
         ${!isBloc && mailSettings(st).on ? html`<dt>E-mails</dt><dd class="small">${a.mail === false ? "Désactivés pour ce rendez-vous" : mailRecipient(p) ? html`Confirmation et rappel 24 h avant à ${mailRecipient(p).email}` : "Pas d'adresse e-mail dans la fiche"}</dd>` : ""}
         ${!isBloc && smsSettings(st).on ? html`<dt>SMS</dt><dd class="small">${a.sms === false ? "Désactivés pour ce rendez-vous" : smsRecipient(p) ? html`Confirmation et rappel 24 h avant au ${fmtPhone(smsRecipient(p).tel)}` : "Pas de numéro de portable dans la fiche"}</dd>` : ""}

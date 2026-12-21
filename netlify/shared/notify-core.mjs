@@ -238,6 +238,7 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
     if ((mailCh(job) || smsCh(job)) && (!mailCh(job) || sent.remind) && (!smsCh(job) || sent["sms:remind"])) f += "r";
     if (CANCELLED.has(job.statut) || job.statut === "absent") f += "c";
     if (CANCELLED.has(job.statut) || job.statut === "termine" || job.statut === "absent" || (!mailCh(job) && !smsCh(job))) f += "x";
+    if (job.calHref) f += "k";
     return f || "0";
   };
   const compact = (dt) => dt.replace(/[-:]/g, "");
@@ -645,6 +646,89 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
       return null;
     } catch (e) { await log("calendar", job.id, e); return null; }
   }
+  // Rendez-vous annulés ou déplacés par Paola directement dans son calendrier (Mac, iPhone) :
+  // relus à chaque passage de la tâche planifiée (toutes les 10 minutes), même quand l'espace
+  // admin est fermé. La personne reçoit l'e-mail « nouvel horaire » ou « annulation », le site
+  // libère ou bloque les bons créneaux et l'espace admin reprend le changement à son ouverture.
+  // Seul un changement fait DANS le calendrier compte : l'heure vue la dernière fois y est
+  // gardée (calSeen), pour ne pas confondre avec un déplacement fait dans l'espace admin et
+  // pas encore envoyé au calendrier.
+  async function calWatch(cfg, sec, idx, deadline) {
+    const cd = sec.caldav;
+    if (!cd || !cd.user || !cd.pass || !cd.target) return 0;
+    const nowW = W();
+    const ids = [...idx].filter(([, e]) => !e.dup && e.f.includes("k") && !e.f.includes("c") && e.start > nowW).map(([id]) => id);
+    const jobs = (await Promise.all(ids.map((id) => getJSON("n/job/" + id))))
+      .filter((j) => j && j.calHref && !CANCELLED.has(j.statut) && j.statut !== "termine" && j.statut !== "absent" && j.start > nowW);
+    if (!jobs.length) return 0;
+    const to = addDays(jobs.reduce((m, j) => (j.end > m ? j.end : m), nowW).slice(0, 10), 2);
+    const f = (ms) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const body = `<?xml version="1.0" encoding="utf-8"?><c:calendar-query xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav"><d:prop><d:getetag/><c:calendar-data/></d:prop><c:filter><c:comp-filter name="VCALENDAR"><c:comp-filter name="VEVENT"><c:time-range start="${f(zonedToUtc(nowW.slice(0, 10) + "T00:00"))}" end="${f(zonedToUtc(to + "T00:00"))}"/></c:comp-filter></c:comp-filter></c:filter></c:calendar-query>`;
+    let r;
+    try { r = await dav(cd, "REPORT", cd.target, { depth: 1, body }); } catch (e) { await log("calendar", "", e, true); return 0; }
+    if (r.status !== 207) return 0;
+    const byUid = new Map();
+    for (const part of r.text.split(/<(?:[A-Za-z0-9_-]+:)?response[\s>]/i).slice(1)) {
+      const m = /<(?:[A-Za-z0-9_-]+:)?calendar-data[^>]*>([\s\S]*?)<\/(?:[A-Za-z0-9_-]+:)?calendar-data>/i.exec(part);
+      if (!m) continue;
+      for (const ev of parseICS(decodeXml(m[1]))) if (!ev.recurrenceId && ev.uid) byUid.set(ev.uid, ev);
+    }
+    const uidOf = (j) => j.id + (j.call ? "@homeomed-site" : "@homeomed-admin");
+    const busy = await getJSON("n/busy");
+    let gets = 0, changed = 0, busyDirty = false;
+    for (const job of jobs) {
+      if (T() > deadline) break;
+      let ev = byUid.get(uidOf(job));
+      if (!ev) {
+        // Absent de la période lue : supprimé, ou déplacé plus loin. On vérifie l'événement lui-même.
+        if (gets >= 20) continue;
+        gets++;
+        try {
+          const g = await dav(cd, "GET", job.calHref);
+          if (g.status === 404 || g.status === 410) ev = { gone: true };
+          else if (g.status === 200) ev = parseICS(g.text).find((e) => e.uid === uidOf(job) && !e.recurrenceId) || null;
+        } catch (e) { await log("calendar", job.id, e, true); }
+        if (!ev) continue;
+      }
+      const seen = job.calSeen || (job.call ? { start: job.start, end: job.end } : null);
+      const gone = ev.gone || ev.status === "CANCELLED";
+      if (!gone && (ev.allDay || !DT_RE.test(ev.start) || !DT_RE.test(ev.end) || ev.end <= ev.start)) continue;
+      if (!gone && ev.start === job.start && ev.end === job.end) {
+        if (!job.calSeen || job.calSeen.start !== ev.start || job.calSeen.end !== ev.end) { job.calSeen = { start: ev.start, end: ev.end }; await saveJob(job, idx); }
+        continue;
+      }
+      // Pas encore vu à l'heure du rendez-vous, ou calendrier inchangé depuis : rien à faire.
+      if (!seen || (!gone && ev.start === seen.start && ev.end === seen.end)) continue;
+      const from = { start: job.start, end: job.end };
+      const sent = job.sent || {};
+      const told = !!(sent.confirm || sent.change || sent.resched);
+      if (gone) {
+        Object.assign(job, { statut: "annule", updated: T(), byCal: T() });
+        job.q = told || sent.remind ? ["cancel"] : [];
+        if (!job.call) await store.setJSON("n/chg/" + job.id, { id: job.id, from, to: from, cancel: true, mac: true, at: T() });
+        for (const bk of job.call ? await bookIndex() : []) if (bk.id === job.id) await store.delete(bk.key).catch(() => {});
+        if (busy && Array.isArray(busy.items)) { busy.items = busy.items.filter((x) => x[2] !== job.id); busyDirty = true; }
+      } else {
+        Object.assign(job, { start: ev.start, end: ev.end, rev: (job.rev || 0) + 1, updated: T(), byCal: T(), calSeen: { start: ev.start, end: ev.end } });
+        delete sent.remind;
+        delete sent["sms:remind"];
+        if (told) job.q = [...new Set([...(job.q || []).filter((k) => k !== "confirm"), "change"])];
+        if (!job.call) await store.setJSON("n/chg/" + job.id, { id: job.id, from, to: { start: ev.start, end: ev.end }, mac: true, at: T() });
+        if (job.call) {
+          for (const bk of await bookIndex()) if (bk.id === job.id) await store.delete(bk.key).catch(() => {});
+          await store.set(`n/book/${compact(ev.start)}-${compact(ev.end)}~${job.id}~k`, "1");
+        }
+        if (busy && Array.isArray(busy.items)) { busy.items = busy.items.filter((x) => x[2] !== job.id); busy.items.push([ev.start, ev.end, job.id]); busyDirty = true; }
+      }
+      job.sent = sent;
+      if ((job.q || []).length) await flush(job, cfg, sec, deadline);
+      await saveJob(job, idx);
+      changed++;
+    }
+    if (busyDirty) await store.setJSON("n/busy", busy).catch(() => {});
+    if (changed) await store.delete("n/calcache").catch(() => {});
+    return changed;
+  }
   // Lieux où Paola travaille ce jour-là. Un lieu tenu certaines semaines du mois seulement
   // (Fribourg le 2e jeudi) prend la journée ces semaines-là et n'est pas proposé les autres.
   const nthOf = (d) => Math.floor((+d.slice(8, 10) - 1) / 7) + 1;
@@ -759,6 +843,7 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
     await store.set(`n/book/${compact(start)}-${compact(end)}~${job.id}~${cal.ok ? "k" : "0"}`, "1");
     await store.delete("n/calcache").catch(() => {});
     Object.assign(job, { start, end, rev: (job.rev || 0) + 1, updated: T(), changes: [...(job.changes || []), { from: from.start, to: start, at: T() }] });
+    if (cal.ok) job.calSeen = { start, end };
     job.sent = { ...(job.sent || {}) };
     delete job.sent.remind;
     const ancien = `${fmtDate(from.start, { dow: true })} à ${timeOf(from.start)}`;
@@ -801,6 +886,8 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
           const chg = prev ? await getJSON("n/chg/" + j.id) : null;
           const job = prev ? { ...prev } : { id: j.id, token: randomBytes(24).toString("base64url"), sent: {}, created: t0, q: [] };
           const keepTime = chg && j.start === chg.from.start && j.end === chg.from.end;
+          // Annulé dans le calendrier, pas encore repris par l'espace admin : reste annulé.
+          if (chg && chg.cancel && prev && CANCELLED.has(prev.statut) && !CANCELLED.has(j.statut)) j.statut = prev.statut;
           const timeChanged = prev && !keepTime && (prev.start !== j.start || prev.end !== j.end || prev.lieu !== j.lieu);
           const nowCancelled = CANCELLED.has(j.statut) && (!prev || !CANCELLED.has(prev.statut));
           const same = prev && !timeChanged && !nowCancelled && ["email", "prenom", "nom", "service", "lieuNom", "lieuAdresse", "statut", "calHref", "mail", "resched", "tel", "sms"].every((k) => prev[k] === j[k]);
@@ -1087,7 +1174,7 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
       if (v.mail && NAME_RE.test(v.nom) && (cfg.enabled.confirm || cfg.enabled.remind)) {
         const job = {
           id, token: randomBytes(24).toString("base64url"), call: kind, email: v.mail, prenom: v.nom, nom: "", service: CALL_KINDS[kind], lieu: "", lieuNom: "Appel téléphonique", lieuAdresse: "",
-          start, end, statut: "prevu", calHref: cal ? href : "", mail: true, resched: true, tel: "", sms: false, sent: {}, created: T(), q: cfg.enabled.confirm ? ["confirm"] : [],
+          start, end, statut: "prevu", calHref: cal ? href : "", calSeen: cal ? { start, end } : null, mail: true, resched: true, tel: "", sms: false, sent: {}, created: T(), q: cfg.enabled.confirm ? ["confirm"] : [],
         };
         const idx = new Map();
         await saveJob(job, idx);
@@ -1116,6 +1203,21 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
       const remindUntil = addMinutes(nowW, 25 * 60);
       // Clés d'index sans fiche : on les retire.
       for (const [id, e] of [...idx]) if (!ids.has(id)) { for (const k of e.keys) await store.delete(k).catch(() => {}); idx.delete(id); }
+      // Une seule fois : les fiches déjà reliées au calendrier reçoivent la marque « k ».
+      const st0 = await getJSON("n/state");
+      let kf = !!(st0 && st0.kf);
+      if (!kf) {
+        for (const [id, e] of [...idx]) {
+          if (T() > t0 + 8000) break;
+          if (e.f.includes("k")) continue;
+          const job = await getJSON("n/job/" + id);
+          if (job && job.calHref) await saveJob(job, idx);
+        }
+        kf = T() <= t0 + 8000;
+      }
+      // Changements faits directement dans le calendrier (déplacement, suppression).
+      let moved = 0;
+      try { moved = await calWatch(cfg, sec, idx, t0 + 12_000); } catch (e) { await log("calendar", "", e, true); }
       // Fiches à relire : sans index (écriture interrompue), à effacer, e-mail en attente, rappel à envoyer.
       const work = [...ids].filter((id) => {
         const e = idx.get(id);
@@ -1161,8 +1263,8 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
           if (!at || at < t0 - age) await store.delete(x.key).catch(() => {});
         }
       }
-      await store.setJSON("n/state", { at: t0, sent, purged });
-      return { sent, purged };
+      await store.setJSON("n/state", { at: t0, sent, purged, moved, kf });
+      return { sent, purged, moved };
     },
   };
 }

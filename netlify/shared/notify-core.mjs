@@ -98,6 +98,11 @@ export const DEFAULT_TEMPLATES = {
     sujet: "Changement confirmé : {date} à {heure}",
     texte: "Bonjour {prenom},\n\nLe changement d'horaire est bien enregistré. Votre rendez-vous :\n\n{details}\n\n{signature}",
   },
+  // Avis au cabinet quand la personne annule elle-même en ligne (pas de réglage : toujours envoyé).
+  notifycancel: {
+    sujet: "{prenom} {nom} a annulé son rendez-vous",
+    texte: "{prenom} {nom} a annulé son rendez-vous en ligne.\n\nHoraire libéré : {date} à {heure}\nLieu : {lieu}\nPrestation : {prestation}\n\n{calendrier}",
+  },
   notify: {
     sujet: "{prenom} {nom} a déplacé son rendez-vous",
     texte: "{prenom} {nom} a déplacé son rendez-vous en ligne.\n\nAncien horaire : {ancien}\nNouvel horaire : {date} à {heure}\nLieu : {lieu}\nPrestation : {prestation}\n\n{calendrier}",
@@ -393,7 +398,7 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
       site: c.site || "", cabinet: c.nom || "", praticienne: c.praticienne || "", signature, lien: canResched ? link : "",
       details: [`${date[0].toUpperCase() + date.slice(1)}, ${timeOf(job.start)} – ${timeOf(job.end)}`, job.service, lieu].filter(Boolean).join("\n"),
       changer: canResched
-        ? `Un empêchement ? Vous pouvez choisir un autre horaire en ligne jusqu'au ${fmtDate(deadline, { dow: true, noYear: true })} à ${timeOf(deadline)} :\n${link}`
+        ? `Un empêchement ? Vous pouvez choisir un autre horaire ou annuler en ligne jusqu'au ${fmtDate(deadline, { dow: true, noYear: true })} à ${timeOf(deadline)} :\n${link}`
         : `En cas d'empêchement, merci de me prévenir au moins ${cfg.delaiH || 24} h à l'avance${c.tel ? " au " + c.tel : ""}.`,
       ...extra,
     };
@@ -402,7 +407,7 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
   function htmlMail(tpl, v, cfg) {
     const c = cfg.cabinet || {};
     const box = `<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:separate;background:#F2F7FC;border:1px solid #DCE8F4;border-radius:8px;margin:0 0 18px"><tr><td style="padding:14px 16px;font-size:15px;line-height:1.6;color:#24292e">${esc(v.details).split("\n").map((l, i) => (i === 0 ? `<b style="color:#114774">${l}</b>` : l)).join("<br>")}</td></tr></table>`;
-    const button = v.lien ? `<a href="${esc(v.lien)}" style="display:inline-block;background:#1C75BB;color:#ffffff;text-decoration:none;padding:11px 18px;border-radius:7px;font-weight:bold;font-size:15px">Choisir un autre horaire</a>` : "";
+    const button = v.lien ? `<a href="${esc(v.lien)}" style="display:inline-block;background:#1C75BB;color:#ffffff;text-decoration:none;padding:11px 18px;border-radius:7px;font-weight:bold;font-size:15px">Changer ou annuler mon rendez-vous</a>` : "";
     const changer = v.lien
       ? `<p style="margin:0 0 10px">${esc(v.changer.split("\n")[0])}</p><p style="margin:0 0 18px">${button}</p>`
       : `<p style="margin:0 0 14px">${esc(v.changer)}</p>`;
@@ -436,13 +441,14 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
     if (!sendMail) throw new Error("envoi non disponible");
     const smtp = sec.smtp;
     if (!smtp || !smtp.host || !smtp.user || !smtp.pass) throw new Error("serveur d'envoi non configuré");
-    const to = kind === "notify" ? cfg.notifyEmail || (cfg.cabinet || {}).email : job.email;
+    const toCabinet = kind === "notify" || kind === "notifycancel";
+    const to = toCabinet ? cfg.notifyEmail || (cfg.cabinet || {}).email : job.email;
     if (!to) throw new Error("destinataire manquant");
     const m = compose(kind, job, cfg, extra);
     const from = smtp.from || smtp.user;
     const msg = {
       from: { name: cfg.fromName || (cfg.cabinet || {}).nom || "HOMEOMED", address: from }, to, subject: m.subject, text: m.text, html: m.html,
-      replyTo: kind === "notify" ? undefined : cfg.replyTo || (cfg.cabinet || {}).email || undefined,
+      replyTo: toCabinet ? undefined : cfg.replyTo || (cfg.cabinet || {}).email || undefined,
       headers: { "Auto-Submitted": "auto-generated" },
     };
     msg.attachments = [{ filename: "homeomed.png", contentType: "image/png", content: Buffer.from(LOGO_PNG, "base64"), cid: "logo@homeomed", contentDisposition: "inline" }];
@@ -789,6 +795,44 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
     return "";
   }
 
+  // Annulation en ligne : mêmes règles que le changement d'horaire, sauf le nombre de changements.
+  function cancelState(job, cfg) {
+    const s = changeState(job, cfg);
+    return s === "limit" ? "" : s;
+  }
+  // Annulation par la personne (lien « Mon rendez-vous ») : l'événement est retiré du calendrier,
+  // le créneau se libère, la personne reçoit l'e-mail d'annulation et le cabinet est prévenu.
+  async function cancelByClient(job, cfg) {
+    const st = cancelState(job, cfg);
+    if (st) throw new NotifyError(409, st);
+    const sec = await loadSecrets();
+    let calOk = false;
+    const cd = sec.caldav;
+    if (cd && cd.user && cd.pass && job.calHref) {
+      try { const r = await dav(cd, "DELETE", job.calHref); calOk = [200, 204, 404, 410].includes(r.status); if (!calOk) await log("calendar", job.id, new Error("suppression " + r.status)); }
+      catch (e) { await log("calendar", job.id, e); }
+    }
+    const from = { start: job.start, end: job.end };
+    Object.assign(job, { statut: "annule", updated: T(), byClient: T() });
+    job.q = [];
+    job.sent = { ...(job.sent || {}) };
+    if (!job.call) await store.setJSON("n/chg/" + job.id, { id: job.id, from, to: from, cancel: true, client: true, at: T() });
+    else for (const bk of await bookIndex()) if (bk.id === job.id) await store.delete(bk.key).catch(() => {});
+    const bb = await getJSON("n/busy");
+    if (bb && Array.isArray(bb.items) && bb.items.some((x) => x[2] === job.id)) { bb.items = bb.items.filter((x) => x[2] !== job.id); await store.setJSON("n/busy", bb); }
+    await store.delete("n/calcache").catch(() => {});
+    const out = { patient: false, praticienne: false };
+    if (job.email && job.mail !== false && cfg.enabled.cancel) {
+      try { await deliver("cancel", job, cfg, sec); job.sent.cancel = T(); out.patient = true; } catch (e) { await log("cancel", job.id, e); job.q.push("cancel"); }
+    }
+    try {
+      await deliver("notifycancel", job, cfg, sec, { calendrier: calOk ? "Le rendez-vous a déjà été retiré de votre calendrier." : "Pensez à retirer le rendez-vous de votre calendrier." });
+      out.praticienne = true;
+    } catch (e) { await log("notify", job.id, e); }
+    await saveJob(job, null);
+    return { ok: true, appt: pubAppt(job), mail: out };
+  }
+
   // ---------- Limite de requêtes publiques ----------
   async function rateLimit(ip, kind, max) {
     const key = `n/rl/${sha("hm:" + (ip || "?")).slice(0, 20)}`;
@@ -1057,12 +1101,14 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
 
     // ---------------- Page publique « Mon rendez-vous » ----------------
     async publicRdv(body, ip) {
-      const action = body.action === "change" ? "change" : "view";
-      await rateLimit(ip, action === "change" ? "p" : "g", action === "change" ? 12 : 80);
+      const action = body.action === "change" || body.action === "cancel" ? body.action : "view";
+      await rateLimit(ip, action === "view" ? "g" : "p", action === "view" ? 80 : 12);
       const job = await jobByToken(body.t);
       const cfg = await loadConfig();
+      if (action === "cancel") return cancelByClient(job, cfg);
       const state = changeState(job, cfg);
-      if (job.call) return callRdv(job, cfg, state, action, body);
+      const canCancel = !cancelState(job, cfg);
+      if (job.call) return { ...(await callRdv(job, cfg, state, action, body)), ...(action === "view" ? { canCancel } : {}) };
       if (action === "view") {
         let free = [], calOk = null;
         if (!state) {
@@ -1071,7 +1117,7 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
           free = slots(job, cfg, b.items);
           calOk = b.calOk;
         }
-        return { ok: true, appt: pubAppt(job), state, slots: free, cabinet: pubCabinet(cfg), deadline: addMinutes(job.start, -(cfg.delaiH || 24) * 60), delaiH: cfg.delaiH, calOk };
+        return { ok: true, appt: pubAppt(job), state, canCancel, slots: free, cabinet: pubCabinet(cfg), deadline: addMinutes(job.start, -(cfg.delaiH || 24) * 60), delaiH: cfg.delaiH, calOk };
       }
       // Changement d'horaire
       if (state) throw new NotifyError(409, state);

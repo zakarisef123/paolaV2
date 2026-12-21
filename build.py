@@ -39,7 +39,7 @@ AGENCY_URL = "https://nextvaluedigital.com/"
 # vers l'adresse du secrétariat liée au compte Web3Forms. La clé d'accès est publique par nature
 # (elle est faite pour être dans la page) : elle ne permet que d'envoyer un e-mail à cette adresse.
 FORM_ENDPOINT = "https://api.web3forms.com/submit"
-WEB3FORMS_KEY = ""  # clé d'accès Web3Forms du formulaire « Prise de rdv Découverte »
+WEB3FORMS_KEY = "d35b592a-bdb6-42e5-86b6-1e0ad1069344"  # clé d'accès Web3Forms du formulaire « Prise de rdv Découverte »
 WHATSAPP = "https://wa.me/41767076648"
 ONEDOC = "https://onedoc.ch/fr/widget/2bf549600bbfd938215e1c9f4103cc3351c24342abb15eabe0229ff39ecb2835"
 GOOGLE_REVIEWS = "https://search.google.com/local/reviews?placeid=ChIJa587Df0vjEcR69Y_1lnVHkU"

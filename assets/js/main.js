@@ -325,7 +325,9 @@
     var thanks = card.querySelector(".itri-thanks");
     // (pas le message « hors cible » de l'étape 1, qui porte aussi la classe itri-error)
     var err = form.querySelector(".itri-error:not([data-age-stop])");
-    function done() {
+    function done(sent) {
+      // Envoi réussi : page de remerciement (le message dans la page reste en secours)
+      if (sent && form.getAttribute("data-thanks")) { location.href = form.getAttribute("data-thanks"); return; }
       form.hidden = true;
       if (thanks) { thanks.hidden = false; thanks.focus(); }
     }
@@ -350,7 +352,7 @@
           // FormSubmit peut répondre 200 avec {"success":"false"} (formulaire pas encore activé,
           // anti-spam…) : l'e-mail n'est alors PAS parti, on affiche l'erreur.
           if (!d || String(d.success) !== "true") throw new Error("formsubmit");
-          done();
+          done(true);
         });
       }).catch(function () {
         if (err) err.hidden = false;

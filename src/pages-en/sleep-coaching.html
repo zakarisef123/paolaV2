@@ -207,13 +207,12 @@
     </article>
 
     <div class="itri-card rdvt-card" id="questionnaire">
-      <form class="itri-form" name="tcci-pretri" method="POST" action="{{formsubmit}}" data-tri-form data-appel-form data-thanks="{{root}}en/thank-you/">
-        <input type="hidden" name="_subject" value="Discovery call (Sleep coaching)">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="{{site}}en/thank-you/">
+      <form class="itri-form" name="tcci-pretri" method="POST" action="{{formaction}}" data-tri-form data-appel-form data-thanks="{{root}}en/thank-you/">
+        <input type="hidden" name="access_key" value="{{formkey}}">
+        <input type="hidden" name="subject" value="Discovery call (Sleep coaching)">
+        <input type="hidden" name="redirect" value="{{site}}en/thank-you/">
         <input type="hidden" name="langue" value="EN">
-        <p class="itri-hp" hidden><label>Do not fill in: <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+        <p class="itri-hp" hidden><label>Do not fill in: <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
 
         <div class="itri-prog" aria-live="polite"><div class="itri-prog-top"><span><b data-step-n>Step 1 of 2</b> · <span data-step-t>Questionnaire</span></span><span data-step-d>about 2 minutes</span></div><div class="itri-prog-bar"><i></i></div></div>
 

@@ -335,13 +335,12 @@
     </article>
 
     <div class="itri-card rdvt-card" id="questionnaire">
-      <form class="itri-form" name="tcci-pretri" method="POST" action="https://formsubmit.co/secretariat@homeomed.ch" data-tri-form data-appel-form data-thanks="../merci/">
-        <input type="hidden" name="_subject" value="Appel découverte (Coaching en sommeil)">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://homeomed.ch/merci/">
+      <form class="itri-form" name="tcci-pretri" method="POST" action="https://api.web3forms.com/submit" data-tri-form data-appel-form data-thanks="../merci/">
+        <input type="hidden" name="access_key" value="">
+        <input type="hidden" name="subject" value="Appel découverte (Coaching en sommeil)">
+        <input type="hidden" name="redirect" value="https://homeomed.ch/merci/">
         <input type="hidden" name="langue" value="FR">
-        <p class="itri-hp" hidden><label>Ne pas remplir&nbsp;: <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+        <p class="itri-hp" hidden><label>Ne pas remplir&nbsp;: <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
 
         <div class="itri-prog" aria-live="polite"><div class="itri-prog-top"><span><b data-step-n>Étape 1 sur 2</b> · <span data-step-t>Questionnaire</span></span><span data-step-d>environ 2 minutes</span></div><div class="itri-prog-bar"><i></i></div></div>
 

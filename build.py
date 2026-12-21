@@ -40,6 +40,8 @@ AGENCY_URL = "https://nextvaluedigital.com/"
 # (elle est faite pour être dans la page) : elle ne permet que d'envoyer un e-mail à cette adresse.
 FORM_ENDPOINT = "https://api.web3forms.com/submit"
 WEB3FORMS_KEY = "d35b592a-bdb6-42e5-86b6-1e0ad1069344"  # clé d'accès Web3Forms du formulaire « Prise de rdv Découverte »
+# Adresse de l'espace admin sur le domaine du cabinet (sous-domaine relié à Netlify)
+ADMIN_HOST = "admin.homeomed.ch"
 WHATSAPP = "https://wa.me/41767076648"
 ONEDOC = "https://onedoc.ch/fr/widget/2bf549600bbfd938215e1c9f4103cc3351c24342abb15eabe0229ff39ecb2835"
 GOOGLE_REVIEWS = "https://search.google.com/local/reviews?placeid=ChIJa587Df0vjEcR69Y_1lnVHkU"
@@ -2350,7 +2352,9 @@ def main():
     # Code du serveur et sources du site : jamais servis tels quels.
     hidden = ["/netlify/*", "/node_modules/*", "/src/*", "/package.json", "/package-lock.json", "/build.py",
               "/i18n.py", "/README.md", "/__pycache__/*", "/shots/*", "/wordpress/*"]
+    # Espace admin à l'adresse du cabinet : admin.homeomed.ch (domaine ajouté sur Netlify) ouvre /admin/.
     (ROOT / "_redirects").write_text(
+        f"https://{ADMIN_HOST}/ /admin/ 301!\n" +
         "".join(f"{h} /404.html 404!\n" for h in hidden) +
         "".join(f"/{o} /{n} 301!\n/{o.rstrip('/')} /{n} 301!\n" for o, n in REDIRECTS.items()), encoding="utf-8")
     print(f"✓ {len(REDIRECTS)} redirections")

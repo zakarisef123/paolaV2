@@ -1,4 +1,4 @@
-/* Mon rendez-vous : le patient consulte son rendez-vous et peut choisir un autre créneau libre
+/* Mon rendez-vous : le patient consulte son rendez-vous, peut choisir un autre créneau libre ou l'annuler
    (lien personnel reçu par e-mail ; le jeton reste dans l'adresse après « # », il n'est jamais
    envoyé au serveur web ni transmis aux autres sites). */
 (function () {
@@ -21,6 +21,10 @@
     cancelled: "Ce rendez-vous a été annulé. Pour convenir d’un nouveau rendez-vous, merci d’appeler le cabinet.",
     past: "Ce rendez-vous est passé.",
     disabled: "Pour changer l’horaire de ce rendez-vous, merci d’appeler le cabinet."
+  };
+  var CSTATE = {
+    deadline: "L’annulation en ligne n’est plus possible moins de {h} h avant le rendez-vous. Merci d’appeler le cabinet.",
+    disabled: "Pour annuler ce rendez-vous, merci d’appeler le cabinet."
   };
   var token = (location.hash || "").replace(/^#/, "");
   var data = null, day = null, time = null, showAll = false, busy = false;
@@ -78,6 +82,12 @@
       setText("[data-until]", "Vous pouvez choisir un autre créneau libre jusqu’au " + dateNoYear(d.deadline) + " à " + tLabel(d.deadline.slice(11)) + ".");
       drawDays(notice);
     }
+    var cbox = q("[data-cancel]");
+    cbox.hidden = !d.canCancel;
+    q("[data-cask]").hidden = false;
+    q("[data-cconfirm]").hidden = true;
+    q("[data-cerr]").hidden = true;
+    if (d.canCancel) setText("[data-cuntil]", "Vous pouvez annuler en ligne jusqu’au " + dateNoYear(d.deadline) + " à " + tLabel(d.deadline.slice(11)) + ".");
     show("appt");
   }
 
@@ -163,6 +173,39 @@
       busy = false;
       btn.removeAttribute("aria-busy");
       update();
+    });
+  });
+  // Annulation : on demande une confirmation avant d'envoyer.
+  q("[data-cstart]").addEventListener("click", function () {
+    q("[data-cask]").hidden = true;
+    q("[data-cconfirm]").hidden = false;
+    q("[data-cyes]").focus();
+  });
+  q("[data-cno]").addEventListener("click", function () {
+    q("[data-cconfirm]").hidden = true;
+    q("[data-cask]").hidden = false;
+    q("[data-cstart]").focus();
+  });
+  q("[data-cyes]").addEventListener("click", function () {
+    if (busy) return;
+    var yes = q("[data-cyes]"), err = q("[data-cerr]");
+    busy = true;
+    yes.disabled = true;
+    yes.setAttribute("aria-busy", "true");
+    err.hidden = true;
+    post({ t: token, action: "cancel" }).then(function (r) {
+      fill(r.appt, "3");
+      setText("[data-cdone]", (r.mail && r.mail.patient ? "Une confirmation vous a été envoyée par e-mail. " : "") + "Le cabinet est prévenu de l’annulation.");
+      show("cancelled");
+      card.scrollIntoView({ block: "start", behavior: "smooth" });
+    }, function (e) {
+      if (CSTATE[e.code]) { err.textContent = CSTATE[e.code].replace("{h}", (data && data.delaiH) || 24); err.hidden = false; }
+      else if (STATE[e.code]) load();
+      else { err.textContent = ERR[e.code] || ERR.server; err.hidden = false; }
+    }).then(function () {
+      busy = false;
+      yes.disabled = false;
+      yes.removeAttribute("aria-busy");
     });
   });
   window.addEventListener("hashchange", function () { token = (location.hash || "").replace(/^#/, ""); data = null; load(); });

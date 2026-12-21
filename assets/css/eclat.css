@@ -2125,6 +2125,9 @@ body.t-rdvtdah main .mrdv-alert[hidden], body.t-rdvtdah main .rdvt-days[hidden] 
 body.t-rdvtdah main .mrdv-more { margin-top: 12px; padding: 4px 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--pb); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 body.t-rdvtdah main .mrdv-more[hidden] { display: none; }
 body.t-rdvtdah main .mrdv-actions { margin-top: 20px; }
+body.t-rdvtdah main .mrdv-two { display: flex; flex-wrap: wrap; gap: 12px; }
+body.t-rdvtdah main .mrdv-cancel { margin-top: 10px; padding-top: 6px; border-top: 1px solid #E3ECF7; }
+body.t-rdvtdah main [data-cconfirm][hidden], body.t-rdvtdah main [data-cask][hidden] { display: none; }
 body.t-rdvtdah main .mrdv-actions .btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
 body.t-rdvtdah main .mrdv-actions .btn[aria-busy="true"] { opacity: .7; cursor: progress; }
 body.t-rdvtdah main .mrdv-loading { margin: 0; color: #4D6584; }

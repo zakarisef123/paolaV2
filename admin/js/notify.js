@@ -209,7 +209,7 @@ async function applyChanges() {
     if (!a) { done.push(c.id); continue; }
     // Rendez-vous supprimé ou annulé par Paola dans son calendrier (Mac, iPhone).
     if (c.cancel) {
-      if (!isCancelled(a)) await app.vault.put({ ...a, statut: "annule", macCancel: c.at, cal: { ...(a.cal || {}), state: "deleted", at: Date.now() } });
+      if (!isCancelled(a)) await app.vault.put({ ...a, statut: "annule", ...(c.client ? { selfCancel: c.at } : { macCancel: c.at }), cal: { ...(a.cal || {}), state: "deleted", at: Date.now() } });
       done.push(c.id);
       continue;
     }

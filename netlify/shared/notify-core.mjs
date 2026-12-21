@@ -35,6 +35,7 @@
 
 import { createHash, randomBytes } from "node:crypto";
 import { parseICS, expandAll, buildICS } from "../../admin/js/lib/ics.js";
+import { LOGO_PNG, LOGO_W, LOGO_H } from "./mail-logo.mjs";
 import { utcToLocal, zonedToUtc, addDays, addMinutes, fmtDate, dow, hm, daysBetween, minutesBetween, timeOf } from "../../admin/js/dates.js";
 import { gsm, smsLength, smsSender, mobileE164, DEFAULT_SMS } from "../../admin/js/lib/sms.js";
 
@@ -409,14 +410,20 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
     const body = String(tpl).split(/\n{2,}/).map((p) => {
       const k = /^\s*\{(details|changer)\}\s*$/.exec(p);
       if (k) return special[k[1]];
-      const h = esc(p).replace(/\{(\w+)\}/g, (m, key) => (key === "lien" && v.lien ? `<a href="${esc(v.lien)}" style="color:#1C75BB">${esc(v.lien)}</a>` : v[key] != null ? esc(v[key]) : m)).replace(/\n/g, "<br>");
+      // Signature : nom de la praticienne en gras, coordonnées en dessous.
+      const sig = () => { const [first, ...rest] = String(v.signature || "").split("\n"); return `<span style="display:inline-block;margin-top:6px;padding-left:12px;border-left:3px solid #69C3CB"><b style="color:#114774;font-size:15px">${esc(first)}</b>${rest.map((l) => "<br>" + esc(l)).join("")}</span>`; };
+      const h = esc(p).replace(/\{(\w+)\}/g, (m, key) => (key === "lien" && v.lien ? `<a href="${esc(v.lien)}" style="color:#1C75BB">${esc(v.lien)}</a>` : key === "signature" ? "\u0000SIG\u0000" : v[key] != null ? esc(v[key]) : m)).replace(/\n/g, "<br>").replace("\u0000SIG\u0000", sig());
+      // Formule d'accueil (« Bonjour … ») mise en avant.
+      if (/^\s*(Bonjour|Hello|Dear)\b/.test(p)) return `<p style="margin:0 0 16px;font-size:17px;font-weight:bold;color:#114774">${h}</p>`;
       return `<p style="margin:0 0 14px">${h}</p>`;
     }).join("");
     const foot = [c.nom, c.adresse, c.tel, c.site].filter(Boolean).map(esc).join(" · ");
     return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>
 <body style="margin:0;padding:0;background:#F5F3EF"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F3EF"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #E3E6EA;border-radius:12px"><tr><td style="padding:26px 26px 10px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#24292e">
-<div style="font-size:18px;font-weight:bold;letter-spacing:.08em;color:#114774;margin-bottom:18px">${esc(c.nom || "HOMEOMED")}</div>${body}</td></tr>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #E3E6EA;border-radius:12px;overflow:hidden">
+<tr><td style="height:5px;line-height:5px;font-size:0;background:#1C75BB">&nbsp;</td></tr>
+<tr><td align="center" style="padding:24px 26px 18px;border-bottom:1px solid #EEF0F2"><img src="cid:logo@homeomed" width="${LOGO_W}" height="${LOGO_H}" alt="${esc(c.nom || "HOMEOMED")}" style="display:block;border:0;width:${LOGO_W}px;height:auto;max-width:100%"></td></tr>
+<tr><td style="padding:24px 26px 10px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#24292e">${body}</td></tr>
 <tr><td style="padding:14px 26px 22px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#8a9096;border-top:1px solid #EEF0F2">${foot}<br>Message envoyé automatiquement.</td></tr></table>
 </td></tr></table></body></html>`;
   }
@@ -438,11 +445,12 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
       replyTo: kind === "notify" ? undefined : cfg.replyTo || (cfg.cabinet || {}).email || undefined,
       headers: { "Auto-Submitted": "auto-generated" },
     };
+    msg.attachments = [{ filename: "homeomed.png", contentType: "image/png", content: Buffer.from(LOGO_PNG, "base64"), cid: "logo@homeomed", contentDisposition: "inline" }];
     if (["confirm", "change", "resched"].includes(kind)) {
-      msg.attachments = [{
+      msg.attachments.push({
         filename: "rendez-vous.ics", contentType: "text/calendar; charset=utf-8",
         content: buildICS({ uid: job.id + "-patient@homeomed", start: job.start, end: job.end, summary: `Rendez-vous – ${(cfg.cabinet || {}).nom || "HOMEOMED"}${job.service ? " (" + job.service + ")" : ""}`, location: [job.lieuNom, job.lieuAdresse].filter(Boolean).join(", "), description: [cfg.cabinet && cfg.cabinet.praticienne, cfg.cabinet && cfg.cabinet.tel].filter(Boolean).join(" – "), seq: (job.rev || 0) }),
-      }];
+      });
     }
     await sendMail(smtp, msg);
   }

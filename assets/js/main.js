@@ -278,7 +278,7 @@
 
 (function () {
   "use strict";
-  /* Questionnaires d'appel découverte : envoi par e-mail via FormSubmit, sans quitter la page */
+  /* Questionnaires d'appel découverte : envoi par e-mail via Web3Forms, sans quitter la page */
   // Texte d'un intitulé, sans le champ, l'astérisque ni la précision entre parenthèses
   function text(el) {
     var c = el.cloneNode(true);
@@ -299,15 +299,16 @@
   }
   // Contenu de l'e-mail : chaque réponse sous la question telle que la personne l'a vue,
   // « Autre » complété par le texte saisi, réponses multiples sur une ligne.
-  // Le champ « email » garde son nom : FormSubmit s'en sert pour « Répondre ».
+  // Le champ « email » garde son nom : Web3Forms s'en sert pour « Répondre ».
+  var SPECIAL = { access_key: 1, subject: 1, botcheck: 1, email: 1 };
   function mail(form) {
     var out = {}, nom = form.querySelector("[name=nom]");
     [].forEach.call(form.elements, function (el) {
-      if (!el.name || el.disabled || el.name === "_next" || el.name === "langue" || el.closest("[data-other-field]")) return;
+      if (!el.name || el.disabled || el.name === "redirect" || el.name === "langue" || el.closest("[data-other-field]")) return;
       if ((el.type === "radio" || el.type === "checkbox") && !el.checked) return;
       var v = el.value.trim(), chips = el.closest(".itri-chips"), key;
       if (!v) return;
-      if (el.name.charAt(0) === "_" || el.name === "email") key = el.name;
+      if (SPECIAL[el.name]) key = el.name;
       else if (chips) key = question(chips);
       else key = el.closest("label") ? text(el.closest("label")) : "";
       if (!key) key = el.name.replace(/\[\]$/, "");
@@ -317,7 +318,7 @@
       }
       out[key] = key in out ? out[key] + ", " + v : v;
     });
-    if (out._subject && nom && nom.value.trim()) out._subject += " – " + nom.value.trim();
+    if (out.subject && nom && nom.value.trim()) out.subject += " – " + nom.value.trim();
     return out;
   }
   document.querySelectorAll("form[data-tri-form]").forEach(function (form) {
@@ -325,7 +326,9 @@
     var thanks = card.querySelector(".itri-thanks");
     // (pas le message « hors cible » de l'étape 1, qui porte aussi la classe itri-error)
     var err = form.querySelector(".itri-error:not([data-age-stop])");
-    function done() {
+    function done(sent) {
+      // Envoi réussi : page de remerciement (le message dans la page reste en secours)
+      if (sent && form.getAttribute("data-thanks")) { location.href = form.getAttribute("data-thanks"); return; }
       form.hidden = true;
       if (thanks) { thanks.hidden = false; thanks.focus(); }
     }
@@ -339,18 +342,21 @@
       var before = typeof form.__beforeSend === "function" ? form.__beforeSend() : true;
       Promise.resolve(before).then(function (go) {
         if (go === false) { if (btn) btn.disabled = false; return; }
-        return fetch(form.action.replace(/^https:\/\/formsubmit\.co\/(?!ajax\/)/, "https://formsubmit.co/ajax/"), {
-          method: "POST",
+        // Pas d'attente sans fin : au-delà de 25 s, l'envoi est considéré comme échoué.
+        var ctl = window.AbortController ? new AbortController() : null;
+        var timer = ctl ? setTimeout(function () { ctl.abort(); }, 25000) : 0;
+        return fetch(form.action, {
+          method: "POST", signal: ctl ? ctl.signal : undefined,
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify(mail(form))
         }).then(function (r) {
+          clearTimeout(timer);
           if (!r.ok) throw new Error(r.status);
           return r.json().catch(function () { return {}; });
         }).then(function (d) {
-          // FormSubmit peut répondre 200 avec {"success":"false"} (formulaire pas encore activé,
-          // anti-spam…) : l'e-mail n'est alors PAS parti, on affiche l'erreur.
-          if (!d || String(d.success) !== "true") throw new Error("formsubmit");
-          done();
+          // Réponse sans {"success": true} : l'e-mail n'est PAS parti, on affiche l'erreur.
+          if (!d || String(d.success) !== "true") throw new Error("web3forms");
+          done(true);
         });
       }).catch(function () {
         if (err) err.hidden = false;
@@ -753,7 +759,7 @@
     var start = day + "T" + time;
     if (booked === start) return true;
     function v(n) { var i = f.querySelector('[name="' + n + '"]'); return i ? i.value : ""; }
-    return post({ action: "book", kind: KIND, start: start, nom: v("nom"), tel: v("telephone"), email: v("email"), langue: en ? "EN" : "FR", hp: v("_honey") }, 15000).then(function (r) {
+    return post({ action: "book", kind: KIND, start: start, nom: v("nom"), tel: v("telephone"), email: v("email"), langue: en ? "EN" : "FR", hp: (f.querySelector("[name=botcheck]") || {}).checked ? "1" : "" }, 15000).then(function (r) {
       if (r.status === 409) {
         time = null;
         return load().then(function () {

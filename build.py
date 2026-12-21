@@ -35,11 +35,11 @@ EMAIL = "secretariat@homeomed.ch"
 # Agence qui a créé le site (mention en bas de chaque page)
 AGENCY = "NextValue Digital"
 AGENCY_URL = "https://nextvaluedigital.com/"
-# Questionnaires d'appel découverte : chaque demande part par e-mail via FormSubmit (formsubmit.co).
-# /!\ Première utilisation : FormSubmit envoie à cette adresse un e-mail « Activate Form » ; il faut
-# cliquer une fois sur le lien pour que les demandes suivantes arrivent. FormSubmit donne ensuite un
-# identifiant aléatoire qui peut remplacer l'adresse ci-dessous (pour ne pas l'afficher dans le code).
-FORMSUBMIT = "https://formsubmit.co/" + EMAIL
+# Questionnaires d'appel découverte : chaque demande part par e-mail via Web3Forms (web3forms.com),
+# vers l'adresse du secrétariat liée au compte Web3Forms. La clé d'accès est publique par nature
+# (elle est faite pour être dans la page) : elle ne permet que d'envoyer un e-mail à cette adresse.
+FORM_ENDPOINT = "https://api.web3forms.com/submit"
+WEB3FORMS_KEY = "d35b592a-bdb6-42e5-86b6-1e0ad1069344"  # clé d'accès Web3Forms du formulaire « Prise de rdv Découverte »
 WHATSAPP = "https://wa.me/41767076648"
 ONEDOC = "https://onedoc.ch/fr/widget/2bf549600bbfd938215e1c9f4103cc3351c24342abb15eabe0229ff39ecb2835"
 GOOGLE_REVIEWS = "https://search.google.com/local/reviews?placeid=ChIJa587Df0vjEcR69Y_1lnVHkU"
@@ -2037,7 +2037,7 @@ def expand(body, root):
         if key == "hours":
             return hours_list()
         consts = {"phone": PHONE, "phone-link": PHONE_LINK, "email": EMAIL, "whatsapp": WHATSAPP,
-                  "formsubmit": FORMSUBMIT, "site": SITE_URL,
+                  "formaction": FORM_ENDPOINT, "formkey": WEB3FORMS_KEY, "site": SITE_URL,
                   "onedoc": ONEDOC, "map-pully": MAP_PULLY, "map-fribourg": MAP_FRIBOURG,
                   "gmaps-pully": GMAPS_PULLY, "gmaps-fribourg": GMAPS_FRIBOURG,
                   "google-reviews": GOOGLE_REVIEWS, "google-write": GOOGLE_WRITE_REVIEW, "rts-url": RTS_URL}

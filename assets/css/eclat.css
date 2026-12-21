@@ -494,6 +494,7 @@ body[class*="u-"] .main-nav > ul > li.is-current > .nav-toggle-sub::before { bac
 .itri-thanks { text-align: center; padding: 30px 10px; }
 .itri-thanks-icon { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--acc, #6D5EAF); color: #fff; margin-bottom: 14px; }
 .itri-thanks-icon svg { width: 30px; height: 30px; }
+.not-found .itri-thanks-icon { background: #1C75BB; }
 .itri-thanks h3 { color: var(--acc-ink, #5E4FA2); }
 @media (max-width: 900px) {
   .itri-grid { grid-template-columns: 1fr; }

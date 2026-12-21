@@ -16,13 +16,12 @@
     </article>
 
     <div class="itri-card rdvt-card" id="questionnaire">
-      <form class="itri-form" name="tdah-appel" method="POST" action="{{formsubmit}}" data-tri-form data-appel-form>
-        <input type="hidden" name="_subject" value="Appel découverte (Coaching parental TDAH et/ou TOP)">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="{{site}}accompagnement-parental/appel-decouverte/?envoye=1#questionnaire">
+      <form class="itri-form" name="tdah-appel" method="POST" action="{{formaction}}" data-tri-form data-appel-form data-thanks="{{root}}merci/">
+        <input type="hidden" name="access_key" value="{{formkey}}">
+        <input type="hidden" name="subject" value="Appel découverte (Coaching parental TDAH et/ou TOP)">
+        <input type="hidden" name="redirect" value="{{site}}merci/">
         <input type="hidden" name="langue" value="FR">
-        <p class="itri-hp" hidden><label>Ne pas remplir&nbsp;: <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+        <p class="itri-hp" hidden><label>Ne pas remplir&nbsp;: <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
 
         <div class="itri-prog" aria-live="polite"><div class="itri-prog-top"><span><b data-step-n>Étape 1 sur 2</b> · <span data-step-t>Questionnaire</span></span><span data-step-d>environ 2 minutes</span></div><div class="itri-prog-bar"><i></i></div></div>
 

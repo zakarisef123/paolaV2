@@ -4997,7 +4997,7 @@ Responsable du traitement : Paola Orlando, Cabinet HOMEOMED (coordonnées ci-des
 
 Je traite les données que vous me transmettez lorsque vous me contactez par téléphone, e-mail, WhatsApp ou courrier, ainsi que les données nécessaires à la prise en charge des consultations (prise de rendez-vous, facturation, justificatifs pour votre assurance). Ces données ne sont pas partagées avec des tiers sans votre consentement, sauf obligation légale.
 
-- Questionnaires d’appel découverte (coaching parental, coaching en sommeil) : vos réponses et vos coordonnées me sont envoyées par e-mail, via le service FormSubmit. Elles servent uniquement à préparer notre appel.
+- Questionnaires d’appel découverte (coaching parental, coaching en sommeil) : vos réponses et vos coordonnées me sont envoyées par e-mail, via le service Web3Forms. Elles servent uniquement à préparer notre appel.
 - Réservation d’un appel découverte : votre nom, votre numéro de téléphone et/ou votre adresse e-mail et le créneau choisi sont transmis au serveur du site, qui inscrit l’appel dans mon agenda. Si vous avez donné votre adresse e-mail, vous pouvez recevoir une confirmation et un rappel : pour cela, le serveur garde votre nom, votre e-mail, l’horaire et le type d’appel, jamais votre numéro de téléphone ni vos réponses au questionnaire.
 - Rendez-vous de consultation : pour vous envoyer une confirmation et un rappel 24 h avant, par e-mail depuis la messagerie du cabinet et, si vous m’avez donné votre numéro de portable, par SMS, le serveur du site garde, pour chaque rendez-vous à venir, vos prénom, nom, adresse e-mail et numéro de portable, l’horaire, le lieu et la prestation. Jamais votre dossier, mes notes ou vos factures. Le lien personnel « Mon rendez-vous » reçu par e-mail vous permet de retrouver votre rendez-vous et, si cette possibilité vous est proposée, d’en changer l’horaire : ne le transmettez à personne.
 - Protection contre les abus : pour limiter les envois automatiques (robots), le serveur utilise une empreinte (hachage) de votre adresse IP, jamais l’adresse elle-même.
@@ -5023,7 +5023,7 @@ Pour faire fonctionner le site et le cabinet, je fais appel aux services suivant
 
 - Hébergement : le site est hébergé chez un prestataire d’hébergement web ; comme pour tout site, votre navigateur lui transmet des données techniques (adresse IP, pages demandées).
 - OneDoc : la prise de rendez-vous en ligne est assurée par la plateforme OneDoc, qui traite les données que vous y saisissez selon sa propre politique de confidentialité.
-- FormSubmit (formsubmit.co) : transmet par e-mail les questionnaires d’appel découverte.
+- Web3Forms (web3forms.com) : transmet par e-mail les questionnaires d’appel découverte.
 - Netlify (Netlify, Inc., États-Unis) : héberge le serveur qui gère les créneaux d’appel découverte, les e-mails et SMS automatiques et la page « Mon rendez-vous ».
 - Apple iCloud : mon agenda, dans lequel sont inscrits les rendez-vous et les appels réservés.
 - ASPSMS (Suisse) : envoi des SMS de confirmation et de rappel.
@@ -5143,7 +5143,7 @@ Data controller: Paola Orlando, HOMEOMED practice (contact details above).
 
 I process the data you send me when you contact me by phone, email, WhatsApp or post, as well as the data needed to provide consultations (booking, invoicing, receipts for your insurer). This data is not shared with third parties without your consent, except where required by law.
 
-- Discovery call questionnaires (parent coaching, sleep coaching): your answers and contact details are sent to me by email, via the FormSubmit service. They are only used to prepare our call.
+- Discovery call questionnaires (parent coaching, sleep coaching): your answers and contact details are sent to me by email, via the Web3Forms service. They are only used to prepare our call.
 - Booking a discovery call: your name, your phone number and/or email address and the time slot you choose are sent to the website’s server, which adds the call to my calendar. If you gave your email address, you may receive a confirmation and a reminder: for this, the server keeps your name, your email, the time and the type of call, never your phone number or your answers to the questionnaire.
 - Consultation appointments: to send you a confirmation and a reminder 24 h before, by email from the practice’s mailbox and, if you gave me your mobile number, by text message, the website’s server keeps, for each upcoming appointment, your first name, last name, email address and mobile number, the time, the place and the service. Never your records, my notes or your invoices. The personal “My appointment” link you receive by email lets you find your appointment and, where this option is offered, change its time: do not share it with anyone.
 - Protection against abuse: to limit automated submissions (bots), the server uses a fingerprint (hash) of your IP address, never the address itself.
@@ -5169,7 +5169,7 @@ To run the website and the practice, I use the following services (providers act
 
 - Hosting: the website is hosted by a web hosting provider; as with any website, your browser sends it technical data (IP address, pages requested).
 - OneDoc: online booking is provided by the OneDoc platform, which processes the data you enter there according to its own privacy policy.
-- FormSubmit (formsubmit.co): sends the discovery call questionnaires by email.
+- Web3Forms (web3forms.com): sends the discovery call questionnaires by email.
 - Netlify (Netlify, Inc., United States): hosts the server that manages discovery call slots, automatic emails and text messages, and the “My appointment” page.
 - Apple iCloud: my calendar, in which appointments and booked calls are recorded.
 - ASPSMS (Switzerland): sends the confirmation and reminder text messages.

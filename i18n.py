@@ -32,6 +32,7 @@ PATHS = {
     "mentions-legales/": "en/legal-notice-and-privacy/",
     "conditions-generales-dutilisation-du-site-homeomed-ch/": "en/terms-of-use/",
     "conditions-generales-de-vente/": "en/general-terms-and-conditions/",
+    "merci/": "en/thank-you/",
 }
 PATHS_EN2FR = {v: k for k, v in PATHS.items()}
 

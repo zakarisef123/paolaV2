@@ -175,6 +175,8 @@ async function notifyOnce(force) {
         await call("notify/sync", { config: notifyConfig(st), jobs: [], full: true, from: "2000-01-01", busy: { items: [] } });
         state.hash = off;
       }
+      // Changements faits dans le calendrier : repris même sans e-mails automatiques.
+      if (force || Date.now() - state.pulled > 170000) { state.pulled = Date.now(); await applyChanges(); }
       return;
     }
     const from = addDays(today(), -1);
@@ -205,9 +207,17 @@ async function applyChanges() {
   for (const c of r.changes || []) {
     const a = app.vault.get(c.id);
     if (!a) { done.push(c.id); continue; }
+    // Rendez-vous supprimé ou annulé par Paola dans son calendrier (Mac, iPhone).
+    if (c.cancel) {
+      if (!isCancelled(a)) await app.vault.put({ ...a, statut: "annule", macCancel: c.at, cal: { ...(a.cal || {}), state: "deleted", at: Date.now() } });
+      done.push(c.id);
+      continue;
+    }
     if (a.start === c.to.start && a.end === c.to.end) { done.push(c.id); continue; }
     if (a.start === c.from.start && a.end === c.from.end) {
-      await app.vault.put({ ...a, start: c.to.start, end: c.to.end, selfResched: { at: c.at, from: c.from.start, seen: false } });
+      await app.vault.put(c.mac
+        ? { ...a, start: c.to.start, end: c.to.end, macEdit: c.at }
+        : { ...a, start: c.to.start, end: c.to.end, selfResched: { at: c.at, from: c.from.start, seen: false } });
       done.push(c.id);
       continue;
     }

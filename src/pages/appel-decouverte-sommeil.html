@@ -1,0 +1,156 @@
+<!--meta {"title": "Appel découverte gratuit – Coaching en sommeil", "description": "Réservez votre appel découverte gratuit de 15 min pour le coaching en sommeil pour adultes (insomnie chronique). Lundi, mardi et jeudi, 12 h – 13 h.", "path": "coaching-sommeil/appel-decouverte/", "nav": "insomnie", "image": "insomnie-reveil.webp"} -->
+
+<section class="section rdvt-sec">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Fil d’Ariane"><ol><li><a href="{{root}}">Accueil</a></li><li><a href="{{root}}coaching-sommeil/">Coaching en sommeil</a></li><li aria-current="page">Appel découverte</li></ol></nav>
+    <article class="rdvt-offer reveal">
+      <figure class="rdvt-photo"><img src="{{root}}assets/img/insomnie-reveil.webp" alt="Femme qui s’étire au réveil dans un lit blanc" width="1400" height="934"></figure>
+      <div class="rdvt-info">
+        <h1>Appel découverte <span>(Coaching en sommeil)</span></h1>
+        <p class="rdvt-price">CHF 0.00 <small>/ 15 min.</small></p>
+        <p>Un appel de 15 minutes, gratuit et sans engagement, pour faire le point sur votre sommeil et voir si le coaching vous convient. Vous savez déjà que c’est pour vous&nbsp;? <a href="{{root}}prendre-rdv/">Réservez directement votre première séance</a>.</p>
+        <p class="rdvt-slots">{{icon:clock}}<span><strong>Créneaux&nbsp;:</strong> lundi, mardi et jeudi, de 12&nbsp;h à 13&nbsp;h.</span></p>
+        <button class="btn btn-primary btn-lg" type="button" data-rdvt-select>Sélectionner</button>
+      </div>
+    </article>
+
+    <div class="itri-card rdvt-card" id="questionnaire">
+      <form class="itri-form" name="tcci-pretri" method="POST" action="{{formaction}}" data-tri-form data-appel-form data-thanks="{{root}}merci/">
+        <input type="hidden" name="access_key" value="{{formkey}}">
+        <input type="hidden" name="subject" value="Appel découverte (Coaching en sommeil)">
+        <input type="hidden" name="redirect" value="{{site}}merci/">
+        <input type="hidden" name="langue" value="FR">
+        <p class="itri-hp" hidden><label>Ne pas remplir&nbsp;: <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
+
+        <div class="itri-prog" aria-live="polite"><div class="itri-prog-top"><span><b data-step-n>Étape 1 sur 2</b> · <span data-step-t>Questionnaire</span></span><span data-step-d>environ 2 minutes</span></div><div class="itri-prog-bar"><i></i></div></div>
+
+        <div class="itri-step" data-step="1">
+          <fieldset>
+            <legend>Questionnaire</legend>
+            <p class="rdvt-lead">Pour préparer notre échange, merci de répondre à 5 questions avant de choisir votre créneau.</p>
+
+            <div class="itri-q" data-age>
+              <span class="itri-label">1. Depuis combien de temps dormez-vous mal&nbsp;? <span class="req" aria-hidden="true">*</span></span>
+              <p class="rdvt-help" data-age-note>Ce programme s’adresse uniquement aux adultes qui souffrent d’insomnie chronique.</p>
+              <div class="itri-chips">
+                <label><input type="radio" name="duree" value="Moins de 3 mois" data-out required><span>Moins de 3 mois</span></label>
+                <label><input type="radio" name="duree" value="3 à 12 mois"><span>3 à 12 mois</span></label>
+                <label><input type="radio" name="duree" value="1 à 5 ans"><span>1 à 5 ans</span></label>
+                <label><input type="radio" name="duree" value="Plus de 5 ans"><span>Plus de 5 ans</span></label>
+              </div>
+            </div>
+
+            <div class="itri-q">
+              <span class="itri-label">2. Combien de nuits par semaine êtes-vous concerné(e)&nbsp;? <span class="req" aria-hidden="true">*</span></span>
+              <div class="itri-chips">
+                <label><input type="radio" name="frequence" value="1 à 2 nuits" required><span>1 à 2 nuits</span></label>
+                <label><input type="radio" name="frequence" value="3 à 4 nuits"><span>3 à 4 nuits</span></label>
+                <label><input type="radio" name="frequence" value="5 à 7 nuits"><span>5 à 7 nuits</span></label>
+              </div>
+            </div>
+
+            <div class="itri-q">
+              <span class="itri-label">3. Qu’est-ce qui est le plus difficile pour vous&nbsp;? <small>(plusieurs réponses possibles)</small></span>
+              <div class="itri-chips">
+                <label><input type="checkbox" name="difficulte[]" value="M’endormir"><span>M’endormir</span></label>
+                <label><input type="checkbox" name="difficulte[]" value="Réveils pendant la nuit"><span>Réveils pendant la nuit</span></label>
+                <label><input type="checkbox" name="difficulte[]" value="Réveil trop tôt le matin"><span>Réveil trop tôt le matin</span></label>
+                <label><input type="checkbox" name="difficulte[]" value="Sommeil non réparateur"><span>Sommeil non réparateur</span></label>
+                <label><input type="checkbox" name="difficulte[]" value="Fatigue en journée"><span>Fatigue en journée</span></label>
+                <label><input type="checkbox" name="difficulte[]" value="Inquiétude au moment du coucher"><span>Inquiétude au moment du coucher</span></label>
+                <label><input type="checkbox" name="difficulte[]" value="Autre" data-other><span>Autre</span></label>
+              </div>
+              <label class="itri-field rdvt-other" data-other-field>Autre&nbsp;:<input type="text" name="difficulte-autre"></label>
+            </div>
+
+            <div class="itri-q">
+              <span class="itri-label">4. Avez-vous déjà consulté pour votre sommeil&nbsp;? <small>(plusieurs réponses possibles)</small></span>
+              <div class="itri-chips">
+                <label><input type="checkbox" name="consultation[]" value="Oui, mon médecin traitant"><span>Oui, mon médecin traitant</span></label>
+                <label><input type="checkbox" name="consultation[]" value="Oui, un centre du sommeil"><span>Oui, un centre du sommeil</span></label>
+                <label><input type="checkbox" name="consultation[]" value="Un examen du sommeil a déjà été réalisé"><span>Un examen du sommeil a déjà été réalisé</span></label>
+                <label><input type="checkbox" name="consultation[]" value="Non, pas encore"><span>Non, pas encore</span></label>
+              </div>
+              <span class="itri-label rdvt-label2">Un autre trouble du sommeil a-t-il été diagnostiqué ou est-il suspecté&nbsp;?</span>
+              <div class="itri-chips">
+                <label><input type="checkbox" name="autre-trouble[]" value="Apnées du sommeil"><span>Apnées du sommeil (ronflements forts, pauses respiratoires)</span></label>
+                <label><input type="checkbox" name="autre-trouble[]" value="Syndrome des jambes sans repos"><span>Syndrome des jambes sans repos</span></label>
+                <label><input type="checkbox" name="autre-trouble[]" value="Autre" data-other><span>Autre</span></label>
+                <label><input type="checkbox" name="autre-trouble[]" value="Non / je ne sais pas"><span>Non / je ne sais pas</span></label>
+              </div>
+              <label class="itri-field rdvt-other" data-other-field>Autre&nbsp;:<input type="text" name="autre-trouble-precision"></label>
+            </div>
+
+            <div class="itri-q">
+              <span class="itri-label">5. Comment souhaitez-vous suivre le programme&nbsp;?</span>
+              <div class="rdvt-sub">
+                <span class="rdvt-sublabel">Langue <span class="req" aria-hidden="true">*</span></span>
+                <div class="itri-chips">
+                  <label><input type="radio" name="langue-programme" value="Français" required><span>Français</span></label>
+                  <label><input type="radio" name="langue-programme" value="Italien"><span>Italien</span></label>
+                  <label><input type="radio" name="langue-programme" value="Anglais"><span>Anglais</span></label>
+                </div>
+              </div>
+              <div class="rdvt-sub">
+                <span class="rdvt-sublabel">Lieu <span class="req" aria-hidden="true">*</span></span>
+                <div class="itri-chips">
+                  <label><input type="radio" name="lieu" value="Pully/Lausanne" required><span>Pully/Lausanne</span></label>
+                  <label><input type="radio" name="lieu" value="Fribourg"><span>Fribourg</span></label>
+                  <label><input type="radio" name="lieu" value="En visioconférence"><span>En visioconférence</span></label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Vos coordonnées</legend>
+            <label class="itri-field">Nom et prénom <span class="req" aria-hidden="true">*</span><input type="text" name="nom" autocomplete="name" required></label>
+            <div class="itri-row">
+              <label class="itri-field">Téléphone <span class="req" aria-hidden="true">*</span><input type="tel" name="telephone" autocomplete="tel" required></label>
+              <label class="itri-field">E-mail <span class="req" aria-hidden="true">*</span><input type="email" name="email" autocomplete="email" required></label>
+            </div>
+          </fieldset>
+          <p class="itri-error rdvt-stop" role="alert" hidden data-age-stop>Ce programme s’adresse uniquement aux adultes qui souffrent d’insomnie chronique. Pour en parler, appelez le <a href="{{phone-link}}">{{phone}}</a>.</p>
+          <div class="itri-next"><button class="btn btn-primary btn-lg" type="button" data-next>{{icon:calendar}}Choisir mon créneau<span aria-hidden="true">→</span></button><p class="itri-reassure"><span>{{icon:shield}}Données confidentielles</span><span>{{icon:check}}Sans engagement</span></p></div>
+        </div>
+
+        <div class="itri-step" data-step="2">
+          <fieldset>
+            <legend>Votre créneau</legend>
+            <p class="rdvt-lead">Lundi, mardi et jeudi, de 12&nbsp;h à 13&nbsp;h · appel de 15 minutes.</p>
+            <div class="rdvt-days" data-days role="radiogroup" aria-label="Jour"></div>
+            <div class="rdvt-times" data-times role="radiogroup" aria-label="Heure"></div>
+            <label class="itri-field rdvt-manual">Créneau souhaité <span class="req" aria-hidden="true">*</span><input type="text" name="creneau" required data-slot placeholder="Ex. : lundi 12 h 15"></label>
+            <p class="rdvt-chosen" data-chosen hidden></p>
+          </fieldset>
+          <fieldset>
+            <label class="itri-field">Ce que vous avez déjà essayé <small>(facultatif)</small><textarea name="deja-essaye" rows="2"></textarea></label>
+            <label class="itri-field">Pouvez-vous m’en dire plus sur la situation qui vous amène à prendre ce RDV&nbsp;? <small>(facultatif)</small><textarea name="message" rows="3"></textarea></label>
+            <div class="itri-q">
+              <span class="itri-label" id="q-connue">Comment m’avez-vous connue&nbsp;? <span class="req" aria-hidden="true">*</span></span>
+              <div class="itri-chips" role="radiogroup" aria-labelledby="q-connue">
+                <label><input type="radio" name="connue" value="Recherche sur internet" required><span>Recherche sur internet</span></label>
+                <label><input type="radio" name="connue" value="Réseaux sociaux"><span>Réseaux sociaux</span></label>
+                <label><input type="radio" name="connue" value="Bouche-à-oreille"><span>Bouche-à-oreille</span></label>
+                <label><input type="radio" name="connue" value="Recommandation d’un professionnel"><span>Recommandation d’un professionnel</span></label>
+                <label><input type="radio" name="connue" value="OneDoc"><span>OneDoc</span></label>
+                <label><input type="radio" name="connue" value="Je suis déjà patient·e de HOMEOMED"><span>Je suis déjà patient·e de HOMEOMED</span></label>
+                <label><input type="radio" name="connue" value="Autre" data-other><span>Autre</span></label>
+              </div>
+              <label class="itri-field rdvt-other" data-other-field>Autre&nbsp;:<input type="text" name="connue-autre"></label>
+            </div>
+          </fieldset>
+          <label class="itri-consent"><input type="checkbox" name="consentement" value="Oui" required><span>J’ai 18 ans ou plus et j’accepte que ces informations soient utilisées uniquement pour préparer notre appel découverte (<a href="{{root}}mentions-legales/">confidentialité</a>). <span class="req" aria-hidden="true">*</span></span></label>
+          <div class="itri-send"><button class="itri-back" type="button" data-back><span aria-hidden="true">←</span>Retour</button><button class="btn btn-primary btn-lg" type="submit">{{icon:phone}}Confirmer mon créneau</button></div>
+        </div>
+        <p class="itri-note">Ce questionnaire ne remplace pas une consultation médicale. En cas d’urgence, appelez le 144.</p>
+        <p class="itri-error" role="alert" hidden>L’envoi n’a pas fonctionné. Merci de réessayer ou de m’appeler au <a href="{{phone-link}}">{{phone}}</a>.</p>
+      </form>
+      <div class="itri-thanks" role="status" tabindex="-1" hidden>
+        <span class="itri-thanks-icon">{{icon:check}}</span>
+        <h3>Merci, votre demande est bien envoyée</h3>
+        <p>Je vous confirme votre créneau rapidement, par e-mail ou par téléphone.</p>
+      </div>
+    </div>
+  </div>
+</section>

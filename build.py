@@ -93,6 +93,8 @@ PETITE_ENFANCE_LIVE = False
 APPEL_URL = "prendre-rdv/"
 # Appel découverte du coaching parental TDAH/TOP : questionnaire + choix du créneau
 APPEL_TDAH_URL = "accompagnement-parental/appel-decouverte/"
+# Appel découverte du coaching en sommeil : même page dédiée (questionnaire + créneau)
+APPEL_SOMMEIL_URL = "coaching-sommeil/appel-decouverte/"
 # Émission RTS « 36,9° – Thérapie de l’insomnie : émission spéciale, un an après » (remplacer par le lien exact)
 RTS_URL = "https://www.rts.ch/play/tv/recherche?query=36.9%20th%C3%A9rapie%20insomnie"
 
@@ -210,6 +212,7 @@ PAGE_THEMES = {
     "accompagnement-parental/sommeil-enfant-0-3-ans/": "sommeil",
     "accompagnement-parental/allaitement/": "allaitement",
     "accompagnement-parental/appel-decouverte/": "rdvtdah",
+    "coaching-sommeil/appel-decouverte/": "rdvtdah",
     "mon-rendez-vous/": "rdvtdah",
     "homeopathie/": "homeo",
     "coaching-sommeil/": "insomnie",
@@ -1122,7 +1125,7 @@ def header(root, nav, path=""):
     <div class="btn-row header-actions">
       <!--LANGPILL-->
       <a class="btn header-urg" href="{WHATSAPP}" target="_blank" rel="noopener" aria-label="Urgence homéopathique : écrire sur WhatsApp">{icon("whatsapp")}<span>Urgence homéopathique</span></a>
-      {f'<a class="btn btn-primary header-cta is-appel" href="{root}coaching-sommeil/#appel-decouverte">Appel découverte gratuit</a>' if nav == "insomnie" else f'<a class="btn btn-primary header-cta" href="{root}prendre-rdv/">Prendre rendez-vous</a>'}
+      {f'<a class="btn btn-primary header-cta is-appel" href="{root}{APPEL_SOMMEIL_URL}">Appel découverte gratuit</a>' if nav == "insomnie" else f'<a class="btn btn-primary header-cta" href="{root}prendre-rdv/">Prendre rendez-vous</a>'}
       <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><span></span></button>
     </div>
   </div>
@@ -1171,7 +1174,9 @@ def footer(root, nav="", fr_path=""):
     disc = DISCLAIMERS["all"]
     appel = APPEL_TDAH_URL if fr_path in ("accompagnement-parental/", APPEL_TDAH_URL) else APPEL_URL
     mobile_cta = (f'<a class="btn btn-primary" href="{root}{appel}">{icon("phone")}Appel découverte</a>'
-                  if uni == "parent" else rdv_btn(root, "Prendre RDV"))
+                  if uni == "parent" else
+                  f'<a class="btn btn-primary" href="{root}{APPEL_SOMMEIL_URL}">{icon("phone")}Appel découverte</a>'
+                  if uni == "insomnie" else rdv_btn(root, "Prendre RDV"))
     # Choix des cookies modifiable à tout moment
     cookie_li = ('\n        <li><button type="button" class="ck-link" data-consent-open>Gérer les cookies</button></li>'
                  if consent_on() else "")
@@ -1998,9 +2003,9 @@ def expand(body, root):
         if key == "appel-light":
             return appel_btn(root, "btn btn-light btn-lg")
         if key in ("appel-tcci", "appel-tcci-light"):
-            # Page Insomnie : l'appel découverte se demande via le court questionnaire de la page.
+            # Page Insomnie : l'appel découverte se demande sur sa page dédiée (questionnaire + créneau).
             cls = "btn btn-light btn-lg" if key.endswith("light") else "btn btn-primary btn-lg"
-            return f'<a class="{cls}" href="#appel-decouverte">{icon("phone")}Réserver mon appel découverte gratuit</a>'
+            return f'<a class="{cls}" href="{root}{APPEL_SOMMEIL_URL}">{icon("phone")}Réserver mon appel découverte gratuit</a>'
         if key.startswith("deco:"):
             return deco(key[5:])
         if key == "emblem-badge":
@@ -2265,7 +2270,7 @@ def llms_files(built):
     by_path = {meta["path"]: (meta, doc) for meta, doc in built}
     groups_fr = [("Homéopathie", ["homeopathie/", "faq/"]),
                  ("Coaching parental", ["accompagnement-parental/", "accompagnement-parental/appel-decouverte/"]),
-                 ("Coaching en sommeil", ["coaching-sommeil/"]),
+                 ("Coaching en sommeil", ["coaching-sommeil/", "coaching-sommeil/appel-decouverte/"]),
                  ("Le cabinet", ["", "qui-suis-je/", "cabinet-pully/", "cabinet-fribourg/", "tarifs-remboursements/"]),
                  ("Blog", ["blog/"] + [m["path"] for m, _ in built if m.get("nav") == "blog" and m["path"] != "blog/" and not m["path"].startswith("en/")])]
     legal = [m["path"] for m, _ in built if not m.get("nav")]

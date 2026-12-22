@@ -328,7 +328,12 @@
     var err = form.querySelector(".itri-error:not([data-age-stop])");
     function done(sent) {
       // Envoi réussi : page de remerciement (le message dans la page reste en secours)
-      if (sent && form.getAttribute("data-thanks")) { location.href = form.getAttribute("data-thanks"); return; }
+      if (sent && form.getAttribute("data-thanks")) {
+        var url = form.getAttribute("data-thanks");
+        // Suivi des conversions (hm-tracking.js) : il redirige lui-même une fois la balise envoyée.
+        if (window.hmTrackLead && window.hmTrackLead(form, url)) return;
+        location.href = url; return;
+      }
       form.hidden = true;
       if (thanks) { thanks.hidden = false; thanks.focus(); }
     }

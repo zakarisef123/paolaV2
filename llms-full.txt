@@ -5032,14 +5032,18 @@ Je traite les données que vous me transmettez lorsque vous me contactez par té
 
 #### 2. Cookies et mesure d’audience
 
-Ce site n’utilise ni cookies publicitaires, ni outil de mesure d’audience. Les polices de caractères sont hébergées sur le serveur du site : aucun appel n’est fait à Google Fonts.
+Les polices de caractères sont hébergées sur le serveur du site : aucun appel n’est fait à Google Fonts.
 
 À votre première visite, un bandeau vous demande votre accord pour les cookies facultatifs. Les cookies et traceurs utilisés sont les suivants :
 
 - Strictement nécessaires (sans accord) : votre choix concernant les cookies, enregistré dans le stockage local de votre navigateur pendant 6 mois. Aucun suivi. Sur la page Prendre rendez-vous, l’agenda de réservation OneDoc s’affiche pour vous permettre de réserver en ligne (voir « Services tiers et prestataires »).
 - Cartes Google Maps (avec votre accord) : affichage direct des cartes des cabinets de Pully et de Fribourg. Sans accord, une carte ne s’affiche que si vous cliquez sur « Afficher la carte ». Une fois la carte affichée, Google reçoit des données de navigation (dont votre adresse IP) et peut déposer des cookies sur ses propres domaines.
+- Google Analytics (mesure d’audience, avec votre accord) : statistiques de visite (pages consultées, provenance des visites, type d’appareil), pour améliorer le site. Cookies _ga et _ga_…, gardés jusqu’à 2 ans. Les signaux Google et la personnalisation des annonces sont désactivés.
+- Google Ads (publicité, avec votre accord) : mesure des demandes faites après un clic sur une annonce Google. Cookie _gcl_au (3 mois) et cookies sur les domaines de Google.
 
-Aucun cookie facultatif n’est déposé avant votre choix. « Tout refuser » est aussi simple que « Tout accepter », et vous pouvez choisir finalité par finalité. Votre choix est gardé 6 mois sur votre appareil, puis vous est redemandé. Vous pouvez le modifier ou retirer votre accord à tout moment : (lien également en bas de chaque page). Les cookies que Google dépose sur ses propres domaines ne peuvent pas être effacés par ce site : vous pouvez les supprimer dans les réglages de votre navigateur.
+Aucun cookie facultatif n’est déposé avant votre choix. « Tout refuser » est aussi simple que « Tout accepter », et vous pouvez choisir finalité par finalité. Votre choix est gardé 6 mois sur votre appareil, puis vous est redemandé. Vous pouvez le modifier ou retirer votre accord à tout moment : (lien également en bas de chaque page). Si vous retirez votre accord, les cookies de Google Analytics et de Google Ads déposés par ce site sont effacés. Les cookies que Google dépose sur ses propres domaines ne peuvent pas être effacés par ce site : vous pouvez les supprimer dans les réglages de votre navigateur.
+
+Le site utilise le mode Consentement de Google (version 2) : tant que vous n’avez pas accepté, les services de Google sont chargés sans déposer ni lire de cookie et ne reçoivent que des signaux techniques sans identifiant (par exemple l’heure de la visite, le type de navigateur et votre choix concernant les cookies).
 
 Fournisseur des services de Google : Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande. Des données peuvent être transférées à Google LLC aux États-Unis, certifiée selon le Data Privacy Framework UE–États-Unis et Suisse–États-Unis. Pour en savoir plus : règles de confidentialité de Google.
 
@@ -5178,14 +5182,18 @@ I process the data you send me when you contact me by phone, email, WhatsApp or 
 
 #### 2. Cookies and analytics
 
-This website uses neither advertising cookies nor analytics tools. Fonts are hosted on the website’s own server: no requests are made to Google Fonts.
+Fonts are hosted on the website’s own server: no requests are made to Google Fonts.
 
 On your first visit, a banner asks for your consent to optional cookies. The cookies and trackers used are the following:
 
 - Strictly necessary (no consent needed): your cookie choice, saved in your browser’s local storage for 6 months. No tracking. On the Book an appointment page, the OneDoc booking calendar is shown so that you can book online (see “Third-party services and providers”).
 - Google Maps (with your consent): the maps of the Pully and Fribourg practices are shown straight away. Without consent, a map is only shown if you click “Show the map”. Once a map is shown, Google receives browsing data (including your IP address) and may store cookies on its own domains.
+- Google Analytics (analytics, with your consent): visit statistics (pages viewed, where visits come from, type of device), to improve the website. _ga and _ga_… cookies, kept for up to 2 years. Google signals and ad personalisation are turned off.
+- Google Ads (advertising, with your consent): measures the enquiries made after clicking on a Google ad. _gcl_au cookie (3 months) and cookies on Google’s domains.
 
-No optional cookies are stored before you make your choice. “Reject all” is as easy as “Accept all”, and you can choose purpose by purpose. Your choice is kept for 6 months on your device, after which you are asked again. You can change it or withdraw your consent at any time: (link also at the bottom of every page). Cookies that Google stores on its own domains cannot be deleted by this website: you can delete them in your browser settings.
+No optional cookies are stored before you make your choice. “Reject all” is as easy as “Accept all”, and you can choose purpose by purpose. Your choice is kept for 6 months on your device, after which you are asked again. You can change it or withdraw your consent at any time: (link also at the bottom of every page). If you withdraw your consent, the Google Analytics and Google Ads cookies stored by this website are deleted. Cookies that Google stores on its own domains cannot be deleted by this website: you can delete them in your browser settings.
+
+This website uses Google Consent Mode (version 2): until you accept, Google services are loaded without storing or reading any cookie and only receive technical signals without identifiers (for example the time of the visit, the browser type and your cookie choice).
 
 Provider of Google services: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Data may be transferred to Google LLC in the United States, which is certified under the EU–US and Swiss–US Data Privacy Framework. Learn more: Google Privacy Policy.
 

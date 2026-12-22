@@ -1,4 +1,43 @@
 /* HOMEOMED — interactions légères, sans dépendance */
+/* Suivi Google Ads / Tag Manager : événements dans le dataLayer (rien ne part chez Google sans les
+   balises, chargées et réglées par consent.js selon le choix du bandeau cookies). */
+(function () {
+  "use strict";
+  var root = document.documentElement, b = document.body || {};
+  var cl = (b.className || "") + " " + location.pathname;
+  var uni = /sommeil|sleep/.test(cl) ? "sommeil" : /tdah|adhd|parental|parent-coaching/.test(cl) ? "tdah" : /homeo|urgence|emergenc/.test(cl) ? "homeo" : "general";
+  var conv = {};
+  try { conv = JSON.parse(root.getAttribute("data-gads") || "{}"); } catch (e) { conv = {}; }
+  var sent = {};
+  window.hmTrack = function (name, params, once) {
+    if (once && sent[name]) return;
+    sent[name] = 1;
+    window.dataLayer = window.dataLayer || [];
+    var o = { event: name, univers: uni, page_lang: /^en/i.test(root.lang) ? "en" : "fr" };
+    for (var k in params || {}) if (k !== "user_data") o[k] = params[k];
+    if (params && params.user_data && root.hasAttribute("data-gads-ec")) {
+      window.dataLayer.push({ user_data: params.user_data });
+      if (window.gtag) window.gtag("set", "user_data", params.user_data);
+    }
+    window.dataLayer.push(o);
+    if (window.gtag && /^AW-[0-9]+\/[\w-]+$/.test(conv[name] || "")) window.gtag("event", "conversion", { send_to: conv[name], value: o.value || 1, currency: "CHF" });
+  };
+  window.hmTrack("hm_page", {});
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    var h = a.getAttribute("href");
+    if (/^https:\/\/wa\.me\//.test(h)) window.hmTrack("hm_whatsapp_urgence", { link_url: h });
+    else if (/onedoc\.ch/.test(h)) window.hmTrack("hm_rdv_onedoc", { methode: "lien" });
+    else if (/(prendre-rdv|book-appointment)\/?(#.*)?$/.test(h)) window.hmTrack("hm_rdv_clic", { link_url: h });
+  }, true);
+  // Calendrier OneDoc intégré : un clic dedans fait passer le focus à l'iframe.
+  window.addEventListener("blur", function () {
+    var f = document.activeElement;
+    if (f && f.tagName === "IFRAME" && /onedoc\.ch/.test(f.src)) window.hmTrack("hm_rdv_onedoc", { methode: "calendrier" }, true);
+  });
+})();
+
 (function () {
   "use strict";
   var doc = document.documentElement;
@@ -599,6 +638,7 @@
   var refresh = null;
   function go(n, focus) {
     if (n === 2 && refresh) refresh();
+    if (n === 2 && window.hmTrack) window.hmTrack("hm_appel_etape2", { type_appel: f.getAttribute("name") === "tcci-pretri" ? "tcci" : "tdah" }, true);
     steps.forEach(function (s) { s.hidden = +s.getAttribute("data-step") !== n; });
     f.setAttribute("data-on", n);
     f.querySelector("[data-step-n]").textContent = lab[n - 1][0];
@@ -772,12 +812,20 @@
       }
       if (r.status === 200 && r.ok) {
         booked = start;
+        if (window.hmTrack) {
+          var tel = v("telephone").replace(/[^\d+]/g, "").replace(/^00/, "+").replace(/^0(?=\d{9}$)/, "+41");
+          var ud = { email: v("email").trim().toLowerCase() };
+          if (/^\+\d{8,15}$/.test(tel)) ud.phone_number = tel;
+          window.hmTrack("hm_appel_decouverte", { type_appel: KIND, mode_appel: (f.querySelector("[name=contact]:checked") || {}).value === "En visioconférence" ? "visio" : "tel", value: 1, user_data: ud });
+        }
         // Visioconférence : le lien Jitsi part aussi dans l'e-mail de la demande reçu par le cabinet.
         var vl = f.querySelector('[name="Lien de la visioconférence"]');
         if (/^https:\/\/meet\.jit\.si\/HOMEOMED-[0-9a-f]{20}$/.test(r.visio || "")) {
           if (!vl) { vl = document.createElement("input"); vl.type = "hidden"; vl.name = "Lien de la visioconférence"; f.appendChild(vl); }
           vl.value = r.visio;
         } else if (vl) vl.value = "";
+        // Laisse à la balise de conversion le temps de partir avant la page « merci ».
+        if (window.hmTrack && window.google_tag_manager) return new Promise(function (ok) { setTimeout(function () { ok(true); }, 500); });
       }
       return true;
     }, function () { return true; });

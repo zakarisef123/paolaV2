@@ -60,13 +60,25 @@ LINKEDIN = "https://www.linkedin.com/in/paola-orlando-560369a1/"
 # Liste vide = aucune balise Google et aucun cookie de mesure.
 # Dès qu'un identifiant est réglé, le bandeau cookies propose aussi la mesure d'audience et/ou la publicité,
 # avec le mode Consentement v2 de Google ; la section Cookies des mentions légales décrit alors ces services.
-GOOGLE_TAGS = []
+GOOGLE_TAGS = ["GTM-NCT7SB7Q"]  # Google Tag Manager du compte Google Ads 504-429-1242
 # Mode avancé du Consentement v2 : balises chargées avant le choix, sans cookie.
 # False = mode de base, le plus prudent : rien n'est envoyé à Google avant l'accord.
-GOOGLE_ADVANCED = False
+GOOGLE_ADVANCED = True
 # Annonces personnalisées (remarketing) : désactivées sur ce site de santé (règles de Google sur la santé,
 # données sensibles). Ne passer à True qu'après avis juridique.
 GOOGLE_REMARKETING = False
+# Conversions améliorées : à l'envoi d'une réservation, l'e-mail et le téléphone sont transmis à Google
+# (haché par Google, seulement avec l'accord « publicité ») pour mieux compter les conversions.
+GOOGLE_ENHANCED = True
+# Événements envoyés au dataLayer (déclencheurs « Événement personnalisé » dans Google Tag Manager) :
+#   hm_rdv_onedoc        prise de rendez-vous : ouverture ou utilisation du calendrier OneDoc
+#   hm_rdv_clic          clic vers la page « Prendre rendez-vous » (secondaire)
+#   hm_appel_etape2      appel découverte : questionnaire rempli, passage au choix du créneau (secondaire)
+#   hm_appel_decouverte  appel découverte réservé (conversion principale)
+#   hm_whatsapp_urgence  clic sur WhatsApp (urgence homéopathique)
+#   hm_page              à chaque page : univers (homeo, tdah, sommeil…) pour les audiences
+# Sans Tag Manager, conversions Google Ads directes : {"hm_appel_decouverte": "AW-123456789/AbCdEf", …}
+GOOGLE_ADS_CONVERSIONS = {}
 # Pages sans balise Google : page privée du patient (lien personnel dans l'adresse). Le bandeau y reste.
 GOOGLE_EXCLUDE = ("mon-rendez-vous/",)
 # Bandeau cookies (assets/js/consent.js) sur toutes les pages, même sans balise Google : accord pour les
@@ -1368,6 +1380,8 @@ def page(meta, body):
     if GOOGLE_TAGS:
         html_attrs = (f' data-gtag="{",".join(GOOGLE_TAGS)}"' + (' data-consent="advanced"' if GOOGLE_ADVANCED else "")
                       + (' data-remarketing="1"' if GOOGLE_REMARKETING else "")
+                      + (' data-gads-ec="1"' if GOOGLE_ENHANCED else "")
+                      + (" data-gads='" + json.dumps(GOOGLE_ADS_CONVERSIONS, separators=(',', ':')) + "'" if GOOGLE_ADS_CONVERSIONS else "")
                       + (' data-gtag-skip' if fr_path in GOOGLE_EXCLUDE else ""))
     if consent_on():
         consent_head = (f'\n<link rel="stylesheet" href="{root}assets/css/consent.css">'

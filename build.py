@@ -60,25 +60,13 @@ LINKEDIN = "https://www.linkedin.com/in/paola-orlando-560369a1/"
 # Liste vide = aucune balise Google et aucun cookie de mesure.
 # Dès qu'un identifiant est réglé, le bandeau cookies propose aussi la mesure d'audience et/ou la publicité,
 # avec le mode Consentement v2 de Google ; la section Cookies des mentions légales décrit alors ces services.
-GOOGLE_TAGS = ["GTM-NCT7SB7Q"]  # Google Tag Manager du compte Google Ads 504-429-1242
+GOOGLE_TAGS = ["GTM-NCT7SB7Q"]  # Tag Manager : il charge lui-même Google Ads AW-10813363334 et GA4 (ne pas les ajouter ici)
 # Mode avancé du Consentement v2 : balises chargées avant le choix, sans cookie.
 # False = mode de base, le plus prudent : rien n'est envoyé à Google avant l'accord.
 GOOGLE_ADVANCED = True
 # Annonces personnalisées (remarketing) : désactivées sur ce site de santé (règles de Google sur la santé,
 # données sensibles). Ne passer à True qu'après avis juridique.
 GOOGLE_REMARKETING = False
-# Conversions améliorées : à l'envoi d'une réservation, l'e-mail et le téléphone sont transmis à Google
-# (haché par Google, seulement avec l'accord « publicité ») pour mieux compter les conversions.
-GOOGLE_ENHANCED = True
-# Événements envoyés au dataLayer (déclencheurs « Événement personnalisé » dans Google Tag Manager) :
-#   hm_rdv_onedoc        prise de rendez-vous : ouverture ou utilisation du calendrier OneDoc
-#   hm_rdv_clic          clic vers la page « Prendre rendez-vous » (secondaire)
-#   hm_appel_etape2      appel découverte : questionnaire rempli, passage au choix du créneau (secondaire)
-#   hm_appel_decouverte  appel découverte réservé (conversion principale)
-#   hm_whatsapp_urgence  clic sur WhatsApp (urgence homéopathique)
-#   hm_page              à chaque page : univers (homeo, tdah, sommeil…) pour les audiences
-# Sans Tag Manager, conversions Google Ads directes : {"hm_appel_decouverte": "AW-123456789/AbCdEf", …}
-GOOGLE_ADS_CONVERSIONS = {}
 # Pages sans balise Google : page privée du patient (lien personnel dans l'adresse). Le bandeau y reste.
 GOOGLE_EXCLUDE = ("mon-rendez-vous/",)
 # Bandeau cookies (assets/js/consent.js) sur toutes les pages, même sans balise Google : accord pour les
@@ -1376,13 +1364,14 @@ def page(meta, body):
     # Bandeau de consentement (assets/js/consent.js) : seul à charger les balises Google, et à autoriser
     # l'affichage direct des cartes. data-gtag : finalités proposées (les mêmes sur toutes les pages, pour
     # que le choix reste valable partout) ; data-gtag-skip : page où les balises ne sont pas chargées.
-    html_attrs = consent_head = ""
+    html_attrs = consent_head = track_js = ""
     if GOOGLE_TAGS:
         html_attrs = (f' data-gtag="{",".join(GOOGLE_TAGS)}"' + (' data-consent="advanced"' if GOOGLE_ADVANCED else "")
                       + (' data-remarketing="1"' if GOOGLE_REMARKETING else "")
-                      + (' data-gads-ec="1"' if GOOGLE_ENHANCED else "")
-                      + (" data-gads='" + json.dumps(GOOGLE_ADS_CONVERSIONS, separators=(',', ':')) + "'" if GOOGLE_ADS_CONVERSIONS else "")
                       + (' data-gtag-skip' if fr_path in GOOGLE_EXCLUDE else ""))
+        # Événements de conversion pour le Tag Manager (appel découverte, OneDoc), sauf pages exclues
+        if fr_path not in GOOGLE_EXCLUDE:
+            track_js = f'\n<script src="{root}assets/js/hm-tracking.js" defer></script>'
     if consent_on():
         consent_head = (f'\n<link rel="stylesheet" href="{root}assets/css/consent.css">'
                         f'\n<script src="{root}assets/js/consent.js" defer></script>')
@@ -1421,7 +1410,7 @@ def page(meta, body):
 {body}
 </main>
 {footer(root, meta.get("nav", ""), fr_path)}
-<script src="{root}assets/js/main.js" defer></script>
+<script src="{root}assets/js/main.js" defer></script>{track_js}
 </body>
 </html>
 """

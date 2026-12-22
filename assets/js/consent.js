@@ -60,7 +60,7 @@
       script("https://www.googletagmanager.com/gtag/js?id=" + direct[0]);
       gtag("js", new Date());
       direct.forEach(function (id) {
-        gtag("config", id, /^G-/.test(id) && !remarketing ? { allow_google_signals: false, allow_ad_personalization_signals: false } : /^AW-/.test(id) && root.hasAttribute("data-gads-ec") ? { allow_enhanced_conversions: true } : {});
+        gtag("config", id, /^G-/.test(id) && !remarketing ? { allow_google_signals: false, allow_ad_personalization_signals: false } : {});
       });
     }
     ids.filter(function (x) { return /^GTM-/.test(x); }).forEach(function (id) {

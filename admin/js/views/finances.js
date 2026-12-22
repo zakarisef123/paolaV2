@@ -1,7 +1,8 @@
 // Finances : encaissements, dépenses, résultat, activité, export pour la fiduciaire.
 import { html, icon, toast, formModal, confirmBox, chf, chf0, round2, sel, emptyState, downloadBlob, openBlob } from "../ui.js";
 import { app } from "../state.js";
-import { getSettings, fullName, serviceOf, uni, invTotals, invStatus, allPayments, lineTotal, MODES, DEPENSES } from "../model.js";
+import { getSettings, fullName, serviceOf, uni, invTotals, invStatus, allPayments, lineTotal, MODES, DEPENSES, UNIVERS } from "../model.js";
+import { openImport } from "./import.js";
 import { today, fmtDate, addMonths, MONTHS, MONTHS_SHORT } from "../dates.js";
 import { chart } from "../lib/charts.js";
 import { toCSV } from "../lib/csv.js";
@@ -82,11 +83,53 @@ function viewReceipt(x) {
   return openBlob(app.vault.getFile(x.fileId).then((b) => new Blob([b], { type: x.fileMime || "application/octet-stream" })), x.fileNom || "justificatif");
 }
 
+// ---------------------------------------------------------------- Encaissement libre
+// Paiement saisi à la main, sans facture ni rendez-vous (séance payée en espèces, TWINT…).
+const incomeWho = (x) => { const p = x.patientId && app.vault.get(x.patientId); return p ? fullName(p) : x.patientNom || ""; };
+export function openIncomeForm(e, prefill = {}) {
+  const v = app.vault;
+  const x = e || { date: today(), mode: "twint", univers: "", ...prefill };
+  const pts = v.all("patient").sort((a, b) => fullName(a).localeCompare(fullName(b), "fr"));
+  return formModal({
+    title: e ? "Encaissement" : "Nouvel encaissement",
+    body: html`
+      <div class="fgrid keep2">
+        <label class="f">Date<input type="date" name="date" required value="${x.date}"></label>
+        <label class="f">Montant (CHF)<input name="montant" required inputmode="decimal" data-type="number" value="${x.montant != null ? x.montant : ""}" placeholder="0.00"></label>
+      </div>
+      <label class="f">Libellé<input name="libelle" required value="${x.libelle || ""}" placeholder="ex. Séance de suivi, bon cadeau, atelier…"></label>
+      <label class="f">Patient (facultatif)<input name="patient" list="inc-pts" value="${incomeWho(x)}" placeholder="Prénom Nom" autocomplete="off"><datalist id="inc-pts">${pts.map((p) => html`<option value="${fullName(p)}">`)}</datalist></label>
+      <div class="fgrid keep2">
+        <label class="f">Payé par<select name="mode">${Object.entries(MODES).map(([k, t]) => html`<option value="${k}"${sel(x.mode, k)}>${t}</option>`)}</select></label>
+        <label class="f">Activité<select name="univers"><option value="">–</option>${Object.entries(UNIVERS).map(([k, u]) => html`<option value="${k}"${sel(x.univers, k)}>${u.nom}</option>`)}</select></label>
+      </div>
+      <label class="f">Notes<textarea name="notes" rows="2">${x.notes || ""}</textarea></label>
+      <p class="hint">Pour un paiement lié à une facture, ouvrez plutôt la facture et cliquez sur « Paiement » : elle passera en « Payée ».</p>`,
+    extra: e ? html`<button class="btn ghost t-err" value="del">${icon("trash")}<span class="hide-m">Supprimer</span></button>` : "",
+    onSubmit: async (data, form, close, val) => {
+      if (val === "del") {
+        if (!(await confirmBox("Supprimer cet encaissement ?", { danger: true, ok: "Supprimer" }))) return false;
+        await v.remove(e.id);
+        toast("Encaissement supprimé");
+        return true;
+      }
+      if (!(data.montant > 0)) { toast("Indiquez un montant.", "err"); return false; }
+      const who = String(data.patient || "").trim();
+      const nk = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+      const pt = who ? pts.find((p) => nk(fullName(p)) === nk(who) || nk(`${p.nom} ${p.prenom}`) === nk(who)) : null;
+      const rec = { ...(e || { t: "income" }), date: data.date, montant: round2(data.montant), libelle: data.libelle, mode: data.mode, univers: data.univers || (pt && (pt.univers || []).length === 1 ? pt.univers[0] : ""), patientId: pt ? pt.id : "", patientNom: pt ? "" : who, notes: data.notes };
+      await v.put(rec);
+      toast(e ? "Encaissement modifié" : "Encaissement ajouté");
+      return true;
+    },
+  });
+}
+
 // ---------------------------------------------------------------- Calculs de l'année
 function yearData(Y) {
   const v = app.vault, st = getSettings(v);
   const inY = (d) => (d || "").slice(0, 4) === Y;
-  const pays = allPayments(v).filter((p) => inY(p.date));
+  const pays = [...allPayments(v), ...v.all("income").map((x) => ({ date: x.date, montant: x.montant, mode: x.mode, income: x }))].filter((p) => inY(p.date));
   const exps = v.all("expense").filter((e) => inY(e.date));
   const invs = v.all("invoice").filter((i) => i.numero && !i.annulee && inY(i.date));
   const t = today();
@@ -96,6 +139,7 @@ function yearData(Y) {
   const future = (m) => Y > t.slice(0, 4) || (Y === t.slice(0, 4) && m > +t.slice(5, 7) - 1);
   const byUni = {};
   for (const i of invs) for (const l of i.lignes || []) { const u = uniOfLine(l, st); byUni[u] = (byUni[u] || 0) + lineTotal(l); }
+  for (const p of pays) if (p.income) { const x = p.income, pt = x.patientId && v.get(x.patientId); const u = x.univers || (pt && (pt.univers || []).length === 1 ? pt.univers[0] : "autre"); byUni[u] = (byUni[u] || 0) + (Number(x.montant) || 0); }
   const byMode = {};
   for (const p of pays) byMode[p.mode || "autre"] = (byMode[p.mode || "autre"] || 0) + (Number(p.montant) || 0);
   const byCat = {};
@@ -104,7 +148,7 @@ function yearData(Y) {
   const done = appts.filter((a) => a.statut === "termine" || ((a.statut === "prevu" || a.statut === "confirme") && a.end.slice(0, 10) < t));
   return {
     pays, exps, invs,
-    enc: sum(pays, (p) => p.montant), dep: sum(exps, (e) => e.montant), fact: sum(invs, (i) => invTotals(i).total),
+    enc: sum(pays, (p) => p.montant), dep: sum(exps, (e) => e.montant), fact: round2(sum(invs, (i) => invTotals(i).total) + sum(pays.filter((p) => p.income), (p) => p.montant)),
     encM: encM.map((x, m) => (future(m) ? null : round2(x))), depM: depM.map((x, m) => (future(m) ? null : round2(x))),
     byUni, byMode, byCat,
     nDone: done.length, nAbs: appts.filter((a) => a.statut === "absent").length, nLate: appts.filter((a) => a.statut === "tardif").length,
@@ -118,19 +162,19 @@ function prevSame(Y) {
   const t = today();
   const P = String(+Y - 1);
   const lim = Y === t.slice(0, 4) ? P + t.slice(4) : P + "-12-31";
-  return sum(allPayments(app.vault).filter((p) => (p.date || "").slice(0, 4) === P && p.date <= lim), (p) => p.montant);
+  return sum([...allPayments(app.vault), ...app.vault.all("income")].filter((p) => (p.date || "").slice(0, 4) === P && p.date <= lim), (p) => p.montant);
 }
 
 // ---------------------------------------------------------------- Écran
 export default {
   title: "Finances",
-  deps: ["invoice", "expense", "appt", "patient", "settings"],
+  deps: ["invoice", "expense", "income", "import", "appt", "patient", "settings"],
   render() {
     const v = app.vault;
     const t = today();
     const years = new Set([t.slice(0, 4)]);
     for (const i of v.all("invoice")) { if (i.date) years.add(i.date.slice(0, 4)); for (const p of i.paiements || []) if (p.date) years.add(p.date.slice(0, 4)); }
-    for (const e of v.all("expense")) if (e.date) years.add(e.date.slice(0, 4));
+    for (const e of [...v.all("expense"), ...v.all("income")]) if (e.date) years.add(e.date.slice(0, 4));
     const Y = S.year && years.has(S.year) ? S.year : t.slice(0, 4);
     const D = yearData(Y);
     const open = v.all("invoice").filter((i) => ["emise", "partielle", "retard"].includes(invStatus(i)));
@@ -145,7 +189,9 @@ export default {
         </div>
         <select data-change="year" aria-label="Année">${[...years].sort().reverse().map((y) => html`<option value="${y}"${sel(Y, y)}>${y}</option>`)}</select>
         <span class="grow"></span>
-        <button class="btn ghost sm" data-act="export" data-y="${Y}">${icon("download")} Export fiduciaire</button>
+        <button class="btn ghost sm" data-act="import" title="Importer un fichier Excel" aria-label="Importer un fichier Excel">${icon("upload")}<span class="hide-m">Importer Excel</span></button>
+        <button class="btn ghost sm" data-act="export" data-y="${Y}" title="Export fiduciaire" aria-label="Export fiduciaire">${icon("download")}<span class="hide-m">Export fiduciaire</span></button>
+        <button class="btn" data-act="new-inc">${icon("plus")} Encaissement</button>
         <button class="btn primary" data-act="new-exp">${icon("plus")} Dépense</button>
       </div>
       <div class="kpis">
@@ -161,6 +207,9 @@ export default {
     year: (el) => { S.year = el.value; app.refresh(); },
     cat: (el) => { S.cat = el.value; app.refresh(); },
     "new-exp": () => openExpenseForm(null),
+    "new-inc": () => openIncomeForm(null),
+    "inc-open": (el) => openIncomeForm(app.vault.get(el.dataset.id)),
+    import: () => openImport(),
     "exp-open": (el) => openExpenseForm(app.vault.get(el.dataset.id)),
     "exp-dup": async (el) => {
       const e = app.vault.get(el.dataset.id);
@@ -191,7 +240,8 @@ function overview(D, Y) {
     </div>
     <div class="grid g2">
       <div class="card">
-        <header><h2>Facturé par activité</h2><span class="small muted">${chf0(D.fact)}</span></header>
+        <header><h2>Par activité</h2><span class="small muted">${chf0(D.fact)}</span></header>
+        <p class="small muted">Factures émises et encaissements saisis à la main</p>
         ${uniRows.length ? hbars(uniRows) : emptyState("Aucune facture émise.")}
       </div>
       <div class="card">
@@ -219,16 +269,21 @@ function paymentsTab(D, Y) {
   const v = app.vault;
   const list = D.pays.slice().sort((a, b) => (a.date < b.date ? 1 : -1));
   return html`<div class="card flush">
-    <header><h2>Encaissements ${Y}</h2><span class="small muted">${chf(D.enc)}</span></header>
+    <header><h2>Encaissements ${Y}</h2><span class="small muted">${chf(D.enc)}</span><button class="btn xs" data-act="new-inc">${icon("plus")} Encaissement</button></header>
     ${list.length ? html`<div class="tbl-wrap"><table class="tbl cards">
-      <thead><tr><th>Date</th><th>Facture</th><th>Patient</th><th class="hide-m">Moyen</th><th class="num">Montant</th></tr></thead>
-      <tbody>${list.map((p) => { const i = p.invoice; const pt = v.get(i.patientId); return html`<tr>
+      <thead><tr><th>Date</th><th>Facture / libellé</th><th>Patient</th><th class="hide-m">Moyen</th><th class="num">Montant</th></tr></thead>
+      <tbody>${list.map((p) => { if (p.income) { const x = p.income; return html`<tr class="click" data-act="inc-open" data-id="${x.id}">
+        <td class="nowrap">${fmtDate(p.date, { short: true })}</td>
+        <td><span class="small">${x.libelle}</span></td>
+        <td>${incomeWho(x)}</td>
+        <td class="hide-m small">${MODES[p.mode] || "Autre"}</td>
+        <td class="num">${chf(p.montant)}</td></tr>`; } const i = p.invoice; const pt = v.get(i.patientId); return html`<tr>
         <td class="nowrap">${fmtDate(p.date, { short: true })}</td>
         <td><a href="#/facture/${i.id}">${i.numero}</a></td>
         <td>${pt ? fullName(pt) : i.patientSnap ? `${i.patientSnap.prenom} ${i.patientSnap.nom}` : ""}</td>
         <td class="hide-m small">${MODES[p.mode] || "Autre"}</td>
         <td class="num">${chf(p.montant)}</td></tr>`; })}</tbody>
-    </table></div>` : emptyState(`Aucun encaissement en ${Y}.`)}
+    </table></div>` : emptyState(`Aucun encaissement en ${Y}.`, html`<button class="btn sm" data-act="new-inc">${icon("plus")} Ajouter un encaissement</button> <button class="btn sm ghost" data-act="import">${icon("upload")} Importer Excel</button>`)}
   </div>`;
 }
 
@@ -254,7 +309,7 @@ function expensesTab(D, Y) {
 function exportYear(Y) {
   const D = yearData(Y);
   const rows = [
-    ...D.pays.map((p) => ({ date: p.date, type: "Recette", piece: `Facture ${p.invoice.numero}`, cat: MODES[p.mode] || "Autre", lib: "Honoraires", rec: p.montant, dep: "" })),
+    ...D.pays.map((p) => ({ date: p.date, type: "Recette", piece: p.income ? "Encaissement" : `Facture ${p.invoice.numero}`, cat: MODES[p.mode] || "Autre", lib: p.income ? p.income.libelle || "Honoraires" : "Honoraires", rec: p.montant, dep: "" })),
     ...D.exps.map((e) => ({ date: e.date, type: "Dépense", piece: e.fileId ? "Justificatif enregistré" : "", cat: DEPENSES[e.categorie] || "Autre", lib: e.libelle, rec: "", dep: e.montant, mode: MODES[e.mode] || "" })),
   ].sort((a, b) => (a.date < b.date ? -1 : 1));
   const csv = toCSV(rows, [

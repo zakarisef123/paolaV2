@@ -7,7 +7,7 @@ import today from "./today.js";
 import agenda, { openApptForm } from "./agenda.js";
 import patients, { patientView, openPatientForm } from "./patients.js";
 import invoices, { invoiceView, newInvoice } from "./invoices.js";
-import finances, { openExpenseForm } from "./finances.js";
+import finances, { openExpenseForm, openIncomeForm } from "./finances.js";
 import tasks, { openTaskForm } from "./tasks.js";
 import messages from "./messages.js";
 import settings from "./settings.js";
@@ -36,6 +36,7 @@ export function quickAdd() {
       <button type="button" data-close data-q="patient">${icon("user")} Patient</button>
       <button type="button" data-close data-q="invoice">${icon("invoice")} Facture</button>
       <button type="button" data-close data-q="task">${icon("tasks")} Tâche</button>
+      <button type="button" data-close data-q="income">${icon("money")} Encaissement</button>
       <button type="button" data-close data-q="expense">${icon("money")} Dépense</button>
       <button type="button" data-close data-q="block">${icon("clock")} Plage bloquée</button>
     </div>`,
@@ -50,6 +51,7 @@ export function quickAdd() {
         if (q === "invoice") newInvoice({});
         if (q === "task") openTaskForm(null);
         if (q === "expense") openExpenseForm(null);
+        if (q === "income") openIncomeForm(null);
       }, 30);
     }),
   });

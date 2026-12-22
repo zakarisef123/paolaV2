@@ -770,7 +770,15 @@
           return false;
         });
       }
-      if (r.status === 200 && r.ok) booked = start;
+      if (r.status === 200 && r.ok) {
+        booked = start;
+        // Visioconférence : le lien Jitsi part aussi dans l'e-mail de la demande reçu par le cabinet.
+        var vl = f.querySelector('[name="Lien de la visioconférence"]');
+        if (/^https:\/\/meet\.jit\.si\/HOMEOMED-[0-9a-f]{20}$/.test(r.visio || "")) {
+          if (!vl) { vl = document.createElement("input"); vl.type = "hidden"; vl.name = "Lien de la visioconférence"; f.appendChild(vl); }
+          vl.value = r.visio;
+        } else if (vl) vl.value = "";
+      }
       return true;
     }, function () { return true; });
   };

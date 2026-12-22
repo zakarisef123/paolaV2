@@ -58,10 +58,7 @@ const SMS_KINDS = ["confirm", "remind"];
 // passé n'a plus d'effet.
 export const CALLS = {
   days: [1, 2, 4], times: ["12:00", "12:15", "12:30", "12:45"], dur: 15, open: "2027-01-11", count: 6, horizon: 70, perDay: 25,
-  extra: [
-    // Créneaux de test (mercredi 23 décembre 2026, 12 h – 13 h, tous les types d'appel)
-    { start: "2026-12-23T12:00" }, { start: "2026-12-23T12:15" }, { start: "2026-12-23T12:30" }, { start: "2026-12-23T12:45" },
-  ], extraCutoff: 60,
+  extra: [], extraCutoff: 60,
   // Une seule fois : les appels réservés sur le site avant cette date (tous des tests) sont
   // retirés sans e-mail (réservation, fiche et événement du calendrier) : leurs créneaux se libèrent.
   resetBefore: "2026-12-21T16:00:00Z",

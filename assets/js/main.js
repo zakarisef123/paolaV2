@@ -759,7 +759,7 @@
     var start = day + "T" + time;
     if (booked === start) return true;
     function v(n) { var i = f.querySelector('[name="' + n + '"]'); return i ? i.value : ""; }
-    return post({ action: "book", kind: KIND, start: start, nom: v("nom"), tel: v("telephone"), email: v("email"), langue: en ? "EN" : "FR", hp: (f.querySelector("[name=botcheck]") || {}).checked ? "1" : "" }, 15000).then(function (r) {
+    return post({ action: "book", kind: KIND, start: start, nom: v("nom"), tel: v("telephone"), email: v("email"), langue: en ? "EN" : "FR", mode: (f.querySelector("[name=lieu]:checked") || {}).value === "En visioconférence" ? "visio" : "tel", hp: (f.querySelector("[name=botcheck]") || {}).checked ? "1" : "" }, 15000).then(function (r) {
       if (r.status === 409) {
         time = null;
         return load().then(function () {

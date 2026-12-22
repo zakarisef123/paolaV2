@@ -58,6 +58,14 @@
     setText("[data-when" + n + "]", cap(dateLong(a.start)) + ", " + tLabel(a.start.slice(11)) + " – " + tLabel(a.end.slice(11)));
     setText("[data-what" + n + "]", a.service || "");
     setText("[data-where" + n + "]", [a.lieuNom, a.lieuAdresse].filter(Boolean).join(", "));
+    // Appel en visioconférence : lien pour rejoindre la salle (pas après une annulation)
+    var w = document.querySelector("[data-where" + n + "]");
+    if (w && /^https:\/\/meet\.jit\.si\/HOMEOMED-[0-9a-f]{20}$/.test(a.visio || "") && a.statut !== "annule") {
+      var link = document.createElement("a");
+      link.href = a.visio; link.target = "_blank"; link.rel = "noopener"; link.className = "mrdv-visio";
+      link.textContent = "Rejoindre la visioconférence";
+      w.appendChild(document.createTextNode(" · ")); w.appendChild(link);
+    }
   }
 
   function load(notice) {

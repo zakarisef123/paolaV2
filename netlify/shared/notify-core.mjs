@@ -66,6 +66,8 @@ export const CALLS = {
   // retirés sans e-mail (réservation, fiche et événement du calendrier) : leurs créneaux se libèrent.
   resetBefore: "2026-12-21T16:00:00Z",
 };
+// Salles de visioconférence des appels découverte (gratuit, sans compte pour la personne).
+const VISIO_BASE = "https://meet.jit.si/";
 const CALL_KINDS = { tdah: "Appel découverte TDAH", tcci: "Appel découverte coaching en sommeil" };
 // Nom tapé dans le formulaire, repris dans « Bonjour … » : des lettres, sans chiffres, liens ni
 // adresses (sinon pas d'e-mail : le formulaire ne doit pas servir à écrire à quelqu'un d'autre).
@@ -398,7 +400,7 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
     // Plus de changement possible en ligne (nombre maximum atteint) : l'annulation reste possible.
     const onlyCancel = canResched && (job.changes || []).length >= (cfg.maxChanges || 2);
     const date = fmtDate(job.start, { dow: true });
-    const lieu = [job.lieuNom, job.lieuAdresse].filter(Boolean).join(", ");
+    const lieu = job.visio ? `${job.lieuNom || "Visioconférence"} : ${job.visio}` : [job.lieuNom, job.lieuAdresse].filter(Boolean).join(", ");
     const signature = [c.praticienne, c.nom].filter(Boolean).join(" – ") + (c.tel ? `\n${c.tel}` : "");
     return {
       prenom: job.prenom || "", nom: job.nom || "", date, jour: relDay(job.start, W()), heure: timeOf(job.start), fin: timeOf(job.end),
@@ -408,7 +410,7 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
       changer: canResched
         ? `Un empêchement ? Vous pouvez ${onlyCancel ? "annuler" : "choisir un autre horaire ou annuler"} en ligne jusqu'au ${fmtDate(deadline, { dow: true, noYear: true })} à ${timeOf(deadline)} :\n${link}`
         : `En cas d'empêchement, merci de me prévenir au moins ${cfg.delaiH || 24} h à l'avance${c.tel ? " au " + c.tel : ""}.`,
-      onlyCancel,
+      onlyCancel, visio: job.visio || "",
       ...extra,
     };
   }
@@ -420,7 +422,11 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
     const changer = v.lien
       ? `<p style="margin:0 0 10px">${esc(v.changer.split("\n")[0])}</p><p style="margin:0 0 18px">${button}</p>`
       : `<p style="margin:0 0 14px">${esc(v.changer)}</p>`;
-    const special = { details: box, changer };
+    // Appel en visioconférence : bouton pour rejoindre la salle, sous l'encadré.
+    const visio = /^https:\/\/meet\.jit\.si\/HOMEOMED-[0-9a-f]{20}$/.test(v.visio || "")
+      ? `<p style="margin:0 0 18px"><a href="${esc(v.visio)}" style="display:inline-block;background:#69C3CB;color:#0B3A5E;text-decoration:none;padding:11px 18px;border-radius:7px;font-weight:bold;font-size:15px">Rejoindre la visioconférence</a></p>`
+      : "";
+    const special = { details: box + visio, changer };
     const body = String(tpl).split(/\n{2,}/).map((p) => {
       const k = /^\s*\{(details|changer)\}\s*$/.exec(p);
       if (k) return special[k[1]];
@@ -464,7 +470,7 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
     if (["confirm", "change", "resched"].includes(kind)) {
       msg.attachments.push({
         filename: "rendez-vous.ics", contentType: "text/calendar; charset=utf-8",
-        content: buildICS({ uid: job.id + "-patient@homeomed", start: job.start, end: job.end, summary: `Rendez-vous – ${(cfg.cabinet || {}).nom || "HOMEOMED"}${job.service ? " (" + job.service + ")" : ""}`, location: [job.lieuNom, job.lieuAdresse].filter(Boolean).join(", "), description: [cfg.cabinet && cfg.cabinet.praticienne, cfg.cabinet && cfg.cabinet.tel].filter(Boolean).join(" – "), seq: (job.rev || 0) }),
+        content: buildICS({ uid: job.id + "-patient@homeomed", start: job.start, end: job.end, summary: `Rendez-vous – ${(cfg.cabinet || {}).nom || "HOMEOMED"}${job.service ? " (" + job.service + ")" : ""}`, location: job.visio || [job.lieuNom, job.lieuAdresse].filter(Boolean).join(", "), description: [job.visio ? "Visioconférence : " + job.visio : "", [cfg.cabinet && cfg.cabinet.praticienne, cfg.cabinet && cfg.cabinet.tel].filter(Boolean).join(" – ")].filter(Boolean).join("\n"), seq: (job.rev || 0) }),
       });
     }
     await sendMail(smtp, msg);
@@ -638,17 +644,17 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
   // Événement inscrit dans le calendrier pour un appel réservé sur le site (même présentation
   // que les rendez-vous envoyés par l'espace admin : « Nom – Prestation »).
   function callEvent(id, kind, start, end, v, privacy) {
-    const what = CALL_KINDS[kind];
+    const what = CALL_KINDS[kind] + (v.visio ? " (visioconférence)" : "");
     const p = PRIVACY.includes(privacy) ? privacy : "full";
     const words = v.nom.split(/\s+/).filter(Boolean);
     let who = v.nom;
     if (p === "short") who = [words[0], ...words.slice(1).map((w) => w[0] + ".")].join(" ");
     const desc = p === "full"
-      ? [what, v.tel ? "Tél. " + v.tel : "", v.mail ? "E-mail " + v.mail : "", v.en ? "Demande faite en anglais" : "", "Réservé sur le site HOMEOMED"]
-      : [what, "Réservé sur le site HOMEOMED"];
+      ? [what, v.visio ? "Lien de la visioconférence : " + v.visio : "", v.tel ? "Tél. " + v.tel : "", v.mail ? "E-mail " + v.mail : "", v.en ? "Demande faite en anglais" : "", "Réservé sur le site HOMEOMED"]
+      : [what, v.visio ? "Lien de la visioconférence : " + v.visio : "", "Réservé sur le site HOMEOMED"];
     return {
       uid: id + "@homeomed-site", start, end, allDay: false,
-      summary: p === "service" ? what : `${who} – ${what}`, location: "Appel téléphonique", description: desc.filter(Boolean).join("\n"), alarm: 0,
+      summary: p === "service" ? what : `${who} – ${what}`, location: v.visio || "Appel téléphonique", description: desc.filter(Boolean).join("\n"), alarm: 0,
     };
   }
   // Avant le rappel d'un appel réservé sur le site, son événement est relu dans le calendrier :
@@ -853,7 +859,7 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
     if (r[kind] > max) throw new NotifyError(429, "too_many");
   }
 
-  const pubAppt = (job) => ({ prenom: job.prenom, start: job.start, end: job.end, service: job.service, lieuNom: job.lieuNom, lieuAdresse: job.lieuAdresse, statut: job.statut });
+  const pubAppt = (job) => ({ prenom: job.prenom, start: job.start, end: job.end, service: job.service, lieuNom: job.lieuNom, lieuAdresse: job.lieuAdresse, visio: job.visio || "", statut: job.statut });
   const pubCabinet = (cfg) => { const c = cfg.cabinet || {}; return { nom: c.nom, praticienne: c.praticienne, tel: c.tel, email: c.email, site: c.site }; };
   async function jobByToken(t) {
     if (!TOKEN_RE.test(String(t || ""))) throw new NotifyError(404, "not_found");
@@ -1199,6 +1205,8 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
       if (!DT_RE.test(start)) throw new NotifyError(400, "bad_start");
       const tel = line(body.tel, 40);
       const v = { nom: line(body.nom, 100), tel: /^\+?[\d\s().\/-]{6,24}$/.test(tel) ? tel : "", mail: email(body.email), en: body.langue === "EN" };
+      // Appel en visioconférence : une salle Jitsi Meet propre à ce rendez-vous (nom impossible à deviner).
+      v.visio = body.mode === "visio" ? VISIO_BASE + "HOMEOMED-" + randomBytes(10).toString("hex") : "";
       if (v.nom.length < 2 || (!v.tel && !v.mail)) throw new NotifyError(400, "missing");
       // Plafond quotidien : un robot ne peut pas remplir tout l'agenda.
       const dayKey = "n/bookn/" + W().slice(0, 10);
@@ -1236,7 +1244,7 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
       const cfg = await loadConfig();
       if (v.mail && NAME_RE.test(v.nom) && (cfg.enabled.confirm || cfg.enabled.remind)) {
         const job = {
-          id, token: randomBytes(24).toString("base64url"), call: kind, email: v.mail, prenom: v.nom, nom: "", service: CALL_KINDS[kind], lieu: "", lieuNom: "Appel téléphonique", lieuAdresse: "",
+          id, token: randomBytes(24).toString("base64url"), call: kind, email: v.mail, prenom: v.nom, nom: "", service: CALL_KINDS[kind], lieu: "", lieuNom: v.visio ? "Visioconférence" : "Appel téléphonique", lieuAdresse: "", visio: v.visio,
           start, end, statut: "prevu", calHref: cal ? href : "", calSeen: cal ? { start, end } : null, mail: true, resched: true, tel: "", sms: false, sent: {}, created: T(), q: cfg.enabled.confirm ? ["confirm"] : [],
         };
         const idx = new Map();
@@ -1249,7 +1257,7 @@ export function createNotify({ store, now, doFetch, sendMail, sms: smsApi, allow
         }
         mail = !!job.sent.confirm;
       }
-      return { ok: true, start, end, cal, mail };
+      return { ok: true, start, end, cal, mail, visio: v.visio };
     },
 
     // ---------------- Tâche planifiée (toutes les 10 minutes) ----------------
